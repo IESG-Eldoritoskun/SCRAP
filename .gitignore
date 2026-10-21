@@ -764,3 +764,9 @@ Thumbs.db
 /AgentScripts/*
 !/AgentScripts/CollectWorkshopDependencies.ps1
 !/AgentScripts/workshop-dependencies.txt
+!/Assets/Scripts/ImmersiveTraining/Management/
+!/Assets/Scripts/ImmersiveTraining/Management.meta
+!/Assets/Scripts/ImmersiveTraining/Management/EventManager.cs
+!/Assets/Scripts/ImmersiveTraining/Management/EventManager.cs.meta
+!/Assets/Scripts/ImmersiveTraining/Management/Singleton.cs
+!/Assets/Scripts/ImmersiveTraining/Management/Singleton.cs.meta

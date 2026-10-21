@@ -534,3 +534,8 @@ Assets/Zone01/Steel.mat
 Assets/Zone01/Steel.mat.meta
 ProjectSettings/GraphicsSettings.asset
 ProjectSettings/QualitySettings.asset
+Assets/Scripts/ImmersiveTraining/Management.meta
+Assets/Scripts/ImmersiveTraining/Management/EventManager.cs
+Assets/Scripts/ImmersiveTraining/Management/EventManager.cs.meta
+Assets/Scripts/ImmersiveTraining/Management/Singleton.cs
+Assets/Scripts/ImmersiveTraining/Management/Singleton.cs.meta
