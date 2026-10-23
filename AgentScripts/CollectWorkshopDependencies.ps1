@@ -7,6 +7,12 @@ Get-ChildItem Assets -Recurse -File -Filter *.meta | ForEach-Object {
 }
 $queue = [Collections.Generic.Queue[string]]::new()
 $queue.Enqueue('Assets/Scenes/Zone01_Taller.unity')
+if (Test-Path -LiteralPath 'Assets/Scenes/Zone02_Ensamblaje.unity') {
+    $queue.Enqueue('Assets/Scenes/Zone02_Ensamblaje.unity')
+}
+if (Test-Path -LiteralPath 'Assets/Scenes/Zone03_Reciclaje.unity') {
+    $queue.Enqueue('Assets/Scenes/Zone03_Reciclaje.unity')
+}
 $queue.Enqueue('ProjectSettings/GraphicsSettings.asset')
 $queue.Enqueue('ProjectSettings/QualitySettings.asset')
 $queue.Enqueue('Assets/Scripts/ImmersiveTraining/Management/EventManager.cs')
@@ -22,10 +28,21 @@ while($queue.Count) {
     if ($binary -notcontains [IO.Path]::GetExtension($path).ToLowerInvariant()) { $scan += $path }
     if (Test-Path -LiteralPath ($path+'.meta')) { [void]$keep.Add($path+'.meta'); $scan += $path+'.meta' }
     foreach($file in $scan) {
-        foreach($m in [regex]::Matches([IO.File]::ReadAllText((Join-Path $projectRoot $file)), '(?i)guid["\s]*:["\s]*([a-f0-9]{32})')) {
+        $fileContent = [IO.File]::ReadAllText((Join-Path $projectRoot $file))
+        foreach($m in [regex]::Matches($fileContent, '(?i)guid[\\\"\s]*:[\\\"\s]*([a-f0-9]{32})')) {
             $guid=$m.Groups[1].Value
             if($guidMap.ContainsKey($guid)){ $queue.Enqueue($guidMap[$guid]) }
             elseif($guid -notmatch '^0{16}') { [void]$unresolved.Add($guid) }
+        }
+        foreach($include in [regex]::Matches($fileContent, '#include\s+["<]([^">]+)[">]')) {
+            $relative = Join-Path ([IO.Path]::GetDirectoryName($file)) $include.Groups[1].Value
+            $candidate = if (Test-Path -LiteralPath $relative -PathType Leaf) { $relative } elseif (Test-Path -LiteralPath $include.Groups[1].Value -PathType Leaf) { $include.Groups[1].Value } else { $null }
+            if ($candidate) {
+                $absolute = [IO.Path]::GetFullPath((Join-Path $projectRoot $candidate))
+                if ($absolute.StartsWith($projectRoot + [IO.Path]::DirectorySeparatorChar)) {
+                    $queue.Enqueue($absolute.Substring($projectRoot.Length + 1).Replace('\','/'))
+                }
+            }
         }
     }
     $dir=[IO.Path]::GetDirectoryName($path).Replace('\','/')

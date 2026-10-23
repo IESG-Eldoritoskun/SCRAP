@@ -30,6 +30,17 @@ No uses un ZIP como sustituto de estos comandos: puede contener punteros LFS en 
 
 Si falla LFS, conserva el mensaje exacto: un error de autenticacion, cuota o archivo ausente requiere una solucion distinta. No hace falta subir Library, Temp, Logs ni el resto de packs que no usa la escena.
 
+## Si aparecen los errores de importacion reportados
+
+- `Could not create asset ... URP.png` o modelos que no importan: comprueba `git lfs pull` y `git lfs fsck`. Los PNG y FBX deben ser binarios reales, no archivos de punteros LFS.
+- `CollectShaderKeywords` / `GetPromotedInputs` en `shdr_basic_01_part.shadergraph`: ese shader necesita `Assets/Shaders/Selection_Highlight.shadersubgraph` y su `.meta`.
+- `Couldn't open include file TMPro_Properties.cginc`: deben estar los cuatro archivos `.cginc` de `Assets/TextMesh Pro/Shaders`, con sus `.meta`.
+- `Missing types ... UniversalRenderPipelineGlobalSettings`: confirma Unity 6000.4.8f1 y URP / Shader Graph 17.4.0. No elimines los ajustes de URP ni cambies versiones de paquetes a ciegas. Este problema no se reproduce en el Editor local con esas versiones.
+- `Missing Prefab Asset` al abrir `SampleScene.unity`: esa escena antigua contiene recursos fuera de la seleccion publicada. El taller preparado es `Zone01_Taller.unity`.
+- `NoSubscription` de Unity AI: es un mensaje del asistente de IA, no una dependencia necesaria para visualizar el escenario.
+
+Despues de actualizar el repositorio y descargar LFS, deja que Unity termine de importar. Si el error persiste, adjunta el primer error completo y las versiones de Editor y paquetes.
+
 ## Antes de subir otra escena
 
 Incluye la escena, sus dependencias, los `.meta` y cualquier recurso referenciado por ProjectSettings o cargado desde codigo. La seleccion de `.gitignore` debe actualizarse para recursos nuevos. No basta con instalar LFS: los archivos deben entrar en un commit y el push debe terminar sin errores.
