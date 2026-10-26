@@ -1,6 +1,6 @@
 # Abrir SCRAP desde GitHub
 
-Usa Unity **6000.4.8f1** y Git LFS. El contenido del taller esta en la rama **esenaries**; main todavia no contiene estas escenas.
+Usa Unity **6000.6.7f1** y Git LFS. El contenido de las cuatro zonas esta en la rama **esenaries**; main todavia no contiene estas escenas.
 
 ## Clon nuevo
 
@@ -24,18 +24,18 @@ git lfs checkout
 git lfs fsck
 ```
 
-Abre la carpeta del proyecto desde Unity Hub con 6000.4.8f1. Espera a que termine de restaurar paquetes e importar assets. Abre `Assets/Scenes/Zone01_Taller.unity` desde Project.
+Abre la carpeta del proyecto desde Unity Hub con 6000.6.7f1. Espera a que termine de restaurar paquetes e importar assets. Abre `Assets/Scenes/Zone01_Taller.unity` desde Project.
 
 No uses un ZIP como sustituto de estos comandos: puede contener punteros LFS en lugar de los binarios. Si un FBX o PNG tiene apenas unos 130 bytes y empieza con `version https://git-lfs.github.com/spec/v1`, falta descargar LFS. No edites ese puntero: ejecuta `git lfs pull`.
 
-Si falla LFS, conserva el mensaje exacto: un error de autenticacion, cuota o archivo ausente requiere una solucion distinta. No hace falta subir Library, Temp, Logs ni el resto de packs que no usa la escena.
+Si falla LFS, conserva el mensaje exacto: un error de autenticacion, cuota o archivo ausente requiere una solucion distinta. No hace falta subir Library, Temp, Logs ni el resto de packs que no usan las cuatro escenas.
 
 ## Si aparecen los errores de importacion reportados
 
 - `Could not create asset ... URP.png` o modelos que no importan: comprueba `git lfs pull` y `git lfs fsck`. Los PNG y FBX deben ser binarios reales, no archivos de punteros LFS.
 - `CollectShaderKeywords` / `GetPromotedInputs` en `shdr_basic_01_part.shadergraph`: ese shader necesita `Assets/Shaders/Selection_Highlight.shadersubgraph` y su `.meta`.
 - `Couldn't open include file TMPro_Properties.cginc`: deben estar los cuatro archivos `.cginc` de `Assets/TextMesh Pro/Shaders`, con sus `.meta`.
-- `Missing types ... UniversalRenderPipelineGlobalSettings`: confirma Unity 6000.4.8f1 y URP / Shader Graph 17.4.0. No elimines los ajustes de URP ni cambies versiones de paquetes a ciegas. Este problema no se reproduce en el Editor local con esas versiones.
+- `Missing types ... UniversalRenderPipelineGlobalSettings`: confirma Unity 6000.6.7f1 y URP / Shader Graph 17.6.0. No elimines los ajustes de URP ni cambies versiones de paquetes a ciegas. Este problema no se reproduce en el Editor local con esas versiones.
 - `Missing Prefab Asset` al abrir `SampleScene.unity`: esa escena antigua contiene recursos fuera de la seleccion publicada. El taller preparado es `Zone01_Taller.unity`.
 - `NoSubscription` de Unity AI: es un mensaje del asistente de IA, no una dependencia necesaria para visualizar el escenario.
 

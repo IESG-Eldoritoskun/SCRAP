@@ -11,10 +11,16 @@ Assets/Fbx/box_wide_flat.fbx
 Assets/Fbx/box_wide_flat.fbx.meta
 Assets/Fbx/immersiveTraining_screen.fbx
 Assets/Fbx/immersiveTraining_screen.fbx.meta
+Assets/Fbx/koneBucket.fbx
+Assets/Fbx/koneBucket.fbx.meta
+Assets/Fbx/koneSmall.fbx
+Assets/Fbx/koneSmall.fbx.meta
 Assets/Fbx/large_container.fbx
 Assets/Fbx/large_container.fbx.meta
 Assets/Fbx/moto_bot_forassembly.fbx
 Assets/Fbx/moto_bot_forassembly.fbx.meta
+Assets/Fbx/pallet_box_pack.fbx
+Assets/Fbx/pallet_box_pack.fbx.meta
 Assets/Fbx/pallet.fbx
 Assets/Fbx/pallet.fbx.meta
 Assets/Fbx/plastic_container.fbx
@@ -23,6 +29,8 @@ Assets/Fbx/shelf_forklift.fbx
 Assets/Fbx/shelf_forklift.fbx.meta
 Assets/Fbx/shelfLarge.fbx
 Assets/Fbx/shelfLarge.fbx.meta
+Assets/Fbx/truck_trailer.fbx
+Assets/Fbx/truck_trailer.fbx.meta
 Assets/Fbx/wall_chargers_simple_GRP.fbx
 Assets/Fbx/wall_chargers_simple_GRP.fbx.meta
 Assets/Fonts.meta
@@ -65,10 +73,6 @@ Assets/FreeIndustrialModels/WoodenCableDrum/Prefabs.meta
 Assets/FreeIndustrialModels/WoodenCableDrum/Prefabs/WoodenCableDrum.prefab
 Assets/FreeIndustrialModels/WoodenCableDrum/Prefabs/WoodenCableDrum.prefab.meta
 Assets/FreeIndustrialModels/WoodenCableDrum/Textures.meta
-Assets/FreeIndustrialModels/WoodenCableDrum/Textures/CablesDrum_BaseColor.tga
-Assets/FreeIndustrialModels/WoodenCableDrum/Textures/CablesDrum_BaseColor.tga.meta
-Assets/FreeIndustrialModels/WoodenCableDrum/Textures/CablesDrum_Cables_BaseColor.tga
-Assets/FreeIndustrialModels/WoodenCableDrum/Textures/CablesDrum_Cables_BaseColor.tga.meta
 Assets/FreeIndustrialModels/WoodenCableDrum/Textures/CablesDrum_Cables_Height.tga
 Assets/FreeIndustrialModels/WoodenCableDrum/Textures/CablesDrum_Cables_Height.tga.meta
 Assets/FreeIndustrialModels/WoodenCableDrum/Textures/CablesDrum_Cables_Metallic.tga
@@ -130,7 +134,46 @@ Assets/FreeIndustrialModels/WoodPlanks/Textures/Logs_Top_Normal.tga
 Assets/FreeIndustrialModels/WoodPlanks/Textures/Logs_Top_Normal.tga.meta
 Assets/FreeIndustrialModels/WoodPlanks/Textures/Logs_Top_Roughness.tga
 Assets/FreeIndustrialModels/WoodPlanks/Textures/Logs_Top_Roughness.tga.meta
+Assets/Grass And Moss Decals Pack.meta
+Assets/Grass And Moss Decals Pack/Textures.meta
+Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1.meta
+Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1/Moss_Grass_1_Albedo.png
+Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1/Moss_Grass_1_Albedo.png.meta
+Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1/Moss_Grass_1_Cookie.png
+Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1/Moss_Grass_1_Cookie.png.meta
+Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1/Moss_Grass_1_Normal.png
+Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1/Moss_Grass_1_Normal.png.meta
+Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1.meta
+Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1/Mossy_Rock_1_Albedo.png
+Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1/Mossy_Rock_1_Albedo.png.meta
+Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1/Mossy_Rock_1_Cookie.png
+Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1/Mossy_Rock_1_Cookie.png.meta
+Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1/Mossy_Rock_1_Normal.png
+Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1/Mossy_Rock_1_Normal.png.meta
+Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP).meta
+Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Materials.meta
+Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Materials/Moss Grass 1.mat
+Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Materials/Moss Grass 1.mat.meta
+Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Materials/Mossy Rock 1.mat
+Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Materials/Mossy Rock 1.mat.meta
+Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Prefabs.meta
+Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Prefabs/Moss Grass 1.prefab
+Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Prefabs/Moss Grass 1.prefab.meta
+Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Prefabs/Mossy Rock 1.prefab
+Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Prefabs/Mossy Rock 1.prefab.meta
+Assets/Junkyard models.meta
+Assets/Junkyard models/Models.meta
+Assets/Junkyard models/Models/Bush.meta
+Assets/Junkyard models/Models/Bush/Bush02.fbx
+Assets/Junkyard models/Models/Bush/Bush02.fbx.meta
+Assets/Junkyard models/Models/Bush/Bush02.png
+Assets/Junkyard models/Models/Bush/Bush02.png.meta
+Assets/Junkyard models/Models/Bush/Bush03.png
+Assets/Junkyard models/Models/Bush/Bush03.png.meta
 Assets/Materials.meta
+Assets/Materials/ceiling.meta
+Assets/Materials/ceiling/ceiling_trailerTube_Light.mat
+Assets/Materials/ceiling/ceiling_trailerTube_Light.mat.meta
 Assets/Materials/charger_simple.meta
 Assets/Materials/charger_simple/metal_flakes_filled_plastic_type_02-charger_simple.mat
 Assets/Materials/charger_simple/metal_flakes_filled_plastic_type_02-charger_simple.mat.meta
@@ -153,6 +196,18 @@ Assets/Materials/charger_simple/wall_chargers_simple_decal.mat.meta
 Assets/Materials/moto.meta
 Assets/Materials/moto/chromes_01_part.mat
 Assets/Materials/moto/chromes_01_part.mat.meta
+Assets/Materials/moto/light_unityFX-light_large_outter_front.mat
+Assets/Materials/moto/light_unityFX-light_large_outter_front.mat.meta
+Assets/Materials/moto/light_unityFX-light_small_outter_front.mat
+Assets/Materials/moto/light_unityFX-light_small_outter_front.mat.meta
+Assets/Materials/moto/light_unityFX-light_top.mat
+Assets/Materials/moto/light_unityFX-light_top.mat.meta
+Assets/Materials/moto/light_unityFX-reflector_side_long.mat
+Assets/Materials/moto/light_unityFX-reflector_side_long.mat.meta
+Assets/Materials/moto/light_unityFX-reflector_side_short.mat
+Assets/Materials/moto/light_unityFX-reflector_side_short.mat.meta
+Assets/Materials/moto/light_unityFX-tail_outter.mat
+Assets/Materials/moto/light_unityFX-tail_outter.mat.meta
 Assets/Materials/moto/metal_01-black_part.mat
 Assets/Materials/moto/metal_01-black_part.mat.meta
 Assets/Materials/moto/metal_02A_part.mat
@@ -165,6 +220,16 @@ Assets/Materials/moto/plastic_01_part.mat
 Assets/Materials/moto/plastic_01_part.mat.meta
 Assets/Materials/moto/plastic_hose_01_part.mat
 Assets/Materials/moto/plastic_hose_01_part.mat.meta
+Assets/Materials/moto/reflector-reflector_side_short.mat
+Assets/Materials/moto/reflector-reflector_side_short.mat.meta
+Assets/Materials/moto/reflectors-main_red.mat
+Assets/Materials/moto/reflectors-main_red.mat.meta
+Assets/Materials/moto/reflectors-reflector_side_long.mat
+Assets/Materials/moto/reflectors-reflector_side_long.mat.meta
+Assets/Materials/moto/reflectors-tail_reflector.mat
+Assets/Materials/moto/reflectors-tail_reflector.mat.meta
+Assets/Materials/moto/reflectors-top.mat
+Assets/Materials/moto/reflectors-top.mat.meta
 Assets/Materials/moto/rubber_01_part.mat
 Assets/Materials/moto/rubber_01_part.mat.meta
 Assets/Materials/moto/rubber_02_part.mat
@@ -221,6 +286,23 @@ Assets/Materials/props/box/box_wide_flat/box_wide_flat_tape_01.mat.meta
 Assets/Materials/props/immersiveTraining_screen.meta
 Assets/Materials/props/immersiveTraining_screen/immersiveTraining_screen.mat
 Assets/Materials/props/immersiveTraining_screen/immersiveTraining_screen.mat.meta
+Assets/Materials/props/kone.meta
+Assets/Materials/props/kone/Kone_bucket_black.mat
+Assets/Materials/props/kone/Kone_bucket_black.mat.meta
+Assets/Materials/props/kone/Kone_bucket_orange.mat
+Assets/Materials/props/kone/Kone_bucket_orange.mat.meta
+Assets/Materials/props/kone/Kone_bucket_white.mat
+Assets/Materials/props/kone/Kone_bucket_white.mat.meta
+Assets/Materials/props/kone/Kone_shdw.mat
+Assets/Materials/props/kone/Kone_shdw.mat.meta
+Assets/Materials/props/kone/Kone_small_black_AM.mat
+Assets/Materials/props/kone/Kone_small_black_AM.mat.meta
+Assets/Materials/props/kone/Kone_small_orange_AM.mat
+Assets/Materials/props/kone/Kone_small_orange_AM.mat.meta
+Assets/Materials/props/kone/Kone_small_shdw_AM.mat
+Assets/Materials/props/kone/Kone_small_shdw_AM.mat.meta
+Assets/Materials/props/kone/Kone_small_white.mat
+Assets/Materials/props/kone/Kone_small_white.mat.meta
 Assets/Materials/props/largeContainer.meta
 Assets/Materials/props/largeContainer/box_tape.mat
 Assets/Materials/props/largeContainer/box_tape.mat.meta
@@ -238,6 +320,23 @@ Assets/Materials/props/largeContainer/large_container_sticker.mat
 Assets/Materials/props/largeContainer/large_container_sticker.mat.meta
 Assets/Materials/props/largeContainer/largeContainer_shdw.mat
 Assets/Materials/props/largeContainer/largeContainer_shdw.mat.meta
+Assets/Materials/props/pallet_box_pack.meta
+Assets/Materials/props/pallet_box_pack/box_decal.mat
+Assets/Materials/props/pallet_box_pack/box_decal.mat.meta
+Assets/Materials/props/pallet_box_pack/box_type_01.mat
+Assets/Materials/props/pallet_box_pack/box_type_01.mat.meta
+Assets/Materials/props/pallet_box_pack/box_type_02.mat
+Assets/Materials/props/pallet_box_pack/box_type_02.mat.meta
+Assets/Materials/props/pallet_box_pack/box_type_03.mat
+Assets/Materials/props/pallet_box_pack/box_type_03.mat.meta
+Assets/Materials/props/pallet_box_pack/pallet_box_pack_shdw.mat
+Assets/Materials/props/pallet_box_pack/pallet_box_pack_shdw.mat.meta
+Assets/Materials/props/pallet_box_pack/pallet_type_01.mat
+Assets/Materials/props/pallet_box_pack/pallet_type_01.mat.meta
+Assets/Materials/props/pallet_box_pack/pallet_type_02.mat
+Assets/Materials/props/pallet_box_pack/pallet_type_02.mat.meta
+Assets/Materials/props/pallet_box_pack/tape_type_01.mat
+Assets/Materials/props/pallet_box_pack/tape_type_01.mat.meta
 Assets/Materials/props/pallet.meta
 Assets/Materials/props/pallet/pallet_shdw_decal.mat
 Assets/Materials/props/pallet/pallet_shdw_decal.mat.meta
@@ -274,6 +373,15 @@ Assets/Materials/props/shelfLarge/shelfLarge_sticker.mat
 Assets/Materials/props/shelfLarge/shelfLarge_sticker.mat.meta
 Assets/Materials/props/shelfLarge/shelfLarge_structural.mat
 Assets/Materials/props/shelfLarge/shelfLarge_structural.mat.meta
+Assets/Materials/trailer.meta
+Assets/Materials/trailer/painted_metal_chipped_grey-trailer.mat
+Assets/Materials/trailer/painted_metal_chipped_grey-trailer.mat.meta
+Assets/Materials/trailer/painted_metal_scratched_beige_metal_type01-charger_GRP.mat
+Assets/Materials/trailer/painted_metal_scratched_beige_metal_type01-charger_GRP.mat.meta
+Assets/Materials/trailer/smeared_cement-trailer.mat
+Assets/Materials/trailer/smeared_cement-trailer.mat.meta
+Assets/Materials/trailer/smooth_plaster-trailer.mat
+Assets/Materials/trailer/smooth_plaster-trailer.mat.meta
 Assets/Materials/utility.meta
 Assets/Materials/utility/M_outline.mat
 Assets/Materials/utility/M_outline.mat.meta
@@ -291,8 +399,14 @@ Assets/Prefabs/env/box_wide_flat_prefab.prefab
 Assets/Prefabs/env/box_wide_flat_prefab.prefab.meta
 Assets/Prefabs/env/immersiveTraining_screen_prefab.prefab
 Assets/Prefabs/env/immersiveTraining_screen_prefab.prefab.meta
+Assets/Prefabs/env/koneBucket_prefab.prefab
+Assets/Prefabs/env/koneBucket_prefab.prefab.meta
+Assets/Prefabs/env/koneSmall_prefab.prefab
+Assets/Prefabs/env/koneSmall_prefab.prefab.meta
 Assets/Prefabs/env/large_container_prefab.prefab
 Assets/Prefabs/env/large_container_prefab.prefab.meta
+Assets/Prefabs/env/pallet_box_pack_prefab.prefab
+Assets/Prefabs/env/pallet_box_pack_prefab.prefab.meta
 Assets/Prefabs/env/pallet_boxes_prefab.prefab
 Assets/Prefabs/env/pallet_boxes_prefab.prefab.meta
 Assets/Prefabs/env/pallet_prefab.prefab
@@ -303,11 +417,23 @@ Assets/Prefabs/env/shelf_forklift_prefab.prefab
 Assets/Prefabs/env/shelf_forklift_prefab.prefab.meta
 Assets/Prefabs/env/shelfLarge_prefab.prefab
 Assets/Prefabs/env/shelfLarge_prefab.prefab.meta
+Assets/Prefabs/env/truck_trailer_prefab.prefab
+Assets/Prefabs/env/truck_trailer_prefab.prefab.meta
 Assets/Prefabs/env/wall_chargers_simple_GRP_prefab.prefab
 Assets/Prefabs/env/wall_chargers_simple_GRP_prefab.prefab.meta
 Assets/Prefabs/moto_part.meta
+Assets/Prefabs/moto_part/arm_chassis.prefab
+Assets/Prefabs/moto_part/arm_chassis.prefab.meta
+Assets/Prefabs/moto_part/body_front.prefab
+Assets/Prefabs/moto_part/body_front.prefab.meta
+Assets/Prefabs/moto_part/body_main.prefab
+Assets/Prefabs/moto_part/body_main.prefab.meta
+Assets/Prefabs/moto_part/cable_housing.prefab
+Assets/Prefabs/moto_part/cable_housing.prefab.meta
 Assets/Prefabs/moto_part/claw.prefab
 Assets/Prefabs/moto_part/claw.prefab.meta
+Assets/Prefabs/moto_part/inner_shaft.prefab
+Assets/Prefabs/moto_part/inner_shaft.prefab.meta
 Assets/Prefabs/moto_part/motor.prefab
 Assets/Prefabs/moto_part/motor.prefab.meta
 Assets/Prefabs/moto_part/outer_shaft.prefab
@@ -315,6 +441,12 @@ Assets/Prefabs/moto_part/outer_shaft.prefab.meta
 Assets/Scenes.meta
 Assets/Scenes/Zone01_Taller.unity
 Assets/Scenes/Zone01_Taller.unity.meta
+Assets/Scenes/Zone02_Ensamblaje.unity
+Assets/Scenes/Zone02_Ensamblaje.unity.meta
+Assets/Scenes/Zone03_Reciclaje.unity
+Assets/Scenes/Zone03_Reciclaje.unity.meta
+Assets/Scenes/Zone04_NucleoEnergetico.unity
+Assets/Scenes/Zone04_NucleoEnergetico.unity.meta
 Assets/Scripts.meta
 Assets/Scripts/ImmersiveTraining.meta
 Assets/Scripts/ImmersiveTraining/Management.meta
@@ -346,8 +478,12 @@ Assets/Shaders/CanvasRT.renderTexture
 Assets/Shaders/CanvasRT.renderTexture.meta
 Assets/Shaders/RT_display.mat
 Assets/Shaders/RT_display.mat.meta
+Assets/Shaders/Selection_Highlight.shadersubgraph
+Assets/Shaders/Selection_Highlight.shadersubgraph.meta
 Assets/Shaders/SG_outline.shadergraph
 Assets/Shaders/SG_outline.shadergraph.meta
+Assets/Shaders/shdr_03_DC_alpha_refract_glass.shadergraph
+Assets/Shaders/shdr_03_DC_alpha_refract_glass.shadergraph.meta
 Assets/Shaders/shdr_basic_01_part.shadergraph
 Assets/Shaders/shdr_basic_01_part.shadergraph.meta
 Assets/Shaders/shdr_basic_01.shadergraph
@@ -360,11 +496,24 @@ Assets/TextMesh Pro.meta
 Assets/TextMesh Pro/Shaders.meta
 Assets/TextMesh Pro/Shaders/TMP_SDF.shader
 Assets/TextMesh Pro/Shaders/TMP_SDF.shader.meta
+Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc
+Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc.meta
+Assets/TextMesh Pro/Shaders/TMPro.cginc
+Assets/TextMesh Pro/Shaders/TMPro.cginc.meta
 Assets/Textures.meta
 Assets/Textures/concrete.meta
 Assets/Textures/concrete/concreteOld.meta
 Assets/Textures/concrete/concreteOld/smoothed_cast_concrete_baseColor.png
 Assets/Textures/concrete/concreteOld/smoothed_cast_concrete_baseColor.png.meta
+Assets/Textures/concrete/smeared_cement_wall.meta
+Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_base.png
+Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_base.png.meta
+Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_normal.png
+Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_normal.png.meta
+Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_rough.png
+Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_rough.png.meta
+Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_spec.png
+Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_spec.png.meta
 Assets/Textures/detail.meta
 Assets/Textures/detail/AO.meta
 Assets/Textures/detail/AO/barrel.png
@@ -379,6 +528,10 @@ Assets/Textures/detail/AO/box_med.png
 Assets/Textures/detail/AO/box_med.png.meta
 Assets/Textures/detail/AO/box_wide_flat.png
 Assets/Textures/detail/AO/box_wide_flat.png.meta
+Assets/Textures/detail/AO/koneBucket_AO.png
+Assets/Textures/detail/AO/koneBucket_AO.png.meta
+Assets/Textures/detail/AO/koneSmall_AO.png
+Assets/Textures/detail/AO/koneSmall_AO.png.meta
 Assets/Textures/detail/AO/large_container.png
 Assets/Textures/detail/AO/large_container.png.meta
 Assets/Textures/detail/AO/moto_bot_dirt_ao.png
@@ -393,10 +546,16 @@ Assets/Textures/detail/AO/shelf_forklift.png
 Assets/Textures/detail/AO/shelf_forklift.png.meta
 Assets/Textures/detail/AO/shelfLarge.png
 Assets/Textures/detail/AO/shelfLarge.png.meta
+Assets/Textures/detail/AO/truck_trailer.png
+Assets/Textures/detail/AO/truck_trailer.png.meta
 Assets/Textures/detail/AO/wall_chargers_simple_GRP_AO.png
 Assets/Textures/detail/AO/wall_chargers_simple_GRP_AO.png.meta
 Assets/Textures/detail/decal.meta
 Assets/Textures/detail/decal/props.meta
+Assets/Textures/detail/decal/props/box_decal_alpha.png
+Assets/Textures/detail/decal/props/box_decal_alpha.png.meta
+Assets/Textures/detail/decal/props/box_decal.png
+Assets/Textures/detail/decal/props/box_decal.png.meta
 Assets/Textures/detail/decal/props/box_large_stickers_decal_alpha.png
 Assets/Textures/detail/decal/props/box_large_stickers_decal_alpha.png.meta
 Assets/Textures/detail/decal/props/box_large_stickers_decal.png
@@ -436,8 +595,12 @@ Assets/Textures/detail/decal/shdws/box_med_shdw_decal.png
 Assets/Textures/detail/decal/shdws/box_med_shdw_decal.png.meta
 Assets/Textures/detail/decal/shdws/box_wide_flat_shdw_decal.png
 Assets/Textures/detail/decal/shdws/box_wide_flat_shdw_decal.png.meta
+Assets/Textures/detail/decal/shdws/KoneSmall_Decal.png
+Assets/Textures/detail/decal/shdws/KoneSmall_Decal.png.meta
 Assets/Textures/detail/decal/shdws/large_container_shdw_decal.png
 Assets/Textures/detail/decal/shdws/large_container_shdw_decal.png.meta
+Assets/Textures/detail/decal/shdws/pallet_box_pack_shdw.png
+Assets/Textures/detail/decal/shdws/pallet_box_pack_shdw.png.meta
 Assets/Textures/detail/decal/shdws/pallet_shdw_decal.png
 Assets/Textures/detail/decal/shdws/pallet_shdw_decal.png.meta
 Assets/Textures/detail/decal/shdws/plastic_container_decal.png
@@ -460,10 +623,16 @@ Assets/Textures/detail/dirt/box_med_dirt_ao_BaseColor.png
 Assets/Textures/detail/dirt/box_med_dirt_ao_BaseColor.png.meta
 Assets/Textures/detail/dirt/box_wide_flat_dirt_ao_BaseColor.png
 Assets/Textures/detail/dirt/box_wide_flat_dirt_ao_BaseColor.png.meta
+Assets/Textures/detail/dirt/koneBucket_dirt_ao_BaseColor.png
+Assets/Textures/detail/dirt/koneBucket_dirt_ao_BaseColor.png.meta
+Assets/Textures/detail/dirt/koneSmall_dirt_ao_BaseColor.png
+Assets/Textures/detail/dirt/koneSmall_dirt_ao_BaseColor.png.meta
 Assets/Textures/detail/dirt/large_container_dirt_ao_BaseColor.png
 Assets/Textures/detail/dirt/large_container_dirt_ao_BaseColor.png.meta
 Assets/Textures/detail/dirt/metal_01_Base_color.png
 Assets/Textures/detail/dirt/metal_01_Base_color.png.meta
+Assets/Textures/detail/dirt/pallet_box_pack_dirt_ao_BaseColor.png
+Assets/Textures/detail/dirt/pallet_box_pack_dirt_ao_BaseColor.png.meta
 Assets/Textures/detail/dirt/pallet_dirt_ao_BaseColor.png
 Assets/Textures/detail/dirt/pallet_dirt_ao_BaseColor.png.meta
 Assets/Textures/detail/dirt/plastic_container_dirt_ao_BaseColor.png
@@ -472,10 +641,15 @@ Assets/Textures/detail/dirt/shelf_forklift_dirt_ao_BaseColor.png
 Assets/Textures/detail/dirt/shelf_forklift_dirt_ao_BaseColor.png.meta
 Assets/Textures/detail/dirt/shelfLarge_lambert5_BaseColor.png
 Assets/Textures/detail/dirt/shelfLarge_lambert5_BaseColor.png.meta
+Assets/Textures/detail/dirt/truck_trailer_dirt_ao_BaseColor.png
+Assets/Textures/detail/dirt/truck_trailer_dirt_ao_BaseColor.png.meta
 Assets/Textures/detail/dirt/wall_chargers_simple_GRP_dirt_ao_BaseColor.png
 Assets/Textures/detail/dirt/wall_chargers_simple_GRP_dirt_ao_BaseColor.png.meta
 Assets/Textures/detail/dirt/wall_gate_GRP_dirt_ao_BaseColor.png
 Assets/Textures/detail/dirt/wall_gate_GRP_dirt_ao_BaseColor.png.meta
+Assets/Textures/detail/emmision.meta
+Assets/Textures/detail/emmision/reflectorEmmision.png
+Assets/Textures/detail/emmision/reflectorEmmision.png.meta
 Assets/Textures/metal.meta
 Assets/Textures/metal/aged_scratched_metal.meta
 Assets/Textures/metal/aged_scratched_metal/aged_scratched_metal_rough.png
@@ -512,6 +686,8 @@ Assets/Textures/metal/painted_metal_chipped/painted_metal_chipped_normal.png
 Assets/Textures/metal/painted_metal_chipped/painted_metal_chipped_normal.png.meta
 Assets/Textures/metal/painted_metal_chipped/painted_metal_chipped_rough.png
 Assets/Textures/metal/painted_metal_chipped/painted_metal_chipped_rough.png.meta
+Assets/Textures/metal/painted_metal_chipped/painted_metal_chipped_tealGreen_base.png
+Assets/Textures/metal/painted_metal_chipped/painted_metal_chipped_tealGreen_base.png.meta
 Assets/Textures/metal/painted_metal_chipped/painted_metal_chipped_yellow_base.png
 Assets/Textures/metal/painted_metal_chipped/painted_metal_chipped_yellow_base.png.meta
 Assets/Textures/metal/painted_metal_chipped/painted_metal_chipped_yellow_metal.png
@@ -534,6 +710,20 @@ Assets/Textures/metal/painted_metal_scratched/painted_metal_scratched_rough.png.
 Assets/Textures/moto.meta
 Assets/Textures/moto/chromes_Roughness.png
 Assets/Textures/moto/chromes_Roughness.png.meta
+Assets/Textures/moto/light_color_01.png
+Assets/Textures/moto/light_color_01.png.meta
+Assets/Textures/moto/light_color_02.png
+Assets/Textures/moto/light_color_02.png.meta
+Assets/Textures/moto/light_color_03.png
+Assets/Textures/moto/light_color_03.png.meta
+Assets/Textures/moto/light_color_04.png
+Assets/Textures/moto/light_color_04.png.meta
+Assets/Textures/moto/light_unityFX_Base_color.png
+Assets/Textures/moto/light_unityFX_Base_color.png.meta
+Assets/Textures/moto/light_unityFX_Height.png
+Assets/Textures/moto/light_unityFX_Height.png.meta
+Assets/Textures/moto/light_unityFX_Opacity.png
+Assets/Textures/moto/light_unityFX_Opacity.png.meta
 Assets/Textures/moto/metal_01_Base_color.png
 Assets/Textures/moto/metal_01_Base_color.png.meta
 Assets/Textures/moto/metal_02_Base_color.png
@@ -546,10 +736,14 @@ Assets/Textures/moto/plastic_01_Base_color.png
 Assets/Textures/moto/plastic_01_Base_color.png.meta
 Assets/Textures/moto/plastic_transperent_Base_color.png
 Assets/Textures/moto/plastic_transperent_Base_color.png.meta
+Assets/Textures/moto/reflectors_Height.png
+Assets/Textures/moto/reflectors_Height.png.meta
 Assets/Textures/moto/rubber_01_Base_color.png
 Assets/Textures/moto/rubber_01_Base_color.png.meta
 Assets/Textures/moto/rubber_02_Base_color.png
 Assets/Textures/moto/rubber_02_Base_color.png.meta
+Assets/Textures/moto/rubber_02_Metallic.png
+Assets/Textures/moto/rubber_02_Metallic.png.meta
 Assets/Textures/moto/rubber_03_Base_color.png
 Assets/Textures/moto/rubber_03_Base_color.png.meta
 Assets/Textures/moto/rubber_04_Base_color.png
@@ -578,6 +772,8 @@ Assets/Textures/paper/thin_japanese_washi_paper/thin_japanese_washi_paper_base.p
 Assets/Textures/paper/thin_japanese_washi_paper/thin_japanese_washi_paper_base.png.meta
 Assets/Textures/plastic.meta
 Assets/Textures/plastic/metal_flakes_filled_plastic.meta
+Assets/Textures/plastic/metal_flakes_filled_plastic/barrier_base.png
+Assets/Textures/plastic/metal_flakes_filled_plastic/barrier_base.png.meta
 Assets/Textures/plastic/metal_flakes_filled_plastic/barrier_Grey_base.png
 Assets/Textures/plastic/metal_flakes_filled_plastic/barrier_Grey_base.png.meta
 Assets/Textures/plastic/metal_flakes_filled_plastic/barrier_metal.png
@@ -586,21 +782,41 @@ Assets/Textures/plastic/metal_flakes_filled_plastic/barrier_normal.png
 Assets/Textures/plastic/metal_flakes_filled_plastic/barrier_normal.png.meta
 Assets/Textures/plastic/metal_flakes_filled_plastic/barrier_rough.png
 Assets/Textures/plastic/metal_flakes_filled_plastic/barrier_rough.png.meta
+Assets/Textures/plastic/metal_flakes_filled_plastic/barrier_White_base.png
+Assets/Textures/plastic/metal_flakes_filled_plastic/barrier_White_base.png.meta
 Assets/Textures/shared.meta
 Assets/Textures/shared/damaged_brush_painted_metal_base_blue.png
 Assets/Textures/shared/damaged_brush_painted_metal_base_blue.png.meta
 Assets/Textures/shared/damaged_brush_painted_metal_base.png
 Assets/Textures/shared/damaged_brush_painted_metal_base.png.meta
+Assets/Textures/shared/hex_normal.png
+Assets/Textures/shared/hex_normal.png.meta
 Assets/Textures/shared/metal_galvanized_normal.png
 Assets/Textures/shared/metal_galvanized_normal.png.meta
 Assets/Textures/shared/metal_galvanized_rough.png
 Assets/Textures/shared/metal_galvanized_rough.png.meta
+Assets/Textures/shared/normal_checkers.png
+Assets/Textures/shared/normal_checkers.png.meta
+Assets/Textures/shared/normal_facet_2.png
+Assets/Textures/shared/normal_facet_2.png.meta
+Assets/Textures/shared/normal_meshRound.png
+Assets/Textures/shared/normal_meshRound.png.meta
+Assets/Textures/shared/normal_SynWeave.png
+Assets/Textures/shared/normal_SynWeave.png.meta
 Assets/Textures/shared/rubber_blue_base.png
 Assets/Textures/shared/rubber_blue_base.png.meta
 Assets/Textures/shared/rubber_green_base.png
 Assets/Textures/shared/rubber_green_base.png.meta
 Assets/Textures/shared/rubber_white_base.png
 Assets/Textures/shared/rubber_white_base.png.meta
+Assets/Textures/shared/spec_facet.png
+Assets/Textures/shared/spec_facet.png.meta
+Assets/Textures/shared/spec_SynWeave_emmision.png
+Assets/Textures/shared/spec_SynWeave_emmision.png.meta
+Assets/Textures/shared/spec_SynWeave.png
+Assets/Textures/shared/spec_SynWeave.png.meta
+Assets/Textures/shared/Substance_graph_normal_hex.png
+Assets/Textures/shared/Substance_graph_normal_hex.png.meta
 Assets/Textures/ui.meta
 Assets/Textures/ui/startButton.png
 Assets/Textures/ui/startButton.png.meta
@@ -622,6 +838,9 @@ Assets/Textures/wood/aged_bamboo_wood/aged_bamboo_wood_normal.png
 Assets/Textures/wood/aged_bamboo_wood/aged_bamboo_wood_normal.png.meta
 Assets/Textures/wood/aged_bamboo_wood/aged_bamboo_wood_rough.png
 Assets/Textures/wood/aged_bamboo_wood/aged_bamboo_wood_rough.png.meta
+Assets/Textures/wood/aged_bamboo_wood/Materials.meta
+Assets/Textures/wood/aged_bamboo_wood/Materials/aged_bamboo_wood_base.mat
+Assets/Textures/wood/aged_bamboo_wood/Materials/aged_bamboo_wood_base.mat.meta
 Assets/Textures/wood/aged_maple_wood.meta
 Assets/Textures/wood/aged_maple_wood/aged_maple_wood_base.png
 Assets/Textures/wood/aged_maple_wood/aged_maple_wood_base.png.meta
@@ -638,6 +857,29 @@ Assets/Zone01/Light.mat
 Assets/Zone01/Light.mat.meta
 Assets/Zone01/PowerCyan.mat
 Assets/Zone01/PowerCyan.mat.meta
+Assets/Zone01/Remodel.meta
+Assets/Zone01/Remodel/BrushedWornSteel.mat
+Assets/Zone01/Remodel/BrushedWornSteel.mat.meta
+Assets/Zone01/Remodel/CyanPower.mat
+Assets/Zone01/Remodel/CyanPower.mat.meta
+Assets/Zone01/Remodel/DiagnosticScreen.mat
+Assets/Zone01/Remodel/DiagnosticScreen.mat.meta
+Assets/Zone01/Remodel/FadedPetrolPaint.mat
+Assets/Zone01/Remodel/FadedPetrolPaint.mat.meta
+Assets/Zone01/Remodel/Graphite.mat
+Assets/Zone01/Remodel/Graphite.mat.meta
+Assets/Zone01/Remodel/InteriorCeilingPanel.asset
+Assets/Zone01/Remodel/InteriorCeilingPanel.asset.meta
+Assets/Zone01/Remodel/OldIvoryEnamel.mat
+Assets/Zone01/Remodel/OldIvoryEnamel.mat.meta
+Assets/Zone01/Remodel/RubberHose.mat
+Assets/Zone01/Remodel/RubberHose.mat.meta
+Assets/Zone01/Remodel/SafetyOchre.mat
+Assets/Zone01/Remodel/SafetyOchre.mat.meta
+Assets/Zone01/Remodel/WarmLight.mat
+Assets/Zone01/Remodel/WarmLight.mat.meta
+Assets/Zone01/Remodel/WeatheredCopper.mat
+Assets/Zone01/Remodel/WeatheredCopper.mat.meta
 Assets/Zone01/SafetyAmber.mat
 Assets/Zone01/SafetyAmber.mat.meta
 Assets/Zone01/Steel.mat
@@ -727,5 +969,155 @@ Assets/Zone01/Weathering/SettledDust.mat
 Assets/Zone01/Weathering/SettledDust.mat.meta
 Assets/Zone01/Weathering/WornSteel.mat
 Assets/Zone01/Weathering/WornSteel.mat.meta
+Assets/Zone02.meta
+Assets/Zone02/Materials.meta
+Assets/Zone02/Materials/BeltRubber.mat
+Assets/Zone02/Materials/BeltRubber.mat.meta
+Assets/Zone02/Materials/DustyFloor.mat
+Assets/Zone02/Materials/DustyFloor.mat.meta
+Assets/Zone02/Materials/EmergencyCyan.mat
+Assets/Zone02/Materials/EmergencyCyan.mat.meta
+Assets/Zone02/Materials/FadedSafetyYellow.mat
+Assets/Zone02/Materials/FadedSafetyYellow.mat.meta
+Assets/Zone02/Materials/OilAndDust.mat
+Assets/Zone02/Materials/OilAndDust.mat.meta
+Assets/Zone02/Materials/OldConcrete.mat
+Assets/Zone02/Materials/OldConcrete.mat.meta
+Assets/Zone02/Materials/Oxide.mat
+Assets/Zone02/Materials/Oxide.mat.meta
+Assets/Zone02/Materials/WarmFixture.mat
+Assets/Zone02/Materials/WarmFixture.mat.meta
+Assets/Zone02/Materials/WornSteel.mat
+Assets/Zone02/Materials/WornSteel.mat.meta
+Assets/Zone02/Remodel.meta
+Assets/Zone02/Remodel/AgedMachineSteel.mat
+Assets/Zone02/Remodel/AgedMachineSteel.mat.meta
+Assets/Zone02/Remodel/ControlCyan.mat
+Assets/Zone02/Remodel/ControlCyan.mat.meta
+Assets/Zone02/Remodel/DustyControlGlass.mat
+Assets/Zone02/Remodel/DustyControlGlass.mat.meta
+Assets/Zone02/Remodel/GraphiteRubber.mat
+Assets/Zone02/Remodel/GraphiteRubber.mat.meta
+Assets/Zone02/Remodel/InteriorCeiling.asset
+Assets/Zone02/Remodel/InteriorCeiling.asset.meta
+Assets/Zone02/Remodel/MachineOchre.mat
+Assets/Zone02/Remodel/MachineOchre.mat.meta
+Assets/Zone02/Remodel/OldIvory.mat
+Assets/Zone02/Remodel/OldIvory.mat.meta
+Assets/Zone02/Remodel/OxidizedCopper.mat
+Assets/Zone02/Remodel/OxidizedCopper.mat.meta
+Assets/Zone02/Remodel/PetrolPaint.mat
+Assets/Zone02/Remodel/PetrolPaint.mat.meta
+Assets/Zone02/Remodel/SodiumWarm.mat
+Assets/Zone02/Remodel/SodiumWarm.mat.meta
+Assets/Zone02/Remodel/WarningRed.mat
+Assets/Zone02/Remodel/WarningRed.mat.meta
+Assets/Zone03.meta
+Assets/Zone03/FernCluster.asset
+Assets/Zone03/FernCluster.asset.meta
+Assets/Zone03/Materials.meta
+Assets/Zone03/Materials/DampConcrete.mat
+Assets/Zone03/Materials/DampConcrete.mat.meta
+Assets/Zone03/Materials/DeterioratedSteel.mat
+Assets/Zone03/Materials/DeterioratedSteel.mat.meta
+Assets/Zone03/Materials/ElectricCyan.mat
+Assets/Zone03/Materials/ElectricCyan.mat.meta
+Assets/Zone03/Materials/FadedRouteYellow.mat
+Assets/Zone03/Materials/FadedRouteYellow.mat.meta
+Assets/Zone03/Materials/FernGreen.mat
+Assets/Zone03/Materials/FernGreen.mat.meta
+Assets/Zone03/Materials/MossAndSilt.mat
+Assets/Zone03/Materials/MossAndSilt.mat.meta
+Assets/Zone03/Materials/OxidizedGreen.mat
+Assets/Zone03/Materials/OxidizedGreen.mat.meta
+Assets/Zone03/Materials/Rust.mat
+Assets/Zone03/Materials/Rust.mat.meta
+Assets/Zone03/Materials/SalvagedTimber_0.mat
+Assets/Zone03/Materials/SalvagedTimber_0.mat.meta
+Assets/Zone03/Materials/SalvagedTimber_1.mat
+Assets/Zone03/Materials/SalvagedTimber_1.mat.meta
+Assets/Zone03/Materials/SalvagedTimber_2.mat
+Assets/Zone03/Materials/SalvagedTimber_2.mat.meta
+Assets/Zone03/Materials/SubmergedSilt.mat
+Assets/Zone03/Materials/SubmergedSilt.mat.meta
+Assets/Zone03/Remodel.meta
+Assets/Zone03/Remodel/BrokenRoofPanel.asset
+Assets/Zone03/Remodel/BrokenRoofPanel.asset.meta
+Assets/Zone03/Remodel/CorrodedSteel.mat
+Assets/Zone03/Remodel/CorrodedSteel.mat.meta
+Assets/Zone03/Remodel/DampTimber.mat
+Assets/Zone03/Remodel/DampTimber.mat.meta
+Assets/Zone03/Remodel/DeepFernGreen.mat
+Assets/Zone03/Remodel/DeepFernGreen.mat.meta
+Assets/Zone03/Remodel/DeepOxide.mat
+Assets/Zone03/Remodel/DeepOxide.mat.meta
+Assets/Zone03/Remodel/EmergencyAmber.mat
+Assets/Zone03/Remodel/EmergencyAmber.mat.meta
+Assets/Zone03/Remodel/FadedIvory.mat
+Assets/Zone03/Remodel/FadedIvory.mat.meta
+Assets/Zone03/Remodel/FadedWarningPaint.mat
+Assets/Zone03/Remodel/FadedWarningPaint.mat.meta
+Assets/Zone03/Remodel/FloodedWater.mat
+Assets/Zone03/Remodel/FloodedWater.mat.meta
+Assets/Zone03/Remodel/OldMachineGreen.mat
+Assets/Zone03/Remodel/OldMachineGreen.mat.meta
+Assets/Zone03/Remodel/ResidualElectricity.mat
+Assets/Zone03/Remodel/ResidualElectricity.mat.meta
+Assets/Zone03/Remodel/Ripple_0.asset
+Assets/Zone03/Remodel/Ripple_0.asset.meta
+Assets/Zone03/Remodel/Ripple_1.asset
+Assets/Zone03/Remodel/Ripple_1.asset.meta
+Assets/Zone03/Remodel/Ripple_2.asset
+Assets/Zone03/Remodel/Ripple_2.asset.meta
+Assets/Zone03/Remodel/Ripple_3.asset
+Assets/Zone03/Remodel/Ripple_3.asset.meta
+Assets/Zone03/Remodel/Ripple_4.asset
+Assets/Zone03/Remodel/Ripple_4.asset.meta
+Assets/Zone03/Remodel/Ripple_5.asset
+Assets/Zone03/Remodel/Ripple_5.asset.meta
+Assets/Zone03/Remodel/Ripple_6.asset
+Assets/Zone03/Remodel/Ripple_6.asset.meta
+Assets/Zone03/Remodel/Ripple_7.asset
+Assets/Zone03/Remodel/Ripple_7.asset.meta
+Assets/Zone03/Remodel/Ripple_8.asset
+Assets/Zone03/Remodel/Ripple_8.asset.meta
+Assets/Zone03/Remodel/SalvageHopper.asset
+Assets/Zone03/Remodel/SalvageHopper.asset.meta
+Assets/Zone03/Remodel/WaterlineAlgae.mat
+Assets/Zone03/Remodel/WaterlineAlgae.mat.meta
+Assets/Zone03/Remodel/WaterRippleNormal.asset
+Assets/Zone03/Remodel/WaterRippleNormal.asset.meta
+Assets/Zone03/Remodel/WetRubber.mat
+Assets/Zone03/Remodel/WetRubber.mat.meta
+Assets/Zone03/RootedVegetation.meta
+Assets/Zone03/RootedVegetation/Bush_0.mat
+Assets/Zone03/RootedVegetation/Bush_0.mat.meta
+Assets/Zone03/RootedVegetation/Bush_1.mat
+Assets/Zone03/RootedVegetation/Bush_1.mat.meta
+Assets/Zone03/RootedVegetation/Sediment.mat
+Assets/Zone03/RootedVegetation/Sediment.mat.meta
+Assets/Zone03/SurfaceMoss.meta
+Assets/Zone03/SurfaceMoss/Moss Grass 1.mat
+Assets/Zone03/SurfaceMoss/Moss Grass 1.mat.meta
+Assets/Zone03/SurfaceMoss/Mossy Rock 1.mat
+Assets/Zone03/SurfaceMoss/Mossy Rock 1.mat.meta
+Assets/Zone04.meta
+Assets/Zone04/CoreRing.asset
+Assets/Zone04/CoreRing.asset.meta
+Assets/Zone04/Materials.meta
+Assets/Zone04/Materials/DormantViolet.mat
+Assets/Zone04/Materials/DormantViolet.mat.meta
+Assets/Zone04/Materials/DustyFloorVariation.mat
+Assets/Zone04/Materials/DustyFloorVariation.mat.meta
+Assets/Zone04/Materials/OccludedWorldText.mat
+Assets/Zone04/Materials/OccludedWorldText.mat.meta
+Assets/Zone04/Materials/VioletCore.mat
+Assets/Zone04/Materials/VioletCore.mat.meta
+Assets/Zone04/OctagonalCeiling.asset
+Assets/Zone04/OctagonalCeiling.asset.meta
+Assets/Zone04/OctagonalFloor.asset
+Assets/Zone04/OctagonalFloor.asset.meta
+Assets/Zone04/WorldTextDepth.shader
+Assets/Zone04/WorldTextDepth.shader.meta
 ProjectSettings/GraphicsSettings.asset
 ProjectSettings/QualitySettings.asset

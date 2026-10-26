@@ -153,7 +153,7 @@ Thumbs.db
 /Assets/Scenes/Backups/
 /Assets/Scenes/Backups.meta
 
-# Workshop-only upload; other local assets remain on disk
+# Zonas 1-4 y dependencias usadas; los packs restantes permanecen solo en local
 /Assets/**
 !/Assets/Fbx/
 !/Assets/Fonts/
@@ -1194,3 +1194,248 @@ Thumbs.db
 !/Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc.meta
 !/Assets/TextMesh Pro/Shaders/TMPro.cginc
 !/Assets/TextMesh Pro/Shaders/TMPro.cginc.meta
+
+# Zone02 detailed production line remodel
+!/Assets/Zone02/Remodel.meta
+!/Assets/Zone02/Remodel/
+!/Assets/Zone02/Remodel/AgedMachineSteel.mat
+!/Assets/Zone02/Remodel/AgedMachineSteel.mat.meta
+!/Assets/Zone02/Remodel/ControlCyan.mat
+!/Assets/Zone02/Remodel/ControlCyan.mat.meta
+!/Assets/Zone02/Remodel/DustyControlGlass.mat
+!/Assets/Zone02/Remodel/DustyControlGlass.mat.meta
+!/Assets/Zone02/Remodel/GraphiteRubber.mat
+!/Assets/Zone02/Remodel/GraphiteRubber.mat.meta
+!/Assets/Zone02/Remodel/InteriorCeiling.asset
+!/Assets/Zone02/Remodel/InteriorCeiling.asset.meta
+!/Assets/Zone02/Remodel/MachineOchre.mat
+!/Assets/Zone02/Remodel/MachineOchre.mat.meta
+!/Assets/Zone02/Remodel/OldIvory.mat
+!/Assets/Zone02/Remodel/OldIvory.mat.meta
+!/Assets/Zone02/Remodel/OxidizedCopper.mat
+!/Assets/Zone02/Remodel/OxidizedCopper.mat.meta
+!/Assets/Zone02/Remodel/PetrolPaint.mat
+!/Assets/Zone02/Remodel/PetrolPaint.mat.meta
+!/Assets/Zone02/Remodel/SodiumWarm.mat
+!/Assets/Zone02/Remodel/SodiumWarm.mat.meta
+!/Assets/Zone02/Remodel/WarningRed.mat
+!/Assets/Zone02/Remodel/WarningRed.mat.meta
+!/AgentScripts/zone02-remodel-dependencies.txt
+
+# Zone03 flooded recycling remodel
+!/Assets/Fbx/truck_trailer.fbx
+!/Assets/Fbx/truck_trailer.fbx.meta
+!/Assets/Materials/ceiling.meta
+!/Assets/Materials/ceiling/
+!/Assets/Materials/ceiling/ceiling_trailerTube_Light.mat
+!/Assets/Materials/ceiling/ceiling_trailerTube_Light.mat.meta
+!/Assets/Materials/moto/light_unityFX-light_top.mat
+!/Assets/Materials/moto/light_unityFX-light_top.mat.meta
+!/Assets/Materials/moto/light_unityFX-reflector_side_long.mat
+!/Assets/Materials/moto/light_unityFX-reflector_side_long.mat.meta
+!/Assets/Materials/moto/light_unityFX-reflector_side_short.mat
+!/Assets/Materials/moto/light_unityFX-reflector_side_short.mat.meta
+!/Assets/Materials/moto/light_unityFX-tail_outter.mat
+!/Assets/Materials/moto/light_unityFX-tail_outter.mat.meta
+!/Assets/Materials/moto/reflector-reflector_side_short.mat
+!/Assets/Materials/moto/reflector-reflector_side_short.mat.meta
+!/Assets/Materials/moto/reflectors-reflector_side_long.mat
+!/Assets/Materials/moto/reflectors-reflector_side_long.mat.meta
+!/Assets/Materials/moto/reflectors-tail_reflector.mat
+!/Assets/Materials/moto/reflectors-tail_reflector.mat.meta
+!/Assets/Materials/moto/reflectors-top.mat
+!/Assets/Materials/moto/reflectors-top.mat.meta
+!/Assets/Materials/trailer.meta
+!/Assets/Materials/trailer/
+!/Assets/Materials/trailer/painted_metal_chipped_grey-trailer.mat
+!/Assets/Materials/trailer/painted_metal_chipped_grey-trailer.mat.meta
+!/Assets/Materials/trailer/painted_metal_scratched_beige_metal_type01-charger_GRP.mat
+!/Assets/Materials/trailer/painted_metal_scratched_beige_metal_type01-charger_GRP.mat.meta
+!/Assets/Materials/trailer/smeared_cement-trailer.mat
+!/Assets/Materials/trailer/smeared_cement-trailer.mat.meta
+!/Assets/Materials/trailer/smooth_plaster-trailer.mat
+!/Assets/Materials/trailer/smooth_plaster-trailer.mat.meta
+!/Assets/Prefabs/env/truck_trailer_prefab.prefab
+!/Assets/Prefabs/env/truck_trailer_prefab.prefab.meta
+!/Assets/Prefabs/moto_part/arm_chassis.prefab
+!/Assets/Prefabs/moto_part/arm_chassis.prefab.meta
+!/Assets/Prefabs/moto_part/body_main.prefab
+!/Assets/Prefabs/moto_part/body_main.prefab.meta
+!/Assets/Textures/concrete/smeared_cement_wall.meta
+!/Assets/Textures/concrete/smeared_cement_wall/
+!/Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_base.png
+!/Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_base.png.meta
+!/Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_normal.png
+!/Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_normal.png.meta
+!/Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_rough.png
+!/Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_rough.png.meta
+!/Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_spec.png
+!/Assets/Textures/concrete/smeared_cement_wall/smeared_cement_wall_spec.png.meta
+!/Assets/Textures/detail/AO/truck_trailer.png
+!/Assets/Textures/detail/AO/truck_trailer.png.meta
+!/Assets/Textures/detail/dirt/truck_trailer_dirt_ao_BaseColor.png
+!/Assets/Textures/detail/dirt/truck_trailer_dirt_ao_BaseColor.png.meta
+!/Assets/Textures/moto/light_color_01.png
+!/Assets/Textures/moto/light_color_01.png.meta
+!/Assets/Textures/moto/light_color_02.png
+!/Assets/Textures/moto/light_color_02.png.meta
+!/Assets/Textures/moto/light_unityFX_Height.png
+!/Assets/Textures/moto/light_unityFX_Height.png.meta
+!/Assets/Textures/moto/rubber_02_Metallic.png
+!/Assets/Textures/moto/rubber_02_Metallic.png.meta
+!/Assets/Textures/shared/normal_SynWeave.png
+!/Assets/Textures/shared/normal_SynWeave.png.meta
+!/Assets/Textures/shared/spec_SynWeave.png
+!/Assets/Textures/shared/spec_SynWeave.png.meta
+!/Assets/Zone03/Materials/SalvagedTimber_0.mat
+!/Assets/Zone03/Materials/SalvagedTimber_0.mat.meta
+!/Assets/Zone03/Materials/SalvagedTimber_1.mat
+!/Assets/Zone03/Materials/SalvagedTimber_1.mat.meta
+!/Assets/Zone03/Materials/SalvagedTimber_2.mat
+!/Assets/Zone03/Materials/SalvagedTimber_2.mat.meta
+!/Assets/Zone03/Remodel.meta
+!/Assets/Zone03/Remodel/
+!/Assets/Zone03/Remodel/BrokenRoofPanel.asset
+!/Assets/Zone03/Remodel/BrokenRoofPanel.asset.meta
+!/Assets/Zone03/Remodel/CorrodedSteel.mat
+!/Assets/Zone03/Remodel/CorrodedSteel.mat.meta
+!/Assets/Zone03/Remodel/DampTimber.mat
+!/Assets/Zone03/Remodel/DampTimber.mat.meta
+!/Assets/Zone03/Remodel/DeepFernGreen.mat
+!/Assets/Zone03/Remodel/DeepFernGreen.mat.meta
+!/Assets/Zone03/Remodel/DeepOxide.mat
+!/Assets/Zone03/Remodel/DeepOxide.mat.meta
+!/Assets/Zone03/Remodel/EmergencyAmber.mat
+!/Assets/Zone03/Remodel/EmergencyAmber.mat.meta
+!/Assets/Zone03/Remodel/FadedIvory.mat
+!/Assets/Zone03/Remodel/FadedIvory.mat.meta
+!/Assets/Zone03/Remodel/FadedWarningPaint.mat
+!/Assets/Zone03/Remodel/FadedWarningPaint.mat.meta
+!/Assets/Zone03/Remodel/FloodedWater.mat
+!/Assets/Zone03/Remodel/FloodedWater.mat.meta
+!/Assets/Zone03/Remodel/OldMachineGreen.mat
+!/Assets/Zone03/Remodel/OldMachineGreen.mat.meta
+!/Assets/Zone03/Remodel/ResidualElectricity.mat
+!/Assets/Zone03/Remodel/ResidualElectricity.mat.meta
+!/Assets/Zone03/Remodel/Ripple_0.asset
+!/Assets/Zone03/Remodel/Ripple_0.asset.meta
+!/Assets/Zone03/Remodel/Ripple_1.asset
+!/Assets/Zone03/Remodel/Ripple_1.asset.meta
+!/Assets/Zone03/Remodel/Ripple_2.asset
+!/Assets/Zone03/Remodel/Ripple_2.asset.meta
+!/Assets/Zone03/Remodel/Ripple_3.asset
+!/Assets/Zone03/Remodel/Ripple_3.asset.meta
+!/Assets/Zone03/Remodel/Ripple_4.asset
+!/Assets/Zone03/Remodel/Ripple_4.asset.meta
+!/Assets/Zone03/Remodel/Ripple_5.asset
+!/Assets/Zone03/Remodel/Ripple_5.asset.meta
+!/Assets/Zone03/Remodel/Ripple_6.asset
+!/Assets/Zone03/Remodel/Ripple_6.asset.meta
+!/Assets/Zone03/Remodel/Ripple_7.asset
+!/Assets/Zone03/Remodel/Ripple_7.asset.meta
+!/Assets/Zone03/Remodel/Ripple_8.asset
+!/Assets/Zone03/Remodel/Ripple_8.asset.meta
+!/Assets/Zone03/Remodel/SalvageHopper.asset
+!/Assets/Zone03/Remodel/SalvageHopper.asset.meta
+!/Assets/Zone03/Remodel/WaterlineAlgae.mat
+!/Assets/Zone03/Remodel/WaterlineAlgae.mat.meta
+!/Assets/Zone03/Remodel/WaterRippleNormal.asset
+!/Assets/Zone03/Remodel/WaterRippleNormal.asset.meta
+!/Assets/Zone03/Remodel/WetRubber.mat
+!/Assets/Zone03/Remodel/WetRubber.mat.meta
+!/AgentScripts/zone03-remodel-dependencies.txt
+
+# URP moss pack used in Zone03
+!/Assets/Grass And Moss Decals Pack.meta
+!/Assets/Grass And Moss Decals Pack/
+!/Assets/Grass And Moss Decals Pack/Textures.meta
+!/Assets/Grass And Moss Decals Pack/Textures/
+!/Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1.meta
+!/Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1/
+!/Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1/Moss_Grass_1_Albedo.png
+!/Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1/Moss_Grass_1_Albedo.png.meta
+!/Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1/Moss_Grass_1_Cookie.png
+!/Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1/Moss_Grass_1_Cookie.png.meta
+!/Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1/Moss_Grass_1_Normal.png
+!/Assets/Grass And Moss Decals Pack/Textures/Moss_Grass_1/Moss_Grass_1_Normal.png.meta
+!/Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1.meta
+!/Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1/
+!/Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1/Mossy_Rock_1_Albedo.png
+!/Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1/Mossy_Rock_1_Albedo.png.meta
+!/Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1/Mossy_Rock_1_Cookie.png
+!/Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1/Mossy_Rock_1_Cookie.png.meta
+!/Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1/Mossy_Rock_1_Normal.png
+!/Assets/Grass And Moss Decals Pack/Textures/Mossy_Rock_1/Mossy_Rock_1_Normal.png.meta
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP).meta
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Materials.meta
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Materials/
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Materials/Moss Grass 1.mat
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Materials/Moss Grass 1.mat.meta
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Materials/Mossy Rock 1.mat
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Materials/Mossy Rock 1.mat.meta
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Prefabs.meta
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Prefabs/
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Prefabs/Moss Grass 1.prefab
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Prefabs/Moss Grass 1.prefab.meta
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Prefabs/Mossy Rock 1.prefab
+!/Assets/Grass And Moss Decals Pack/Universal Render Pipeline (URP)/Prefabs/Mossy Rock 1.prefab.meta
+!/Assets/Zone03/SurfaceMoss.meta
+!/Assets/Zone03/SurfaceMoss/
+!/Assets/Zone03/SurfaceMoss/Moss Grass 1.mat
+!/Assets/Zone03/SurfaceMoss/Moss Grass 1.mat.meta
+!/Assets/Zone03/SurfaceMoss/Mossy Rock 1.mat
+!/Assets/Zone03/SurfaceMoss/Mossy Rock 1.mat.meta
+
+# Rooted vegetation and additional moss in Zone03
+!/Assets/Junkyard models.meta
+!/Assets/Junkyard models/
+!/Assets/Junkyard models/Models.meta
+!/Assets/Junkyard models/Models/
+!/Assets/Junkyard models/Models/Bush.meta
+!/Assets/Junkyard models/Models/Bush/
+!/Assets/Junkyard models/Models/Bush/Bush02.fbx
+!/Assets/Junkyard models/Models/Bush/Bush02.fbx.meta
+!/Assets/Junkyard models/Models/Bush/Bush02.png
+!/Assets/Junkyard models/Models/Bush/Bush02.png.meta
+!/Assets/Junkyard models/Models/Bush/Bush03.png
+!/Assets/Junkyard models/Models/Bush/Bush03.png.meta
+!/Assets/Zone03/RootedVegetation.meta
+!/Assets/Zone03/RootedVegetation/
+!/Assets/Zone03/RootedVegetation/Bush_0.mat
+!/Assets/Zone03/RootedVegetation/Bush_0.mat.meta
+!/Assets/Zone03/RootedVegetation/Bush_1.mat
+!/Assets/Zone03/RootedVegetation/Bush_1.mat.meta
+!/Assets/Zone03/RootedVegetation/Sediment.mat
+!/Assets/Zone03/RootedVegetation/Sediment.mat.meta
+
+# Zona 4: nucleo energetico y dependencias del puzzle final
+!/AgentScripts/zone04-dependencies.txt
+!/Assets/Scenes/Zone04_NucleoEnergetico.unity
+!/Assets/Scenes/Zone04_NucleoEnergetico.unity.meta
+!/Assets/Zone04.meta
+!/Assets/Zone04/
+!/Assets/Zone04/CoreRing.asset
+!/Assets/Zone04/CoreRing.asset.meta
+!/Assets/Zone04/Materials.meta
+!/Assets/Zone04/Materials/
+!/Assets/Zone04/Materials/DormantViolet.mat
+!/Assets/Zone04/Materials/DormantViolet.mat.meta
+!/Assets/Zone04/Materials/DustyFloorVariation.mat
+!/Assets/Zone04/Materials/DustyFloorVariation.mat.meta
+!/Assets/Zone04/Materials/OccludedWorldText.mat
+!/Assets/Zone04/Materials/OccludedWorldText.mat.meta
+!/Assets/Zone04/Materials/VioletCore.mat
+!/Assets/Zone04/Materials/VioletCore.mat.meta
+!/Assets/Zone04/OctagonalCeiling.asset
+!/Assets/Zone04/OctagonalCeiling.asset.meta
+!/Assets/Zone04/OctagonalFloor.asset
+!/Assets/Zone04/OctagonalFloor.asset.meta
+!/Assets/Zone04/WorldTextDepth.shader
+!/Assets/Zone04/WorldTextDepth.shader.meta
+
+# Capturas de revision y configuracion local de agentes
+/Zone0[1-4]_*.png
+/WorkshopRemodel_*.png
+/.codex/
+/.agents/

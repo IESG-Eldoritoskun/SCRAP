@@ -13,6 +13,18 @@ if (Test-Path -LiteralPath 'Assets/Scenes/Zone02_Ensamblaje.unity') {
 if (Test-Path -LiteralPath 'Assets/Scenes/Zone03_Reciclaje.unity') {
     $queue.Enqueue('Assets/Scenes/Zone03_Reciclaje.unity')
 }
+if (Test-Path -LiteralPath 'Assets/Scenes/Zone04_NucleoEnergetico.unity') {
+    $queue.Enqueue('Assets/Scenes/Zone04_NucleoEnergetico.unity')
+}
+# Combine Editor dependency exports with GUID and shader-include traversal.
+foreach ($manifestName in @('zone01-remodel-dependencies.txt', 'zone02-remodel-dependencies.txt', 'zone03-remodel-dependencies.txt', 'zone04-dependencies.txt')) {
+    $manifestPath = Join-Path 'AgentScripts' $manifestName
+    if (Test-Path -LiteralPath $manifestPath) {
+        foreach ($dependency in Get-Content -LiteralPath $manifestPath) {
+            if ($dependency.StartsWith('Assets/')) { $queue.Enqueue($dependency) }
+        }
+    }
+}
 $queue.Enqueue('ProjectSettings/GraphicsSettings.asset')
 $queue.Enqueue('ProjectSettings/QualitySettings.asset')
 $queue.Enqueue('Assets/Scripts/ImmersiveTraining/Management/EventManager.cs')
