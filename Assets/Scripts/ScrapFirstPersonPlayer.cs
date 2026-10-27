@@ -7,8 +7,8 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
 {
     [SerializeField] private Camera playerCamera;
     [SerializeField] private Animator robotAnimator;
-    [SerializeField] private float walkSpeed = 4f;
-    [SerializeField] private float runSpeed = 6f;
+    [SerializeField] private float walkSpeed = 2.2f;
+    [SerializeField] private float runSpeed = 5.5f;
     [SerializeField] private float jumpHeight = 1f;
     [SerializeField] private float mouseSensitivity = 0.12f;
     [SerializeField] private float thirdPersonDistance = 3.5f;
@@ -20,6 +20,12 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private CharacterController controller;
     private float verticalSpeed;
     private float pitch;
+    private const float Gravity = 20f;
+    private float timeWithoutGround;
+    private Quaternion visualForward;
+    private static readonly int SpeedId = Animator.StringToHash("Speed");
+    private static readonly int GroundedId = Animator.StringToHash("Grounded");
+    private static readonly int JumpPhaseId = Animator.StringToHash("JumpPhase");
     private readonly List<Behaviour> suspended = new List<Behaviour>();
     private CursorLockMode previousLock;
     private bool previousVisibility;
@@ -27,6 +33,14 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private void OnEnable()
     {
         controller = GetComponent<CharacterController>();
+        mouseSensitivity = PlayerPrefs.GetFloat("SCRAP.MouseSensitivity", mouseSensitivity);
+        if (robotAnimator)
+        {
+            robotAnimator.applyRootMotion = false;
+            visualForward = robotAnimator.transform.localRotation;
+            robotAnimator.SetBool(GroundedId, true);
+        }
+        timeWithoutGround = 0f;
         if (!playerCamera) playerCamera = GetComponentInChildren<Camera>();
         firstPersonPosition = playerCamera.transform.localPosition;
         originalCameraMask = playerCamera.cullingMask;
@@ -38,10 +52,10 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     // All additive scenes have finished enabling their cameras before Start.
     private void Start()
     {
-        foreach (var camera in FindObjectsByType<Camera>(FindObjectsSortMode.None))
+        foreach (var camera in FindObjectsByType<Camera>())
             if (camera != playerCamera && camera.enabled && camera.targetTexture == null)
             { suspended.Add(camera); camera.enabled = false; }
-        foreach (var listener in FindObjectsByType<AudioListener>(FindObjectsSortMode.None))
+        foreach (var listener in FindObjectsByType<AudioListener>())
             if (listener.gameObject != playerCamera.gameObject && listener.enabled)
             { suspended.Add(listener); listener.enabled = false; }
     }
@@ -76,21 +90,41 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
                 - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1 : 0);
             running = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
             if (controller.isGrounded && keyboard.spaceKey.wasPressedThisFrame)
-                verticalSpeed = Mathf.Sqrt(jumpHeight * 2f * 20f);
+                verticalSpeed = Mathf.Sqrt(jumpHeight * 2f * Gravity);
         }
         if (controller.isGrounded && verticalSpeed < 0f) verticalSpeed = -2f;
-        verticalSpeed -= 20f * Time.deltaTime;
+        verticalSpeed -= Gravity * Time.deltaTime;
         input = Vector2.ClampMagnitude(input, 1f);
         var velocity = (transform.right * input.x + transform.forward * input.y)
             * (running ? runSpeed : walkSpeed);
         velocity.y = verticalSpeed;
         controller.Move(velocity * Time.deltaTime);
+        if ((controller.collisionFlags & CollisionFlags.Above) != 0 && verticalSpeed > 0f)
+            verticalSpeed = 0f;
         if (robotAnimator)
         {
             var horizontalVelocity = controller.velocity;
             horizontalVelocity.y = 0f;
-            robotAnimator.SetFloat("Speed", horizontalVelocity.magnitude, 0.12f, Time.deltaTime);
-            robotAnimator.SetBool("Grounded", controller.isGrounded);
+            float speed = horizontalVelocity.magnitude;
+            robotAnimator.SetFloat(SpeedId, speed < 0.08f ? 0f : speed, 0.1f, Time.deltaTime);
+
+            // Small gaps between floor colliders must not restart the jump animation.
+            timeWithoutGround = controller.isGrounded ? 0f : timeWithoutGround + Time.deltaTime;
+            bool grounded = verticalSpeed <= 0f && (controller.isGrounded || timeWithoutGround < 0.08f);
+            robotAnimator.SetBool(GroundedId, grounded);
+            float launchSpeed = Mathf.Sqrt(Mathf.Max(0.01f, jumpHeight) * 2f * Gravity);
+            float flight = Mathf.Clamp01((launchSpeed - verticalSpeed) / (2f * launchSpeed));
+            // The source clip takes off at 30% and touches down at 60%.
+            // Follow the physical arc instead of replaying its long anticipation in midair.
+            robotAnimator.SetFloat(JumpPhaseId, Mathf.Lerp(0.30f, 0.60f, flight));
+
+            // Face the mesh toward travel, including strafing and walking backward.
+            if (input.sqrMagnitude > 0.01f && speed > 0.08f)
+            {
+                var facing = Quaternion.Euler(0f, Mathf.Atan2(input.x, input.y) * Mathf.Rad2Deg, 0f) * visualForward;
+                robotAnimator.transform.localRotation = Quaternion.Slerp(robotAnimator.transform.localRotation,
+                    facing, 1f - Mathf.Exp(-12f * Time.deltaTime));
+            }
         }
     }
 

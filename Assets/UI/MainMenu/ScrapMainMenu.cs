@@ -1,0 +1,219 @@
+using System;
+using System.Collections;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+public sealed class ScrapMainMenu : MonoBehaviour
+{
+    [SerializeField] private GameObject mainPanel;
+    [SerializeField] private GameObject optionsPanel;
+    [SerializeField] private GameObject creditsPanel;
+    [SerializeField] private GameObject quitPanel;
+    [SerializeField] private GameObject loadingPanel;
+    [SerializeField] private CanvasGroup introFade;
+    [SerializeField] private UnityEngine.UI.Button playButton;
+    [SerializeField] private UnityEngine.UI.Button optionsButton;
+    [SerializeField] private UnityEngine.UI.Button creditsButton;
+    [SerializeField] private UnityEngine.UI.Button quitButton;
+    [SerializeField] private UnityEngine.UI.Button optionsBack;
+    [SerializeField] private UnityEngine.UI.Button creditsBack;
+    [SerializeField] private UnityEngine.UI.Button quitCancel;
+    [SerializeField] private UnityEngine.UI.Button quitConfirm;
+    [SerializeField] private UnityEngine.UI.Button loadingBack;
+    [SerializeField] private UnityEngine.UI.Slider volumeSlider;
+    [SerializeField] private UnityEngine.UI.Slider sensitivitySlider;
+    [SerializeField] private UnityEngine.UI.Toggle fullscreenToggle;
+    [SerializeField] private TextMeshProUGUI volumeValue;
+    [SerializeField] private TextMeshProUGUI sensitivityValue;
+    [SerializeField] private TextMeshProUGUI loadingText;
+    [SerializeField] private UnityEngine.UI.Image loadingProgress;
+    [SerializeField] private string[] gameScenes = {
+        "Assets/Scenes/Zone01_Taller.unity", "Assets/Scenes/Zone02_Ensamblaje.unity",
+        "Assets/Scenes/Zone03_Reciclaje.unity", "Assets/Scenes/Zone04_NucleoEnergetico.unity"
+    };
+    private bool loading;
+    private GameObject currentPanel;
+    private const string VolumeKey = "SCRAP.MasterVolume";
+    private const string SensitivityKey = "SCRAP.MouseSensitivity";
+    private const string FullscreenKey = "SCRAP.Fullscreen";
+
+    private void Awake()
+    {
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        var inputModule = GetComponentInChildren<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
+        if (inputModule && inputModule.actionsAsset == null) inputModule.AssignDefaultActions();
+        AudioListener.volume = PlayerPrefs.GetFloat(VolumeKey, .8f);
+        volumeSlider.SetValueWithoutNotify(AudioListener.volume);
+        sensitivitySlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(SensitivityKey, .12f) / .12f);
+        bool fullscreen = PlayerPrefs.GetInt(FullscreenKey, Screen.fullScreen ? 1 : 0) != 0;
+        fullscreenToggle.SetIsOnWithoutNotify(fullscreen);
+        if (!Application.isEditor) Screen.fullScreen = fullscreen;
+        UpdateValues();
+
+        playButton.onClick.AddListener(Play);
+        optionsButton.onClick.AddListener(() => ShowPanel(optionsPanel, volumeSlider.gameObject));
+        creditsButton.onClick.AddListener(() => ShowPanel(creditsPanel, creditsBack.gameObject));
+        quitButton.onClick.AddListener(() => ShowPanel(quitPanel, quitCancel.gameObject));
+        optionsBack.onClick.AddListener(Back);
+        creditsBack.onClick.AddListener(Back);
+        quitCancel.onClick.AddListener(Back);
+        quitConfirm.onClick.AddListener(Quit);
+        loadingBack.onClick.AddListener(Back);
+        volumeSlider.onValueChanged.AddListener(SetVolume);
+        sensitivitySlider.onValueChanged.AddListener(SetSensitivity);
+        fullscreenToggle.onValueChanged.AddListener(SetFullscreen);
+        ShowPanel(mainPanel, playButton.gameObject);
+        loadingPanel.SetActive(false);
+    }
+
+    private IEnumerator Start()
+    {
+        float elapsed = 0f;
+        introFade.blocksRaycasts = true;
+        while (elapsed < .6f)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            introFade.alpha = 1f - Mathf.Clamp01(elapsed / .6f);
+            yield return null;
+        }
+        introFade.alpha = 0;
+        introFade.blocksRaycasts = false;
+        if (EventSystem.current) EventSystem.current.SetSelectedGameObject(playButton.gameObject);
+    }
+
+    private void Update()
+    {
+        if (loading || Keyboard.current == null) return;
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (currentPanel == mainPanel) ShowPanel(quitPanel, quitCancel.gameObject);
+            else Back();
+        }
+        if (currentPanel != mainPanel || !EventSystem.current) return;
+        int direction = Keyboard.current.sKey.wasPressedThisFrame ? 1 :
+            Keyboard.current.wKey.wasPressedThisFrame ? -1 : 0;
+        if (direction == 0) return;
+        var buttons = new[] { playButton, optionsButton, creditsButton, quitButton };
+        int index = Array.FindIndex(buttons, b => b.gameObject == EventSystem.current.currentSelectedGameObject);
+        index = (index + direction + buttons.Length) % buttons.Length;
+        EventSystem.current.SetSelectedGameObject(buttons[index].gameObject);
+    }
+
+    private void ShowPanel(GameObject panel, GameObject selection)
+    {
+        mainPanel.SetActive(panel == mainPanel);
+        optionsPanel.SetActive(panel == optionsPanel);
+        creditsPanel.SetActive(panel == creditsPanel);
+        quitPanel.SetActive(panel == quitPanel);
+        currentPanel = panel;
+        if (EventSystem.current) EventSystem.current.SetSelectedGameObject(selection);
+    }
+
+    private void Back()
+    {
+        loadingPanel.SetActive(false);
+        PlayerPrefs.Save();
+        ShowPanel(mainPanel, playButton.gameObject);
+    }
+
+    private void SetVolume(float value)
+    {
+        AudioListener.volume = value;
+        PlayerPrefs.SetFloat(VolumeKey, value);
+        UpdateValues();
+    }
+
+    private void SetSensitivity(float value)
+    {
+        PlayerPrefs.SetFloat(SensitivityKey, value * .12f);
+        UpdateValues();
+    }
+
+    private void SetFullscreen(bool value)
+    {
+        PlayerPrefs.SetInt(FullscreenKey, value ? 1 : 0);
+        if (!Application.isEditor) Screen.fullScreen = value;
+    }
+
+    private void UpdateValues()
+    {
+        volumeValue.text = Mathf.RoundToInt(volumeSlider.value * 100f) + "%";
+        sensitivityValue.text = sensitivitySlider.value.ToString("0.0") + "×";
+    }
+
+    private void Play()
+    {
+        if (loading) return;
+        foreach (string scene in gameScenes)
+        {
+            if (!Application.CanStreamedLevelBeLoaded(scene))
+            {
+                loadingPanel.SetActive(true);
+                loadingText.text = "No se pudo encontrar una zona. Vuelve al menú e inténtalo de nuevo.";
+                loadingBack.gameObject.SetActive(true);
+                if (EventSystem.current) EventSystem.current.SetSelectedGameObject(loadingBack.gameObject);
+                return;
+            }
+        }
+        PlayerPrefs.Save();
+        loading = true;
+        DontDestroyOnLoad(gameObject);
+        mainPanel.SetActive(false);
+        loadingPanel.SetActive(true);
+        loadingBack.gameObject.SetActive(false);
+        StartCoroutine(LoadGame());
+    }
+
+    private IEnumerator LoadGame()
+    {
+        ScrapFirstPersonPlayer player = null;
+        for (int i = 0; i < gameScenes.Length; i++)
+        {
+            loadingText.text = "PREPARANDO LA FÁBRICA  ·  " + Mathf.RoundToInt(i * 100f / gameScenes.Length) + "%";
+            var operation = SceneManager.LoadSceneAsync(gameScenes[i], i == 0 ? LoadSceneMode.Single : LoadSceneMode.Additive);
+            while (!operation.isDone)
+            {
+                loadingProgress.fillAmount = (i + Mathf.Clamp01(operation.progress / .9f)) / gameScenes.Length;
+                yield return null;
+            }
+            if (i == 0)
+            {
+                player = FindAnyObjectByType<ScrapFirstPersonPlayer>();
+                if (player) player.enabled = false;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
+        }
+        SceneManager.SetActiveScene(SceneManager.GetSceneByPath(gameScenes[0]));
+        if (player)
+        {
+            var playerCamera = player.GetComponentInChildren<Camera>();
+            foreach (var camera in FindObjectsByType<Camera>())
+                if (camera != playerCamera && camera.targetTexture == null) camera.enabled = false;
+            foreach (var listener in FindObjectsByType<AudioListener>())
+                listener.enabled = playerCamera && listener.gameObject == playerCamera.gameObject;
+            player.enabled = true;
+        }
+        loadingProgress.fillAmount = 1;
+        loadingText.text = "TODO LISTO";
+        yield return new WaitForSecondsRealtime(.2f);
+        Destroy(gameObject);
+    }
+
+    private void Quit()
+    {
+        PlayerPrefs.Save();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    private void OnApplicationQuit() => PlayerPrefs.Save();
+}

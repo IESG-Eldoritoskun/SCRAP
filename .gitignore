@@ -1448,3 +1448,22 @@ Thumbs.db
 !/Assets/Characters/SCRAP/**
 !/Assets/Scripts/ScrapFirstPersonPlayer.cs
 !/Assets/Scripts/ScrapFirstPersonPlayer.cs.meta
+
+# Patio exterior y materiales de los caminos entre zonas
+!/Assets/Exterior.meta
+!/Assets/Exterior/
+!/Assets/Exterior/**
+
+# Menu principal de SCRAP
+!/Assets/UI.meta
+!/Assets/UI/
+!/Assets/UI/MainMenu.meta
+!/Assets/UI/MainMenu/
+!/Assets/UI/MainMenu/**
+!/Assets/Scenes/MainMenu.unity
+!/Assets/Scenes/MainMenu.unity.meta
+
+# Recursos esenciales de TextMeshPro usados por el menu
+!/Assets/TextMesh Pro.meta
+!/Assets/TextMesh Pro/
+!/Assets/TextMesh Pro/**

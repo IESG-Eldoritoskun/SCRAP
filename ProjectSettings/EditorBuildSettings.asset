@@ -6,8 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 35945c71fea22fc439b050c0e8cbbadc
+  - enabled: 1
     path: Assets/Scenes/Zone01_Taller.unity
     guid: 543242ea58af50e49840caf807077340
+  - enabled: 1
+    path: Assets/Scenes/Zone02_Ensamblaje.unity
+    guid: 34b91a455c7b6204b8ce646bebd8e114
+  - enabled: 1
+    path: Assets/Scenes/Zone03_Reciclaje.unity
+    guid: ba6bc666b5b524840a1c69ff76d984b6
+  - enabled: 1
+    path: Assets/Scenes/Zone04_NucleoEnergetico.unity
+    guid: ecc30dea3d7531b4eafe1d1d0bfe2259
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: b39d807b8d6d2444bbd7b42e1eb53796, type: 3}
