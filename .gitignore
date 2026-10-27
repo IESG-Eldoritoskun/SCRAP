@@ -1439,3 +1439,12 @@ Thumbs.db
 /WorkshopRemodel_*.png
 /.codex/
 /.agents/
+
+# Jugador SCRAP, animaciones y metadatos de Unity
+!/Assets/Characters.meta
+!/Assets/Characters/
+!/Assets/Characters/SCRAP.meta
+!/Assets/Characters/SCRAP/
+!/Assets/Characters/SCRAP/**
+!/Assets/Scripts/ScrapFirstPersonPlayer.cs
+!/Assets/Scripts/ScrapFirstPersonPlayer.cs.meta
