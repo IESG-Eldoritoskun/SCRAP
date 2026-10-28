@@ -32,7 +32,8 @@ public sealed class ScrapMainMenu : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Image loadingProgress;
     [SerializeField] private string[] gameScenes = {
         "Assets/Scenes/Zone01_Taller.unity", "Assets/Scenes/Zone02_Ensamblaje.unity",
-        "Assets/Scenes/Zone03_Reciclaje.unity", "Assets/Scenes/Zone04_NucleoEnergetico.unity"
+        "Assets/Scenes/Zone03_Reciclaje.unity", "Assets/Scenes/Zone04_NucleoEnergetico.unity",
+        "Assets/Scenes/Exterior_Fabrica.unity"
     };
     private bool loading;
     private GameObject currentPanel;

@@ -18,6 +18,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private bool thirdPerson;
     public bool IsThirdPerson => thirdPerson;
     private CharacterController controller;
+    private ScrapBattery battery;
     private float verticalSpeed;
     private float pitch;
     private const float Gravity = 20f;
@@ -33,6 +34,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private void OnEnable()
     {
         controller = GetComponent<CharacterController>();
+        battery = GetComponent<ScrapBattery>();
         mouseSensitivity = PlayerPrefs.GetFloat("SCRAP.MouseSensitivity", mouseSensitivity);
         if (robotAnimator)
         {
@@ -95,10 +97,18 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         if (controller.isGrounded && verticalSpeed < 0f) verticalSpeed = -2f;
         verticalSpeed -= Gravity * Time.deltaTime;
         input = Vector2.ClampMagnitude(input, 1f);
+        running = running && (!battery || battery.CanSprint);
         var velocity = (transform.right * input.x + transform.forward * input.y)
-            * (running ? runSpeed : walkSpeed);
+            * (running ? runSpeed : walkSpeed) * (battery ? battery.MovementMultiplier : 1f);
         velocity.y = verticalSpeed;
+        var beforeMove = transform.position;
         controller.Move(velocity * Time.deltaTime);
+        if (battery)
+        {
+            var displacement = transform.position - beforeMove;
+            displacement.y = 0;
+            battery.ReportMovement(displacement.magnitude, running);
+        }
         if ((controller.collisionFlags & CollisionFlags.Above) != 0 && verticalSpeed > 0f)
             verticalSpeed = 0f;
         if (robotAnimator)

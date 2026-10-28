@@ -491,6 +491,7 @@ MonoBehaviour:
   - Assets/Scenes/Zone02_Ensamblaje.unity
   - Assets/Scenes/Zone03_Reciclaje.unity
   - Assets/Scenes/Zone04_NucleoEnergetico.unity
+  - Assets/Scenes/Exterior_Fabrica.unity
 --- !u!4 &65338674
 Transform:
   m_ObjectHideFlags: 0

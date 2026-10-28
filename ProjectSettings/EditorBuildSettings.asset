@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Zone04_NucleoEnergetico.unity
     guid: ecc30dea3d7531b4eafe1d1d0bfe2259
+  - enabled: 1
+    path: Assets/Scenes/Exterior_Fabrica.unity
+    guid: 6a8adeabbd50141459bcbcc2c0880fd0
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: b39d807b8d6d2444bbd7b42e1eb53796, type: 3}

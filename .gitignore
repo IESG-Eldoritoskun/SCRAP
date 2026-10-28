@@ -1467,3 +1467,16 @@ Thumbs.db
 !/Assets/TextMesh Pro.meta
 !/Assets/TextMesh Pro/
 !/Assets/TextMesh Pro/**
+
+# Mundo exterior ampliado y sistema de energia
+!/Assets/Scripts/Energy.meta
+!/Assets/Scripts/Energy/
+!/Assets/Scripts/Energy/**
+!/Assets/UI/Battery.meta
+!/Assets/UI/Battery/
+!/Assets/UI/Battery/**
+!/Assets/World.meta
+!/Assets/World/
+!/Assets/World/**
+!/Assets/Scenes/Exterior_Fabrica.unity
+!/Assets/Scenes/Exterior_Fabrica.unity.meta
