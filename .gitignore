@@ -1434,6 +1434,23 @@ Thumbs.db
 !/Assets/Zone04/WorldTextDepth.shader
 !/Assets/Zone04/WorldTextDepth.shader.meta
 
+# Interior finish pass: PBR materials, packed masks and physical-scale UV meshes.
+!/Assets/EnvironmentUpgrade.meta
+!/Assets/EnvironmentUpgrade/
+!/Assets/EnvironmentUpgrade/**
+!/AgentScripts/UpgradeZoneInteriors.cs
+!/AgentScripts/ValidateZoneInteriors.cs
+!/AgentScripts/interior-upgrade-dependencies.txt
+!/AgentScripts/DarkenZoneLighting.cs
+!/AgentScripts/FixWorldTextOcclusion.cs
+!/AgentScripts/VerifyWorldTextOcclusion.cs
+!/AgentScripts/DecorateFactoryExterior.cs
+!/AgentScripts/ValidateFactoryExterior.cs
+!/AgentScripts/exterior-design-dependencies.txt
+!/Assets/ExteriorUpgrade.meta
+!/Assets/ExteriorUpgrade/
+!/Assets/ExteriorUpgrade/**
+
 # Capturas de revision y configuracion local de agentes
 /Zone0[1-4]_*.png
 /WorkshopRemodel_*.png

@@ -41,6 +41,23 @@ Si falla LFS, conserva el mensaje exacto: un error de autenticacion, cuota o arc
 
 Despues de actualizar el repositorio y descargar LFS, deja que Unity termine de importar. Si el error persiste, adjunta el primer error completo y las versiones de Editor y paquetes.
 
+## Paquetes ausentes o errores CS0246 / CS0234 en PackageCache
+
+Si `InputSystem`, `GenerateHLSL` o paquetes completos aparecen como ausentes aunque figuren en `Packages/manifest.json`, revisa `Logs/Editor.log`. Una restauracion incompleta de paquetes puede causar estos errores y dejar Unity Pipeline sin conexion.
+
+Para regenerar el estado local de resolucion conservando un respaldo:
+
+1. Cierra el Editor de Unity del proyecto.
+2. Desde la raiz del proyecto, ejecuta:
+
+```powershell
+Move-Item -LiteralPath Library/PackageManager -Destination Library/PackageManager.before-repair
+```
+
+3. Abre el proyecto con Unity **6000.6.7f1** y espera a que Package Manager termine de restaurar y compilar.
+
+Si ya existe `Library/PackageManager.before-repair`, usa otro nombre para el nuevo respaldo. No hace falta cambiar versiones de paquetes ni modificar los scripts de esos paquetes. Si vuelve a aparecer `EPERM` al renombrar un paquete, conserva el error completo de `Logs/upm.log` y `Logs/Editor.log` para revisar ese bloqueo concreto.
+
 ## Antes de subir otra escena
 
 Incluye la escena, sus dependencias, los `.meta` y cualquier recurso referenciado por ProjectSettings o cargado desde codigo. La seleccion de `.gitignore` debe actualizarse para recursos nuevos. No basta con instalar LFS: los archivos deben entrar en un commit y el push debe terminar sin errores.
