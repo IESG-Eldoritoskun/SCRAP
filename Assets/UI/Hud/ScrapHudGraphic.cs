@@ -1,0 +1,34 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+// Resolution-independent artwork: frames, instruments and keycaps share the same visual language.
+[ExecuteAlways]
+[RequireComponent(typeof(CanvasRenderer))]
+public sealed class ScrapHudGraphic : MaskableGraphic
+{
+    public enum Shape { Frame, Segment, Battery, Gear, Reticle, Diamond, Key }
+    public Shape shape;
+    public Color outline = new Color(.82f,.77f,.57f,1);
+    public Color accent = new Color(.1f,.85f,.72f,1);
+    public float cut = 15f;
+    public bool details = true;
+    protected override void OnPopulateMesh(VertexHelper vh)
+    {
+        vh.Clear(); var r=rectTransform.rect;
+        if(shape==Shape.Segment) { Polygon(vh,new[]{new Vector2(r.xMin,r.yMin),new Vector2(r.xMax-9,r.yMin),new Vector2(r.xMax,r.yMax),new Vector2(r.xMin+9,r.yMax)},color);return; }
+        if(shape==Shape.Reticle) { var c=r.center;Line(vh,c+Vector2.left*10,c+Vector2.left*23,outline,1.5f);Line(vh,c+Vector2.right*10,c+Vector2.right*23,outline,1.5f);Line(vh,c+Vector2.up*10,c+Vector2.up*23,outline,1.5f);Line(vh,c+Vector2.down*10,c+Vector2.down*23,outline,1.5f);return; }
+        if(shape==Shape.Diamond){var c=r.center;float s=r.width*.45f;var p=new[]{c+Vector2.up*s,c+Vector2.right*s,c+Vector2.down*s,c+Vector2.left*s};for(int i=0;i<4;i++)Line(vh,p[i],p[(i+1)%4],outline,2.5f);return;}
+        if(shape==Shape.Gear){var c=r.center;float radius=r.width*.46f;for(int i=0;i<48;i++){float a=i*Mathf.PI/24,b=(i+1)*Mathf.PI/24;float ra=radius*(i%4<2?1:.8f),rb=radius*((i+1)%4<2?1:.8f);Line(vh,c+new Vector2(Mathf.Sin(a),Mathf.Cos(a))*ra,c+new Vector2(Mathf.Sin(b),Mathf.Cos(b))*rb,outline,2);}return;}
+        if(shape==Shape.Battery){float x=r.xMin+r.width*.18f,w=r.width*.64f;var box=new Rect(x,r.yMin+2,w,r.height-8);Stroke(vh,box,outline,1.6f);Line(vh,new Vector2(x+w*.3f,r.yMax-2),new Vector2(x+w*.7f,r.yMax-2),outline,3);var c=r.center;Polygon(vh,new[]{c+new Vector2(4,15),c+new Vector2(-9,-3),c+new Vector2(0,-3),c+new Vector2(-4,-17),c+new Vector2(10,4),c+new Vector2(1,4)},accent);return;}
+        float k=Mathf.Min(cut,Mathf.Min(r.width,r.height)*.25f);
+        var points=new[]{new Vector2(r.xMin+k,r.yMin),new Vector2(r.xMax-k,r.yMin),new Vector2(r.xMax,r.yMin+k),new Vector2(r.xMax,r.yMax-k),new Vector2(r.xMax-k,r.yMax),new Vector2(r.xMin+k,r.yMax),new Vector2(r.xMin,r.yMax-k),new Vector2(r.xMin,r.yMin+k)};
+        Polygon(vh,points,color);for(int i=0;i<points.Length;i++)Line(vh,points[i],points[(i+1)%points.Length],outline,shape==Shape.Key?1.6f:1.1f);
+        if(details&&shape==Shape.Frame){for(int i=0;i<2;i++){float x=r.xMax-37+i*13;Polygon(vh,new[]{new Vector2(x,r.yMin),new Vector2(x+8,r.yMin),new Vector2(x+15,r.yMin+8),new Vector2(x+7,r.yMin+8)},accent);}Line(vh,new Vector2(r.xMax-55,r.yMax-1),new Vector2(r.xMax-42,r.yMax-6),new Color(.8f,.78f,.6f,.35f),.7f);}
+    }
+    public static void Polygon(VertexHelper vh, Vector2[] points, Color tint)
+    {int start=vh.currentVertCount;foreach(var p in points)vh.AddVert(p,tint,Vector2.zero);for(int i=1;i<points.Length-1;i++)vh.AddTriangle(start,start+i,start+i+1);}
+    public static void Line(VertexHelper vh,Vector2 a,Vector2 b,Color tint,float width)
+    {var d=b-a;if(d.sqrMagnitude<.00001f)return;var n=new Vector2(-d.y,d.x).normalized*width*.5f;Polygon(vh,new[]{a-n,a+n,b+n,b-n},tint);}
+    public static void Stroke(VertexHelper vh,Rect r,Color tint,float width)
+    {var p=new[]{new Vector2(r.xMin,r.yMin),new Vector2(r.xMax,r.yMin),new Vector2(r.xMax,r.yMax),new Vector2(r.xMin,r.yMax)};for(int i=0;i<4;i++)Line(vh,p[i],p[(i+1)%4],tint,width);}
+}

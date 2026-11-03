@@ -1,0 +1,70 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+[RequireComponent(typeof(CanvasRenderer))]
+public sealed class ScrapMinimap : MaskableGraphic
+{
+    public Transform player;
+    private struct Footprint { public Bounds bounds; public bool floor; public bool wall; }
+    private readonly List<Footprint> footprints=new List<Footprint>();
+    private readonly HashSet<UnityEngine.SceneManagement.Scene> scannedScenes=new HashSet<UnityEngine.SceneManagement.Scene>();
+    private float nextRefresh;
+    public int FootprintCount => footprints.Count;
+    private void Update()
+    {
+        if(!player){var p=FindAnyObjectByType<ScrapFirstPersonPlayer>();if(p)player=p.transform;}
+        if(Time.unscaledTime<nextRefresh)return;nextRefresh=Time.unscaledTime+.1f;
+        // Additive loading can finish after this Canvas has enabled.
+        for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)
+        {
+            var scene=UnityEngine.SceneManagement.SceneManager.GetSceneAt(i);
+            if(!scene.isLoaded||!scannedScenes.Add(scene))continue;
+            foreach(var root in scene.GetRootGameObjects())foreach(var col in root.GetComponentsInChildren<BoxCollider>())
+            {
+                if(!col.enabled||col.isTrigger||col.GetComponentInParent<ScrapPushCrate>())continue;
+                var b=col.bounds;if(b.size.x<.3f||b.size.z<.3f)continue;
+                var n=col.name.ToLowerInvariant();
+                if(n.Contains("roof")||n.Contains("ceiling")||n.Contains("cubierta")||n.Contains("techo")||n.Contains("overhead"))continue;
+                bool floor=b.size.y<.5f&&(b.size.x>2||b.size.z>2);
+                bool wall=b.size.y>2&&(b.size.x<1||b.size.z<1);
+                footprints.Add(new Footprint{bounds=b,floor=floor,wall=wall});
+            }
+        }
+        SetVerticesDirty();
+    }
+    protected override void OnPopulateMesh(VertexHelper vh)
+    {
+        vh.Clear();if(!player)return;var r=rectTransform.rect;
+        Vector3 center=player.position;float span=65;
+        if(Vector2.Distance(new Vector2(center.x,center.z),new Vector2(18.4f,0))<23){center=new Vector3(18.4f,0,0);span=32;}
+        else if(Vector2.Distance(new Vector2(center.x,center.z),new Vector2(200,90))<24){center=new Vector3(200,0,90);span=34;}
+        else if(Vector2.Distance(new Vector2(center.x,center.z),new Vector2(190,-150))<30){center=new Vector3(190,0,-150);span=45;}
+        else if(Vector2.Distance(new Vector2(center.x,center.z),new Vector2(420,0))<24){center=new Vector3(420,0,0);span=34;}
+        Vector2 Map(Vector3 p)=>r.center+new Vector2(p.x-center.x,p.z-center.z)*(r.width/span);
+        Color grid=new Color(.22f,.42f,.40f,.13f);
+        for(int i=0;i<=8;i++){float x=Mathf.Lerp(r.xMin,r.xMax,i/8f),y=Mathf.Lerp(r.yMin,r.yMax,i/8f);ScrapHudGraphic.Line(vh,new Vector2(x,r.yMin),new Vector2(x,r.yMax),grid,.6f);ScrapHudGraphic.Line(vh,new Vector2(r.xMin,y),new Vector2(r.xMax,y),grid,.6f);}
+        foreach(var f in footprints)
+        {
+            var lo=Map(f.bounds.min);var hi=Map(f.bounds.max);
+            if(hi.x<r.xMin||lo.x>r.xMax||hi.y<r.yMin||lo.y>r.yMax)continue;
+            lo=Vector2.Max(lo,r.min);hi=Vector2.Min(hi,r.max);var box=Rect.MinMaxRect(lo.x,lo.y,hi.x,hi.y);
+            var tint=f.floor?new Color(.15f,.28f,.26f,.35f):new Color(.58f,.60f,.47f,.13f);
+            ScrapHudGraphic.Polygon(vh,new[]{lo,new Vector2(hi.x,lo.y),hi,new Vector2(lo.x,hi.y)},tint);
+            if(!f.floor)ScrapHudGraphic.Stroke(vh,box,f.wall?new Color(.86f,.81f,.62f,.85f):new Color(.62f,.64f,.52f,.35f),f.wall?1.5f:.7f);
+        }
+        void Marker(Vector3 position,Color tint,float size,bool diamond){var p=Map(position);if(!r.Contains(p))return;if(diamond){var a=new[]{p+Vector2.up*size,p+Vector2.right*size,p+Vector2.down*size,p+Vector2.left*size};for(int i=0;i<4;i++)ScrapHudGraphic.Line(vh,a[i],a[(i+1)%4],tint,2);}else{ScrapHudGraphic.Stroke(vh,new Rect(p.x-size,p.y-size,size*2,size*2),tint,1.5f);}}
+        foreach(var station in ScrapChargingStation.ActiveStations)if(station)Marker(station.transform.position,new Color(.1f,.9f,.75f),4,false);
+        var tutorial=ScrapWorkshopTutorial.Active;
+        if(tutorial&&!tutorial.Unlocked)Marker(new Vector3(22.1f,.1f,0),new Color(1,.64f,.08f),7,true);
+        else Marker(new Vector3(26.5f,2.2f,0),new Color(1,.64f,.08f),6,true);
+        var pp=Map(player.position);if(!r.Contains(pp))return;
+        float aRad=-player.eulerAngles.y*Mathf.Deg2Rad;
+        Vector2 Rot(Vector2 p)=>new Vector2(p.x*Mathf.Cos(aRad)-p.y*Mathf.Sin(aRad),p.x*Mathf.Sin(aRad)+p.y*Mathf.Cos(aRad));
+        var forward=Rot(Vector2.up);var side=Rot(Vector2.right);
+        // Clip the vision cone to the map rectangle; it is only an orientation aid.
+        Vector2 Clip(Vector2 p)=>Vector2.Min(Vector2.Max(p,r.min),r.max);
+        ScrapHudGraphic.Polygon(vh,new[]{pp,Clip(pp+forward*58+side*28),Clip(pp+forward*58-side*28)},new Color(.08f,.8f,.7f,.12f));
+        ScrapHudGraphic.Polygon(vh,new[]{pp+forward*9,pp-forward*6+side*6,pp-forward*3,pp-forward*6-side*6},new Color(.1f,1,.82f));
+    }
+}

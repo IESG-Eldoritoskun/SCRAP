@@ -1486,6 +1486,15 @@ Thumbs.db
 !/Assets/TextMesh Pro/**
 
 # Mundo exterior ampliado y sistema de energia
+!/Assets/UI/Hud.meta
+!/Assets/UI/Hud/
+!/Assets/UI/Hud/**
+!/Assets/Scripts/ScrapPushCrate.cs
+!/Assets/Scripts/ScrapPushCrate.cs.meta
+!/Assets/Scripts/ScrapCratePusher.cs
+!/Assets/Scripts/ScrapCratePusher.cs.meta
+!/Assets/Scripts/ScrapWorkshopTutorial.cs
+!/Assets/Scripts/ScrapWorkshopTutorial.cs.meta
 !/Assets/Scripts/Energy.meta
 !/Assets/Scripts/Energy/
 !/Assets/Scripts/Energy/**
