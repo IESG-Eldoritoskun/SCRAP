@@ -1506,3 +1506,6 @@ Thumbs.db
 !/Assets/World/**
 !/Assets/Scenes/Exterior_Fabrica.unity
 !/Assets/Scenes/Exterior_Fabrica.unity.meta
+
+!/AgentScripts/RefineExteriorLandscape.cs
+!/AgentScripts/DetailExteriorTrees.cs
