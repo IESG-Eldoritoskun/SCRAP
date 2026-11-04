@@ -1499,3 +1499,4 @@ Thumbs.db
 !/Assets/Scenes/Exterior_Fabrica.unity.meta
 
 !/AgentScripts/RefineExteriorLandscape.cs
+!/AgentScripts/DetailExteriorTrees.cs
