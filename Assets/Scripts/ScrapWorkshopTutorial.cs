@@ -69,7 +69,8 @@ public sealed class ScrapWorkshopTutorial : MonoBehaviour
     private void Update()
     {
         if (!player) player = FindAnyObjectByType<ScrapFirstPersonPlayer>();
-        if (player && Application.isFocused && Keyboard.current != null)
+        var modules = player ? player.GetComponent<ScrapRobotModules>() : null;
+        if (player && Application.isFocused && Keyboard.current != null && !(modules && (modules.BlocksGameplayInput || modules.PickupNearby)))
         {
             if (Keyboard.current.eKey.wasPressedThisFrame) TryToggle(player.transform.position);
             bool wantsReset = Keyboard.current.rKey.isPressed && Vector3.Distance(player.transform.position, crate.transform.position) < 3f;

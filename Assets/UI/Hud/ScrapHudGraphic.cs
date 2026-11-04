@@ -6,7 +6,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(CanvasRenderer))]
 public sealed class ScrapHudGraphic : MaskableGraphic
 {
-    public enum Shape { Frame, Segment, Battery, Gear, Reticle, Diamond, Key }
+    public enum Shape { Frame, Segment, Battery, Gear, Reticle, Diamond, Key, Flashlight }
     public Shape shape;
     public Color outline = new Color(.82f,.77f,.57f,1);
     public Color accent = new Color(.1f,.85f,.72f,1);
@@ -15,6 +15,16 @@ public sealed class ScrapHudGraphic : MaskableGraphic
     protected override void OnPopulateMesh(VertexHelper vh)
     {
         vh.Clear(); var r=rectTransform.rect;
+        if(shape==Shape.Flashlight)
+        {
+            var c=r.center;float s=Mathf.Min(r.width,r.height)/100f;
+            Vector2 P(float x,float y)=>c+new Vector2(x,y)*s;
+            var body=new[]{P(-40,-12),P(-12,-12),P(1,-24),P(8,-24),P(8,24),P(1,24),P(-12,12),P(-40,12)};
+            Polygon(vh,body,new Color(.06f,.18f,.17f,.9f));for(int i=0;i<body.Length;i++)Line(vh,body[i],body[(i+1)%body.Length],outline,1.7f);
+            Line(vh,P(3,-20),P(3,20),accent,3);Line(vh,P(-31,-11),P(-31,11),outline,1.2f);
+            Polygon(vh,new[]{P(13,-18),P(46,-34),P(46,34),P(13,18)},new Color(accent.r,accent.g,accent.b,.1f));
+            Line(vh,P(15,-17),P(46,-32),accent,1.3f);Line(vh,P(15,0),P(46,0),accent,1.3f);Line(vh,P(15,17),P(46,32),accent,1.3f);return;
+        }
         if(shape==Shape.Segment) { Polygon(vh,new[]{new Vector2(r.xMin,r.yMin),new Vector2(r.xMax-9,r.yMin),new Vector2(r.xMax,r.yMax),new Vector2(r.xMin+9,r.yMax)},color);return; }
         if(shape==Shape.Reticle) { var c=r.center;Line(vh,c+Vector2.left*10,c+Vector2.left*23,outline,1.5f);Line(vh,c+Vector2.right*10,c+Vector2.right*23,outline,1.5f);Line(vh,c+Vector2.up*10,c+Vector2.up*23,outline,1.5f);Line(vh,c+Vector2.down*10,c+Vector2.down*23,outline,1.5f);return; }
         if(shape==Shape.Diamond){var c=r.center;float s=r.width*.45f;var p=new[]{c+Vector2.up*s,c+Vector2.right*s,c+Vector2.down*s,c+Vector2.left*s};for(int i=0;i<4;i++)Line(vh,p[i],p[(i+1)%4],outline,2.5f);return;}

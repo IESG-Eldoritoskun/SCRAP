@@ -1486,6 +1486,9 @@ Thumbs.db
 !/Assets/TextMesh Pro/**
 
 # Mundo exterior ampliado y sistema de energia
+!/Assets/Scripts/Modules.meta
+!/Assets/Scripts/Modules/
+!/Assets/Scripts/Modules/**
 !/Assets/UI/Hud.meta
 !/Assets/UI/Hud/
 !/Assets/UI/Hud/**

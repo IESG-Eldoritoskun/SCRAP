@@ -19,6 +19,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     public bool IsThirdPerson => thirdPerson;
     private CharacterController controller;
     private ScrapBattery battery;
+    private ScrapRobotModules modules;
     private float verticalSpeed;
     private float pitch;
     private const float Gravity = 20f;
@@ -35,6 +36,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         battery = GetComponent<ScrapBattery>();
+        modules = GetComponent<ScrapRobotModules>();
         mouseSensitivity = PlayerPrefs.GetFloat("SCRAP.MouseSensitivity", mouseSensitivity);
         if (robotAnimator)
         {
@@ -64,6 +66,11 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
 
     private void Update()
     {
+        if (modules && modules.BlocksGameplayInput)
+        {
+            if (robotAnimator) robotAnimator.SetFloat(SpeedId, 0);
+            return;
+        }
         var keyboard = Keyboard.current;
         var mouse = Mouse.current;
         if (keyboard != null && Application.isFocused && keyboard.vKey.wasPressedThisFrame)

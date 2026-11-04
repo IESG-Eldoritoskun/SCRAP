@@ -23,6 +23,8 @@ public sealed class ScrapBattery : MonoBehaviour
 
     private void Update()
     {
+        var modules = GetComponent<ScrapRobotModules>();
+        if (modules && modules.BlocksGameplayInput) return;
         NearbyStation = null;
         float closest = float.PositiveInfinity;
         foreach (var station in ScrapChargingStation.ActiveStations)
@@ -33,7 +35,7 @@ public sealed class ScrapBattery : MonoBehaviour
             { NearbyStation = station; closest = distance; }
         }
         if (!NearbyStation) charging = false;
-        if (Application.isFocused && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (Application.isFocused && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && !(modules && modules.PickupNearby))
         {
             if (NearbyStation) charging = !charging && energy < capacity;
             else

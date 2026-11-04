@@ -56,7 +56,9 @@ public sealed class ScrapMinimap : MaskableGraphic
         void Marker(Vector3 position,Color tint,float size,bool diamond){var p=Map(position);if(!r.Contains(p))return;if(diamond){var a=new[]{p+Vector2.up*size,p+Vector2.right*size,p+Vector2.down*size,p+Vector2.left*size};for(int i=0;i<4;i++)ScrapHudGraphic.Line(vh,a[i],a[(i+1)%4],tint,2);}else{ScrapHudGraphic.Stroke(vh,new Rect(p.x-size,p.y-size,size*2,size*2),tint,1.5f);}}
         foreach(var station in ScrapChargingStation.ActiveStations)if(station)Marker(station.transform.position,new Color(.1f,.9f,.75f),4,false);
         var tutorial=ScrapWorkshopTutorial.Active;
-        if(tutorial&&!tutorial.Unlocked)Marker(new Vector3(22.1f,.1f,0),new Color(1,.64f,.08f),7,true);
+        var modules=player.GetComponent<ScrapRobotModules>();
+        if(modules&&!modules.Owned)Marker(modules.PickupPosition,new Color(1,.64f,.08f),7,true);
+        else if(tutorial&&!tutorial.Unlocked)Marker(new Vector3(22.1f,.1f,0),new Color(1,.64f,.08f),7,true);
         else Marker(new Vector3(26.5f,2.2f,0),new Color(1,.64f,.08f),6,true);
         var pp=Map(player.position);if(!r.Contains(pp))return;
         float aRad=-player.eulerAngles.y*Mathf.Deg2Rad;

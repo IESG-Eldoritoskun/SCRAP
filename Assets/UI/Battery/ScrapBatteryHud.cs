@@ -20,6 +20,8 @@ public sealed class ScrapBatteryHud : MonoBehaviour
     private void Update()
     {
         if (!battery) return;
+        var modules = battery.GetComponent<ScrapRobotModules>();
+        if (modules && modules.PanelOpen) { interactionPanel.SetActive(false); return; }
         fill.fillAmount = battery.Fraction;
         fill.rectTransform.localScale = new Vector3(battery.Fraction, 1, 1);
         fill.color = battery.Fraction <= .1f ? new Color(1,.3f,.2f) :
@@ -32,6 +34,8 @@ public sealed class ScrapBatteryHud : MonoBehaviour
         var gate = ScrapEnergyGate.Nearby(battery.transform.position);
         promptText.text = !battery.NearbyStation ? (gate ? gate.Prompt : "") : battery.IsCharging ? "RECARGANDO…  ·  Muévete para cancelar" :
             battery.Fraction >= .999f ? "BATERÍA COMPLETA" : "E  ·  Recargar batería";
+        if (modules && modules.PickupNearby) promptText.text = "E · Recoger módulo de linterna";
+        else if (modules && !string.IsNullOrEmpty(modules.Notice)) promptText.text = modules.Notice;
         if (string.IsNullOrEmpty(promptText.text) && ScrapWorkshopTutorial.Active)
             promptText.text = ScrapWorkshopTutorial.Active.Prompt(battery.transform.position);
         if (interactionPanel) interactionPanel.SetActive(!string.IsNullOrEmpty(promptText.text));
@@ -42,8 +46,9 @@ public sealed class ScrapBatteryHud : MonoBehaviour
             if(secondaryAction) secondaryAction.SetActive(pushing);
             if(movementKeys) movementKeys.SetActive(pushing);
             keyText.transform.parent.gameObject.SetActive(!pushing);
-            keyText.text=prompt.StartsWith("E")?"E":"!";
-            actionText.text=pushing?"Empujar caja":prompt.StartsWith("E")?prompt.Substring(1).TrimStart(' ','·'):prompt;
+            bool interact=prompt.StartsWith("E ·")||prompt.StartsWith("E  ·");
+            keyText.text=interact?"E":"!";
+            actionText.text=pushing?"Empujar caja":interact?prompt.Substring(1).TrimStart(' ','·'):prompt;
             var strip=(RectTransform)interactionPanel.transform;
             bool longMessage=!pushing&&actionText.text.Length>34;
             strip.sizeDelta=new Vector2(longMessage?930:630,62);
@@ -62,5 +67,6 @@ public sealed class ScrapBatteryHud : MonoBehaviour
         if (objectiveText) objectiveText.text = ScrapWorkshopTutorial.Active && !ScrapWorkshopTutorial.Active.Unlocked
             ? "<b>ACTIVA LA SALIDA</b>\n<size=22><color=#E0D9BE>Empuja la caja hasta la placa\nde carga pesada.</color></size>"
             : "<b>EXPLORA LA FÁBRICA</b>\n<size=22><color=#E0D9BE>Elige tu ruta y controla la batería para regresar.</color></size>";
+        if (modules && !modules.TutorialComplete && objectiveText) objectiveText.text = modules.TutorialObjective;
     }
 }

@@ -1,0 +1,146 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[DefaultExecutionOrder(-100), DisallowMultipleComponent, RequireComponent(typeof(ScrapBattery))]
+public sealed class ScrapRobotModules : MonoBehaviour
+{
+    public const float UpgradeCost = 5f;
+    [SerializeField] private Transform pickupPoint;
+    [SerializeField] private GameObject pickupVisual;
+    [SerializeField] private GameObject mountedVisual;
+    [SerializeField] private Transform lampMount;
+    [SerializeField] private Light flashlight;
+    [SerializeField] private Camera aimCamera;
+    [SerializeField] private ScrapEquipmentView equipmentView;
+    private ScrapBattery battery;
+    private CursorLockMode previousLock;
+    private bool previousCursor;
+    private int panelChangedFrame = -1;
+    private float noticeUntil;
+    private string notice;
+    public bool Owned { get; private set; }
+    public bool Equipped { get; private set; }
+    public bool IsOn { get; private set; }
+    public bool Tested { get; private set; }
+    public int Level { get; private set; } = 1;
+    public bool PanelOpen { get; private set; }
+    public bool BlocksGameplayInput => PanelOpen || panelChangedFrame == Time.frameCount;
+    public bool TutorialComplete => Owned && Tested && Level >= 2;
+    public float Range => Level >= 2 ? 24f : 14f;
+    public float DrainPerSecond => Level >= 2 ? .06f : .08f;
+    public float Energy => battery ? battery.Energy : 0;
+    public Vector3 PickupPosition => pickupPoint ? pickupPoint.position : transform.position;
+    public bool PickupNearby => !Owned && pickupPoint && Vector3.Distance(transform.position, pickupPoint.position) <= 2.5f;
+    public string Notice => Time.unscaledTime < noticeUntil ? notice : "";
+    public string TutorialObjective
+    {
+        get
+        {
+            if (!Owned) return "<size=28><b>RECUPERA LA LINTERNA</b></size>\n<size=22><color=#E0D9BE>Busca el módulo en el banco\nde herramientas del Taller.</color></size>";
+            if (!Equipped && !TutorialComplete) return "<size=28><b>EQUIPA TU PRIMER MÓDULO</b></size>\n<size=22><color=#E0D9BE>Pulsa Tab y equipa la linterna\nen el panel del robot.</color></size>";
+            if (!Tested) return "<size=28><b>PRUEBA LA LINTERNA</b></size>\n<size=22><color=#E0D9BE>Cierra el panel y pulsa F\npara iluminar el Taller.</color></size>";
+            return "<size=28><b>MEJORA LA LINTERNA</b></size>\n<size=22><color=#E0D9BE>Abre módulos con Tab.\nLa mejora cuesta 5 de batería.</color></size>";
+        }
+    }
+    private void Awake()
+    {
+        battery = GetComponent<ScrapBattery>();
+        if (!aimCamera) aimCamera = GetComponentInChildren<Camera>();
+        ApplyLight();
+    }
+    private void Update()
+    {
+        var keyboard = Keyboard.current;
+        if (Application.isFocused && keyboard != null)
+        {
+            if (keyboard.tabKey.wasPressedThisFrame) SetPanelOpen(!PanelOpen);
+            else if (PanelOpen && keyboard.escapeKey.wasPressedThisFrame) SetPanelOpen(false);
+            else if (!PanelOpen && keyboard.eKey.wasPressedThisFrame && PickupNearby) TryCollect();
+            else if (!PanelOpen && keyboard.fKey.wasPressedThisFrame) ToggleLight();
+        }
+        if (IsOn && !PanelOpen)
+        {
+            float cost = DrainPerSecond * Time.deltaTime;
+            if (battery.Energy <= cost)
+            {
+                battery.TrySpend(battery.Energy);
+                IsOn = false;
+                Notify("SIN ENERGÍA · Busca una estación de recarga");
+                ApplyLight();
+            }
+            else battery.TrySpend(cost);
+        }
+    }
+    private void LateUpdate()
+    {
+        if (!flashlight || !lampMount || !aimCamera) return;
+        // The beam starts on the robot, including in third person, and follows the viewing direction.
+        flashlight.transform.SetPositionAndRotation(lampMount.position, aimCamera.transform.rotation);
+    }
+    public bool TryCollect()
+    {
+        if (!PickupNearby) return false;
+        Owned = true;
+        if (pickupVisual) pickupVisual.SetActive(false);
+        Notify("MÓDULO RECUPERADO · Equipa la linterna");
+        SetPanelOpen(true);
+        return true;
+    }
+    public bool ToggleEquipped()
+    {
+        if (!Owned) return false;
+        Equipped = !Equipped;
+        if (!Equipped) IsOn = false;
+        ApplyLight();
+        Notify(Equipped ? "LINTERNA EQUIPADA · Cierra el panel y pulsa F" : "LINTERNA RETIRADA · Sigue disponible en módulos");
+        return true;
+    }
+    public bool ToggleLight()
+    {
+        if (PanelOpen) return false;
+        if (!Equipped) { Notify(Owned ? "TAB · Equipa la linterna para utilizarla" : "Recoge primero la linterna del Taller"); return false; }
+        if (!IsOn && battery.Energy <= 0) { Notify("SIN ENERGÍA · Recarga la batería"); return false; }
+        IsOn = !IsOn;
+        if (IsOn) Tested = true;
+        ApplyLight();
+        return true;
+    }
+    public bool TryUpgrade()
+    {
+        if (!Owned || !Equipped || Level >= 2) return false;
+        if (!battery.TrySpend(UpgradeCost)) { Notify("BATERÍA INSUFICIENTE · Necesitas 5 puntos"); return false; }
+        Level = 2;
+        ApplyLight();
+        Notify("NIVEL II INSTALADO · −5 de batería");
+        return true;
+    }
+    public void SetPanelOpen(bool open)
+    {
+        if (PanelOpen == open || !equipmentView) return;
+        panelChangedFrame = Time.frameCount;
+        PanelOpen = open;
+        if (open)
+        {
+            previousLock = Cursor.lockState; previousCursor = Cursor.visible;
+            Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+        }
+        else { Cursor.lockState = previousLock; Cursor.visible = previousCursor; }
+        equipmentView.Show(open);
+    }
+    private void Notify(string value) { notice = value; noticeUntil = Time.unscaledTime + 4f; }
+    private void ApplyLight()
+    {
+        if (mountedVisual) mountedVisual.SetActive(Equipped);
+        if (!flashlight) return;
+        flashlight.enabled = Equipped && IsOn;
+        flashlight.range = Range;
+        flashlight.spotAngle = Level >= 2 ? 60 : 48;
+        flashlight.innerSpotAngle = Level >= 2 ? 35 : 26;
+        flashlight.intensity = Level >= 2 ? 900 : 600;
+    }
+    private void OnDisable()
+    {
+        if (flashlight) flashlight.enabled = false;
+        if (PanelOpen) SetPanelOpen(false);
+    }
+}
