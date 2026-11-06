@@ -1465,6 +1465,7 @@ Thumbs.db
 !/Assets/Characters/SCRAP/**
 !/Assets/Scripts/ScrapFirstPersonPlayer.cs
 !/Assets/Scripts/ScrapFirstPersonPlayer.cs.meta
+!/Assets/Scripts/ExteriorFlyoverPreview.cs
 
 # Patio exterior y materiales de los caminos entre zonas
 !/Assets/Exterior.meta
@@ -1512,3 +1513,7 @@ Thumbs.db
 
 !/AgentScripts/RefineExteriorLandscape.cs
 !/AgentScripts/DetailExteriorTrees.cs
+!/AgentScripts/EnrichShrubsAndHorizon.cs
+!/AgentScripts/CreateExteriorFlyover.cs
+!/AgentScripts/PolishGreenHorizon.cs
+!/AgentScripts/ReplaceLumpsWithMountains.cs
