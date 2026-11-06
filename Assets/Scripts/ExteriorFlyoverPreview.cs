@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
@@ -30,7 +31,7 @@ public sealed class ExteriorFlyoverPreview : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.F8))
+        if (Keyboard.current != null && Keyboard.current.f8Key.wasPressedThisFrame)
         {
             if (previewing) EndPreview();
             else BeginPreview();
