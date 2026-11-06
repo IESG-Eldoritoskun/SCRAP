@@ -130,7 +130,8 @@ public sealed class ScrapRobotModules : MonoBehaviour
     private void Notify(string value) { notice = value; noticeUntil = Time.unscaledTime + 4f; }
     private void ApplyLight()
     {
-        if (mountedVisual) mountedVisual.SetActive(Equipped);
+        // The equipped module is functional but has no visible prop on the robot.
+        if (mountedVisual) mountedVisual.SetActive(false);
         if (!flashlight) return;
         flashlight.enabled = Equipped && IsOn;
         flashlight.range = Range;

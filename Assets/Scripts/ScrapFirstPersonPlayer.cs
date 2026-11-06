@@ -7,16 +7,30 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
 {
     [SerializeField] private Camera playerCamera;
     [SerializeField] private Animator robotAnimator;
+    [SerializeField] private Transform equipmentMount;
     [SerializeField] private float walkSpeed = 2.2f;
     [SerializeField] private float runSpeed = 5.5f;
+    [SerializeField] private float crouchSpeed = 1.1f;
+    [SerializeField] private float crouchHeight = 1.15f;
+    [SerializeField] private float crouchCameraDrop = 0.55f;
+    [SerializeField] private float postureCameraSpeed = 4f;
     [SerializeField] private float jumpHeight = 1f;
+    [SerializeField, Range(0f, 1f)] private float jumpAnimationStart = 0.30f;
+    [SerializeField, Range(0f, 1f)] private float jumpAnimationEnd = 0.60f;
     [SerializeField] private float mouseSensitivity = 0.12f;
     [SerializeField] private float thirdPersonDistance = 3.5f;
     [SerializeField] private float cameraCollisionRadius = 0.2f;
     private Vector3 firstPersonPosition;
+    private Vector3 currentViewPosition;
+    private Vector3 standingCenter;
+    private Vector3 standingEquipmentPosition;
+    private float standingHeight;
+    private bool crouched;
+    private readonly Collider[] standingObstacles = new Collider[32];
     private int originalCameraMask;
     private bool thirdPerson;
     public bool IsThirdPerson => thirdPerson;
+    public bool IsCrouched => crouched;
     private CharacterController controller;
     private ScrapBattery battery;
     private ScrapRobotModules modules;
@@ -28,6 +42,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private static readonly int SpeedId = Animator.StringToHash("Speed");
     private static readonly int GroundedId = Animator.StringToHash("Grounded");
     private static readonly int JumpPhaseId = Animator.StringToHash("JumpPhase");
+    private static readonly int CrouchedId = Animator.StringToHash("Crouched");
     private readonly List<Behaviour> suspended = new List<Behaviour>();
     private CursorLockMode previousLock;
     private bool previousVisibility;
@@ -35,6 +50,13 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private void OnEnable()
     {
         controller = GetComponent<CharacterController>();
+        if (standingHeight <= 0f)
+        {
+            standingHeight = controller.height;
+            standingCenter = controller.center;
+        }
+        crouched = controller.height < standingHeight - 0.01f;
+        if (equipmentMount) standingEquipmentPosition = equipmentMount.localPosition;
         battery = GetComponent<ScrapBattery>();
         modules = GetComponent<ScrapRobotModules>();
         mouseSensitivity = PlayerPrefs.GetFloat("SCRAP.MouseSensitivity", mouseSensitivity);
@@ -43,10 +65,12 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
             robotAnimator.applyRootMotion = false;
             visualForward = robotAnimator.transform.localRotation;
             robotAnimator.SetBool(GroundedId, true);
+            robotAnimator.SetBool(CrouchedId, crouched);
         }
         timeWithoutGround = 0f;
         if (!playerCamera) playerCamera = GetComponentInChildren<Camera>();
         firstPersonPosition = playerCamera.transform.localPosition;
+        currentViewPosition = firstPersonPosition;
         originalCameraMask = playerCamera.cullingMask;
         previousLock = Cursor.lockState;
         previousVisibility = Cursor.visible;
@@ -98,15 +122,19 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
             input.y = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1 : 0)
                 - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1 : 0);
             running = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
-            if (controller.isGrounded && keyboard.spaceKey.wasPressedThisFrame)
+            if (keyboard.leftCtrlKey.wasPressedThisFrame || keyboard.rightCtrlKey.wasPressedThisFrame)
+                TrySetCrouched(!crouched);
+            if (!crouched && !IsChangingPosture() && controller.isGrounded && keyboard.spaceKey.wasPressedThisFrame)
                 verticalSpeed = Mathf.Sqrt(jumpHeight * 2f * Gravity);
         }
         if (controller.isGrounded && verticalSpeed < 0f) verticalSpeed = -2f;
         verticalSpeed -= Gravity * Time.deltaTime;
         input = Vector2.ClampMagnitude(input, 1f);
-        running = running && (!battery || battery.CanSprint);
+        bool changingPosture = IsChangingPosture();
+        if (changingPosture) input = Vector2.zero;
+        running = running && !crouched && !changingPosture && (!battery || battery.CanSprint);
         var velocity = (transform.right * input.x + transform.forward * input.y)
-            * (running ? runSpeed : walkSpeed) * (battery ? battery.MovementMultiplier : 1f);
+            * (crouched ? crouchSpeed : running ? runSpeed : walkSpeed) * (battery ? battery.MovementMultiplier : 1f);
         velocity.y = verticalSpeed;
         var beforeMove = transform.position;
         controller.Move(velocity * Time.deltaTime);
@@ -131,9 +159,8 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
             robotAnimator.SetBool(GroundedId, grounded);
             float launchSpeed = Mathf.Sqrt(Mathf.Max(0.01f, jumpHeight) * 2f * Gravity);
             float flight = Mathf.Clamp01((launchSpeed - verticalSpeed) / (2f * launchSpeed));
-            // The source clip takes off at 30% and touches down at 60%.
-            // Follow the physical arc instead of replaying its long anticipation in midair.
-            robotAnimator.SetFloat(JumpPhaseId, Mathf.Lerp(0.30f, 0.60f, flight));
+            // Match the clip's airborne interval to the physical jump arc.
+            robotAnimator.SetFloat(JumpPhaseId, Mathf.Lerp(jumpAnimationStart, jumpAnimationEnd, flight));
 
             // Face the mesh toward travel, including strafing and walking backward.
             if (input.sqrMagnitude > 0.01f && speed > 0.08f)
@@ -147,16 +174,21 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
 
     private void LateUpdate()
     {
+        var targetViewPosition = firstPersonPosition - Vector3.up * (crouched ? crouchCameraDrop : 0f);
+        currentViewPosition = Vector3.MoveTowards(currentViewPosition, targetViewPosition,
+            postureCameraSpeed * Time.deltaTime);
+        if (equipmentMount)
+            equipmentMount.localPosition = standingEquipmentPosition + Vector3.up * (currentViewPosition.y - firstPersonPosition.y);
         var cameraTransform = playerCamera.transform;
         cameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         if (!thirdPerson)
         {
-            cameraTransform.localPosition = firstPersonPosition;
+            cameraTransform.localPosition = currentViewPosition;
             playerCamera.cullingMask = originalCameraMask & ~(1 << 2);
             return;
         }
 
-        var pivot = transform.TransformPoint(firstPersonPosition);
+        var pivot = transform.TransformPoint(currentViewPosition);
         var direction = -cameraTransform.forward;
         float distance = thirdPersonDistance;
         // Ignore triggers and the player's own colliders when retracting at walls.
@@ -173,16 +205,75 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
             : originalCameraMask & ~(1 << 2);
     }
 
+    public bool TrySetCrouched(bool value)
+    {
+        if (!controller || !controller.enabled || (modules && modules.BlocksGameplayInput)) return false;
+        if (value == crouched) return true;
+        if (value && !controller.isGrounded) return false;
+        if (!value && !CanStand()) return false;
+
+        // Keep the capsule's bottom fixed when changing its height.
+        float height = value ? Mathf.Clamp(crouchHeight, controller.radius * 2f, standingHeight) : standingHeight;
+        controller.height = height;
+        controller.center = standingCenter - Vector3.up * ((standingHeight - height) * 0.5f);
+        crouched = value;
+        if (robotAnimator) robotAnimator.SetBool(CrouchedId, crouched);
+        return true;
+    }
+
+    public bool CanStand()
+    {
+        if (!controller) return false;
+        var scale = transform.lossyScale;
+        float radius = controller.radius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z));
+        float halfHeight = Mathf.Max(radius, standingHeight * Mathf.Abs(scale.y) * 0.5f);
+        var center = transform.TransformPoint(standingCenter);
+        var offset = transform.up * (halfHeight - radius);
+        // A small inset avoids treating the supporting floor or a touching wall as a ceiling.
+        int count = Physics.OverlapCapsuleNonAlloc(center - offset, center + offset,
+            Mathf.Max(0.01f, radius - 0.02f), standingObstacles, ~0, QueryTriggerInteraction.Ignore);
+        if (count == standingObstacles.Length) return false;
+        for (int i = 0; i < count; i++)
+        {
+            var obstacle = standingObstacles[i];
+            if (!obstacle || obstacle.transform.IsChildOf(transform)) continue;
+            if (Physics.GetIgnoreLayerCollision(gameObject.layer, obstacle.gameObject.layer)) continue;
+            return false;
+        }
+        return true;
+    }
+
+    private bool IsChangingPosture()
+    {
+        if (!robotAnimator || !robotAnimator.isActiveAndEnabled) return false;
+        var state = robotAnimator.GetCurrentAnimatorStateInfo(0);
+        if (state.IsName("Standing To Crouched") || state.IsName("Crouched To Standing")) return true;
+        if (!robotAnimator.IsInTransition(0)) return false;
+        var next = robotAnimator.GetNextAnimatorStateInfo(0);
+        return next.IsName("Standing To Crouched") || next.IsName("Crouched To Standing");
+    }
+
     private static void LockCursor()
     { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
 
     private void OnDisable()
     {
+        if (controller && standingHeight > 0f)
+        {
+            // Preserve a safe crouched capsule when disabled underneath a low ceiling.
+            if (!crouched || CanStand())
+            {
+                controller.height = standingHeight;
+                controller.center = standingCenter;
+                crouched = false;
+            }
+        }
         if (playerCamera)
         {
             playerCamera.transform.localPosition = firstPersonPosition;
             playerCamera.cullingMask = originalCameraMask;
         }
+        if (equipmentMount) equipmentMount.localPosition = standingEquipmentPosition;
         foreach (var item in suspended) if (item) item.enabled = true;
         suspended.Clear();
         Cursor.lockState = previousLock;
