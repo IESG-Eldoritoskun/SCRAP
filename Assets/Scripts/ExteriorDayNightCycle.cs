@@ -44,6 +44,7 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
     {
         CollectExteriorLamps();
         lampPools = FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+            .Where(renderer => renderer.gameObject.scene == gameObject.scene)
             .Where(renderer => renderer.name.IndexOf("Pool de luz", StringComparison.OrdinalIgnoreCase) >= 0)
             .ToArray();
         nightAmount = targetNightAmount = startAtNight ? 1f : 0f;
@@ -66,13 +67,15 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
     private void CollectExteriorLamps()
     {
         var discovered = FindObjectsByType<Light>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+            .Where(light => light.gameObject.scene == gameObject.scene)
             .Where(light => light.type != LightType.Directional)
             .Where(light => light.name.IndexOf("luz", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             light.name.IndexOf("downlight", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             light.name.IndexOf("lamp", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             (light.transform.parent != null && light.transform.parent.name.StartsWith("Farol de emergencia")))
             .ToArray();
-        lamps = (lamps ?? Array.Empty<Light>()).Concat(discovered).Where(light => light != null).Distinct().ToArray();
+        lamps = (lamps ?? Array.Empty<Light>()).Concat(discovered)
+            .Where(light => light != null && light.gameObject.scene == gameObject.scene).Distinct().ToArray();
         foreach (var lamp in lamps)
         {
             lamp.enabled = true;
