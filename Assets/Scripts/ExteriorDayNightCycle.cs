@@ -6,8 +6,7 @@ using System;
 using System.Linq;
 
 /// <summary>
-/// Atmospheric lighting controller for Exterior_Fabrica. Press N to switch
-/// between the bleak overcast day and the lamp-lit industrial night.
+/// Cycles between overcast day and lamp-lit night. Press N to skip ahead.
 /// </summary>
 public sealed class ExteriorDayNightCycle : MonoBehaviour
 {
@@ -18,10 +17,14 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
     [SerializeField] private GameObject daySun;
     [SerializeField] private GameObject nightMoon;
     [SerializeField, Min(0.2f)] private float transitionSeconds = 1.6f;
+    [SerializeField, Min(1f)] private float minutesPerPhase = 5f;
     [SerializeField] private bool startAtNight;
 
     private float nightAmount;
     private float targetNightAmount;
+    private float phaseElapsed;
+    private bool manualTransition;
+    private const float TwilightSeconds = 30f;
     private float dayVolumeWeight;
     private Material skyInstance;
     private Bloom bloom;
@@ -95,11 +98,19 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.nKey.wasPressedThisFrame)
+        float phaseSeconds = minutesPerPhase * 60f;
+        phaseElapsed += Time.deltaTime;
+        bool skip = Keyboard.current != null && Keyboard.current.nKey.wasPressedThisFrame;
+        if (skip || phaseElapsed >= phaseSeconds)
+        {
             targetNightAmount = targetNightAmount < .5f ? 1f : 0f;
+            phaseElapsed = skip ? 0f : phaseElapsed - phaseSeconds;
+            manualTransition = skip;
+        }
 
         if (Mathf.Approximately(nightAmount, targetNightAmount)) return;
-        nightAmount = Mathf.MoveTowards(nightAmount, targetNightAmount, Time.unscaledDeltaTime / transitionSeconds);
+        float step = manualTransition ? Time.unscaledDeltaTime / transitionSeconds : Time.deltaTime / TwilightSeconds;
+        nightAmount = Mathf.MoveTowards(nightAmount, targetNightAmount, step);
         ApplyLighting();
     }
 
