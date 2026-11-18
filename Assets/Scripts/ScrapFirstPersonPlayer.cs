@@ -39,6 +39,10 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private const float Gravity = 20f;
     private float timeWithoutGround;
     private Quaternion visualForward;
+    private Vector3 visualRestPosition;
+    private Transform leftFoot, rightFoot, leftToes, rightToes;
+    private float visualGroundOffset;
+    private readonly RaycastHit[] footGroundHits = new RaycastHit[16];
     private static readonly int SpeedId = Animator.StringToHash("Speed");
     private static readonly int GroundedId = Animator.StringToHash("Grounded");
     private static readonly int JumpPhaseId = Animator.StringToHash("JumpPhase");
@@ -64,6 +68,15 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         {
             robotAnimator.applyRootMotion = false;
             visualForward = robotAnimator.transform.localRotation;
+            visualRestPosition = robotAnimator.transform.localPosition;
+            visualGroundOffset = 0f;
+            if (robotAnimator.isHuman)
+            {
+                leftFoot = robotAnimator.GetBoneTransform(HumanBodyBones.LeftFoot);
+                rightFoot = robotAnimator.GetBoneTransform(HumanBodyBones.RightFoot);
+                leftToes = robotAnimator.GetBoneTransform(HumanBodyBones.LeftToes);
+                rightToes = robotAnimator.GetBoneTransform(HumanBodyBones.RightToes);
+            }
             robotAnimator.SetBool(GroundedId, true);
             robotAnimator.SetBool(CrouchedId, crouched);
         }
@@ -174,6 +187,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
 
     private void LateUpdate()
     {
+        AlignVisualWithGround();
         var targetViewPosition = firstPersonPosition - Vector3.up * (crouched ? crouchCameraDrop : 0f);
         currentViewPosition = Vector3.MoveTowards(currentViewPosition, targetViewPosition,
             postureCameraSpeed * Time.deltaTime);
@@ -203,6 +217,45 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         playerCamera.cullingMask = distance > 0.6f
             ? originalCameraMask | (1 << 2)
             : originalCameraMask & ~(1 << 2);
+    }
+
+    private void AlignVisualWithGround()
+    {
+        if (!robotAnimator || !leftFoot || !rightFoot) return;
+        float targetOffset = 0f;
+        if (controller.isGrounded)
+        {
+            // Foot and toe joints sit slightly above the visible sole. Use the lowest
+            // supported foot so the swinging foot keeps its walking animation.
+            float gap = float.PositiveInfinity;
+            MeasureFootGap(leftFoot, leftToes, ref gap);
+            MeasureFootGap(rightFoot, rightToes, ref gap);
+            if (!float.IsPositiveInfinity(gap))
+                targetOffset = Mathf.Clamp(visualGroundOffset - gap / Mathf.Max(.01f, Mathf.Abs(transform.lossyScale.y)), -.45f, .20f);
+        }
+        visualGroundOffset = Mathf.MoveTowards(visualGroundOffset, targetOffset, 2.5f * Time.deltaTime);
+        robotAnimator.transform.localPosition = visualRestPosition + Vector3.up * visualGroundOffset;
+    }
+
+    private void MeasureFootGap(Transform foot, Transform toes, ref float lowestGap)
+    {
+        var sole = foot.position;
+        if (toes && toes.position.y < sole.y) sole = toes.position;
+        sole.y -= .045f;
+        int count = Physics.RaycastNonAlloc(sole + Vector3.up * .35f, Vector3.down,
+            footGroundHits, 1f, ~0, QueryTriggerInteraction.Ignore);
+        float nearest = float.PositiveInfinity;
+        for (int i = 0; i < count; i++)
+        {
+            var hit = footGroundHits[i];
+            if (hit.transform.IsChildOf(transform) || hit.normal.y < .5f) continue;
+            if (Physics.GetIgnoreLayerCollision(gameObject.layer, hit.collider.gameObject.layer)) continue;
+            if (hit.distance < nearest)
+            {
+                nearest = hit.distance;
+                lowestGap = Mathf.Min(lowestGap, sole.y - hit.point.y);
+            }
+        }
     }
 
     public bool TrySetCrouched(bool value)
@@ -258,6 +311,8 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
 
     private void OnDisable()
     {
+        if (robotAnimator && standingHeight > 0f)
+            robotAnimator.transform.localPosition = visualRestPosition;
         if (controller && standingHeight > 0f)
         {
             // Preserve a safe crouched capsule when disabled underneath a low ceiling.

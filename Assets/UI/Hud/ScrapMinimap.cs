@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public sealed class ScrapMinimap : MaskableGraphic
 {
     public Transform player;
+    public bool worldOverview;
     private struct Footprint { public Bounds bounds; public bool floor; public bool wall; }
     private readonly List<Footprint> footprints=new List<Footprint>();
     private readonly HashSet<UnityEngine.SceneManagement.Scene> scannedScenes=new HashSet<UnityEngine.SceneManagement.Scene>();
@@ -41,11 +42,13 @@ public sealed class ScrapMinimap : MaskableGraphic
         else if(Vector2.Distance(new Vector2(center.x,center.z),new Vector2(200,90))<24){center=new Vector3(200,0,90);span=34;}
         else if(Vector2.Distance(new Vector2(center.x,center.z),new Vector2(190,-150))<30){center=new Vector3(190,0,-150);span=45;}
         else if(Vector2.Distance(new Vector2(center.x,center.z),new Vector2(420,0))<24){center=new Vector3(420,0,0);span=34;}
+        if(worldOverview){center=new Vector3(210,0,-25);span=520;}
         Vector2 Map(Vector3 p)=>r.center+new Vector2(p.x-center.x,p.z-center.z)*(r.width/span);
         Color grid=new Color(.22f,.42f,.40f,.13f);
         for(int i=0;i<=8;i++){float x=Mathf.Lerp(r.xMin,r.xMax,i/8f),y=Mathf.Lerp(r.yMin,r.yMax,i/8f);ScrapHudGraphic.Line(vh,new Vector2(x,r.yMin),new Vector2(x,r.yMax),grid,.6f);ScrapHudGraphic.Line(vh,new Vector2(r.xMin,y),new Vector2(r.xMax,y),grid,.6f);}
         foreach(var f in footprints)
         {
+            if(worldOverview && !f.floor && !f.wall)continue;
             var lo=Map(f.bounds.min);var hi=Map(f.bounds.max);
             if(hi.x<r.xMin||lo.x>r.xMax||hi.y<r.yMin||lo.y>r.yMax)continue;
             lo=Vector2.Max(lo,r.min);hi=Vector2.Min(hi,r.max);var box=Rect.MinMaxRect(lo.x,lo.y,hi.x,hi.y);

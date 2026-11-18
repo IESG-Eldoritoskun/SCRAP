@@ -33,7 +33,6 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
     private Renderer[] lampPools;
     private MaterialPropertyBlock poolProperties;
 
-    private readonly Color dayAmbient = new Color(.42f, .46f, .50f);
     // Full-moon baseline: the world remains nocturnal, but silhouettes, paths
     // and building edges stay readable even outside a lamp pool.
     private readonly Color nightAmbient = new Color(.21f, .24f, .32f);
@@ -123,27 +122,36 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
         // Fade out the daytime grade so the amber spill stays visible in the Game cameras.
         if (atmosphereVolume != null)
             atmosphereVolume.weight = Mathf.Lerp(dayVolumeWeight, 0f, t);
-        RenderSettings.ambientMode = AmbientMode.Flat;
-        RenderSettings.ambientLight = Color.Lerp(dayAmbient, nightAmbient, t);
+        RenderSettings.ambientMode = AmbientMode.Trilight;
+        RenderSettings.ambientSkyColor = Color.Lerp(new Color(.34f, .42f, .54f), nightAmbient, t);
+        RenderSettings.ambientEquatorColor = Color.Lerp(new Color(.22f, .25f, .28f), nightAmbient * .72f, t);
+        RenderSettings.ambientGroundColor = Color.Lerp(new Color(.10f, .12f, .11f), nightAmbient * .38f, t);
         RenderSettings.fog = true;
         RenderSettings.fogMode = FogMode.ExponentialSquared;
         RenderSettings.fogColor = Color.Lerp(dayFog, nightFog, t);
-        RenderSettings.fogDensity = Mathf.Lerp(.0043f, .0028f, t);
+        RenderSettings.fogDensity = Mathf.Lerp(.0032f, .0028f, t);
 
         if (keyLight != null)
         {
-            keyLight.color = Color.Lerp(new Color(.85f, .89f, .92f), new Color(.42f, .50f, .68f), t);
-            keyLight.intensity = Mathf.Lerp(1.58f, .84f, t);
+            keyLight.color = Color.Lerp(new Color(1f, .91f, .76f), new Color(.42f, .50f, .68f), t);
+            keyLight.intensity = Mathf.Lerp(2.5f, .84f, t);
+            keyLight.shadows = LightShadows.Soft;
+            keyLight.shadowStrength = .9f;
             keyLight.transform.rotation = Quaternion.Slerp(
-                Quaternion.Euler(48f, -30f, 0f), Quaternion.Euler(14f, 142f, 0f), t);
+                Quaternion.Euler(40f, -30f, 0f), Quaternion.Euler(14f, 142f, 0f), t);
+            RenderSettings.sun = keyLight;
         }
 
         if (skyInstance != null)
         {
             SetSkyColor("_Horizon", Color.Lerp(dayFog, new Color(.030f, .050f, .095f), t));
+            SetSkyColor("_Zenith", Color.Lerp(new Color(.16f, .32f, .53f), new Color(.012f, .025f, .065f), t));
             SetSkyColor("_Ground", Color.Lerp(new Color(.31f, .35f, .39f), new Color(.012f, .022f, .045f), t));
-            SetSkyColor("_CloudLight", Color.Lerp(new Color(.51f, .55f, .58f), new Color(.15f, .19f, .30f), t));
-            SetSkyColor("_CloudShade", Color.Lerp(new Color(.27f, .31f, .35f), new Color(.022f, .035f, .075f), t));
+            SetSkyColor("_CloudLight", Color.Lerp(new Color(.91f, .88f, .79f), new Color(.15f, .19f, .30f), t));
+            SetSkyColor("_CloudShade", Color.Lerp(new Color(.35f, .41f, .49f), new Color(.022f, .035f, .075f), t));
+            if (skyInstance.HasProperty("_SunVisibility")) skyInstance.SetFloat("_SunVisibility", 1f - t);
+            if (keyLight && skyInstance.HasProperty("_SunDirection"))
+                skyInstance.SetVector("_SunDirection", -keyLight.transform.forward);
         }
 
         if (lamps != null)
@@ -174,7 +182,8 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
             }
         }
 
-        if (daySun != null) daySun.SetActive(t < .5f);
+        // The sky shader draws the sun at infinity, aligned with the directional light.
+        if (daySun != null) daySun.SetActive(false);
         if (nightMoon != null) nightMoon.SetActive(t >= .5f);
 
         if (aeroFogMaterial != null)
@@ -201,8 +210,8 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
         {
             colorAdjustments.postExposure.Override(Mathf.Lerp(.18f, .16f, t));
             colorAdjustments.contrast.Override(Mathf.Lerp(10f, 13f, t));
-            colorAdjustments.saturation.Override(Mathf.Lerp(-35f, -16f, t));
-            colorAdjustments.colorFilter.Override(Color.Lerp(new Color(.94f, .95f, 1f), new Color(.84f, .89f, 1f), t));
+            colorAdjustments.saturation.Override(Mathf.Lerp(-12f, -16f, t));
+            colorAdjustments.colorFilter.Override(Color.Lerp(new Color(1f, .98f, .94f), new Color(.84f, .89f, 1f), t));
         }
         if (vignette != null)
         {

@@ -30,6 +30,8 @@ public sealed class ScrapMainMenu : MonoBehaviour
     [SerializeField] private TextMeshProUGUI sensitivityValue;
     [SerializeField] private TextMeshProUGUI loadingText;
     [SerializeField] private UnityEngine.UI.Image loadingProgress;
+    [SerializeField] private TextMeshProUGUI loadingPercent;
+    [SerializeField] private RectTransform loadingSpinner;
     [SerializeField] private string[] gameScenes = {
         "Assets/Scenes/Zone01_Taller.unity", "Assets/Scenes/Zone02_Ensamblaje.unity",
         "Assets/Scenes/Zone03_Reciclaje.unity", "Assets/Scenes/Zone04_NucleoEnergetico.unity",
@@ -89,6 +91,7 @@ public sealed class ScrapMainMenu : MonoBehaviour
 
     private void Update()
     {
+        if (loading && loadingSpinner) loadingSpinner.Rotate(0f, 0f, -45f * Time.unscaledDeltaTime);
         if (loading || Keyboard.current == null) return;
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -165,23 +168,33 @@ public sealed class ScrapMainMenu : MonoBehaviour
         loading = true;
         DontDestroyOnLoad(gameObject);
         mainPanel.SetActive(false);
+        optionsPanel.SetActive(false);
+        creditsPanel.SetActive(false);
+        quitPanel.SetActive(false);
         loadingPanel.SetActive(true);
+        if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
+        SetLoadingProgress(0f);
         loadingBack.gameObject.SetActive(false);
         StartCoroutine(LoadGame());
     }
 
     private IEnumerator LoadGame()
     {
+        // Present the complete overlay before scene loading starts work on the main thread.
+        yield return null;
+        yield return new WaitForEndOfFrame();
         ScrapFirstPersonPlayer player = null;
+        string[] zoneNames = { "EL TALLER", "ENSAMBLAJE", "RECICLAJE", "NÚCLEO ENERGÉTICO", "EXTERIOR Y CAMINOS" };
         for (int i = 0; i < gameScenes.Length; i++)
         {
-            loadingText.text = "PREPARANDO LA FÁBRICA  ·  " + Mathf.RoundToInt(i * 100f / gameScenes.Length) + "%";
+            loadingText.text = "PREPARANDO " + (i < zoneNames.Length ? zoneNames[i] : "LA FÁBRICA");
             var operation = SceneManager.LoadSceneAsync(gameScenes[i], i == 0 ? LoadSceneMode.Single : LoadSceneMode.Additive);
             while (!operation.isDone)
             {
-                loadingProgress.fillAmount = (i + Mathf.Clamp01(operation.progress / .9f)) / gameScenes.Length;
+                SetLoadingProgress((i + Mathf.Clamp01(operation.progress / .9f)) / gameScenes.Length);
                 yield return null;
             }
+            SetLoadingProgress((i + 1f) / gameScenes.Length);
             if (i == 0)
             {
                 player = FindAnyObjectByType<ScrapFirstPersonPlayer>();
@@ -198,12 +211,18 @@ public sealed class ScrapMainMenu : MonoBehaviour
                 if (camera != playerCamera && camera.targetTexture == null) camera.enabled = false;
             foreach (var listener in FindObjectsByType<AudioListener>())
                 listener.enabled = playerCamera && listener.gameObject == playerCamera.gameObject;
-            player.enabled = true;
         }
-        loadingProgress.fillAmount = 1;
+        SetLoadingProgress(1f);
         loadingText.text = "TODO LISTO";
-        yield return new WaitForSecondsRealtime(.2f);
+        yield return new WaitForSecondsRealtime(.35f);
+        if (player) player.enabled = true;
         Destroy(gameObject);
+    }
+
+    private void SetLoadingProgress(float progress)
+    {
+        loadingProgress.fillAmount = Mathf.Clamp01(progress);
+        if (loadingPercent) loadingPercent.text = Mathf.RoundToInt(progress * 100f) + "%";
     }
 
     private void Quit()

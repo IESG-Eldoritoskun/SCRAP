@@ -12,6 +12,8 @@ public sealed class ScrapRobotModules : MonoBehaviour
     [SerializeField] private Light flashlight;
     [SerializeField] private Camera aimCamera;
     [SerializeField] private ScrapEquipmentView equipmentView;
+    [SerializeField] private ScrapInventoryView inventoryView;
+    [SerializeField] private ScrapWorldMapView mapView;
     private ScrapBattery battery;
     private CursorLockMode previousLock;
     private bool previousCursor;
@@ -24,6 +26,8 @@ public sealed class ScrapRobotModules : MonoBehaviour
     public bool Tested { get; private set; }
     public int Level { get; private set; } = 1;
     public bool PanelOpen { get; private set; }
+    public bool InventoryOpen { get; private set; }
+    public bool MapOpen { get; private set; }
     public bool BlocksGameplayInput => PanelOpen || panelChangedFrame == Time.frameCount;
     public bool TutorialComplete => Owned && Tested && Level >= 2;
     public float Range => Level >= 2 ? 24f : 14f;
@@ -53,7 +57,9 @@ public sealed class ScrapRobotModules : MonoBehaviour
         var keyboard = Keyboard.current;
         if (Application.isFocused && keyboard != null)
         {
-            if (keyboard.tabKey.wasPressedThisFrame) SetPanelOpen(!PanelOpen);
+            if (keyboard.mKey.wasPressedThisFrame) SetMapOpen(!MapOpen);
+            else if (keyboard.iKey.wasPressedThisFrame) SetInventoryOpen(!InventoryOpen);
+            else if (keyboard.tabKey.wasPressedThisFrame) SetPanelOpen(!PanelOpen || InventoryOpen);
             else if (PanelOpen && keyboard.escapeKey.wasPressedThisFrame) SetPanelOpen(false);
             else if (!PanelOpen && keyboard.eKey.wasPressedThisFrame && PickupNearby) TryCollect();
             else if (!PanelOpen && keyboard.fKey.wasPressedThisFrame) ToggleLight();
@@ -116,6 +122,12 @@ public sealed class ScrapRobotModules : MonoBehaviour
     }
     public void SetPanelOpen(bool open)
     {
+        if (MapOpen) { SetMapOpen(false); if (!open) return; }
+        if (InventoryOpen)
+        {
+            SetInventoryOpen(false);
+            if (!open) return;
+        }
         if (PanelOpen == open || !equipmentView) return;
         panelChangedFrame = Time.frameCount;
         PanelOpen = open;
@@ -127,12 +139,47 @@ public sealed class ScrapRobotModules : MonoBehaviour
         else { Cursor.lockState = previousLock; Cursor.visible = previousCursor; }
         equipmentView.Show(open);
     }
+    public void SetInventoryOpen(bool open)
+    {
+        if (!inventoryView || InventoryOpen == open) return;
+        if (open && PanelOpen) SetPanelOpen(false);
+        panelChangedFrame = Time.frameCount;
+        InventoryOpen = open;
+        PanelOpen = open;
+        if (open)
+        {
+            previousLock = Cursor.lockState; previousCursor = Cursor.visible;
+            Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+        }
+        else { Cursor.lockState = previousLock; Cursor.visible = previousCursor; }
+        inventoryView.Show(open);
+    }
+    public void SetMapOpen(bool open)
+    {
+        if (!mapView || MapOpen == open) return;
+        if (open && PanelOpen) SetPanelOpen(false);
+        panelChangedFrame = Time.frameCount;
+        MapOpen = open;
+        PanelOpen = open;
+        if (open)
+        {
+            previousLock = Cursor.lockState; previousCursor = Cursor.visible;
+            Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+        }
+        else { Cursor.lockState = previousLock; Cursor.visible = previousCursor; }
+        mapView.Show(open);
+    }
     private void Notify(string value) { notice = value; noticeUntil = Time.unscaledTime + 4f; }
     private void ApplyLight()
     {
         // The equipped module is functional but has no visible prop on the robot.
         if (mountedVisual) mountedVisual.SetActive(false);
         if (!flashlight) return;
+        // Exterior roads use a separate rendering layer from the workshop.
+        flashlight.renderingLayerMask = -1;
+        var lightData = flashlight.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>();
+        if (lightData) lightData.renderingLayers = (UnityEngine.RenderingLayerMask)uint.MaxValue;
+        flashlight.renderMode = LightRenderMode.ForcePixel;
         flashlight.enabled = Equipped && IsOn;
         flashlight.range = Range;
         flashlight.spotAngle = Level >= 2 ? 60 : 48;
