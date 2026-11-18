@@ -1,0 +1,21 @@
+using UnityEngine;
+
+public enum ScrapItemKind { Strength, Speed, Capacity, Efficiency, Ability, AbilityCore }
+public enum ScrapRarity { Common, Uncommon, Rare, Epic, Legendary }
+public enum ScrapAbility { Flashlight, JumpAssist }
+
+[CreateAssetMenu(menuName="SCRAP/Objeto de mejora")]
+public sealed class ScrapUpgradeItem : ScriptableObject
+{
+    public string id;
+    public string displayName;
+    [TextArea] public string description;
+    public ScrapItemKind kind;
+    public ScrapRarity rarity;
+    public ScrapAbility ability;
+    [Min(0)] public float bonus;
+    public float SuccessChance => Mathf.Min(.95f, .60f + (int)rarity * .10f);
+    public string RarityName => new[]{"COMÚN","POCO COMÚN","RARA","ÉPICA","LEGENDARIA"}[(int)rarity];
+    public Color Tint => new[]{new Color(.68f,.73f,.70f),new Color(.28f,.82f,.49f),new Color(.28f,.66f,1),new Color(.74f,.43f,.98f),new Color(1,.70f,.24f)}[(int)rarity];
+    public string BonusText => kind==ScrapItemKind.Capacity ? "+"+bonus.ToString("0.#")+" unidades de capacidad" : kind==ScrapItemKind.AbilityCore ? "+1 nivel de habilidad" : kind==ScrapItemKind.Ability ? "Habilidad equipable" : "+"+bonus.ToString("0.#")+" % "+(kind==ScrapItemKind.Strength?"fuerza":kind==ScrapItemKind.Speed?"velocidad":"ahorro energético");
+}

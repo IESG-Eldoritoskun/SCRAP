@@ -28,7 +28,7 @@ public sealed class ScrapWorldMapView : MonoBehaviour
     private void Update()
     {
         if (window && window.activeSelf && modules)
-            energy.text = "ENERGÍA DISPONIBLE\n<size=38>" + modules.Energy.ToString("0") + "%</size>";
+            energy.text = "ENERGÍA DISPONIBLE\n<size=38>" + (modules.GetComponent<ScrapBattery>().Fraction*100).ToString("0") + "%</size>";
     }
 
     private RectTransform Rect(string name, Transform parent, float x,float y,float w,float h)

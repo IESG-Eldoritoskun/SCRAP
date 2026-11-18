@@ -1,0 +1,36 @@
+{
+  "source": {
+    "extras": {
+      "author": "nickheitzman (https://sketchfab.com/nickheitzman)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/utility-robot-efe7b67fc77748949562e51c30795dd8",
+      "title": "Utility Robot"
+    },
+    "generator": "Sketchfab-12.64.0",
+    "version": "2.0"
+  },
+  "materials": [
+    {
+      "name": "Box001_mtl",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.08708079268292683,
+      "roughness": 0.4,
+      "emission": [
+        0.45,
+        0.45,
+        0.45
+      ],
+      "alpha": "OPAQUE",
+      "doubleSided": false,
+      "baseMap": "Textures/Image_0_Base.png",
+      "normalMap": "Textures/Image_2_Normal.png",
+      "emissionMap": "Textures/Image_1_Emission.png",
+      "metallicMap": null
+    }
+  ]
+}

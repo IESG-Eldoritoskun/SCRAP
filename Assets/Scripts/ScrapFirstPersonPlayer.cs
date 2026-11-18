@@ -34,7 +34,9 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private CharacterController controller;
     private ScrapBattery battery;
     private ScrapRobotModules modules;
+    private ScrapRobotProgression progression;
     private float verticalSpeed;
+    private float jumpLaunchSpeed;
     private float pitch;
     private const float Gravity = 20f;
     private float timeWithoutGround;
@@ -63,6 +65,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         if (equipmentMount) standingEquipmentPosition = equipmentMount.localPosition;
         battery = GetComponent<ScrapBattery>();
         modules = GetComponent<ScrapRobotModules>();
+        progression = GetComponent<ScrapRobotProgression>();
         mouseSensitivity = PlayerPrefs.GetFloat("SCRAP.MouseSensitivity", mouseSensitivity);
         if (robotAnimator)
         {
@@ -138,7 +141,11 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
             if (keyboard.leftCtrlKey.wasPressedThisFrame || keyboard.rightCtrlKey.wasPressedThisFrame)
                 TrySetCrouched(!crouched);
             if (!crouched && !IsChangingPosture() && controller.isGrounded && keyboard.spaceKey.wasPressedThisFrame)
-                verticalSpeed = Mathf.Sqrt(jumpHeight * 2f * Gravity);
+            {
+                float boost=1;if(progression)progression.TryJumpBoost(out boost);
+                verticalSpeed = Mathf.Sqrt(jumpHeight * boost * 2f * Gravity);
+                jumpLaunchSpeed=verticalSpeed;
+            }
         }
         if (controller.isGrounded && verticalSpeed < 0f) verticalSpeed = -2f;
         verticalSpeed -= Gravity * Time.deltaTime;
@@ -147,7 +154,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         if (changingPosture) input = Vector2.zero;
         running = running && !crouched && !changingPosture && (!battery || battery.CanSprint);
         var velocity = (transform.right * input.x + transform.forward * input.y)
-            * (crouched ? crouchSpeed : running ? runSpeed : walkSpeed) * (battery ? battery.MovementMultiplier : 1f);
+            * (crouched ? crouchSpeed : running ? runSpeed : walkSpeed) * (battery ? battery.MovementMultiplier : 1f) * (progression?progression.SpeedMultiplier:1f);
         velocity.y = verticalSpeed;
         var beforeMove = transform.position;
         controller.Move(velocity * Time.deltaTime);
@@ -170,7 +177,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
             timeWithoutGround = controller.isGrounded ? 0f : timeWithoutGround + Time.deltaTime;
             bool grounded = verticalSpeed <= 0f && (controller.isGrounded || timeWithoutGround < 0.08f);
             robotAnimator.SetBool(GroundedId, grounded);
-            float launchSpeed = Mathf.Sqrt(Mathf.Max(0.01f, jumpHeight) * 2f * Gravity);
+            float launchSpeed = jumpLaunchSpeed>0?jumpLaunchSpeed:Mathf.Sqrt(Mathf.Max(0.01f, jumpHeight) * 2f * Gravity);
             float flight = Mathf.Clamp01((launchSpeed - verticalSpeed) / (2f * launchSpeed));
             // Match the clip's airborne interval to the physical jump arc.
             robotAnimator.SetFloat(JumpPhaseId, Mathf.Lerp(jumpAnimationStart, jumpAnimationEnd, flight));

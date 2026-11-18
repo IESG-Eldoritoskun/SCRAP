@@ -1,0 +1,235 @@
+using System.Collections.Generic;
+using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+
+public sealed class ScrapUpgradeView : MonoBehaviour
+{
+    private sealed class Cell
+    {
+        public UnityEngine.UI.Button button;
+        public ScrapHudGraphic frame;
+        public ScrapItemIcon icon;
+        public TextMeshProUGUI name, quantity, rarity, equipped;
+    }
+    private ScrapRobotModules modules;
+    private ScrapRobotProgression robot;
+    private GameObject window, input, targetRow;
+    private GameObject inventoryArea,equipmentArea;
+    private ScrapRobotPreview robotPreview;
+    private TextMeshProUGUI equipmentStats,equipmentFeedback;
+    private readonly List<Cell> abilitySlots=new List<Cell>();
+    private readonly List<UnityEngine.UI.Button> abilityCards=new List<UnityEngine.UI.Button>();
+    private TMP_FontAsset font;
+    private TextMeshProUGUI heading, stats, slots, selectedName, selectedRarity, description, bonus, risk, feedback, actionText, pageText, categoryText;
+    private ScrapItemIcon preview;
+    private UnityEngine.UI.Button action;
+    private readonly List<Cell> cells=new List<Cell>();
+    private readonly List<UnityEngine.UI.Button> filters=new List<UnityEngine.UI.Button>();
+    private ScrapUpgradeItem selected;
+    private ScrapAbility target;
+    private int page, filter;
+    private bool armed;
+    private readonly Color ivory=new Color(.88f,.85f,.74f), teal=new Color(.2f,.87f,.75f), muted=new Color(.54f,.66f,.64f);
+    private const int PageSize=20;
+    public void Show(bool open,bool inventory)
+    {
+        if(!window&&open)Build();if(!window)return;
+        window.SetActive(open);armed=false;
+        inventoryArea.SetActive(inventory);equipmentArea.SetActive(!inventory);stats.gameObject.SetActive(inventory);
+        robotPreview.SetVisible(open&&!inventory);
+        if(open)
+        {
+            heading.text=inventory?"INVENTARIO / OBJETOS RECUPERADOS":"ROBOT / EQUIPAMIENTO";
+            if(!EventSystem.current){input=new GameObject("SCRAP · Entrada mejoras",typeof(EventSystem),typeof(InputSystemUIInputModule));input.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();}
+            Refresh();
+        }
+        else if(input)Destroy(input);
+    }
+    private RectTransform Rect(string name,Transform parent,float x,float y,float w,float h)
+    {
+        var go=new GameObject(name,typeof(RectTransform));var r=(RectTransform)go.transform;r.SetParent(parent,false);r.anchorMin=r.anchorMax=r.pivot=new Vector2(.5f,.5f);r.anchoredPosition=new Vector2(x,y);r.sizeDelta=new Vector2(w,h);return r;
+    }
+    private TextMeshProUGUI Text(string name,Transform parent,string value,float x,float y,float w,float h,float size=20)
+    {
+        var t=Rect(name,parent,x,y,w,h).gameObject.AddComponent<TextMeshProUGUI>();t.font=font;t.fontSize=size;t.text=value;t.color=ivory;t.raycastTarget=false;t.alignment=TextAlignmentOptions.MidlineLeft;return t;
+    }
+    private UnityEngine.UI.Button Button(string name,Transform parent,string value,float x,float y,float w,float h,UnityEngine.Events.UnityAction callback)
+    {
+        var r=Rect(name,parent,x,y,w,h);var g=r.gameObject.AddComponent<ScrapHudGraphic>();g.shape=ScrapHudGraphic.Shape.Frame;g.cut=9;g.color=new Color(.025f,.08f,.07f,1);g.outline=new Color(.54f,.66f,.64f,.45f);g.accent=teal;g.details=false;
+        var b=r.gameObject.AddComponent<UnityEngine.UI.Button>();b.targetGraphic=g;b.transition=UnityEngine.UI.Selectable.Transition.None;b.onClick.AddListener(callback);
+        if(!string.IsNullOrEmpty(value))Text("Label",r,value,0,0,w-18,h,17).alignment=TextAlignmentOptions.Center;return b;
+    }
+    private void Rule(Transform parent,float x,float y,float w,float h)
+    {
+        var image=Rect("Separador",parent,x,y,w,h).gameObject.AddComponent<UnityEngine.UI.Image>();image.color=new Color(.54f,.66f,.64f,.2f);image.raycastTarget=false;
+    }
+    private void Build()
+    {
+        modules=GetComponent<ScrapRobotModules>();robot=GetComponent<ScrapRobotProgression>();
+        var hud=FindAnyObjectByType<ScrapBatteryHud>();font=hud.GetComponentInChildren<TextMeshProUGUI>(true).font;
+        window=new GameObject("SCRAP · Inventario visual",typeof(RectTransform),typeof(Canvas),typeof(UnityEngine.UI.CanvasScaler),typeof(UnityEngine.UI.GraphicRaycaster));window.transform.SetParent(transform,false);
+        var c=window.GetComponent<Canvas>();c.renderMode=RenderMode.ScreenSpaceOverlay;c.sortingOrder=70;
+        var sc=window.GetComponent<UnityEngine.UI.CanvasScaler>();sc.uiScaleMode=UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;sc.referenceResolution=new Vector2(1920,1080);sc.matchWidthOrHeight=.5f;
+        window.AddComponent<UnityEngine.UI.Image>().color=new Color(.008f,.022f,.021f,1);
+        var frame=Rect("Marco",window.transform,0,0,1740,940).gameObject.AddComponent<ScrapHudGraphic>();frame.shape=ScrapHudGraphic.Shape.Frame;frame.cut=24;frame.color=new Color(.015f,.045f,.04f,1);frame.outline=ivory;frame.accent=teal;frame.raycastTarget=false;
+        var root=frame.transform;
+        heading=Text("Título",root,"",-180,412,1280,55,30);
+        Button("Ayuda de objetos",root,"?  AYUDA",570,412,170,46,()=>GetComponent<ScrapItemHelpView>().ShowManual(selected));
+        Button("Cerrar",root,"CERRAR",750,412,150,46,()=>modules.SetPanelOpen(false));
+        stats=Text("Estado",root,"",-295,358,1070,40,17);stats.color=muted;
+        Rule(root,0,328,1640,1);Rule(root,253,-25,1,680);
+        categoryText=Text("Categoría",root,"",-245,300,870,36,18);categoryText.color=teal;
+        string[] names={"TODOS","HABILIDADES","MEJORAS","NÚCLEOS","FUERZA","VELOCIDAD","BATERÍA","EFICIENCIA"};
+        for(int i=0;i<names.Length;i++){int f=i;filters.Add(Button(names[i],root,names[i],-760,250-i*66,140,52,()=>{filter=f;page=0;selected=null;armed=false;Refresh();}));}
+        for(int i=0;i<PageSize;i++)
+        {
+            int index=i;var b=Button("Casilla "+i,root,"",-590+(i%5)*170,205-(i/5)*153,160,144,()=>Select(index));
+            var cell=new Cell{button=b,frame=b.GetComponent<ScrapHudGraphic>()};
+            cell.icon=Rect("Icono",b.transform,0,12,73,73).gameObject.AddComponent<ScrapItemIcon>();cell.icon.raycastTarget=false;
+            cell.name=Text("Nombre",b.transform,"",0,-40,148,36,14);cell.name.alignment=TextAlignmentOptions.Center;cell.name.enableAutoSizing=true;cell.name.fontSizeMin=11;cell.name.fontSizeMax=14;
+            cell.quantity=Text("Cantidad",b.transform,"",42,55,62,23,16);cell.quantity.alignment=TextAlignmentOptions.Right;
+            cell.rarity=Text("Rareza",b.transform,"",0,-64,142,16,10);cell.rarity.alignment=TextAlignmentOptions.Center;
+            cell.equipped=Text("Equipada",b.transform,"",-22,55,100,23,10);cell.equipped.color=teal;cells.Add(cell);
+        }
+        slots=Text("Habilidades equipadas",root,"",-250,-367,900,55,17);slots.color=teal;
+        Button("Anterior",root,"<",-630,-414,76,38,()=>{page=Mathf.Max(0,page-1);armed=false;Refresh();});
+        pageText=Text("Página",root,"",-250,-414,560,34,16);pageText.alignment=TextAlignmentOptions.Center;pageText.color=muted;
+        Button("Siguiente",root,">",130,-414,76,38,()=>{page=Mathf.Min(Mathf.Max(0,(Items().Count-1)/PageSize),page+1);armed=false;Refresh();});
+        selectedName=Text("Objeto seleccionado",root,"",540,296,530,46,25);selectedName.enableAutoSizing=true;selectedName.fontSizeMin=18;selectedName.fontSizeMax=25;
+        selectedRarity=Text("Rareza seleccionada",root,"",540,261,530,26,15);
+        preview=Rect("Vista ampliada",root,540,165,156,156).gameObject.AddComponent<ScrapItemIcon>();preview.raycastTarget=false;
+        description=Text("Descripción",root,"",540,5,530,132,19);
+        bonus=Text("Bonificación",root,"",540,-88,530,38,22);bonus.color=teal;
+        risk=Text("Probabilidad",root,"",540,-151,530,74,17);
+        targetRow=Rect("Destino del núcleo",root,540,-218,530,42).gameObject;
+        Button("Objetivo linterna",targetRow.transform,"LINTERNA", -137,0,256,40,()=>{target=ScrapAbility.Flashlight;armed=false;Refresh();});
+        Button("Objetivo salto",targetRow.transform,"ASISTENTE DE SALTO",137,0,256,40,()=>{target=ScrapAbility.JumpAssist;armed=false;Refresh();});
+        action=Button("Aplicar",root,"SELECCIONA UN OBJETO",540,-283,530,56,Act);actionText=action.GetComponentInChildren<TextMeshProUGUI>();
+        feedback=Text("Resultado",root,"",540,-370,530,100,17);feedback.color=teal;
+        Text("Ayuda",root,"I · Inventario     TAB · Mejoras     M · Mapa     ESC · Cerrar",0,-450,1640,28,15).color=muted;
+        inventoryArea=Rect("Inventario",root,0,0,1740,940).gameObject;
+        foreach(var child in root.Cast<Transform>().ToArray())
+        {
+            if(child==inventoryArea.transform||new[]{"Título","Ayuda de objetos","Cerrar","Estado","Ayuda"}.Contains(child.name))continue;
+            if(child.name=="Separador"&&Mathf.Approximately(((RectTransform)child).anchoredPosition.y,328))continue;
+            child.SetParent(inventoryArea.transform,false);
+        }
+        BuildEquipment(root);
+        robot.Changed+=Refresh;
+    }
+    private void BuildEquipment(Transform root)
+    {
+        equipmentArea=Rect("Equipamiento",root,0,0,1740,940).gameObject;
+        var area=equipmentArea.transform;
+        Text("Modelo título",area,"UNIDAD SCRAP",-420,294,470,40,24).alignment=TextAlignmentOptions.Center;
+        var portrait=Rect("Retrato del robot",area,-420,-35,470,610).gameObject.AddComponent<UnityEngine.UI.RawImage>();portrait.raycastTarget=false;
+        robotPreview=gameObject.AddComponent<ScrapRobotPreview>();robotPreview.Initialize(portrait,GetComponentInChildren<Animator>());
+        Text("Ranuras título",area,"DOS ESPACIOS / CUALQUIER HABILIDAD",-420,-376,760,36,18).alignment=TextAlignmentOptions.Center;
+        for(int i=0;i<2;i++)
+        {
+            int slot=i;var b=Button("Espacio "+(i+1),area,"",i==0?-740:-100,45,150,170,()=>RemoveSlot(slot));
+            var cell=new Cell{button=b,frame=b.GetComponent<ScrapHudGraphic>()};
+            cell.icon=Rect("Icono",b.transform,0,28,70,70).gameObject.AddComponent<ScrapItemIcon>();cell.icon.raycastTarget=false;
+            cell.name=Text("Nombre",b.transform,"",0,-40,140,70,14);cell.name.alignment=TextAlignmentOptions.Center;abilitySlots.Add(cell);
+        }
+        Text("Estadísticas título",area,"ESTADÍSTICAS DEL ROBOT",440,287,610,40,25).color=teal;
+        equipmentStats=Text("Estadísticas",area,"",440,135,610,260,23);
+        Text("Habilidades título",area,"MÓDULOS RECUPERADOS",440,-43,610,40,22).color=teal;
+        foreach(var ability in new[]{ScrapAbility.Flashlight,ScrapAbility.JumpAssist})
+        {
+            var captured=ability;
+            var button=Button("Módulo "+ability,area,"",440,-117-abilityCards.Count*82,610,70,()=>Toggle(captured));
+            Text("Label",button.transform,"",0,0,575,65,19).alignment=TextAlignmentOptions.Center;abilityCards.Add(button);
+        }
+        equipmentFeedback=Text("Aviso equipamiento",area,"",440,-285,610,70,17);equipmentFeedback.color=teal;
+        Button("Abrir inventario",area,"I / INVENTARIO Y MEJORAS",440,-370,610,54,()=>modules.SetInventoryOpen(true));
+    }
+    private void Toggle(ScrapAbility ability)
+    {if(ability==ScrapAbility.Flashlight)modules.ToggleEquipped();else robot.ToggleAbility(ability);Refresh();}
+    private void RemoveSlot(int slot)
+    {if(slot<robot.Equipped.Count)Toggle(robot.Equipped[slot]);}
+    private void UpdateEquipment()
+    {
+        if(!equipmentStats)return;
+        var battery=GetComponent<ScrapBattery>();
+        equipmentStats.text="FUERZA    "+(robot.StrengthMultiplier*100).ToString("0.#")+" %\n<size=17>Empuje de cajas</size>\n\nVELOCIDAD    "+(robot.SpeedMultiplier*100).ToString("0.#")+" %\n\nBATERÍA    "+battery.Energy.ToString("0")+" / "+battery.Capacity.ToString("0.#")+"\n\nEFICIENCIA    "+robot.Efficiency.ToString("0.#")+" % de ahorro";
+        equipmentFeedback.text=robot.Feedback;
+        for(int i=0;i<abilitySlots.Count;i++)
+        {
+            var cell=abilitySlots[i];bool occupied=i<robot.Equipped.Count;cell.button.interactable=occupied;cell.icon.gameObject.SetActive(occupied);
+            cell.frame.outline=occupied?teal:muted;
+            if(!occupied){cell.name.text="ESPACIO "+(i+1)+"\nVACÍO";continue;}
+            var ability=robot.Equipped[i];var item=robot.Catalog.First(a=>a&&a.kind==ScrapItemKind.Ability&&a.ability==ability);
+            cell.icon.item=item;cell.icon.color=item.Tint;cell.icon.SetVerticesDirty();cell.name.text=(ability==ScrapAbility.Flashlight?"LINTERNA":"SALTO ASISTIDO")+"\nNv. "+robot.Level(ability)+" · RETIRAR";
+        }
+        for(int i=0;i<abilityCards.Count;i++)
+        {
+            var ability=(ScrapAbility)i;bool owned=robot.Owns(ability);abilityCards[i].interactable=owned;
+            abilityCards[i].GetComponentInChildren<TextMeshProUGUI>().text=(ability==ScrapAbility.Flashlight?"LINTERNA":"ASISTENTE DE SALTO")+" · "+(!owned?"NO RECUPERADO":robot.IsEquipped(ability)?"EQUIPADO / RETIRAR":"NV. "+robot.Level(ability)+" / EQUIPAR");
+        }
+    }
+    private bool Matches(ScrapUpgradeItem item)
+    {
+        switch(filter){case 1:return item.kind==ScrapItemKind.Ability;case 2:return item.kind<=ScrapItemKind.Efficiency;case 3:return item.kind==ScrapItemKind.AbilityCore;case 4:return item.kind==ScrapItemKind.Strength;case 5:return item.kind==ScrapItemKind.Speed;case 6:return item.kind==ScrapItemKind.Capacity;case 7:return item.kind==ScrapItemKind.Efficiency;default:return true;}
+    }
+    private List<ScrapRobotProgression.Stack> Items()=>robot.Inventory.Where(s=>s.item&&s.count>0&&Matches(s.item)).OrderBy(s=>s.item.kind).ThenByDescending(s=>s.item.rarity).ToList();
+    private void Select(int index){var items=Items();int i=page*PageSize+index;if(i<items.Count){selected=items[i].item;armed=false;Refresh();}}
+    private void Act()
+    {
+        if(!selected)return;
+        if(selected.kind==ScrapItemKind.Ability){if(selected.ability==ScrapAbility.Flashlight)modules.ToggleEquipped();else robot.ToggleAbility(selected.ability);}
+        else if(!armed){armed=true;Refresh();return;}
+        else {armed=false;robot.TryInstall(selected,target);}
+        Refresh();
+    }
+    private void Update(){if(window&&window.activeSelf)UpdateStats();}
+    private void UpdateStats()
+    {
+        UpdateEquipment();
+        var b=GetComponent<ScrapBattery>();
+        stats.text="FUERZA "+(robot.StrengthMultiplier*100).ToString("0.#")+" %    /    VELOCIDAD "+(robot.SpeedMultiplier*100).ToString("0.#")+" %    /    BATERÍA "+b.Energy.ToString("0")+"/"+b.Capacity.ToString("0.#")+"    /    EFICIENCIA "+robot.Efficiency.ToString("0.#")+" %";
+        slots.text="HABILIDADES "+robot.Equipped.Count+" / 2   ·   "+(robot.Equipped.Count==0?"Sin módulos equipados":string.Join("   |   ",robot.Equipped.Select(a=>(a==ScrapAbility.Flashlight?"Linterna":"Salto asistido")+" · Nv. "+robot.Level(a))));
+    }
+    private void Refresh()
+    {
+        if(!window)return;UpdateStats();var items=Items();page=Mathf.Clamp(page,0,Mathf.Max(0,(items.Count-1)/PageSize));
+        if(!selected||!items.Any(s=>s.item==selected)){selected=items.Count>0?items[page*PageSize].item:null;armed=false;}
+        for(int i=0;i<PageSize;i++)
+        {
+            int n=page*PageSize+i;var cell=cells[i];bool populated=n<items.Count;
+            cell.button.interactable=populated;cell.icon.gameObject.SetActive(populated);cell.quantity.text=cell.name.text=cell.rarity.text=cell.equipped.text="";
+            cell.frame.outline=new Color(.54f,.66f,.64f,populated?.28f:.10f);cell.frame.color=new Color(.02f,.06f,.05f,populated?1:.4f);
+            if(!populated)continue;
+            var stack=items[n];var item=stack.item;bool active=selected==item;
+            cell.icon.item=item;cell.icon.color=item.Tint;cell.icon.SetVerticesDirty();
+            cell.name.text=item.displayName;cell.quantity.text="×"+stack.count;cell.rarity.text=item.RarityName;cell.rarity.color=item.Tint;
+            cell.equipped.text=item.kind==ScrapItemKind.Ability&&robot.IsEquipped(item.ability)?"EQUIPADA":"";
+            cell.frame.outline=active?teal:new Color(item.Tint.r,item.Tint.g,item.Tint.b,.45f);cell.frame.color=active?new Color(.035f,.14f,.12f,1):new Color(.02f,.06f,.05f,1);
+        }
+        for(int i=0;i<filters.Count;i++){var g=filters[i].GetComponent<ScrapHudGraphic>();g.outline=i==filter?teal:new Color(.54f,.66f,.64f,.3f);filters[i].GetComponentInChildren<TextMeshProUGUI>().color=i==filter?teal:ivory;g.SetVerticesDirty();}
+        int count=items.Sum(s=>s.count);categoryText.text=new[]{"TODOS LOS OBJETOS","HABILIDADES EQUIPABLES","MEJORAS PERMANENTES","NÚCLEOS UNIVERSALES","FUERZA","VELOCIDAD","CAPACIDAD DE BATERÍA","EFICIENCIA"}[filter]+"   /   "+count+" UNIDADES";
+        pageText.text="PÁGINA "+(page+1)+" / "+Mathf.Max(1,(items.Count+PageSize-1)/PageSize)+"    ·    ORDEN: TIPO / RAREZA";
+        feedback.text=robot.Feedback;
+        preview.gameObject.SetActive(selected);targetRow.SetActive(selected&&selected.kind==ScrapItemKind.AbilityCore);
+        if(!selected){selectedName.text=filter==0?"INVENTARIO VACÍO":"SIN OBJETOS EN ESTA CATEGORÍA";selectedRarity.text="";description.text="Recoge componentes en la fábrica con E. Selecciona una casilla para ver su función y sus características.";bonus.text=risk.text="";action.interactable=false;actionText.text="SELECCIONA UN OBJETO";return;}
+        bool ability=selected.kind==ScrapItemKind.Ability;
+        selectedName.text=selected.displayName;selectedRarity.text=selected.RarityName+"   /   "+robot.Count(selected)+" DISPONIBLES";selectedRarity.color=selected.Tint;
+        preview.item=selected;preview.color=selected.Tint;preview.SetVerticesDirty();
+        description.text=selected.description;
+        bonus.text=ability?"NIVEL "+robot.Level(selected.ability)+" / 5":selected.BonusText;
+        if(ability)
+        {
+            risk.text="Equipar y retirar es seguro. Ocupa 1 de los 2 espacios.\nMejora esta habilidad con núcleos universales.";
+            action.interactable=robot.Owns(selected.ability);actionText.text=robot.IsEquipped(selected.ability)?"RETIRAR / CONSERVAR EN INVENTARIO":"EQUIPAR HABILIDAD";
+        }
+        else
+        {
+            risk.text="ÉXITO "+(robot.Chance(selected)*100).ToString("0")+" %"+(selected.kind==ScrapItemKind.AbilityCore?" · "+(target==ScrapAbility.Flashlight?"LINTERNA":"SALTO ASISTIDO"):"")+"\nConsume 1 pieza también al fallar.\n"+(armed?"Confirma para realizar el intento.":"Las mejoras previas se conservan.");
+            action.interactable=robot.CanUse(selected,target);actionText.text=armed?"CONFIRMAR INTENTO":"PREPARAR INSTALACIÓN";
+        }
+    }
+    private void OnDestroy(){if(robot)robot.Changed-=Refresh;if(input)Destroy(input);}
+}

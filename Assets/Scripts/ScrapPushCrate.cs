@@ -9,6 +9,7 @@ public sealed class ScrapPushCrate : MonoBehaviour
     private Vector3 lastSafePosition;
     private Vector3 pushDirection;
     private Vector3 horizontalVelocity;
+    private float pushStrength=1;
     private float lastPushTime = float.NegativeInfinity;
     private readonly RaycastHit[] groundHits = new RaycastHit[8];
     private readonly RaycastHit[] obstacleHits = new RaycastHit[24];
@@ -23,12 +24,13 @@ public sealed class ScrapPushCrate : MonoBehaviour
         body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
         start = lastSafePosition = body.position;
     }
-    public void Push(Vector3 direction)
+    public void Push(Vector3 direction,float strength=1f)
     {
         direction.y = 0;
         if (direction.sqrMagnitude < .001f) return;
         // CharacterController callbacks run on render frames; consume the request in the physics loop.
         pushDirection = direction.normalized;
+        pushStrength=Mathf.Clamp(strength,1,2);
         lastPushTime = Time.time;
         body.WakeUp();
     }
@@ -72,7 +74,7 @@ public sealed class ScrapPushCrate : MonoBehaviour
             MoveTo(lastSafePosition);
             return;
         }
-        var target = Time.time - lastPushTime < .15f ? pushDirection * 1.65f : Vector3.zero;
+        var target = Time.time - lastPushTime < .15f ? pushDirection * 1.65f * Mathf.Lerp(1,1.5f,pushStrength-1) : Vector3.zero;
         horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, target, 12f * Time.fixedDeltaTime);
         var displacement = horizontalVelocity * Time.fixedDeltaTime;
         var bounds = box.bounds;

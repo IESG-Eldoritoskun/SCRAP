@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8464342f34da3c64792f342ea3d2f2e0, type: 3}
+  m_Name: AbilityCore_2
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUpgradeItem
+  id: AbilityCore_2
+  displayName: "N\xFAcleo universal 3"
+  description: Mejora cualquiera de las habilidades recuperadas hasta el nivel 5. Elige la habilidad antes de instalar.
+  kind: 5
+  rarity: 2
+  ability: 0
+  bonus: 1

@@ -10,6 +10,6 @@ public sealed class ScrapCratePusher : MonoBehaviour
         // Contact separation and gravity must never pull the crate back toward the player.
         if (direction.sqrMagnitude < .001f || Vector3.Dot(direction.normalized, hit.normal) > -.2f) return;
         var crate = hit.collider.GetComponentInParent<ScrapPushCrate>();
-        if (crate) crate.Push(direction);
+        if (crate) { var stats=GetComponent<ScrapRobotProgression>();crate.Push(direction,stats?stats.StrengthMultiplier:1f); }
     }
 }

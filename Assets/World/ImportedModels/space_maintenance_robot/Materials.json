@@ -1,0 +1,36 @@
+{
+  "source": {
+    "extras": {
+      "author": "(Andy An)norbyscook (https://sketchfab.com/norbyscook)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/space-maintenance-robot-a612ed4feea14fc390beeb3a47943054",
+      "title": "space maintenance robot"
+    },
+    "generator": "Sketchfab-12.67.0",
+    "version": "2.0"
+  },
+  "materials": [
+    {
+      "name": "defaultMat.001",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 1,
+      "roughness": 1,
+      "emission": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alpha": "OPAQUE",
+      "doubleSided": true,
+      "baseMap": "Textures/Image_0_Base.png",
+      "normalMap": "Textures/Image_3_Normal.png",
+      "emissionMap": "Textures/Image_2_Emission.png",
+      "metallicMap": "Textures/defaultMat_001_MetallicSmoothness.png"
+    }
+  ]
+}

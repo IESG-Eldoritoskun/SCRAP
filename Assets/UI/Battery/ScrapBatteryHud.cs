@@ -38,6 +38,8 @@ public sealed class ScrapBatteryHud : MonoBehaviour
         else if (modules && !string.IsNullOrEmpty(modules.Notice)) promptText.text = modules.Notice;
         if (string.IsNullOrEmpty(promptText.text) && ScrapWorkshopTutorial.Active)
             promptText.text = ScrapWorkshopTutorial.Active.Prompt(battery.transform.position);
+        var pickup=ScrapUpgradePickup.Nearby(battery.transform.position);
+        if(pickup && pickup.item)promptText.text="E · Recuperar "+pickup.item.displayName;
         if (interactionPanel) interactionPanel.SetActive(!string.IsNullOrEmpty(promptText.text));
         if (actionText && keyText)
         {

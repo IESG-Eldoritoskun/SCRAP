@@ -1,0 +1,36 @@
+{
+  "source": {
+    "extras": {
+      "author": "tehsourse (https://sketchfab.com/tehsourse)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/flcl-core-87948bf407d846d4865b100ec80adca0",
+      "title": "Flcl core"
+    },
+    "generator": "Sketchfab-12.68.0",
+    "version": "2.0"
+  },
+  "materials": [
+    {
+      "name": "lambert4",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 1,
+      "roughness": 1,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "alpha": "OPAQUE",
+      "doubleSided": true,
+      "baseMap": "Textures/Image_0_Base.png",
+      "normalMap": "Textures/Image_2_Normal.png",
+      "emissionMap": null,
+      "metallicMap": "Textures/lambert4_MetallicSmoothness.png"
+    }
+  ]
+}

@@ -14,7 +14,10 @@ public sealed class ScrapRobotModules : MonoBehaviour
     [SerializeField] private ScrapEquipmentView equipmentView;
     [SerializeField] private ScrapInventoryView inventoryView;
     [SerializeField] private ScrapWorldMapView mapView;
+    [SerializeField] private ScrapUpgradeView upgradeView;
+    private ScrapRobotProgression progression;
     private ScrapBattery battery;
+    private ScrapItemHelpView helpView;
     private CursorLockMode previousLock;
     private bool previousCursor;
     private int panelChangedFrame = -1;
@@ -24,14 +27,17 @@ public sealed class ScrapRobotModules : MonoBehaviour
     public bool Equipped { get; private set; }
     public bool IsOn { get; private set; }
     public bool Tested { get; private set; }
-    public int Level { get; private set; } = 1;
+    private int level=1;
+    public int Level => progression?progression.Level(ScrapAbility.Flashlight):level;
     public bool PanelOpen { get; private set; }
     public bool InventoryOpen { get; private set; }
     public bool MapOpen { get; private set; }
-    public bool BlocksGameplayInput => PanelOpen || panelChangedFrame == Time.frameCount;
+    public bool HelpOpen => helpView && helpView.IsOpen;
+    public bool BlocksGameplayInput => PanelOpen || HelpOpen || panelChangedFrame == Time.frameCount;
+    public void NotifyHelpChanged()=>panelChangedFrame=Time.frameCount;
     public bool TutorialComplete => Owned && Tested && Level >= 2;
-    public float Range => Level >= 2 ? 24f : 14f;
-    public float DrainPerSecond => Level >= 2 ? .06f : .08f;
+    public float Range => Level >= 2 ? 24f+(Level-2)*3f : 14f;
+    public float DrainPerSecond => Mathf.Max(.03f,Level>=2?.06f-(Level-2)*.005f:.08f)*(progression?progression.EnergyMultiplier:1f);
     public float Energy => battery ? battery.Energy : 0;
     public Vector3 PickupPosition => pickupPoint ? pickupPoint.position : transform.position;
     public bool PickupNearby => !Owned && pickupPoint && Vector3.Distance(transform.position, pickupPoint.position) <= 2.5f;
@@ -43,17 +49,21 @@ public sealed class ScrapRobotModules : MonoBehaviour
             if (!Owned) return "<size=28><b>RECUPERA LA LINTERNA</b></size>\n<size=22><color=#E0D9BE>Busca el módulo en el banco\nde herramientas del Taller.</color></size>";
             if (!Equipped && !TutorialComplete) return "<size=28><b>EQUIPA TU PRIMER MÓDULO</b></size>\n<size=22><color=#E0D9BE>Pulsa Tab y equipa la linterna\nen el panel del robot.</color></size>";
             if (!Tested) return "<size=28><b>PRUEBA LA LINTERNA</b></size>\n<size=22><color=#E0D9BE>Cierra el panel y pulsa F\npara iluminar el Taller.</color></size>";
-            return "<size=28><b>MEJORA LA LINTERNA</b></size>\n<size=22><color=#E0D9BE>Abre módulos con Tab.\nLa mejora cuesta 5 de batería.</color></size>";
+            return "<size=28><b>MEJORA LA LINTERNA</b></size>\n<size=22><color=#E0D9BE>Recupera un núcleo universal.\nInstálalo desde I / Inventario.</color></size>";
         }
     }
     private void Awake()
     {
+        progression=GetComponent<ScrapRobotProgression>();
+        helpView=GetComponent<ScrapItemHelpView>();
+        if(progression)progression.Changed+=SyncAbilities;
         battery = GetComponent<ScrapBattery>();
         if (!aimCamera) aimCamera = GetComponentInChildren<Camera>();
         ApplyLight();
     }
     private void Update()
     {
+        if(HelpOpen)return;
         var keyboard = Keyboard.current;
         if (Application.isFocused && keyboard != null)
         {
@@ -61,6 +71,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
             else if (keyboard.iKey.wasPressedThisFrame) SetInventoryOpen(!InventoryOpen);
             else if (keyboard.tabKey.wasPressedThisFrame) SetPanelOpen(!PanelOpen || InventoryOpen);
             else if (PanelOpen && keyboard.escapeKey.wasPressedThisFrame) SetPanelOpen(false);
+            else if (!PanelOpen && keyboard.eKey.wasPressedThisFrame && progression && ScrapUpgradePickup.Nearby(transform.position)) ScrapUpgradePickup.Nearby(transform.position).Collect(progression);
             else if (!PanelOpen && keyboard.eKey.wasPressedThisFrame && PickupNearby) TryCollect();
             else if (!PanelOpen && keyboard.fKey.wasPressedThisFrame) ToggleLight();
         }
@@ -87,6 +98,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     {
         if (!PickupNearby) return false;
         Owned = true;
+        if(progression)progression.RegisterFlashlight();
         if (pickupVisual) pickupVisual.SetActive(false);
         Notify("MÓDULO RECUPERADO · Equipa la linterna");
         SetPanelOpen(true);
@@ -95,6 +107,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     public bool ToggleEquipped()
     {
         if (!Owned) return false;
+        if(progression)return progression.ToggleAbility(ScrapAbility.Flashlight);
         Equipped = !Equipped;
         if (!Equipped) IsOn = false;
         ApplyLight();
@@ -114,8 +127,15 @@ public sealed class ScrapRobotModules : MonoBehaviour
     public bool TryUpgrade()
     {
         if (!Owned || !Equipped || Level >= 2) return false;
-        if (!battery.TrySpend(UpgradeCost)) { Notify("BATERÍA INSUFICIENTE · Necesitas 5 puntos"); return false; }
-        Level = 2;
+        if(progression)
+        {
+            foreach(var stack in progression.Inventory)
+                if(stack.item&&stack.item.kind==ScrapItemKind.AbilityCore&&stack.count>0)
+                    return progression.TryInstall(stack.item,ScrapAbility.Flashlight);
+            Notify("Necesitas un núcleo universal para mejorar la linterna.");return false;
+        }
+        if (!battery.TrySpend(UpgradeCost)) return false;
+        level = 2;
         ApplyLight();
         Notify("NIVEL II INSTALADO · −5 de batería");
         return true;
@@ -137,7 +157,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
             Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
         }
         else { Cursor.lockState = previousLock; Cursor.visible = previousCursor; }
-        equipmentView.Show(open);
+        if(upgradeView)upgradeView.Show(open,false);else equipmentView.Show(open);
     }
     public void SetInventoryOpen(bool open)
     {
@@ -152,7 +172,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
             Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
         }
         else { Cursor.lockState = previousLock; Cursor.visible = previousCursor; }
-        inventoryView.Show(open);
+        if(upgradeView)upgradeView.Show(open,true);else inventoryView.Show(open);
     }
     public void SetMapOpen(bool open)
     {
@@ -170,6 +190,13 @@ public sealed class ScrapRobotModules : MonoBehaviour
         mapView.Show(open);
     }
     private void Notify(string value) { notice = value; noticeUntil = Time.unscaledTime + 4f; }
+    public void ShowWorldNotice(string value)=>Notify(value);
+    private void SyncAbilities()
+    {
+        Equipped=progression.IsEquipped(ScrapAbility.Flashlight);
+        if(!Equipped)IsOn=false;
+        ApplyLight();
+    }
     private void ApplyLight()
     {
         // The equipped module is functional but has no visible prop on the robot.
@@ -191,4 +218,5 @@ public sealed class ScrapRobotModules : MonoBehaviour
         if (flashlight) flashlight.enabled = false;
         if (PanelOpen) SetPanelOpen(false);
     }
+    private void OnDestroy(){if(progression)progression.Changed-=SyncAbilities;}
 }

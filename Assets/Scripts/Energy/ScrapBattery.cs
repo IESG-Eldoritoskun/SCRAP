@@ -10,19 +10,22 @@ public sealed class ScrapBattery : MonoBehaviour
     [SerializeField, Min(1)] private float rechargePerSecond = 15f;
     private float energy;
     private bool charging;
-    public float Energy => energy;
-    public float Capacity => capacity;
-    public float Fraction => capacity > 0 ? energy / capacity : 0;
+    private ScrapRobotProgression progression;
+    public float Energy => Mathf.Min(energy,Capacity);
+    public float Capacity => capacity+(progression?progression.CapacityBonus:0);
+    private float CostMultiplier => progression?progression.EnergyMultiplier:1;
+    public float Fraction => Capacity > 0 ? Energy / Capacity : 0;
     public bool IsCharging => charging;
-    public bool CanSprint => energy > capacity * .1f;
+    public bool CanSprint => energy > Capacity * .1f;
     public float MovementMultiplier => energy <= 0 ? .5f : 1f;
-    public float WalkingRange => walkingCostPerMeter > 0 ? energy / walkingCostPerMeter : float.PositiveInfinity;
+    public float WalkingRange => walkingCostPerMeter > 0 ? Energy / (walkingCostPerMeter*CostMultiplier) : float.PositiveInfinity;
     public ScrapChargingStation NearbyStation { get; private set; }
 
-    private void Awake() => energy = capacity;
+    private void Awake() { progression=GetComponent<ScrapRobotProgression>();energy=capacity; }
 
     private void Update()
     {
+        energy=Mathf.Min(energy,Capacity);
         var modules = GetComponent<ScrapRobotModules>();
         if (modules && modules.BlocksGameplayInput) return;
         NearbyStation = null;
@@ -35,9 +38,9 @@ public sealed class ScrapBattery : MonoBehaviour
             { NearbyStation = station; closest = distance; }
         }
         if (!NearbyStation) charging = false;
-        if (Application.isFocused && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && !(modules && modules.PickupNearby))
+        if (Application.isFocused && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && !(modules && modules.PickupNearby) && !ScrapUpgradePickup.Nearby(transform.position))
         {
-            if (NearbyStation) charging = !charging && energy < capacity;
+            if (NearbyStation) charging = !charging && energy < Capacity;
             else
             {
                 var gate = ScrapEnergyGate.Nearby(transform.position);
@@ -46,8 +49,8 @@ public sealed class ScrapBattery : MonoBehaviour
         }
         if (charging)
         {
-            energy = Mathf.Min(capacity, energy + rechargePerSecond * Time.deltaTime);
-            if (energy >= capacity) charging = false;
+            energy = Mathf.Min(Capacity, energy + rechargePerSecond * Time.deltaTime);
+            if (energy >= Capacity) charging = false;
         }
     }
 
@@ -56,7 +59,7 @@ public sealed class ScrapBattery : MonoBehaviour
     {
         if (meters <= .0001f || meters > 10f) return;
         charging = false;
-        energy = Mathf.Max(0, energy - meters * (running ? runningCostPerMeter : walkingCostPerMeter));
+        energy = Mathf.Max(0, energy - meters * (running ? runningCostPerMeter : walkingCostPerMeter)*CostMultiplier);
     }
 
     // Shared entry point for future arm, sensor and propulsion abilities.
@@ -69,8 +72,14 @@ public sealed class ScrapBattery : MonoBehaviour
 
     public bool StartCharging()
     {
-        if (!NearbyStation || energy >= capacity) return false;
+        if (!NearbyStation || energy >= Capacity) return false;
         charging = true;
         return true;
+    }
+    public void TakeDamage(float amount)
+    {
+        if(amount<=0)return;
+        charging=false;
+        energy=Mathf.Max(0,energy-amount);
     }
 }
