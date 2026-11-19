@@ -14,6 +14,7 @@ public sealed class ScrapUpgradeItem : ScriptableObject
     public ScrapRarity rarity;
     public ScrapAbility ability;
     [Min(0)] public float bonus;
+    [Tooltip("Modelo visual utilizado en el inventario.")] public GameObject inventoryModel;
     public float SuccessChance => Mathf.Min(.95f, .60f + (int)rarity * .10f);
     public string RarityName => new[]{"COMÚN","POCO COMÚN","RARA","ÉPICA","LEGENDARIA"}[(int)rarity];
     public Color Tint => new[]{new Color(.68f,.73f,.70f),new Color(.28f,.82f,.49f),new Color(.28f,.66f,1),new Color(.74f,.43f,.98f),new Color(1,.70f,.24f)}[(int)rarity];

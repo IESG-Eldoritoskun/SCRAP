@@ -1,0 +1,5 @@
+Flash Light - 17MB
+Author: Mehdi Shahsavan (https://sketchfab.com/ahmagh2e)
+License: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Source: https://sketchfab.com/3d-models/flash-light-17mb-ed6f710f094641abba62bcf30e9b3003
+Adaptation: extracted geometry and PBR textures from supplied GLB; converted coordinate system, units, and materials for Unity URP. Original file unchanged.

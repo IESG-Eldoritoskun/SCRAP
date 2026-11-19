@@ -13,6 +13,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     public float attackInterval=1.5f;
     public Light statusLight;
     private NavMeshAgent agent;
+    private CharacterController playerCollider;
     private ScrapFirstPersonPlayer player;
     private ScrapRobotModules modules;
     private ScrapBattery battery;
@@ -24,13 +25,14 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     private void Start()
     {
         agent=GetComponent<NavMeshAgent>();home=transform.position;
+        agent.stoppingDistance=Mathf.Min(agent.stoppingDistance,Mathf.Max(.1f,attackDistance-.4f));
         if(NavMesh.SamplePosition(home,out var hit,3,agent.areaMask))agent.Warp(hit.position);
         if(patrolPoints==null||patrolPoints.Length==0)patrolPoints=new[]{home};
     }
     private bool ClearSight()
     {
         Vector3 start=transform.position+Vector3.up*.65f;
-        Vector3 end=player.transform.position+Vector3.up*.85f;
+        Vector3 end=playerCollider?playerCollider.bounds.center:player.transform.position+Vector3.up*.85f;
         var hits=Physics.RaycastAll(start,(end-start).normalized,(end-start).magnitude,~0,QueryTriggerInteraction.Ignore);
         foreach(var hit in hits)
         {
@@ -48,11 +50,19 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     }
     private void Update()
     {
-        if(!agent||!agent.enabled||!agent.isOnNavMesh)return;
+        if(!agent||!agent.enabled)return;
+        if(!agent.isOnNavMesh)
+        {
+            if(Time.time<nextThink)return;
+            nextThink=Time.time+1f;
+            if(NavMesh.SamplePosition(transform.position,out var recovery,3f,agent.areaMask))agent.Warp(recovery.position);
+            if(!agent.isOnNavMesh){State="SIN RUTA";return;}
+        }
         if(!player)
         {
             player=FindAnyObjectByType<ScrapFirstPersonPlayer>();if(!player)return;
             modules=player.GetComponent<ScrapRobotModules>();battery=player.GetComponent<ScrapBattery>();
+            playerCollider=player.GetComponent<CharacterController>();
         }
         if(!player.enabled||(modules&&modules.BlocksGameplayInput)){agent.isStopped=true;return;}
         if(Time.time<nextThink)return;nextThink=Time.time+.2f;
@@ -62,13 +72,15 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
         float detect=player.IsCrouched?detectionDistance*.6f:detectionDistance;
         if(sight&&(distance<detect||State=="PERSECUCIÓN"||State=="ATAQUE")){lastSeen=Time.time;lastKnown=player.transform.position;}
         bool pursue=inTerritory&&distance<loseDistance&&Time.time-lastSeen<3f;
-        if(pursue&&sight&&distance<=attackDistance)
+        var horizontal=player.transform.position-transform.position;horizontal.y=0;
+        bool inAttackRange=horizontal.magnitude<=attackDistance&&Mathf.Abs(player.transform.position.y-transform.position.y)<=1.4f;
+        if(pursue&&sight&&inAttackRange)
         {
             State="ATAQUE";agent.isStopped=true;
             if(Time.time>=nextAttack&&battery&&battery.Energy>0)
             {
                 nextAttack=Time.time+attackInterval;battery.TakeDamage(batteryDamage);Hits++;
-                modules.ShowWorldNotice("DRON HOSTIL · −"+batteryDamage.ToString("0")+" de batería · Aléjate o rompe su visión");
+                if(modules)modules.ShowWorldNotice("DRON HOSTIL · −"+batteryDamage.ToString("0")+" de batería · Aléjate o rompe su visión");
             }
         }
         else if(pursue)
@@ -79,7 +91,8 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
         else
         {
             State="PATRULLA";agent.speed=1.2f;
-            if(!agent.pathPending&&(!agent.hasPath||agent.remainingDistance<1))point=(point+1)%patrolPoints.Length;
+            // The arrival threshold must include stoppingDistance, or patrol stalls forever.
+            if(!agent.pathPending&&(!agent.hasPath||agent.remainingDistance<=agent.stoppingDistance+.2f))point=(point+1)%patrolPoints.Length;
             if(!Go(patrolPoints[point]))point=(point+1)%patrolPoints.Length;
         }
         if(statusLight)statusLight.color=State=="PATRULLA"?new Color(1,.45f,.05f):new Color(1,.06f,.02f);

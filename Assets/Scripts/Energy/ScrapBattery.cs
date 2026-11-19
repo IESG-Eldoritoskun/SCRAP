@@ -16,6 +16,9 @@ public sealed class ScrapBattery : MonoBehaviour
     private float CostMultiplier => progression?progression.EnergyMultiplier:1;
     public float Fraction => Capacity > 0 ? Energy / Capacity : 0;
     public bool IsCharging => charging;
+    private float lastDamageTime = float.NegativeInfinity;
+    public bool RecentlyDamaged => Time.unscaledTime - lastDamageTime < .8f;
+    public float LastDamageAmount { get; private set; }
     public bool CanSprint => energy > Capacity * .1f;
     public float MovementMultiplier => energy <= 0 ? .5f : 1f;
     public float WalkingRange => walkingCostPerMeter > 0 ? Energy / (walkingCostPerMeter*CostMultiplier) : float.PositiveInfinity;
@@ -80,6 +83,8 @@ public sealed class ScrapBattery : MonoBehaviour
     {
         if(amount<=0)return;
         charging=false;
+        LastDamageAmount=Mathf.Min(energy,amount);
+        lastDamageTime=Time.unscaledTime;
         energy=Mathf.Max(0,energy-amount);
     }
 }

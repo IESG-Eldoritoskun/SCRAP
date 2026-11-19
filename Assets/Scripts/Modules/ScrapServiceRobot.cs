@@ -1,21 +1,61 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public sealed class ScrapServiceRobot : MonoBehaviour
 {
     public Transform visual;
     public Transform label;
     public bool hover;
+    public bool patrol;
+    public Vector3[] patrolPoints;
+    public float patrolSpeed = .65f;
+    private NavMeshAgent agent;
+    private int patrolIndex;
+    private float nextRouteCheck;
     private Vector3 rest;
     private Quaternion rotation;
     private ScrapFirstPersonPlayer player;
-    private void Start(){if(visual){rest=visual.localPosition;rotation=visual.localRotation;}player=FindAnyObjectByType<ScrapFirstPersonPlayer>();}
+    private void Start()
+    {
+        if(visual){rest=visual.localPosition;rotation=visual.localRotation;}
+        player=FindAnyObjectByType<ScrapFirstPersonPlayer>();
+        agent=GetComponent<NavMeshAgent>();
+    }
     private void Update()
     {
+        UpdatePatrol();
         if(visual){visual.localPosition=rest+Vector3.up*(hover?Mathf.Sin(Time.time*1.2f)*.045f:0);visual.localRotation=rotation*Quaternion.Euler(0,Mathf.Sin(Time.time*.35f)*8,0);}
         if(label&&Camera.main)
         {
             label.rotation=Quaternion.LookRotation(label.position-Camera.main.transform.position);
             label.gameObject.SetActive(!player||Vector3.Distance(player.transform.position,transform.position)<10);
         }
+    }
+
+    private void UpdatePatrol()
+    {
+        if(!patrol || !agent || !agent.enabled || patrolPoints==null || patrolPoints.Length<2)return;
+        if(!agent.isOnNavMesh)
+        {
+            if(Time.time<nextRouteCheck)return;
+            nextRouteCheck=Time.time+1f;
+            if(NavMesh.SamplePosition(transform.position,out var hit,2f,agent.areaMask))agent.Warp(hit.position);
+            if(!agent.isOnNavMesh)return;
+        }
+        if(!player)player=FindAnyObjectByType<ScrapFirstPersonPlayer>();
+        var modules=player?player.GetComponent<ScrapRobotModules>():null;
+        // Service units wait for the player so talking and charging remain accessible.
+        bool wait=player&&(!player.enabled||(modules&&modules.BlocksGameplayInput)||Vector3.Distance(player.transform.position,transform.position)<3.5f);
+        agent.isStopped=wait;
+        if(wait)return;
+        agent.speed=patrolSpeed;
+        if(Time.time<nextRouteCheck||agent.pathPending)return;
+        nextRouteCheck=Time.time+.3f;
+        if(agent.hasPath&&agent.remainingDistance>agent.stoppingDistance+.15f)return;
+        var path=new NavMeshPath();
+        if(NavMesh.SamplePosition(patrolPoints[patrolIndex],out var target,2f,agent.areaMask)
+            &&agent.CalculatePath(target.position,path)&&path.status==NavMeshPathStatus.PathComplete)
+            agent.SetPath(path);
+        patrolIndex=(patrolIndex+1)%patrolPoints.Length;
     }
 }

@@ -12,6 +12,7 @@ public sealed class ScrapUpgradeView : MonoBehaviour
         public UnityEngine.UI.Button button;
         public ScrapHudGraphic frame;
         public ScrapItemIcon icon;
+        public UnityEngine.UI.RawImage model;
         public TextMeshProUGUI name, quantity, rarity, equipped;
     }
     private ScrapRobotModules modules;
@@ -24,7 +25,8 @@ public sealed class ScrapUpgradeView : MonoBehaviour
     private readonly List<UnityEngine.UI.Button> abilityCards=new List<UnityEngine.UI.Button>();
     private TMP_FontAsset font;
     private TextMeshProUGUI heading, stats, slots, selectedName, selectedRarity, description, bonus, risk, feedback, actionText, pageText, categoryText;
-    private ScrapItemIcon preview;
+    private UnityEngine.UI.RawImage preview;
+    private ScrapItemModelPreview itemModels;
     private UnityEngine.UI.Button action;
     private readonly List<Cell> cells=new List<Cell>();
     private readonly List<UnityEngine.UI.Button> filters=new List<UnityEngine.UI.Button>();
@@ -69,6 +71,7 @@ public sealed class ScrapUpgradeView : MonoBehaviour
     private void Build()
     {
         modules=GetComponent<ScrapRobotModules>();robot=GetComponent<ScrapRobotProgression>();
+        itemModels=gameObject.AddComponent<ScrapItemModelPreview>();
         var hud=FindAnyObjectByType<ScrapBatteryHud>();font=hud.GetComponentInChildren<TextMeshProUGUI>(true).font;
         window=new GameObject("SCRAP · Inventario visual",typeof(RectTransform),typeof(Canvas),typeof(UnityEngine.UI.CanvasScaler),typeof(UnityEngine.UI.GraphicRaycaster));window.transform.SetParent(transform,false);
         var c=window.GetComponent<Canvas>();c.renderMode=RenderMode.ScreenSpaceOverlay;c.sortingOrder=70;
@@ -88,7 +91,7 @@ public sealed class ScrapUpgradeView : MonoBehaviour
         {
             int index=i;var b=Button("Casilla "+i,root,"",-590+(i%5)*170,205-(i/5)*153,160,144,()=>Select(index));
             var cell=new Cell{button=b,frame=b.GetComponent<ScrapHudGraphic>()};
-            cell.icon=Rect("Icono",b.transform,0,12,73,73).gameObject.AddComponent<ScrapItemIcon>();cell.icon.raycastTarget=false;
+            cell.model=Rect("Modelo del objeto",b.transform,0,12,90,90).gameObject.AddComponent<UnityEngine.UI.RawImage>();cell.model.raycastTarget=false;
             cell.name=Text("Nombre",b.transform,"",0,-40,148,36,14);cell.name.alignment=TextAlignmentOptions.Center;cell.name.enableAutoSizing=true;cell.name.fontSizeMin=11;cell.name.fontSizeMax=14;
             cell.quantity=Text("Cantidad",b.transform,"",42,55,62,23,16);cell.quantity.alignment=TextAlignmentOptions.Right;
             cell.rarity=Text("Rareza",b.transform,"",0,-64,142,16,10);cell.rarity.alignment=TextAlignmentOptions.Center;
@@ -100,7 +103,7 @@ public sealed class ScrapUpgradeView : MonoBehaviour
         Button("Siguiente",root,">",130,-414,76,38,()=>{page=Mathf.Min(Mathf.Max(0,(Items().Count-1)/PageSize),page+1);armed=false;Refresh();});
         selectedName=Text("Objeto seleccionado",root,"",540,296,530,46,25);selectedName.enableAutoSizing=true;selectedName.fontSizeMin=18;selectedName.fontSizeMax=25;
         selectedRarity=Text("Rareza seleccionada",root,"",540,261,530,26,15);
-        preview=Rect("Vista ampliada",root,540,165,156,156).gameObject.AddComponent<ScrapItemIcon>();preview.raycastTarget=false;
+        preview=Rect("Vista ampliada",root,540,165,180,180).gameObject.AddComponent<UnityEngine.UI.RawImage>();preview.raycastTarget=false;
         description=Text("Descripción",root,"",540,5,530,132,19);
         bonus=Text("Bonificación",root,"",540,-88,530,38,22);bonus.color=teal;
         risk=Text("Probabilidad",root,"",540,-151,530,74,17);
@@ -200,11 +203,11 @@ public sealed class ScrapUpgradeView : MonoBehaviour
         for(int i=0;i<PageSize;i++)
         {
             int n=page*PageSize+i;var cell=cells[i];bool populated=n<items.Count;
-            cell.button.interactable=populated;cell.icon.gameObject.SetActive(populated);cell.quantity.text=cell.name.text=cell.rarity.text=cell.equipped.text="";
+            cell.button.interactable=populated;cell.model.gameObject.SetActive(populated);cell.quantity.text=cell.name.text=cell.rarity.text=cell.equipped.text="";
             cell.frame.outline=new Color(.54f,.66f,.64f,populated?.28f:.10f);cell.frame.color=new Color(.02f,.06f,.05f,populated?1:.4f);
             if(!populated)continue;
             var stack=items[n];var item=stack.item;bool active=selected==item;
-            cell.icon.item=item;cell.icon.color=item.Tint;cell.icon.SetVerticesDirty();
+            cell.model.texture=itemModels.GetTexture(item);cell.model.color=cell.model.texture?Color.white:Color.clear;
             cell.name.text=item.displayName;cell.quantity.text="×"+stack.count;cell.rarity.text=item.RarityName;cell.rarity.color=item.Tint;
             cell.equipped.text=item.kind==ScrapItemKind.Ability&&robot.IsEquipped(item.ability)?"EQUIPADA":"";
             cell.frame.outline=active?teal:new Color(item.Tint.r,item.Tint.g,item.Tint.b,.45f);cell.frame.color=active?new Color(.035f,.14f,.12f,1):new Color(.02f,.06f,.05f,1);
@@ -217,7 +220,7 @@ public sealed class ScrapUpgradeView : MonoBehaviour
         if(!selected){selectedName.text=filter==0?"INVENTARIO VACÍO":"SIN OBJETOS EN ESTA CATEGORÍA";selectedRarity.text="";description.text="Recoge componentes en la fábrica con E. Selecciona una casilla para ver su función y sus características.";bonus.text=risk.text="";action.interactable=false;actionText.text="SELECCIONA UN OBJETO";return;}
         bool ability=selected.kind==ScrapItemKind.Ability;
         selectedName.text=selected.displayName;selectedRarity.text=selected.RarityName+"   /   "+robot.Count(selected)+" DISPONIBLES";selectedRarity.color=selected.Tint;
-        preview.item=selected;preview.color=selected.Tint;preview.SetVerticesDirty();
+        preview.texture=itemModels.GetTexture(selected);preview.color=preview.texture?Color.white:Color.clear;
         description.text=selected.description;
         bonus.text=ability?"NIVEL "+robot.Level(selected.ability)+" / 5":selected.BonusText;
         if(ability)

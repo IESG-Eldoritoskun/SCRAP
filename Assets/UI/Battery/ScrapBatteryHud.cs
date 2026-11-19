@@ -26,6 +26,7 @@ public sealed class ScrapBatteryHud : MonoBehaviour
         fill.rectTransform.localScale = new Vector3(battery.Fraction, 1, 1);
         fill.color = battery.Fraction <= .1f ? new Color(1,.3f,.2f) :
             battery.Fraction <= .25f ? new Color(1,.7f,.2f) : new Color(.2f,.85f,.8f);
+        if(battery.RecentlyDamaged)fill.color=new Color(1f,.22f,.12f);
         energyText.text = Mathf.CeilToInt(battery.Fraction * 100) + "%";
         rangeText.text = battery.Energy <= 0 ? "RESERVA · Marcha de emergencia" :
             "AUTONOMÍA · " + Mathf.FloorToInt(battery.WalkingRange) + " m";
@@ -40,6 +41,7 @@ public sealed class ScrapBatteryHud : MonoBehaviour
             promptText.text = ScrapWorkshopTutorial.Active.Prompt(battery.transform.position);
         var pickup=ScrapUpgradePickup.Nearby(battery.transform.position);
         if(pickup && pickup.item)promptText.text="E · Recuperar "+pickup.item.displayName;
+        if(battery.RecentlyDamaged)promptText.text="IMPACTO HOSTIL · −"+battery.LastDamageAmount.ToString("0.#")+" de batería · Aléjate o busca cobertura";
         if (interactionPanel) interactionPanel.SetActive(!string.IsNullOrEmpty(promptText.text));
         if (actionText && keyText)
         {
@@ -59,6 +61,7 @@ public sealed class ScrapBatteryHud : MonoBehaviour
         }
         if (systemText) systemText.text = battery.IsCharging ? "RECARGANDO" : battery.Fraction <= .1f ? "ENERGÍA CRÍTICA" : battery.Fraction <= .25f ? "RESERVA BAJA" : "SISTEMA ESTABLE";
         if (systemText) systemText.color = fill.color;
+        if(systemText&&battery.RecentlyDamaged)systemText.text="BATERÍA DAÑADA";
         var position = battery.transform.position;
         string location = "EXTERIOR / BOSQUE";
         if (Vector3.Distance(position, new Vector3(18.4f,0,0)) < 22f) location = "01 / EL TALLER";
