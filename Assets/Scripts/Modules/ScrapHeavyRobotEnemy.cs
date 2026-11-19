@@ -24,7 +24,7 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
     private NavMeshAgent agent;
     private ScrapFirstPersonPlayer player;
     private ScrapRobotModules modules;
-    private ScrapBattery battery;
+    private ScrapRobotIntegrity integrity;
     private CharacterController playerCollider;
     private Vector3 home, lastKnown, aim;
     private float lastSeen = -100f, nextThink, attackAt, recoverUntil, beamUntil, nextShot;
@@ -73,10 +73,9 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
 
     private void Hurt(float amount)
     {
-        if (!battery || battery.Energy <= 0) return;
-        battery.TakeDamage(amount);
+        if (!integrity || !integrity.TakeDamage(amount)) return;
         Hits++;
-        if (modules) modules.ShowWorldNotice((role == Role.Guardian ? "GUARDIÁN" : "ARTILLERO") + " · −" + amount.ToString("0") + " de batería");
+        if (modules) modules.ShowWorldNotice((role == Role.Guardian ? "GUARDIÁN" : "ARTILLERO") + " · −" + amount.ToString("0") + " de integridad");
     }
 
     private void DrawWarning()
@@ -126,7 +125,7 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
             player = FindAnyObjectByType<ScrapFirstPersonPlayer>();
             if (!player) return;
             modules = player.GetComponent<ScrapRobotModules>();
-            battery = player.GetComponent<ScrapBattery>();
+            integrity = player.GetComponent<ScrapRobotIntegrity>();
             playerCollider = player.GetComponent<CharacterController>();
         }
         if (!player.enabled || (modules && modules.BlocksGameplayInput))

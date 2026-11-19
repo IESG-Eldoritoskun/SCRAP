@@ -6,7 +6,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(CanvasRenderer))]
 public sealed class ScrapHudGraphic : MaskableGraphic
 {
-    public enum Shape { Frame, Segment, Battery, Gear, Reticle, Diamond, Key, Flashlight }
+    public enum Shape { Frame, Segment, Battery, Gear, Reticle, Diamond, Key, Flashlight, Shield }
     public Shape shape;
     public Color outline = new Color(.82f,.77f,.57f,1);
     public Color accent = new Color(.1f,.85f,.72f,1);
@@ -15,6 +15,15 @@ public sealed class ScrapHudGraphic : MaskableGraphic
     protected override void OnPopulateMesh(VertexHelper vh)
     {
         vh.Clear(); var r=rectTransform.rect;
+        if(shape==Shape.Shield)
+        {
+            var c=r.center;float s=Mathf.Min(r.width,r.height)/100f;
+            Vector2 P(float x,float y)=>c+new Vector2(x,y)*s;
+            var shield=new[]{P(-37,35),P(0,46),P(37,35),P(31,-12),P(0,-45),P(-31,-12)};
+            Polygon(vh,shield,new Color(accent.r,accent.g,accent.b,.12f));
+            for(int i=0;i<shield.Length;i++)Line(vh,shield[i],shield[(i+1)%shield.Length],outline,1.8f);
+            Line(vh,P(-18,0),P(18,0),accent,4);Line(vh,P(0,-18),P(0,18),accent,4);return;
+        }
         if(shape==Shape.Flashlight)
         {
             var c=r.center;float s=Mathf.Min(r.width,r.height)/100f;

@@ -46,11 +46,25 @@ Se añadieron doce patrullas independientes bajo SCRAP - Robots individuales: oc
 
 Dos variantes de la misma familia de mechas, con funciones diferentes. Se prepararon en Blender con once huesos de pesos rígidos, sin deformación orgánica de las placas, y clips originales básicos Idle, Walk y Attack. Fuentes editables: SourceArt/HeavyRobots. Los originales de Descargas permanecen intactos. Texturas URP de hasta 2048 px, suelo de presentación eliminado y tres niveles de detalle por modelo:
 
-- combat_robot: 87.806 / 39.512 / 15.804 triángulos; guardián de 3,5 m, cerca de Reciclaje, origen XZ (130, -145). Marcha a 0,65 m/s y persecución a 1,65 m/s. Golpe a 3,2 m con círculo de aviso durante 1,3 s, daño de 18 a la batería y recuperación de 2,6 s.
-- robot_with_minigun: 94.392 / 42.475 / 16.990 triángulos; artillero de 3,2 m, hacia Ensamblaje, origen XZ (183, 104). Persecución a 1,25 m/s. Fija una línea de tiro durante 1,5 s y dispara tres impactos de 6 de batería separados por 0,18 s; se pueden esquivar cambiando de posición. Recuperación de 3,2 s. Las paredes bloquean los disparos.
+- combat_robot: 87.806 / 39.512 / 15.804 triángulos; guardián de 3,5 m, cerca de Reciclaje, origen XZ (130, -145). Marcha a 0,65 m/s y persecución a 1,65 m/s. Golpe a 3,2 m con círculo de aviso durante 1,3 s, daño de 18 a la integridad y recuperación de 2,6 s.
+- robot_with_minigun: 94.392 / 42.475 / 16.990 triángulos; artillero de 3,2 m, hacia Ensamblaje, origen XZ (183, 104). Persecución a 1,25 m/s. Fija una línea de tiro durante 1,5 s y dispara tres impactos de 6 de integridad separados por 0,18 s; se pueden esquivar cambiando de posición. Recuperación de 3,2 s. Las paredes bloquean los disparos.
 
 Ambos usan ScrapHeavyRobotEnemy y patrullas independientes de tres puntos, con territorio de 18 m, pausa de combate durante interfaces y animación sin desplazamiento de raíz. Prefabs SCRAP_HeavyGuardian y SCRAP_HeavyGunner, colocados bajo SCRAP - Enemigos pesados en Exterior_Fabrica. Se reutiliza la navegación existente en recorridos abiertos; si se trasladan a pasillos estrechos, revisar el tamaño del agente y hornear una superficie apropiada para su anchura.
 
 Es una primera versión de locomoción y ataques: no incorpora vida, armadura ni un sistema de daño del jugador hacia los enemigos. Total actual: 31 NPC (15 hostiles y 16 amistosos), además del jugador.
 
 No se incluyó walker_robot_422: sigue pendiente de optimización y articulación.
+
+## Integridad del jugador
+
+La integridad estructural comienza en 100 y es independiente de la batería. Agotar cualquiera de las dos barras provoca la muerte del robot. Los dos enemigos pesados dañan integridad; los drones siguen consumiendo batería. El HUD añade una barra segmentada ámbar sobre la batería, icono de escudo y avisos de impacto y estado crítico. No hay regeneración automática ni reparación mediante estaciones de batería.
+
+Al agotarse la integridad o la batería, la pantalla de muerte indica la causa y detiene la partida hasta elegir una opción. Volver al Taller restaura ambas barras, conserva las mejoras instaladas y los módulos equipados y concede tres segundos de protección estructural. El resto del inventario queda en un contenedor en el lugar del fallo. Menú principal finaliza la sesión y carga MainMenu sin escenas de juego superpuestas. Los menús y la carga bloquean el combate, y la barra se oculta al abrir inventario, equipamiento, mapa o ayuda.
+
+Las puertas del encuentro de Ensamblaje vuelven a abrirse al reiniciar si su puzzle todavía no estaba resuelto, para permitir regresar desde el Taller. Los puzzles ya resueltos conservan su estado.
+
+## Botín perdido
+
+ScrapLostLoot conserva piezas sin instalar, núcleos y habilidades sin equipar al morir por integridad o batería. Cada muerte con objetos crea un contenedor independiente con luz tenue pulsante y una marca naranja en el minimapa y mapa M. E recupera todo el contenido a menos de 2,5 m con visión despejada; no se puede recuperar a distancia, a través de paredes ni estando muerto. No se repite la ayuda de adquisición y el contenedor se elimina tras una sola recuperación. Las muertes sin botín no dejan contenedores vacíos. Los anteriores no se borran al volver a morir. Las mejoras instaladas y una unidad de cada módulo equipado permanecen con el robot.
+
+Los contenedores duran durante la partida actual. Volver al menú finaliza esa sesión, igual que el resto del progreso todavía no persistente.

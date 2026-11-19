@@ -9,6 +9,7 @@ public sealed class ScrapBattery : MonoBehaviour
     [SerializeField, Min(0)] private float runningCostPerMeter = .22f;
     [SerializeField, Min(1)] private float rechargePerSecond = 15f;
     private float energy;
+    public event System.Action Depleted;
     private bool charging;
     private ScrapRobotProgression progression;
     public float Energy => Mathf.Min(energy,Capacity);
@@ -41,7 +42,7 @@ public sealed class ScrapBattery : MonoBehaviour
             { NearbyStation = station; closest = distance; }
         }
         if (!NearbyStation) charging = false;
-        if (Application.isFocused && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && !(modules && modules.PickupNearby) && !ScrapUpgradePickup.Nearby(transform.position))
+        if (Application.isFocused && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && !(modules && modules.PickupNearby) && !ScrapUpgradePickup.Nearby(transform.position) && !ScrapLostLoot.Nearby(transform.position))
         {
             if (NearbyStation) charging = !charging && energy < Capacity;
             else
@@ -62,14 +63,14 @@ public sealed class ScrapBattery : MonoBehaviour
     {
         if (meters <= .0001f || meters > 10f) return;
         charging = false;
-        energy = Mathf.Max(0, energy - meters * (running ? runningCostPerMeter : walkingCostPerMeter)*CostMultiplier);
+        Spend(meters * (running ? runningCostPerMeter : walkingCostPerMeter)*CostMultiplier);
     }
 
     // Shared entry point for future arm, sensor and propulsion abilities.
     public bool TrySpend(float amount)
     {
         if (amount < 0 || energy < amount) return false;
-        energy -= amount;
+        Spend(amount);
         return true;
     }
 
@@ -85,6 +86,20 @@ public sealed class ScrapBattery : MonoBehaviour
         charging=false;
         LastDamageAmount=Mathf.Min(energy,amount);
         lastDamageTime=Time.unscaledTime;
-        energy=Mathf.Max(0,energy-amount);
+        Spend(amount);
+    }
+
+    private void Spend(float amount)
+    {
+        float previous = energy;
+        energy = Mathf.Max(0, energy - amount);
+        if (previous > 0 && energy <= 0) { charging = false; Depleted?.Invoke(); }
+    }
+
+    public void RestoreFull()
+    {
+        energy = Capacity;
+        charging = false;
+        lastDamageTime = float.NegativeInfinity;
     }
 }

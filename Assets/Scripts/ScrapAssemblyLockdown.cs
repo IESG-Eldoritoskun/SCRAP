@@ -68,4 +68,13 @@ public sealed class ScrapAssemblyLockdown : MonoBehaviour
         if (!Application.isPlaying) return;
         Resolved = true;
     }
+
+    // Reopening an unfinished encounter prevents a reboot outside from locking it out.
+    public void ResetAfterPlayerReboot()
+    {
+        if (Resolved) return;
+        Entered = false;
+        opening = 1f;
+        ApplyShutters();
+    }
 }

@@ -35,6 +35,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private ScrapBattery battery;
     private ScrapRobotModules modules;
     private ScrapRobotProgression progression;
+    private ScrapRobotIntegrity integrity;
     private float verticalSpeed;
     private float jumpLaunchSpeed;
     private float pitch;
@@ -66,6 +67,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         battery = GetComponent<ScrapBattery>();
         modules = GetComponent<ScrapRobotModules>();
         progression = GetComponent<ScrapRobotProgression>();
+        integrity = GetComponent<ScrapRobotIntegrity>();
         mouseSensitivity = PlayerPrefs.GetFloat("SCRAP.MouseSensitivity", mouseSensitivity);
         if (robotAnimator)
         {
@@ -108,7 +110,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
 
     private void Update()
     {
-        if (modules && modules.BlocksGameplayInput)
+        if ((modules && modules.BlocksGameplayInput) || (integrity && integrity.IsDead))
         {
             if (robotAnimator) robotAnimator.SetFloat(SpeedId, 0);
             return;
@@ -317,6 +319,29 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
 
     private static void LockCursor()
     { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
+
+    public void ResetAfterReboot(Vector3 position, Quaternion rotation)
+    {
+        bool wasEnabled = controller.enabled;
+        controller.enabled = false;
+        transform.SetPositionAndRotation(position, rotation);
+        controller.height = standingHeight;
+        controller.center = standingCenter;
+        crouched = false;
+        verticalSpeed = -2f;
+        timeWithoutGround = jumpLaunchSpeed = visualGroundOffset = 0;
+        pitch = 0;
+        currentViewPosition = firstPersonPosition;
+        if (equipmentMount) equipmentMount.localPosition = standingEquipmentPosition;
+        if (robotAnimator)
+        {
+            robotAnimator.SetBool(CrouchedId, false);
+            robotAnimator.SetBool(GroundedId, true);
+            robotAnimator.SetFloat(SpeedId, 0);
+            robotAnimator.transform.localPosition = visualRestPosition;
+        }
+        controller.enabled = wasEnabled;
+    }
 
     private void OnDisable()
     {

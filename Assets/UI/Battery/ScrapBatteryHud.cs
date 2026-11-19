@@ -21,7 +21,8 @@ public sealed class ScrapBatteryHud : MonoBehaviour
     {
         if (!battery) return;
         var modules = battery.GetComponent<ScrapRobotModules>();
-        if (modules && modules.PanelOpen) { interactionPanel.SetActive(false); return; }
+        var integrity = battery.GetComponent<ScrapRobotIntegrity>();
+        if ((modules && modules.PanelOpen) || (integrity && integrity.IsDead)) { interactionPanel.SetActive(false); return; }
         fill.fillAmount = battery.Fraction;
         fill.rectTransform.localScale = new Vector3(battery.Fraction, 1, 1);
         fill.color = battery.Fraction <= .1f ? new Color(1,.3f,.2f) :
@@ -41,7 +42,10 @@ public sealed class ScrapBatteryHud : MonoBehaviour
             promptText.text = ScrapWorkshopTutorial.Active.Prompt(battery.transform.position);
         var pickup=ScrapUpgradePickup.Nearby(battery.transform.position);
         if(pickup && pickup.item)promptText.text="E · Recuperar "+pickup.item.displayName;
+        var lostLoot=ScrapLostLoot.Nearby(battery.transform.position);
+        if(lostLoot)promptText.text="E · Recuperar botín perdido ("+lostLoot.Quantity+(lostLoot.Quantity==1?" objeto)":" objetos)");
         if(battery.RecentlyDamaged)promptText.text="IMPACTO HOSTIL · −"+battery.LastDamageAmount.ToString("0.#")+" de batería · Aléjate o busca cobertura";
+        if(integrity&&integrity.RecentlyDamaged)promptText.text="IMPACTO PESADO · −"+integrity.LastDamageAmount.ToString("0.#")+" de integridad · Esquiva o busca cobertura";
         if (interactionPanel) interactionPanel.SetActive(!string.IsNullOrEmpty(promptText.text));
         if (actionText && keyText)
         {

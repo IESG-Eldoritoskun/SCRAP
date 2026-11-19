@@ -41,6 +41,35 @@ public sealed class ScrapRobotProgression : MonoBehaviour
         if(Owns(ScrapAbility.Flashlight))return;
         var item=Array.Find(catalog,x=>x&&x.kind==ScrapItemKind.Ability&&x.ability==ScrapAbility.Flashlight);Add(item);
     }
+    public List<Stack> ExtractCarriedLoot()
+    {
+        var dropped = new List<Stack>();
+        foreach (var stack in inventory)
+        {
+            if (!stack.item || stack.count <= 0) continue;
+            int retained = stack.item.kind == ScrapItemKind.Ability && IsEquipped(stack.item.ability) ? 1 : 0;
+            int count = stack.count - retained;
+            if (count > 0) dropped.Add(new Stack { item = stack.item, count = count });
+            stack.count = retained;
+        }
+        inventory.RemoveAll(s => !s.item || s.count <= 0);
+        if (dropped.Count > 0) { Feedback = "BOTÍN PERDIDO · Regresa al lugar del fallo para recuperarlo."; Changed?.Invoke(); }
+        return dropped;
+    }
+
+    public void RestoreLoot(IReadOnlyList<Stack> loot)
+    {
+        foreach (var entry in loot)
+        {
+            if (!entry.item || entry.count <= 0) continue;
+            var stack = inventory.Find(s => s.item == entry.item);
+            if (stack == null) { stack = new Stack { item = entry.item }; inventory.Add(stack); }
+            stack.count += entry.count;
+        }
+        Feedback = "BOTÍN RECUPERADO · Tus objetos han vuelto al inventario.";
+        Changed?.Invoke();
+        // These are recovered objects, so do not repeat acquisition tutorials.
+    }
     public float Chance(ScrapUpgradeItem item)=>Mathf.Min(.95f,item.SuccessChance+failures*.1f);
     public bool CanUse(ScrapUpgradeItem item,ScrapAbility target)
     {

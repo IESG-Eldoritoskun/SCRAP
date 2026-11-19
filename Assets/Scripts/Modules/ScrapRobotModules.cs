@@ -17,6 +17,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     [SerializeField] private ScrapUpgradeView upgradeView;
     private ScrapRobotProgression progression;
     private ScrapBattery battery;
+    private ScrapRobotIntegrity integrity;
     private ScrapItemHelpView helpView;
     private CursorLockMode previousLock;
     private bool previousCursor;
@@ -33,7 +34,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     public bool InventoryOpen { get; private set; }
     public bool MapOpen { get; private set; }
     public bool HelpOpen => helpView && helpView.IsOpen;
-    public bool BlocksGameplayInput => PanelOpen || HelpOpen || panelChangedFrame == Time.frameCount;
+    public bool BlocksGameplayInput => PanelOpen || HelpOpen || panelChangedFrame == Time.frameCount || (integrity && integrity.IsDead);
     public void NotifyHelpChanged()=>panelChangedFrame=Time.frameCount;
     public bool TutorialComplete => Owned && Tested && Level >= 2;
     public float Range => Level >= 2 ? 24f+(Level-2)*3f : 14f;
@@ -58,12 +59,13 @@ public sealed class ScrapRobotModules : MonoBehaviour
         helpView=GetComponent<ScrapItemHelpView>();
         if(progression)progression.Changed+=SyncAbilities;
         battery = GetComponent<ScrapBattery>();
+        integrity = GetComponent<ScrapRobotIntegrity>();
         if (!aimCamera) aimCamera = GetComponentInChildren<Camera>();
         ApplyLight();
     }
     private void Update()
     {
-        if(HelpOpen)return;
+        if(HelpOpen || (integrity && integrity.IsDead))return;
         var keyboard = Keyboard.current;
         if (Application.isFocused && keyboard != null)
         {
@@ -71,6 +73,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
             else if (keyboard.iKey.wasPressedThisFrame) SetInventoryOpen(!InventoryOpen);
             else if (keyboard.tabKey.wasPressedThisFrame) SetPanelOpen(!PanelOpen || InventoryOpen);
             else if (PanelOpen && keyboard.escapeKey.wasPressedThisFrame) SetPanelOpen(false);
+            else if (!PanelOpen && keyboard.eKey.wasPressedThisFrame && progression && ScrapLostLoot.Nearby(transform.position)) ScrapLostLoot.Nearby(transform.position).Recover(progression);
             else if (!PanelOpen && keyboard.eKey.wasPressedThisFrame && progression && ScrapUpgradePickup.Nearby(transform.position)) ScrapUpgradePickup.Nearby(transform.position).Collect(progression);
             else if (!PanelOpen && keyboard.eKey.wasPressedThisFrame && PickupNearby) TryCollect();
             else if (!PanelOpen && keyboard.fKey.wasPressedThisFrame) ToggleLight();
@@ -142,6 +145,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     }
     public void SetPanelOpen(bool open)
     {
+        if (open && integrity && integrity.IsDead) return;
         if (MapOpen) { SetMapOpen(false); if (!open) return; }
         if (InventoryOpen)
         {
@@ -161,6 +165,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     }
     public void SetInventoryOpen(bool open)
     {
+        if (open && integrity && integrity.IsDead) return;
         if (!inventoryView || InventoryOpen == open) return;
         if (open && PanelOpen) SetPanelOpen(false);
         panelChangedFrame = Time.frameCount;
@@ -176,6 +181,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     }
     public void SetMapOpen(bool open)
     {
+        if (open && integrity && integrity.IsDead) return;
         if (!mapView || MapOpen == open) return;
         if (open && PanelOpen) SetPanelOpen(false);
         panelChangedFrame = Time.frameCount;
@@ -191,6 +197,11 @@ public sealed class ScrapRobotModules : MonoBehaviour
     }
     private void Notify(string value) { notice = value; noticeUntil = Time.unscaledTime + 4f; }
     public void ShowWorldNotice(string value)=>Notify(value);
+    public void CloseForDeath()
+    {
+        if (HelpOpen) helpView.Dismiss();
+        if (PanelOpen) SetPanelOpen(false);
+    }
     private void SyncAbilities()
     {
         Equipped=progression.IsEquipped(ScrapAbility.Flashlight);
