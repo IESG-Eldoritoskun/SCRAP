@@ -1,0 +1,102 @@
+{
+  "source": {
+    "extras": {
+      "author": "ILUSHANDRO (https://sketchfab.com/ILUSHANDRO)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/combat-robot-55fe65bbb4074979ac0cb44850df4ddc",
+      "title": "Combat Robot"
+    },
+    "generator": "Sketchfab-14.38.0",
+    "version": "2.0"
+  },
+  "materials": [
+    {
+      "name": "Floor",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 1,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "alpha": "OPAQUE",
+      "doubleSided": true,
+      "baseMap": "Textures/Image_12_Base.png",
+      "normalMap": "Textures/Image_14_Normal.png",
+      "emissionMap": null,
+      "metallicMap": "Textures/Floor_MetallicSmoothness.png"
+    },
+    {
+      "name": "Hands",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 1,
+      "roughness": 1,
+      "emission": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alpha": "OPAQUE",
+      "doubleSided": true,
+      "baseMap": "Textures/Image_0_Base.png",
+      "normalMap": "Textures/Image_3_Normal.png",
+      "emissionMap": "Textures/Image_2_Emission.png",
+      "metallicMap": "Textures/Hands_MetallicSmoothness.png"
+    },
+    {
+      "name": "Legs",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 1,
+      "roughness": 1,
+      "emission": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alpha": "OPAQUE",
+      "doubleSided": true,
+      "baseMap": "Textures/Image_8_Base.png",
+      "normalMap": "Textures/Image_11_Normal.png",
+      "emissionMap": "Textures/Image_10_Emission.png",
+      "metallicMap": "Textures/Legs_MetallicSmoothness.png"
+    },
+    {
+      "name": "Torse",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 1,
+      "roughness": 1,
+      "emission": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alpha": "OPAQUE",
+      "doubleSided": true,
+      "baseMap": "Textures/Image_4_Base.png",
+      "normalMap": "Textures/Image_7_Normal.png",
+      "emissionMap": "Textures/Image_6_Emission.png",
+      "metallicMap": "Textures/Torse_MetallicSmoothness.png"
+    }
+  ]
+}

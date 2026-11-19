@@ -10941,7 +10941,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>Un proyecto del equipo de SCRAP</b>\n\n<size=19>MODELOS ADICIONALES \xB7 CC BY 4.0\nMech Drone \u2014 Willy Decarpentrie\nUtility Robot \u2014 nickheitzman\nMaintenance Robot \u2014 (Andy An)norbyscook\nFlcl core \u2014 tehsourse \xB7 NGI 000 \u2014 VIRKM</size>"
+  m_text: "<b>Un proyecto del equipo de SCRAP</b>\n\n<size=19>MODELOS ADICIONALES \xB7 CC BY 4.0\nMech Drone \u2014 Willy Decarpentrie\nUtility Robot \u2014 nickheitzman\nMaintenance Robot \u2014 (Andy An)norbyscook\nFlcl core \u2014 tehsourse \xB7 NGI 000 \u2014 VIRKM\nCombat Robot \u2014 ILUSHANDRO\nRobot with Minigun \u2014 Netiks</size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

@@ -12,6 +12,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     public float batteryDamage=5f;
     public float attackInterval=1.5f;
     public Light statusLight;
+    public ScrapRobotGroup group;
     private NavMeshAgent agent;
     private CharacterController playerCollider;
     private ScrapFirstPersonPlayer player;
@@ -67,17 +68,18 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
         if(!player.enabled||(modules&&modules.BlocksGameplayInput)){agent.isStopped=true;return;}
         if(Time.time<nextThink)return;nextThink=Time.time+.2f;
         float distance=Vector3.Distance(transform.position,player.transform.position);
-        bool inTerritory=Vector3.Distance(home,player.transform.position)<leashDistance;
+        bool inTerritory=group?group.InTerritory(player.transform.position):Vector3.Distance(home,player.transform.position)<leashDistance;
         bool sight=inTerritory&&distance<loseDistance&&ClearSight();
         float detect=player.IsCrouched?detectionDistance*.6f:detectionDistance;
-        if(sight&&(distance<detect||State=="PERSECUCIÓN"||State=="ATAQUE")){lastSeen=Time.time;lastKnown=player.transform.position;}
+        if(sight&&(distance<detect||State=="PERSECUCIÓN"||State=="ATAQUE")){lastSeen=Time.time;lastKnown=player.transform.position;if(group)group.ReportContact(lastKnown);}
+        if(group&&group.GetContact(out var shared)){lastKnown=shared;lastSeen=group.ContactTime;}
         bool pursue=inTerritory&&distance<loseDistance&&Time.time-lastSeen<3f;
         var horizontal=player.transform.position-transform.position;horizontal.y=0;
         bool inAttackRange=horizontal.magnitude<=attackDistance&&Mathf.Abs(player.transform.position.y-transform.position.y)<=1.4f;
         if(pursue&&sight&&inAttackRange)
         {
             State="ATAQUE";agent.isStopped=true;
-            if(Time.time>=nextAttack&&battery&&battery.Energy>0)
+            if(Time.time>=nextAttack&&battery&&battery.Energy>0&&(!group||group.TryAttack()))
             {
                 nextAttack=Time.time+attackInterval;battery.TakeDamage(batteryDamage);Hits++;
                 if(modules)modules.ShowWorldNotice("DRON HOSTIL · −"+batteryDamage.ToString("0")+" de batería · Aléjate o rompe su visión");
@@ -86,14 +88,17 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
         else if(pursue)
         {
             State="PERSECUCIÓN";agent.speed=2.8f;
-            if(!Go(lastKnown))lastSeen=-100;
+            if(!Go(group?group.PursuitDestination(agent,lastKnown):lastKnown))lastSeen=-100;
         }
         else
         {
-            State="PATRULLA";agent.speed=1.2f;
+            State=group&&group.Regrouping(agent)?"REAGRUPANDO":"PATRULLA";agent.speed=group?group.Speed(agent,1.2f):1.2f;
+            if(group){Go(group.PatrolDestination(agent));}
+            else{
             // The arrival threshold must include stoppingDistance, or patrol stalls forever.
             if(!agent.pathPending&&(!agent.hasPath||agent.remainingDistance<=agent.stoppingDistance+.2f))point=(point+1)%patrolPoints.Length;
             if(!Go(patrolPoints[point]))point=(point+1)%patrolPoints.Length;
+            }
         }
         if(statusLight)statusLight.color=State=="PATRULLA"?new Color(1,.45f,.05f):new Color(1,.06f,.02f);
     }

@@ -1,0 +1,80 @@
+{
+  "source": {
+    "extras": {
+      "author": "Netiks (https://sketchfab.com/Netiks)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/robot-with-minigun-9526018502be401e9e9c6cffaa42dc10",
+      "title": "Robot with minigun"
+    },
+    "generator": "Sketchfab-13.87.0",
+    "version": "2.0"
+  },
+  "materials": [
+    {
+      "name": "Body",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 1,
+      "roughness": 1,
+      "emission": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alpha": "OPAQUE",
+      "doubleSided": true,
+      "baseMap": "Textures/Image_4_Base.png",
+      "normalMap": "Textures/Image_7_Normal.png",
+      "emissionMap": "Textures/Image_6_Emission.png",
+      "metallicMap": "Textures/Body_MetallicSmoothness.png"
+    },
+    {
+      "name": "Hands",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 1,
+      "roughness": 1,
+      "emission": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alpha": "OPAQUE",
+      "doubleSided": true,
+      "baseMap": "Textures/Image_0_Base.png",
+      "normalMap": "Textures/Image_3_Normal.png",
+      "emissionMap": "Textures/Image_2_Emission.png",
+      "metallicMap": "Textures/Hands_MetallicSmoothness.png"
+    },
+    {
+      "name": "Legs",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 1,
+      "roughness": 1,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "alpha": "OPAQUE",
+      "doubleSided": true,
+      "baseMap": "Textures/Image_8_Base.png",
+      "normalMap": "Textures/Image_10_Normal.png",
+      "emissionMap": null,
+      "metallicMap": "Textures/Legs_MetallicSmoothness.png"
+    }
+  ]
+}

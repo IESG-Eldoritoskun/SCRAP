@@ -1,0 +1,23 @@
+{
+  "height": 3.5,
+  "bones": 11,
+  "lods": [
+    {
+      "mesh": "HeavyBody_LOD0",
+      "triangles": 87806
+    },
+    {
+      "mesh": "HeavyBody_LOD1",
+      "triangles": 39512
+    },
+    {
+      "mesh": "HeavyBody_LOD2",
+      "triangles": 15804
+    }
+  ],
+  "clips": [
+    "Idle",
+    "Walk",
+    "Attack"
+  ]
+}

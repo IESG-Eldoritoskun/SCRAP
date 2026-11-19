@@ -9,6 +9,7 @@ public sealed class ScrapServiceRobot : MonoBehaviour
     public bool patrol;
     public Vector3[] patrolPoints;
     public float patrolSpeed = .65f;
+    public ScrapRobotGroup group;
     private NavMeshAgent agent;
     private int patrolIndex;
     private float nextRouteCheck;
@@ -45,12 +46,18 @@ public sealed class ScrapServiceRobot : MonoBehaviour
         if(!player)player=FindAnyObjectByType<ScrapFirstPersonPlayer>();
         var modules=player?player.GetComponent<ScrapRobotModules>():null;
         // Service units wait for the player so talking and charging remain accessible.
-        bool wait=player&&(!player.enabled||(modules&&modules.BlocksGameplayInput)||Vector3.Distance(player.transform.position,transform.position)<3.5f);
+        bool wait=player&&(!player.enabled||(modules&&modules.BlocksGameplayInput)||(group?group.WaitForPlayer(player.transform.position):Vector3.Distance(player.transform.position,transform.position)<3.5f));
         agent.isStopped=wait;
         if(wait)return;
-        agent.speed=patrolSpeed;
+        agent.speed=group?group.Speed(agent,patrolSpeed):patrolSpeed;
         if(Time.time<nextRouteCheck||agent.pathPending)return;
         nextRouteCheck=Time.time+.3f;
+        if(group)
+        {
+            var destination=group.PatrolDestination(agent);var groupPath=new NavMeshPath();
+            if(NavMesh.SamplePosition(destination,out var sample,2f,agent.areaMask)&&agent.CalculatePath(sample.position,groupPath)&&groupPath.status==NavMeshPathStatus.PathComplete)agent.SetPath(groupPath);
+            return;
+        }
         if(agent.hasPath&&agent.remainingDistance>agent.stoppingDistance+.15f)return;
         var path=new NavMeshPath();
         if(NavMesh.SamplePosition(patrolPoints[patrolIndex],out var target,2f,agent.areaMask)

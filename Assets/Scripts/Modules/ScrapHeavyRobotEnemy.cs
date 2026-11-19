@@ -1,0 +1,206 @@
+using UnityEngine;
+using UnityEngine.AI;
+
+/// <summary>Slow territorial enemies with visible, avoidable attacks.</summary>
+[RequireComponent(typeof(NavMeshAgent))]
+public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
+{
+    public enum Role { Guardian, Gunner }
+    public Role role;
+    public Vector3[] patrolPoints;
+    public Animator animator;
+    public Transform muzzle;
+    public LineRenderer warning;
+    public Light statusLight;
+    public float territoryRadius = 18f;
+    public float detectionDistance = 14f;
+    public float patrolSpeed = .65f;
+    public float chaseSpeed = 1.65f;
+    public float attackRange = 3.2f;
+    public float damage = 18f;
+    public float windup = 1.3f;
+    public float recovery = 2.6f;
+
+    private NavMeshAgent agent;
+    private ScrapFirstPersonPlayer player;
+    private ScrapRobotModules modules;
+    private ScrapBattery battery;
+    private CharacterController playerCollider;
+    private Vector3 home, lastKnown, aim;
+    private float lastSeen = -100f, nextThink, attackAt, recoverUntil, beamUntil, nextShot;
+    private int waypoint, shots;
+    private bool charging;
+    public string State { get; private set; } = "PATRULLA";
+    public int Hits { get; private set; }
+
+    private void Start()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        home = transform.position;
+        if (patrolPoints == null || patrolPoints.Length == 0) patrolPoints = new[] { home };
+        RecoverNavigation();
+        if (warning) warning.enabled = false;
+    }
+
+    private bool RecoverNavigation()
+    {
+        if (agent.isOnNavMesh) return true;
+        if (NavMesh.SamplePosition(transform.position, out var hit, 3f, agent.areaMask)) agent.Warp(hit.position);
+        return agent.isOnNavMesh;
+    }
+
+    private Vector3 PlayerCenter => playerCollider ? playerCollider.bounds.center : player.transform.position + Vector3.up;
+    private Vector3 Muzzle => muzzle ? muzzle.position : transform.position + Vector3.up * 2f;
+
+    private bool ClearLine(Vector3 end)
+    {
+        Vector3 delta = end - Muzzle;
+        foreach (var hit in Physics.RaycastAll(Muzzle, delta.normalized, delta.magnitude, ~0, QueryTriggerInteraction.Ignore))
+            if (!hit.transform.IsChildOf(transform) && !hit.transform.IsChildOf(player.transform)) return false;
+        return true;
+    }
+
+    private bool Go(Vector3 destination, float speed)
+    {
+        if (!NavMesh.SamplePosition(destination, out var hit, 2f, agent.areaMask)) return false;
+        var path = new NavMeshPath();
+        if (!agent.CalculatePath(hit.position, path) || path.status != NavMeshPathStatus.PathComplete) return false;
+        agent.speed = speed;
+        agent.isStopped = false;
+        agent.SetPath(path);
+        return true;
+    }
+
+    private void Hurt(float amount)
+    {
+        if (!battery || battery.Energy <= 0) return;
+        battery.TakeDamage(amount);
+        Hits++;
+        if (modules) modules.ShowWorldNotice((role == Role.Guardian ? "GUARDIÁN" : "ARTILLERO") + " · −" + amount.ToString("0") + " de batería");
+    }
+
+    private void DrawWarning()
+    {
+        if (!warning) return;
+        warning.enabled = charging || Time.time < beamUntil;
+        if (!warning.enabled) return;
+        if (role == Role.Gunner)
+        {
+            warning.positionCount = 2;
+            warning.SetPosition(0, Muzzle);
+            warning.SetPosition(1, aim);
+            warning.startWidth = warning.endWidth = charging ? .025f : .09f;
+        }
+        else
+        {
+            warning.positionCount = 49;
+            for (int i = 0; i < 49; i++)
+            {
+                float angle = i * Mathf.PI * 2f / 48f;
+                var point = transform.position + new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)) * attackRange;
+                if (Physics.Raycast(point + Vector3.up * 2f, Vector3.down, out var ground, 5f, ~0, QueryTriggerInteraction.Ignore)) point.y = ground.point.y;
+                warning.SetPosition(i, point + Vector3.up * .07f);
+            }
+        }
+    }
+
+    private void CancelAttack()
+    {
+        charging = false;
+        shots = 0;
+        beamUntil = 0;
+        if (warning) warning.enabled = false;
+    }
+
+    private void Update()
+    {
+        if (!agent || !agent.enabled) return;
+        if (!agent.isOnNavMesh)
+        {
+            if (Time.time < nextThink) return;
+            nextThink = Time.time + 1f;
+            if (!RecoverNavigation()) { State = "SIN RUTA"; return; }
+        }
+        if (!player)
+        {
+            player = FindAnyObjectByType<ScrapFirstPersonPlayer>();
+            if (!player) return;
+            modules = player.GetComponent<ScrapRobotModules>();
+            battery = player.GetComponent<ScrapBattery>();
+            playerCollider = player.GetComponent<CharacterController>();
+        }
+        if (!player.enabled || (modules && modules.BlocksGameplayInput))
+        {
+            agent.isStopped = true;
+            if (charging || shots > 0) { CancelAttack(); recoverUntil = Time.time + recovery; }
+            if (animator) animator.SetFloat("Speed", 0);
+            return;
+        }
+        if (animator) animator.SetFloat("Speed", agent.velocity.magnitude);
+        if (statusLight) statusLight.color = charging ? Color.red : new Color(1f, .35f, .06f);
+        bool inTerritory = Vector3.Distance(home, player.transform.position) < territoryRadius;
+        if (!inTerritory && (charging || shots > 0)) { CancelAttack(); recoverUntil = Time.time + recovery; }
+        if (charging && Time.time >= attackAt)
+        {
+            charging = false;
+            recoverUntil = Time.time + recovery;
+            State = "RECUPERANDO";
+            if (animator) animator.SetTrigger("Fire");
+            if (role == Role.Guardian)
+            {
+                beamUntil = Time.time + .2f;
+                var delta = player.transform.position - transform.position;
+                float vertical = Mathf.Abs(delta.y); delta.y = 0;
+                if (delta.magnitude <= attackRange && vertical < 2f && ClearLine(PlayerCenter)) Hurt(damage);
+            }
+            else { shots = 3; nextShot = Time.time; }
+        }
+        if (shots > 0 && Time.time >= nextShot)
+        {
+            shots--; nextShot = Time.time + .18f; beamUntil = Time.time + .09f;
+            Vector3 delta = aim - Muzzle;
+            var hits = Physics.RaycastAll(Muzzle, delta.normalized, delta.magnitude + .3f, ~0, QueryTriggerInteraction.Ignore);
+            System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+            foreach (var hit in hits)
+            {
+                if (hit.transform.IsChildOf(transform)) continue;
+                if (hit.transform.IsChildOf(player.transform)) Hurt(damage);
+                break;
+            }
+        }
+        DrawWarning();
+        if (charging || Time.time < recoverUntil)
+        {
+            agent.isStopped = true;
+            return;
+        }
+        if (Time.time < nextThink) return;
+        nextThink = Time.time + .25f;
+        float distance = Vector3.Distance(transform.position, player.transform.position);
+        float detect = detectionDistance * (player.IsCrouched ? .6f : 1f);
+        bool visible = inTerritory && distance < detectionDistance + 5f && ClearLine(PlayerCenter);
+        if (visible && (distance < detect || State == "PERSECUCIÓN" || Time.time - lastSeen < 3f))
+        { lastSeen = Time.time; lastKnown = player.transform.position; }
+        if (inTerritory && Time.time - lastSeen < 3f)
+        {
+            if (visible && distance <= attackRange)
+            {
+                agent.isStopped = true;
+                Vector3 direction = player.transform.position - transform.position; direction.y = 0;
+                if (direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
+                aim = PlayerCenter;
+                charging = true; attackAt = Time.time + windup; State = "CARGANDO";
+                if (modules) modules.ShowWorldNotice(role == Role.Guardian ? "GUARDIÁN · Sal del círculo de impacto" : "ARTILLERO · Apártate de la línea de tiro");
+            }
+            else { State = "PERSECUCIÓN"; Go(lastKnown, chaseSpeed); }
+        }
+        else
+        {
+            State = "PATRULLA";
+            if (!agent.pathPending && (!agent.hasPath || agent.remainingDistance <= agent.stoppingDistance + .25f)) waypoint = (waypoint + 1) % patrolPoints.Length;
+            Go(patrolPoints[waypoint], patrolSpeed);
+        }
+    }
+
+    private void OnDisable() { if (warning) warning.enabled = false; }
+}
