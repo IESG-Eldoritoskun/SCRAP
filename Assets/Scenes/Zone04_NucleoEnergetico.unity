@@ -4731,6 +4731,612 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 139827888}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &142661929
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 142661931}
+  - component: {fileID: 142661930}
+  m_Layer: 0
+  m_Name: Movimiento ambiental
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &142661930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 142661929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 481150afd1aedc649a008cbb98fb16f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapEnvironmentalMotion
+  elements:
+  - target: {fileID: 1849083888}
+    motion: 0
+    axis: {x: 0, y: 1, z: 0}
+    speed: 5
+    phase: 0
+  - target: {fileID: 1188203195}
+    motion: 0
+    axis: {x: 0, y: 1, z: 0}
+    speed: 5
+    phase: 2.37
+  - target: {fileID: 1062635971}
+    motion: 0
+    axis: {x: 0, y: 1, z: 0}
+    speed: 5
+    phase: 4.74
+  - target: {fileID: 159656215}
+    motion: 3
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 7.1099997
+  - target: {fileID: 2061733607}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 9.48
+  - target: {fileID: 276596410}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 11.849999
+  - target: {fileID: 670658250}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 14.219999
+  - target: {fileID: 2029031398}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 16.59
+  - target: {fileID: 1530132848}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 18.96
+  - target: {fileID: 417656026}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 21.329998
+  - target: {fileID: 1863062216}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 23.699999
+  - target: {fileID: 108575625}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 26.07
+  - target: {fileID: 1354153172}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 28.439999
+  - target: {fileID: 1726104876}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 30.809998
+  - target: {fileID: 1205317465}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 33.18
+  - target: {fileID: 2058931240}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 35.55
+  - target: {fileID: 1132359908}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 37.92
+  - target: {fileID: 1753872980}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 40.289997
+  - target: {fileID: 906223701}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 42.659996
+  - target: {fileID: 971368362}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 45.03
+  - target: {fileID: 2142240840}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 47.399998
+  - target: {fileID: 812479534}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 49.769997
+  - target: {fileID: 1988314197}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 52.14
+  - target: {fileID: 597505658}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 54.51
+  - target: {fileID: 232861844}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 56.879997
+  - target: {fileID: 865981813}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 59.249996
+  - target: {fileID: 2007925425}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 61.619995
+  - target: {fileID: 2039273832}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 63.989998
+  - target: {fileID: 1171392403}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 66.36
+  - target: {fileID: 842497480}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 68.729996
+  - target: {fileID: 2017140850}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 71.1
+  - target: {fileID: 136708851}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 73.46999
+  - target: {fileID: 2046333562}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 75.84
+  - target: {fileID: 1482313378}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 78.21
+  - target: {fileID: 1909792340}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 80.579994
+  - target: {fileID: 642323990}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 82.95
+  - target: {fileID: 1727294898}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 85.31999
+  - target: {fileID: 769623210}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 87.689995
+  - target: {fileID: 2107101559}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 90.06
+  - target: {fileID: 2120218921}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 92.42999
+  - target: {fileID: 1927388044}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 94.799995
+  - target: {fileID: 2109044469}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 97.17
+  - target: {fileID: 314555245}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 99.53999
+  - target: {fileID: 1983227742}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 101.909996
+  - target: {fileID: 54875629}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 104.28
+  - target: {fileID: 820908339}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 106.649994
+  - target: {fileID: 2126700673}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 109.02
+  - target: {fileID: 912236022}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 111.38999
+  - target: {fileID: 1558984338}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 113.759995
+  - target: {fileID: 568770883}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 116.13
+  - target: {fileID: 107757456}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 118.49999
+  - target: {fileID: 1491689720}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 120.869995
+  - target: {fileID: 1263414760}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 123.23999
+  - target: {fileID: 917146063}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 125.60999
+  - target: {fileID: 1768087959}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 127.979996
+  - target: {fileID: 1229156438}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 130.34999
+  - target: {fileID: 1511179678}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 132.72
+  - target: {fileID: 170848218}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 135.09
+  - target: {fileID: 688878457}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 137.45999
+  - target: {fileID: 1858748422}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 139.82999
+  - target: {fileID: 1748725187}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 142.2
+  - target: {fileID: 86651531}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 144.56999
+  - target: {fileID: 515307412}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 146.93999
+  - target: {fileID: 529988669}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 149.31
+  - target: {fileID: 1511316688}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 151.68
+  - target: {fileID: 804360417}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 154.04999
+  - target: {fileID: 1115004500}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 156.42
+  - target: {fileID: 1742621447}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 158.79
+  - target: {fileID: 389206513}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 161.15999
+  - target: {fileID: 2095562611}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 163.53
+  - target: {fileID: 273605676}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 165.9
+  - target: {fileID: 210036154}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 168.26999
+  - target: {fileID: 1908438885}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 170.63998
+  - target: {fileID: 69608296}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 173.01
+  - target: {fileID: 1156015718}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 175.37999
+  - target: {fileID: 1254744463}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 177.74998
+  - target: {fileID: 754148325}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 180.12
+  - target: {fileID: 1177961805}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 182.48999
+  - target: {fileID: 603901099}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 184.85999
+  - target: {fileID: 2119137652}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 187.23
+  - target: {fileID: 1394492739}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 189.59999
+  - target: {fileID: 942218337}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 191.96999
+  - target: {fileID: 1731081178}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 194.34
+  - target: {fileID: 1369069646}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 196.70999
+  - target: {fileID: 269024223}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 199.07999
+  - target: {fileID: 794703844}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 201.45
+  - target: {fileID: 935144630}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 203.81999
+  - target: {fileID: 894656090}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 206.18999
+  - target: {fileID: 2016427485}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 208.56
+  - target: {fileID: 287760618}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 210.93
+  - target: {fileID: 2101962605}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 213.29999
+  - target: {fileID: 1601086244}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 215.66998
+  - target: {fileID: 2091645013}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 218.04
+  - target: {fileID: 1852835505}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 220.40999
+  - target: {fileID: 955467809}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 222.77998
+  - target: {fileID: 698015873}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 225.15
+  - target: {fileID: 1927718034}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 227.51999
+  - target: {fileID: 1746264981}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 229.88998
+  - target: {fileID: 1236132646}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 232.26
+  - target: {fileID: 407425599}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 234.62999
+  - target: {fileID: 51346067}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 236.99998
+  - target: {fileID: 1192561274}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 239.37
+  - target: {fileID: 752372134}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 241.73999
+  - target: {fileID: 415655438}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 244.10999
+  - target: {fileID: 853882639}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 246.47998
+  - target: {fileID: 44162578}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 248.84999
+  - target: {fileID: 979909021}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 251.21999
+  - target: {fileID: 703153630}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 253.58998
+  - target: {fileID: 566507992}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 255.95999
+  - target: {fileID: 1756670687}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 258.33
+  - target: {fileID: 1363048443}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 260.69998
+  - target: {fileID: 172309186}
+    motion: 4
+    axis: {x: 0, y: 1, z: 0}
+    speed: 0
+    phase: 263.06998
+  activationDistance: 35
+--- !u!4 &142661931
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 142661929}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &145051117
 GameObject:
   m_ObjectHideFlags: 0
@@ -16305,7 +16911,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6408729462067302368, guid: 6033a691a4d5007448fa57a7c0fe48c2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1889689050}
   m_SourcePrefab: {fileID: 100100000, guid: 6033a691a4d5007448fa57a7c0fe48c2, type: 3}
 --- !u!4 &392622386 stripped
 Transform:
@@ -30608,7 +31217,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2575527048247711731, guid: d8260faf314f1b54989bdfca6e55fea4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1252437797}
   m_SourcePrefab: {fileID: 100100000, guid: d8260faf314f1b54989bdfca6e55fea4, type: 3}
 --- !u!4 &700711631 stripped
 Transform:
@@ -47221,7 +47833,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 0.66, g: 0.72, b: 0.82, a: 1}
-  m_Intensity: 0.6
+  m_Intensity: 0.8496
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -49503,7 +50115,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4618064552110761665, guid: 2ff238d54d35f2c45bd5cecfe7ea88fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1806269726}
   m_SourcePrefab: {fileID: 100100000, guid: 2ff238d54d35f2c45bd5cecfe7ea88fd, type: 3}
 --- !u!4 &1129839748 stripped
 Transform:
@@ -55514,6 +56129,32 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1252080573}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1252437796 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2575527048247711731, guid: d8260faf314f1b54989bdfca6e55fea4, type: 3}
+  m_PrefabInstance: {fileID: 700711630}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1252437797
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252437796}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.6182516, y: 0.15177941, z: 1.7193778}
+  m_Center: {x: 0.000010251999, y: 0.0760007, z: 0.0000022053719}
 --- !u!1 &1253143681
 GameObject:
   m_ObjectHideFlags: 0
@@ -73815,7 +74456,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4618064552110761665, guid: 2ff238d54d35f2c45bd5cecfe7ea88fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2134331974}
   m_SourcePrefab: {fileID: 100100000, guid: 2ff238d54d35f2c45bd5cecfe7ea88fd, type: 3}
 --- !u!4 &1657976467 stripped
 Transform:
@@ -80537,6 +81181,32 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1803753419}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1806269725 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4618064552110761665, guid: 2ff238d54d35f2c45bd5cecfe7ea88fd, type: 3}
+  m_PrefabInstance: {fileID: 1129839747}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1806269726
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806269725}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.71399146, y: 1.0159092, z: 0.71400964}
+  m_Center: {x: -0.000016897917, y: 0.5079546, z: 0}
 --- !u!1 &1807987129
 GameObject:
   m_ObjectHideFlags: 0
@@ -84616,6 +85286,32 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1887508511}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1889689049 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6408729462067302368, guid: 6033a691a4d5007448fa57a7c0fe48c2, type: 3}
+  m_PrefabInstance: {fileID: 392622385}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1889689050
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1889689049}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.8660818, y: 0.34206825, z: 0.6878178}
+  m_Center: {x: 0.0000012218952, y: 0.17096685, z: 0.00000032782555}
 --- !u!1 &1891056233
 GameObject:
   m_ObjectHideFlags: 0
@@ -95437,6 +96133,32 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &2134331973 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4618064552110761665, guid: 2ff238d54d35f2c45bd5cecfe7ea88fd, type: 3}
+  m_PrefabInstance: {fileID: 1657976466}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &2134331974
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134331973}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.713981, y: 1.0159091, z: 0.71400994}
+  m_Center: {x: 0.000006824732, y: 0.50795454, z: 0}
 --- !u!1 &2134988156
 GameObject:
   m_ObjectHideFlags: 0
@@ -96165,3 +96887,4 @@ SceneRoots:
   - {fileID: 1271305331}
   - {fileID: 908428012}
   - {fileID: 1194562674}
+  - {fileID: 142661931}

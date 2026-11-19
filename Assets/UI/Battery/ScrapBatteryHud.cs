@@ -64,8 +64,8 @@ public sealed class ScrapBatteryHud : MonoBehaviour
         if(systemText&&battery.RecentlyDamaged)systemText.text="BATERÍA DAÑADA";
         var position = battery.transform.position;
         string location = "EXTERIOR / BOSQUE";
-        if (Vector3.Distance(position, new Vector3(18.4f,0,0)) < 22f) location = "01 / EL TALLER";
-        else if (Vector3.Distance(position, new Vector3(200,0,90)) < 24f) location = "02 / ENSAMBLAJE";
+        if (position.x > -2f && position.x < 29f && position.z > -13f && position.z < 25f) location = "01 / EL TALLER";
+        else if (position.x > 186f && position.x < 214f && position.z > 60f && position.z < 106f) location = "02 / ENSAMBLAJE";
         else if (Vector3.Distance(position, new Vector3(190,0,-150)) < 30f) location = "03 / RECICLAJE";
         else if (Vector3.Distance(position, new Vector3(420,0,0)) < 24f) location = "04 / NÚCLEO ENERGÉTICO";
         if (locationText) locationText.text = location;

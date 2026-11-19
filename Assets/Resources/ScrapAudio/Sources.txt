@@ -1,0 +1,10 @@
+Audio sources used by SCRAP
+Kenney, Impact Sounds 1.0, CC0.
+Original: https://kenney.nl/assets/impact-sounds
+Download mirror: https://github.com/receptron/mulmocast-media/tree/main/soundeffects/kenney/impact-sounds
+Concrete, grass, wood footsteps and light metal impacts. See Kenney-License.txt.
+Wind1 by Luke.RUSTLTD, CC0.
+Source: https://opengameart.org/content/wind1
+Original download: https://opengameart.org/sites/default/files/wind1.wav
+Downloaded 2026-11-18. Wind.wav is derived from the original recording: level normalization and a two-second overlap crossfade for seamless looping.
+MetalSteps: derived from Kenney concrete and wood footsteps with a low-pass filtered, rapidly damped metal accent. Original impacts remain available for environmental details.

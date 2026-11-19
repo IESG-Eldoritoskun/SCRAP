@@ -1,0 +1,71 @@
+using System;
+using UnityEngine;
+
+/// <summary>Closes the assembly hall after entry. The future puzzle calls ResolvePuzzle.</summary>
+public sealed class ScrapAssemblyLockdown : MonoBehaviour
+{
+    [SerializeField] private Bounds innerBounds = new Bounds(new Vector3(200, 3, 83), new Vector3(19, 14, 36));
+    [SerializeField] private Transform[] shutters;
+    [SerializeField, Min(.2f)] private float travelSeconds = 2.5f;
+    private Vector3[] closedPositions, closedScales;
+    private BoxCollider[] blockers;
+    private Bounds[] doorwayBounds;
+    private ScrapFirstPersonPlayer player;
+    private float opening = 1f;
+    public bool Entered { get; private set; }
+    public bool Resolved { get; private set; }
+    public bool IsSealed => Entered && !Resolved && opening <= .001f;
+
+    private void Awake()
+    {
+        closedPositions = Array.ConvertAll(shutters, t => t.localPosition);
+        closedScales = Array.ConvertAll(shutters, t => t.localScale);
+        blockers = Array.ConvertAll(shutters, t => t.GetComponent<BoxCollider>());
+        doorwayBounds = Array.ConvertAll(blockers, c => c.bounds);
+        ApplyShutters();
+    }
+
+    private void Update()
+    {
+        if (!player) player = FindFirstObjectByType<ScrapFirstPersonPlayer>();
+        if (!player || !player.isActiveAndEnabled || Time.deltaTime <= 0f) return;
+        if (!Entered && innerBounds.Contains(player.transform.position)) Entered = true;
+        float target = Entered && !Resolved ? 0f : 1f;
+        if (target < opening && NearDoorway()) return;
+        opening = Mathf.MoveTowards(opening, target, Time.deltaTime / travelSeconds);
+        ApplyShutters();
+    }
+
+    private bool NearDoorway()
+    {
+        var controller = player.GetComponent<CharacterController>();
+        foreach (var original in doorwayBounds)
+        {
+            var safety = original;
+            safety.Expand(new Vector3(1.2f, .2f, 1.2f));
+            if (safety.Intersects(controller.bounds)) return true;
+        }
+        return false;
+    }
+
+    private void ApplyShutters()
+    {
+        for (int i = 0; i < shutters.Length; i++)
+        {
+            float fraction = Mathf.Lerp(1f, .025f, opening);
+            var scale = closedScales[i];
+            scale.y *= fraction;
+            shutters[i].localScale = scale;
+            shutters[i].localPosition = closedPositions[i] + Vector3.up * (closedScales[i].y - scale.y) * .5f;
+            blockers[i].enabled = opening <= .001f;
+        }
+    }
+
+    // Public integration point for the zone 2 puzzle and an Inspector-only preview action.
+    [ContextMenu("Resolver puzzle y abrir portones")]
+    public void ResolvePuzzle()
+    {
+        if (!Application.isPlaying) return;
+        Resolved = true;
+    }
+}

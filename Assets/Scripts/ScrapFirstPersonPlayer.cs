@@ -96,6 +96,8 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     // All additive scenes have finished enabling their cameras before Start.
     private void Start()
     {
+        if (!GetComponent<ScrapPlayerAudio>()) gameObject.AddComponent<ScrapPlayerAudio>();
+        if (!GetComponent<ScrapZoneMusic>()) gameObject.AddComponent<ScrapZoneMusic>();
         foreach (var camera in FindObjectsByType<Camera>())
             if (camera != playerCamera && camera.enabled && camera.targetTexture == null)
             { suspended.Add(camera); camera.enabled = false; }

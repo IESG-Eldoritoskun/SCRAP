@@ -1517,3 +1517,29 @@ Thumbs.db
 !/AgentScripts/CreateExteriorFlyover.cs
 !/AgentScripts/PolishGreenHorizon.cs
 !/AgentScripts/ReplaceLumpsWithMountains.cs
+
+# Pasos y ambiente de SCRAP
+!/Assets/Scripts/ScrapPlayerAudio.cs
+!/Assets/Scripts/ScrapPlayerAudio.cs.meta
+!/Assets/Resources.meta
+!/Assets/Resources/
+!/Assets/Resources/ScrapAudio.meta
+!/Assets/Resources/ScrapAudio/
+!/Assets/Resources/ScrapAudio/**
+
+# Maquinaria de ensamblaje
+!/Assets/Scripts/ScrapAssemblyMachinery.cs
+!/Assets/Scripts/ScrapAssemblyMachinery.cs.meta
+
+!/Assets/Zone02/Machinery.meta
+!/Assets/Zone02/Machinery/
+!/Assets/Zone02/Machinery/**
+
+!/Assets/Scripts/ScrapEnvironmentalMotion.cs
+!/Assets/Scripts/ScrapEnvironmentalMotion.cs.meta
+
+!/Assets/Scripts/ScrapZoneMusic.cs
+!/Assets/Scripts/ScrapZoneMusic.cs.meta
+
+!/Assets/Scripts/ScrapAssemblyLockdown.cs
+!/Assets/Scripts/ScrapAssemblyLockdown.cs.meta
