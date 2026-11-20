@@ -26,9 +26,11 @@ public sealed class ScrapAssemblyMachinery : MonoBehaviour
     private ScrapFirstPersonPlayer player;
     private float motionTime, speed, sparkTimer;
     private bool active;
+    private AudioSource sparkAudio;
 
     private void Awake()
     {
+        if (sparks) sparkAudio = ScrapInteractionAudio.Source(sparks.transform, "Descarga del brazo");
         foreach (var belt in conveyors)
         {
             belt.slatPositions = Array.ConvertAll(belt.slats, t => t.position);
@@ -82,6 +84,7 @@ public sealed class ScrapAssemblyMachinery : MonoBehaviour
         {
             sparkTimer = UnityEngine.Random.Range(2.5f, 5f);
             if (sparks) sparks.Emit(UnityEngine.Random.Range(14, 25));
+            ScrapInteractionAudio.Spark(sparkAudio);
         }
         if (!active && sparks) sparks.Stop(true, ParticleSystemStopBehavior.StopEmitting);
     }
@@ -95,6 +98,7 @@ public sealed class ScrapAssemblyMachinery : MonoBehaviour
 
     private void OnDisable()
     {
+        if (sparkAudio) sparkAudio.Stop();
         if (sparks) sparks.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         if (faultLight) faultLight.enabled = false;
     }

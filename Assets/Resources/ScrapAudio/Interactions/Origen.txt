@@ -1,0 +1,8 @@
+Original synthesized effects created for SCRAP, 2026-11-19.
+No third-party recordings or attribution requirements.
+Mono PCM WAV, 44100 Hz, 16 bit, peak limited to -3.1 dBFS.
+spark_00..02: short filtered electrical crackle variations.
+door_open / door_close: drive engagement; door_motor: seamless periodic drive loop;
+door_stop: damped latch and end-stop. switch_on / switch_off: close switch clicks.
+Runtime levels are restrained; scene effects use 3D linear attenuation.
+Switch revision: dry mechanical clicks, 55 ms on / 45 ms off, filtered impulse noise without pitched oscillators, peak -6.9 dBFS.

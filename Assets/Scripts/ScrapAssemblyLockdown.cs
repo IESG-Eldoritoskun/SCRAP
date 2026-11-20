@@ -12,6 +12,7 @@ public sealed class ScrapAssemblyLockdown : MonoBehaviour
     private Bounds[] doorwayBounds;
     private ScrapFirstPersonPlayer player;
     private float opening = 1f;
+    private ScrapDoorAudio[] doorAudio;
     public bool Entered { get; private set; }
     public bool Resolved { get; private set; }
     public bool IsSealed => Entered && !Resolved && opening <= .001f;
@@ -22,6 +23,7 @@ public sealed class ScrapAssemblyLockdown : MonoBehaviour
         closedScales = Array.ConvertAll(shutters, t => t.localScale);
         blockers = Array.ConvertAll(shutters, t => t.GetComponent<BoxCollider>());
         doorwayBounds = Array.ConvertAll(blockers, c => c.bounds);
+        doorAudio = Array.ConvertAll(shutters, t => t.GetComponent<ScrapDoorAudio>() ?? t.gameObject.AddComponent<ScrapDoorAudio>());
         ApplyShutters();
     }
 
@@ -31,9 +33,20 @@ public sealed class ScrapAssemblyLockdown : MonoBehaviour
         if (!player || !player.isActiveAndEnabled || Time.deltaTime <= 0f) return;
         if (!Entered && innerBounds.Contains(player.transform.position)) Entered = true;
         float target = Entered && !Resolved ? 0f : 1f;
-        if (target < opening && NearDoorway()) return;
+        if (target < opening && NearDoorway())
+        {
+            foreach (var audio in doorAudio) audio.SetMotion(opening, opening);
+            return;
+        }
+        float previous = opening;
         opening = Mathf.MoveTowards(opening, target, Time.deltaTime / travelSeconds);
+        foreach (var audio in doorAudio) audio.SetMotion(previous, opening);
         ApplyShutters();
+    }
+
+    private void OnDisable()
+    {
+        if (doorAudio != null) foreach (var audio in doorAudio) if (audio) audio.SetMotion(opening, opening);
     }
 
     private bool NearDoorway()

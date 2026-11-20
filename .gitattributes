@@ -148,7 +148,8 @@ Packages/packages-lock.json linguist-generated
 *.skel.bytes            lfs
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
-
 # TerrainData is binary even when Unity uses text serialization.
 Assets/World/Forest/ExteriorTerrain.asset filter=lfs diff=lfs merge=lfs -text !eol
 Assets/ExteriorUpgrade/Terrain/AbandonedGround.asset filter=lfs diff=lfs merge=lfs -text !eol
+Assets/ExteriorUpgrade/Terrain/ReciclajeGround.asset filter=lfs diff=lfs merge=lfs -text
+Assets/ExteriorUpgrade/Terrain/NucleoGround.asset filter=lfs diff=lfs merge=lfs -text

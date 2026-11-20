@@ -40,8 +40,8 @@ public sealed class ScrapMinimap : MaskableGraphic
         Vector3 center=player.position;float span=65;
         if((center.x > -2f && center.x < 29f && center.z > -13f && center.z < 25f)){center=new Vector3(14f,0,6f);span=42;}
         else if(center.x > 186f && center.x < 214f && center.z > 60f && center.z < 106f){center=new Vector3(200,0,83);span=48;}
-        else if(Vector2.Distance(new Vector2(center.x,center.z),new Vector2(190,-150))<30){center=new Vector3(190,0,-150);span=45;}
-        else if(Vector2.Distance(new Vector2(center.x,center.z),new Vector2(420,0))<24){center=new Vector3(420,0,0);span=34;}
+        else if(center.x > 176f && center.x < 216f && center.z > -169f && center.z < -131f){center=new Vector3(196,0,-150);span=48;}
+        else if(Vector2.Distance(new Vector2(center.x,center.z),new Vector2(420,0))<24){center=new Vector3(420,0,1.41f);span=52;}
         if(worldOverview){center=new Vector3(210,0,-25);span=520;}
         Vector2 Map(Vector3 p)=>r.center+new Vector2(p.x-center.x,p.z-center.z)*(r.width/span);
         Color grid=new Color(.22f,.42f,.40f,.13f);

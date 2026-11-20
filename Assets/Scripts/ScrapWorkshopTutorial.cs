@@ -15,15 +15,17 @@ public sealed class ScrapWorkshopTutorial : MonoBehaviour
     private ScrapFirstPersonPlayer player;
     private Vector3 doorClosed, seamClosed;
     private float opening, weightTime;
+    private ScrapDoorAudio doorAudio;
     private float resetHoldTime;
     private bool resetConsumed;
     public bool Unlocked { get; private set; }
     public bool IsOpen { get; private set; }
     public static ScrapWorkshopTutorial Active { get; private set; }
     private void OnEnable() => Active = this;
-    private void OnDisable() { if (Active == this) Active = null; }
+    private void OnDisable() { if (doorAudio) doorAudio.SetMotion(opening, opening); if (Active == this) Active = null; }
     private void Awake()
     {
+        doorAudio = door.GetComponent<ScrapDoorAudio>() ?? door.gameObject.AddComponent<ScrapDoorAudio>();
         doorClosed = door.localPosition;
         if (doorSeam) seamClosed = doorSeam.localPosition;
         player = FindAnyObjectByType<ScrapFirstPersonPlayer>();
@@ -85,7 +87,9 @@ public sealed class ScrapWorkshopTutorial : MonoBehaviour
         // Keep the gate raised while the player occupies the threshold.
         bool occupied = player && Mathf.Abs(player.transform.position.x - door.position.x) < .9f
             && Mathf.Abs(player.transform.position.z - door.position.z) < 2f;
+        float previousOpening = opening;
         opening = Mathf.MoveTowards(opening, IsOpen || occupied && Unlocked ? 1f : 0f, Time.deltaTime);
+        doorAudio.SetMotion(previousOpening, opening);
         door.localPosition = doorClosed + Vector3.up * (opening * 3.1f);
         if (doorSeam) doorSeam.localPosition = seamClosed + Vector3.up * (opening * 3.1f);
     }
