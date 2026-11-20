@@ -19,6 +19,8 @@ public sealed class ScrapRobotModules : MonoBehaviour
     private ScrapBattery battery;
     private ScrapRobotIntegrity integrity;
     private ScrapItemHelpView helpView;
+    private AudioSource switchAudio;
+    private bool lightWasOn;
     private CursorLockMode previousLock;
     private bool previousCursor;
     private int panelChangedFrame = -1;
@@ -58,6 +60,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
         progression=GetComponent<ScrapRobotProgression>();
         helpView=GetComponent<ScrapItemHelpView>();
         if(progression)progression.Changed+=SyncAbilities;
+        switchAudio = ScrapInteractionAudio.Source(transform, "Interruptor linterna", false);
         battery = GetComponent<ScrapBattery>();
         integrity = GetComponent<ScrapRobotIntegrity>();
         if (!aimCamera) aimCamera = GetComponentInChildren<Camera>();
@@ -218,7 +221,10 @@ public sealed class ScrapRobotModules : MonoBehaviour
         var lightData = flashlight.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>();
         if (lightData) lightData.renderingLayers = (UnityEngine.RenderingLayerMask)uint.MaxValue;
         flashlight.renderMode = LightRenderMode.ForcePixel;
-        flashlight.enabled = Equipped && IsOn;
+        bool next = Equipped && IsOn;
+        if (next != lightWasOn) switchAudio.PlayOneShot(ScrapInteractionAudio.Clip(next ? "switch_on" : "switch_off"), .32f);
+        lightWasOn = next;
+        flashlight.enabled = next;
         flashlight.range = Range;
         flashlight.spotAngle = Level >= 2 ? 60 : 48;
         flashlight.innerSpotAngle = Level >= 2 ? 35 : 26;

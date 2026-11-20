@@ -65,7 +65,7 @@ public sealed class ScrapWorldMapView : MonoBehaviour
         var map=mapRect.gameObject.AddComponent<ScrapMinimap>();map.player=transform;map.worldOverview=true;map.raycastTarget=false;
         var mapFrame=Rect("Borde plano",frame.transform,-350,-25,672,672).gameObject.AddComponent<ScrapHudGraphic>();mapFrame.shape=ScrapHudGraphic.Shape.Frame;mapFrame.color=Color.clear;mapFrame.outline=new Color(.54f,.66f,.64f,.5f);mapFrame.accent=teal;mapFrame.raycastTarget=false;
         void Zone(string text,float x,float z){var t=Label(text,mapRect,text,(x-210)*660/520,(z+25)*660/520+26,180,26,15);t.alignment=TextAlignmentOptions.Center;}
-        Zone("01 / TALLER",18.4f,0);Zone("02 / ENSAMBLAJE",200,90);Zone("03 / RECICLAJE",190,-150);Zone("04 / NÚCLEO",420,0);
+        Zone("01 / TALLER",18.4f,0);Zone("02 / ENSAMBLAJE",200,90);Zone("03 / RECICLAJE",196,-150);Zone("04 / NÚCLEO",420,0);
         Label("Leyenda",frame.transform,"LECTURA DEL MAPA",355,280,510,46,23).color=teal;
         Label("Símbolos",frame.transform,"<color=#33DEBF>▲  TU POSICIÓN Y ORIENTACIÓN</color>\n\n<color=#33DEBF>□  ESTACIÓN DE RECARGA</color>\n\n<color=#FFAA20>◇  OBJETIVO DEL TALLER</color>",355,155,510,190,20);
         energy=Label("Batería",frame.transform,"",355,-30,510,105,20);energy.color=teal;

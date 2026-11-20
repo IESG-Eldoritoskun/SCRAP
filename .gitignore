@@ -1543,3 +1543,11 @@ Thumbs.db
 
 !/Assets/Scripts/ScrapAssemblyLockdown.cs
 !/Assets/Scripts/ScrapAssemblyLockdown.cs.meta
+
+!/Assets/Scripts/ScrapFaultyLights.cs
+!/Assets/Scripts/ScrapFaultyLights.cs.meta
+
+!/Assets/Scripts/ScrapInteractionAudio.cs
+!/Assets/Scripts/ScrapInteractionAudio.cs.meta
+!/Assets/Scripts/ScrapDoorAudio.cs
+!/Assets/Scripts/ScrapDoorAudio.cs.meta

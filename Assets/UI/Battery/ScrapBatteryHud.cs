@@ -70,7 +70,7 @@ public sealed class ScrapBatteryHud : MonoBehaviour
         string location = "EXTERIOR / BOSQUE";
         if (position.x > -2f && position.x < 29f && position.z > -13f && position.z < 25f) location = "01 / EL TALLER";
         else if (position.x > 186f && position.x < 214f && position.z > 60f && position.z < 106f) location = "02 / ENSAMBLAJE";
-        else if (Vector3.Distance(position, new Vector3(190,0,-150)) < 30f) location = "03 / RECICLAJE";
+        else if (position.x > 176f && position.x < 216f && position.z > -169f && position.z < -131f) location = "03 / RECICLAJE";
         else if (Vector3.Distance(position, new Vector3(420,0,0)) < 24f) location = "04 / NÚCLEO ENERGÉTICO";
         if (locationText) locationText.text = location;
         if (objectiveText) objectiveText.text = ScrapWorkshopTutorial.Active && !ScrapWorkshopTutorial.Active.Unlocked

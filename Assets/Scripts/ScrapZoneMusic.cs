@@ -10,8 +10,8 @@ public sealed class ScrapZoneMusic : MonoBehaviour
     {
         new Bounds(new Vector3(18.4f, 3f, 6f), new Vector3(16.8f, 16f, 34.8f)),
         new Bounds(new Vector3(200f, 3f, 83f), new Vector3(24.8f, 16f, 42.8f)),
-        new Bounds(new Vector3(190f, 3f, -150f), new Vector3(24.8f, 16f, 34.8f)),
-        new Bounds(new Vector3(420f, 3f, 1.41f), new Vector3(24.8f, 16f, 24.8f))
+        new Bounds(new Vector3(196f, 3f, -150f), new Vector3(36.8f, 16f, 34.8f)),
+        new Bounds(new Vector3(420f, 3f, 1.41f), new Vector3(36.8f, 16f, 36.8f))
     };
     private readonly Bounds startingBay = new Bounds(new Vector3(5.4f, 3f, 0f), new Vector3(10.8f, 16f, 12.8f));
     private AudioSource[] tracks;
