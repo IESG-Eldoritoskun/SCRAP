@@ -1,0 +1,106 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+
+[DefaultExecutionOrder(500)]
+public sealed class ScrapSaveSystem : MonoBehaviour
+{
+    public static ScrapSaveSystem Active {get;private set;}
+    public static string TestDirectory;
+    public static bool ResumeRequested=true;
+    public static string SavePath=>Path.Combine(string.IsNullOrEmpty(TestDirectory)?Application.persistentDataPath:TestDirectory,"SCRAP_Save_v1.json");
+    public static bool HasSave=>ReadFile()!=null;
+    private bool ready,restoring,dirty;
+    private float nextSave;
+    public string Status {get;private set;}="";
+    private ScrapRobotProgression progression;
+    private ScrapRobotIntegrity health;
+    private void Awake(){Active=this;progression=GetComponent<ScrapRobotProgression>();health=GetComponent<ScrapRobotIntegrity>();progression.Changed+=MarkDirty;health.Died+=SaveNow;}
+    public void BeginSession()
+    {
+        if(ready)return;
+        var data=ResumeRequested?ReadFile():null;
+        if(data!=null){restoring=true;Restore(data);restoring=false;}
+        ready=true;nextSave=Time.unscaledTime+20;SaveNow();
+    }
+    private void Update(){if(!ready)return;if(UnityEngine.InputSystem.Keyboard.current!=null&&Application.isFocused&&UnityEngine.InputSystem.Keyboard.current.f5Key.wasPressedThisFrame)SaveNow();else if(dirty||Time.unscaledTime>=nextSave)SaveNow();}
+    private void MarkDirty(){if(!restoring&&ready)dirty=true;}
+    public static ScrapSaveData ReadFile()
+    {
+        foreach(var path in new[]{SavePath,SavePath+".bak"})
+        {
+            try{if(!File.Exists(path))continue;var data=JsonUtility.FromJson<ScrapSaveData>(File.ReadAllText(path));if(data!=null&&data.version==1&&data.progress!=null&&data.progress.inventory!=null&&data.progress.equipped!=null&&data.world!=null&&data.caches!=null)return data;}
+            catch(Exception){ }
+        }
+        return null;
+    }
+    public void SaveNow()
+    {
+        if(!ready||restoring)return;
+        var modules=GetComponent<ScrapRobotModules>();
+        var data=new ScrapSaveData{savedAt=DateTime.UtcNow.ToString("o"),position=transform.position,rotation=transform.rotation,health=health.Current,battery=GetComponent<ScrapBattery>().Energy,dead=health.IsDead,flashlightOwned=modules.Owned,flashlightTested=modules.Tested,progress=progression.ExportProgress()};
+        var tutorial=FindAnyObjectByType<ScrapWorkshopTutorial>();if(tutorial){data.tutorialUnlocked=tutorial.Unlocked;data.tutorialOpen=tutorial.IsOpen;}
+        var lockdown=FindAnyObjectByType<ScrapAssemblyLockdown>();if(lockdown)data.assemblyResolved=lockdown.Resolved;
+        foreach(var id in FindObjectsByType<ScrapPersistentId>(FindObjectsInactive.Include))
+        {
+            if(string.IsNullOrEmpty(id.id)||!id.gameObject.scene.IsValid())continue;
+            var entry=new ScrapSaveData.Entity{id=id.id,active=id.gameObject.activeSelf,position=id.transform.position};
+            var enemy=id.GetComponent<ScrapEnemyVitality>();if(enemy)entry.hp=enemy.Current;
+            var gate=id.GetComponent<ScrapEnergyGate>();if(gate)entry.opened=gate.Opened;
+            data.world.Add(entry);
+        }
+        foreach(var cache in ScrapLostLoot.Active)
+        {
+            if(!cache||cache.Quantity<=0)continue;
+            var entry=new ScrapSaveData.Cache{position=cache.transform.position,reward=cache.IsReward};
+            foreach(var stack in cache.Contents)if(stack.item&&stack.count>0)entry.items.Add(new ScrapSaveData.Item{id=stack.item.id,count=stack.count});
+            data.caches.Add(entry);
+        }
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(SavePath));
+            var temp=SavePath+".tmp";File.WriteAllText(temp,JsonUtility.ToJson(data,true));
+            if(File.Exists(SavePath))File.Replace(temp,SavePath,SavePath+".bak");else File.Move(temp,SavePath);
+            Status="PARTIDA GUARDADA";dirty=false;nextSave=Time.unscaledTime+20;
+        }
+        catch(Exception ex){Status="NO SE PUDO GUARDAR";Debug.LogWarning("SCRAP: fallo al guardar: "+ex.Message);dirty=false;nextSave=Time.unscaledTime+20;}
+    }
+    private void Restore(ScrapSaveData data)
+    {
+        progression.ImportProgress(data.progress);
+        GetComponent<ScrapRobotModules>().RestoreTutorial(data.flashlightOwned,data.flashlightTested);
+        var tutorial=FindAnyObjectByType<ScrapWorkshopTutorial>();if(tutorial)tutorial.RestoreState(data.tutorialUnlocked,data.tutorialOpen);
+        var lockdown=FindAnyObjectByType<ScrapAssemblyLockdown>();if(lockdown&&data.assemblyResolved)lockdown.ResolvePuzzle();
+        foreach(var id in FindObjectsByType<ScrapPersistentId>(FindObjectsInactive.Include))
+        {
+            var entry=data.world.FirstOrDefault(e=>e.id==id.id);if(entry==null)continue;
+            var enemy=id.GetComponent<ScrapEnemyVitality>();if(enemy)enemy.Restore(entry.hp,entry.active);
+            var gate=id.GetComponent<ScrapEnergyGate>();if(gate)gate.RestoreOpened(entry.opened);
+            if(id.GetComponent<ScrapUpgradePickup>())id.gameObject.SetActive(entry.active);
+            var crate=id.GetComponent<ScrapPushCrate>();if(crate)crate.RestorePosition(entry.position);
+        }
+        foreach(var cache in ScrapLostLoot.Active.ToArray())if(cache){cache.gameObject.SetActive(false);Destroy(cache.gameObject);}
+        foreach(var entry in data.caches)
+        {
+            var loot=new System.Collections.Generic.List<ScrapRobotProgression.Stack>();
+            foreach(var item in entry.items){var asset=progression.Catalog.FirstOrDefault(a=>a&&a.id==item.id);if(asset&&item.count>0)loot.Add(new ScrapRobotProgression.Stack{item=asset,count=item.count});}
+            if(loot.Count==0||!health.LootPrefab)continue;
+            var cache=Instantiate(health.LootPrefab,entry.position,Quaternion.identity);cache.IsReward=entry.reward;cache.Initialize(loot);
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cache.gameObject,gameObject.scene);
+        }
+        if(!data.dead&&data.health>0&&data.battery>0)
+        {
+            GetComponent<ScrapFirstPersonPlayer>().ResetAfterReboot(data.position,data.rotation);
+            health.RestoreIntegrity(data.health);GetComponent<ScrapBattery>().RestoreEnergy(data.battery);
+        }
+        else
+        {
+            health.RestoreIntegrity(health.Maximum);GetComponent<ScrapBattery>().RestoreFull();
+            foreach(var gate in FindObjectsByType<ScrapAssemblyLockdown>())gate.ResetAfterPlayerReboot();
+        }
+    }
+    private void OnApplicationPause(bool paused){if(paused)SaveNow();}
+    private void OnApplicationQuit()=>SaveNow();
+    private void OnDestroy(){progression.Changed-=MarkDirty;health.Died-=SaveNow;if(Active==this)Active=null;}
+}

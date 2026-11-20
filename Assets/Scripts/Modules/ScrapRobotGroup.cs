@@ -39,14 +39,14 @@ public sealed class ScrapRobotGroup : MonoBehaviour
     public bool WaitForPlayer(Vector3 position)
     {
         if(hostile)return false;
-        foreach(var member in members)if(member&&Vector3.Distance(position,member.transform.position)<3.5f)return true;
+        foreach(var member in members)if(member&&member.isActiveAndEnabled&&Vector3.Distance(position,member.transform.position)<3.5f)return true;
         return false;
     }
-    private NavMeshAgent Leader=>members!=null&&members.Length>0?members[0]:null;
+    private NavMeshAgent Leader=>members==null?null:System.Array.Find(members,m=>m&&m.isActiveAndEnabled);
     public bool Regrouping(NavMeshAgent agent)
     {
         if(agent!=Leader)return false;
-        foreach(var member in members)if(member&&Vector3.Distance(member.transform.position,agent.transform.position)>regroupDistance)return true;
+        foreach(var member in members)if(member&&member.isActiveAndEnabled&&Vector3.Distance(member.transform.position,agent.transform.position)>regroupDistance)return true;
         return false;
     }
     public float Speed(NavMeshAgent agent,float speed)

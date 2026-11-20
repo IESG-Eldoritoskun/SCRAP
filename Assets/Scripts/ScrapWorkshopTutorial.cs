@@ -20,6 +20,7 @@ public sealed class ScrapWorkshopTutorial : MonoBehaviour
     private bool resetConsumed;
     public bool Unlocked { get; private set; }
     public bool IsOpen { get; private set; }
+    public void RestoreState(bool unlocked,bool open){Unlocked=unlocked;IsOpen=open&&unlocked;if(lockedSign)lockedSign.SetActive(!unlocked);if(unlocked&&statusText)statusText.text="ACCESO HABILITADO\nE · ABRIR / CERRAR";}
     public static ScrapWorkshopTutorial Active { get; private set; }
     private void OnEnable() => Active = this;
     private void OnDisable() { if (doorAudio) doorAudio.SetMotion(opening, opening); if (Active == this) Active = null; }

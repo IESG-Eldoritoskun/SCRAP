@@ -116,7 +116,12 @@ public sealed class ScrapPlayerAudio : MonoBehaviour
         bool blocked = modules && modules.BlocksGameplayInput;
         if (!grounded) airborneSeconds += Time.deltaTime;
         if (grounded && !groundedLastFrame && airborneSeconds > .2f && !blocked)
+        {
             PlayStep(1.25f);
+            ScrapCombatFeedback.Sound("landing",transform.position,true,.16f);
+        }
+        if(!grounded && groundedLastFrame && !blocked && controller.velocity.y>1f)
+            ScrapCombatFeedback.Sound("jump",transform.position,true,.1f);
         if (grounded) airborneSeconds = 0f;
         groundedLastFrame = grounded;
         // Ignore teleports, standing still, blocked input and movement in the air.

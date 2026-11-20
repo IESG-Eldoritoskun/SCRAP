@@ -38,6 +38,7 @@ public sealed class ScrapPushCrate : MonoBehaviour
     {
         MoveTo(start);
     }
+    public void RestorePosition(Vector3 position)=>MoveTo(position);
     private void MoveTo(Vector3 position)
     {
         lastPushTime = float.NegativeInfinity;

@@ -1,0 +1,116 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>Short, bounded combat effects. All motion and lifetimes follow game time.</summary>
+public sealed class ScrapCombatFeedback : MonoBehaviour
+{
+    private static readonly Dictionary<string,AudioClip> clips=new Dictionary<string,AudioClip>();
+    private static int live;
+    private LineRenderer line;
+    private Color tint;
+    private float age,duration,radius,width;
+    private bool ring,counted;
+    private Vector3 origin,direction;
+    private Vector3[] points;
+    public static void Sound(string kind,Vector3 position,bool local=false,float volume=.25f)
+    {
+        if(Time.timeScale<=0 || AudioListener.pause)return;
+        if(!clips.TryGetValue(kind,out var imported)||!imported)
+        {
+            imported=Resources.Load<AudioClip>("ScrapAudio/Combat/"+kind);
+            if(imported&&(kind=="dash"||kind=="jump"||kind=="shieldhit"||kind=="impact"||kind=="landing"))
+            {
+                float limit=kind=="dash"?.36f:kind=="jump"?.2f:.3f;
+                int frames=Mathf.Min(imported.samples,Mathf.RoundToInt(imported.frequency*limit));
+                var samples=new float[frames*imported.channels];
+                if(imported.GetData(samples,0))
+                {
+                    for(int frame=0;frame<frames;frame++)
+                    {
+                        float fade=Mathf.Min(1,frame/(imported.frequency*.008f),(frames-1-frame)/(imported.frequency*.05f));
+                        for(int channel=0;channel<imported.channels;channel++)samples[frame*imported.channels+channel]*=fade;
+                    }
+                    var shortClip=AudioClip.Create("Kenney · "+kind,frames,imported.channels,imported.frequency,false);shortClip.SetData(samples,0);imported=shortClip;
+                }
+            }
+            if(imported)clips[kind]=imported;
+        }
+        if(!clips.TryGetValue(kind,out var clip)||!clip)
+        {
+            float length=kind=="pulse"?.6f:kind=="shield"?.48f:kind=="dash"?.32f:kind=="defeat"?.65f:.18f;
+            int count=Mathf.CeilToInt(22050*length);var data=new float[count];var random=new System.Random(kind.GetHashCode());
+            double phase=0;
+            for(int i=0;i<count;i++)
+            {
+                float t=(float)i/22050,u=t/length;
+                float frequency=kind=="pulse"?Mathf.Lerp(230,55,u):kind=="shield"?Mathf.Lerp(330,660,u):kind=="dash"?Mathf.Lerp(160,480,u):kind=="rifle"?Mathf.Lerp(1100,180,u):kind=="cannon"?Mathf.Lerp(150,42,u):kind=="jump"?Mathf.Lerp(200,400,u):Mathf.Lerp(180,55,u);
+                phase+=frequency/22050.0*Mathf.PI*2;
+                float noise=(float)(random.NextDouble()*2-1);
+                float tone=(float)System.Math.Sin(phase);
+                float mix=kind=="shield"?.12f:kind=="dash"?.8f:kind=="pulse"?.3f:.6f;
+                float envelope=Mathf.Min(1,t/.008f)*Mathf.Pow(1-u,kind=="defeat"?1.5f:2.5f);
+                data[i]=(tone*(1-mix)+noise*mix)*envelope*.65f;
+            }
+            clip=AudioClip.Create("SCRAP · "+kind,count,1,22050,false);clip.SetData(data,0);clips[kind]=clip;
+        }
+        // One-shots are scene-owned, capped and paused by the shared listener.
+        if(live>=48)return;
+        var go=new GameObject("Sonido · "+kind);go.transform.position=position;
+        var effect=go.AddComponent<ScrapCombatFeedback>();effect.duration=clip.length+.1f;effect.counted=true;live++;
+        var source=go.AddComponent<AudioSource>();source.playOnAwake=false;source.spatialBlend=local?0:1;source.minDistance=2;source.maxDistance=28;source.rolloffMode=AudioRolloffMode.Linear;source.dopplerLevel=0;source.volume=volume;source.pitch=Random.Range(.96f,1.04f);source.clip=clip;source.Play();
+    }
+    private static ScrapCombatFeedback Create(Material material,Vector3 center,Color color,float seconds,float thickness)
+    {
+        if(!material||live>=48)return null;
+        var go=new GameObject("SCRAP · Efecto de combate");go.transform.position=center;
+        var effect=go.AddComponent<ScrapCombatFeedback>();effect.counted=true;live++;effect.origin=center;effect.tint=color;effect.duration=seconds;effect.width=thickness;
+        effect.line=go.AddComponent<LineRenderer>();effect.line.sharedMaterial=material;effect.line.useWorldSpace=true;effect.line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;effect.line.receiveShadows=false;effect.line.renderingLayerMask=3;effect.line.numCapVertices=2;
+        effect.line.startWidth=effect.line.endWidth=thickness;effect.line.startColor=effect.line.endColor=color;return effect;
+    }
+    public static void Wave(Material material,Vector3 center,float radius,Color color,float seconds)
+    {
+        var effect=Create(material,center,color,seconds,.035f);if(!effect)return;
+        effect.ring=true;effect.radius=radius;effect.line.positionCount=49;effect.Draw(0);
+    }
+    public static void Burst(Material material,Vector3 center,Color color,bool large=false)
+    {
+        // One renderer per spark, limited to six or ten short strokes, with no lights.
+        for(int n=0;n<(large?10:6);n++)
+        {
+            var effect=Create(material,center,color,large?.5f:.23f,large?.035f:.018f);if(!effect)return;
+            effect.direction=(Random.onUnitSphere+Vector3.up*.6f).normalized*(large?2.5f:1.2f);
+            effect.line.positionCount=2;effect.Draw(0);
+        }
+    }
+    public static void Beam(Material material,Vector3 from,Vector3 to,Color color,float width)
+    {
+        var effect=Create(material,from,color,.13f,width);if(!effect)return;
+        effect.points=new[]{from,to};effect.line.positionCount=2;effect.line.SetPositions(effect.points);
+    }
+    public static void Flash(Material material,Vector3 origin,Vector3 direction,Color color,bool heavy)
+    {
+        var effect=Create(material,origin,color,.055f,heavy?.055f:.025f);if(!effect)return;
+        effect.points=new[]{origin,origin+direction*(heavy?.18f:.1f)};effect.line.positionCount=2;effect.line.SetPositions(effect.points);
+    }
+    private void Update()
+    {
+        age+=Time.deltaTime;if(age>=duration){Destroy(gameObject);return;}
+        if(line)Draw(age/duration);
+    }
+    private void Draw(float u)
+    {
+        var color=tint;color.a*=1-u;line.startColor=line.endColor=color;
+        line.startWidth=line.endWidth=width*(1-u*.75f);
+        if(ring)
+        {
+            float r=radius*Mathf.Lerp(.08f,1,1-Mathf.Pow(1-u,2));
+            for(int i=0;i<49;i++){float a=i*Mathf.PI/24;line.SetPosition(i,origin+new Vector3(Mathf.Cos(a),0,Mathf.Sin(a))*r);}
+        }
+        else if(points==null)
+        {
+            Vector3 p=origin+direction*age+Vector3.down*age*age;
+            line.SetPosition(0,p);line.SetPosition(1,p-direction*.055f);
+        }
+    }
+    private void OnDestroy(){if(counted)live=Mathf.Max(0,live-1);}
+}

@@ -108,8 +108,7 @@ public sealed class ScrapUpgradeView : MonoBehaviour
         bonus=Text("Bonificación",root,"",540,-88,530,38,22);bonus.color=teal;
         risk=Text("Probabilidad",root,"",540,-151,530,74,17);
         targetRow=Rect("Destino del núcleo",root,540,-218,530,42).gameObject;
-        Button("Objetivo linterna",targetRow.transform,"LINTERNA", -137,0,256,40,()=>{target=ScrapAbility.Flashlight;armed=false;Refresh();});
-        Button("Objetivo salto",targetRow.transform,"ASISTENTE DE SALTO",137,0,256,40,()=>{target=ScrapAbility.JumpAssist;armed=false;Refresh();});
+        Button("Elegir destino",targetRow.transform,"CAMBIAR MÓDULO DESTINO >",0,0,530,40,CycleTarget);
         action=Button("Aplicar",root,"SELECCIONA UN OBJETO",540,-283,530,56,Act);actionText=action.GetComponentInChildren<TextMeshProUGUI>();
         feedback=Text("Resultado",root,"",540,-370,530,100,17);feedback.color=teal;
         Text("Ayuda",root,"I · Inventario     TAB · Mejoras     M · Mapa     ESC · Cerrar",0,-450,1640,28,15).color=muted;
@@ -141,15 +140,16 @@ public sealed class ScrapUpgradeView : MonoBehaviour
         Text("Estadísticas título",area,"ESTADÍSTICAS DEL ROBOT",440,287,610,40,25).color=teal;
         equipmentStats=Text("Estadísticas",area,"",440,135,610,260,23);
         Text("Habilidades título",area,"MÓDULOS RECUPERADOS",440,-43,610,40,22).color=teal;
-        foreach(var ability in new[]{ScrapAbility.Flashlight,ScrapAbility.JumpAssist})
+        foreach(ScrapAbility ability in System.Enum.GetValues(typeof(ScrapAbility)))
         {
             var captured=ability;
-            var button=Button("Módulo "+ability,area,"",440,-117-abilityCards.Count*82,610,70,()=>Toggle(captured));
-            Text("Label",button.transform,"",0,0,575,65,19).alignment=TextAlignmentOptions.Center;abilityCards.Add(button);
+            var button=Button("Módulo "+ability,area,"",290+(abilityCards.Count%2)*300,-93-(abilityCards.Count/2)*50,290,44,()=>Toggle(captured));
+            Text("Label",button.transform,"",0,0,270,42,14).alignment=TextAlignmentOptions.Center;abilityCards.Add(button);
         }
-        equipmentFeedback=Text("Aviso equipamiento",area,"",440,-285,610,70,17);equipmentFeedback.color=teal;
-        Button("Abrir inventario",area,"I / INVENTARIO Y MEJORAS",440,-370,610,54,()=>modules.SetInventoryOpen(true));
+        equipmentFeedback=Text("Aviso equipamiento",area,"",440,-340,610,42,17);equipmentFeedback.color=teal;
+        Button("Abrir inventario",area,"I / INVENTARIO Y MEJORAS",440,-402,610,42,()=>modules.SetInventoryOpen(true));
     }
+    private void CycleTarget(){var owned=robot.Catalog.Where(i=>i&&i.kind==ScrapItemKind.Ability&&robot.Owns(i.ability)).Select(i=>i.ability).Distinct().ToArray();if(owned.Length==0)return;target=owned[(System.Array.IndexOf(owned,target)+1)%owned.Length];armed=false;Refresh();}
     private void Toggle(ScrapAbility ability)
     {if(ability==ScrapAbility.Flashlight)modules.ToggleEquipped();else robot.ToggleAbility(ability);Refresh();}
     private void RemoveSlot(int slot)
@@ -166,12 +166,12 @@ public sealed class ScrapUpgradeView : MonoBehaviour
             cell.frame.outline=occupied?teal:muted;
             if(!occupied){cell.name.text="ESPACIO "+(i+1)+"\nVACÍO";continue;}
             var ability=robot.Equipped[i];var item=robot.Catalog.First(a=>a&&a.kind==ScrapItemKind.Ability&&a.ability==ability);
-            cell.icon.item=item;cell.icon.color=item.Tint;cell.icon.SetVerticesDirty();cell.name.text=(ability==ScrapAbility.Flashlight?"LINTERNA":"SALTO ASISTIDO")+"\nNv. "+robot.Level(ability)+" · RETIRAR";
+            cell.icon.item=item;cell.icon.color=item.Tint;cell.icon.SetVerticesDirty();cell.name.text=ScrapRobotProgression.AbilityName(ability).ToUpperInvariant()+"\nNv. "+robot.Level(ability)+" · RETIRAR";
         }
         for(int i=0;i<abilityCards.Count;i++)
         {
             var ability=(ScrapAbility)i;bool owned=robot.Owns(ability);abilityCards[i].interactable=owned;
-            abilityCards[i].GetComponentInChildren<TextMeshProUGUI>().text=(ability==ScrapAbility.Flashlight?"LINTERNA":"ASISTENTE DE SALTO")+" · "+(!owned?"NO RECUPERADO":robot.IsEquipped(ability)?"EQUIPADO / RETIRAR":"NV. "+robot.Level(ability)+" / EQUIPAR");
+            abilityCards[i].GetComponentInChildren<TextMeshProUGUI>().text=ScrapRobotProgression.AbilityName(ability).ToUpperInvariant()+" · "+(!owned?"NO RECUPERADO":robot.IsEquipped(ability)?"EQUIPADO / RETIRAR":"NV. "+robot.Level(ability)+" / EQUIPAR");
         }
     }
     private bool Matches(ScrapUpgradeItem item)
@@ -194,7 +194,7 @@ public sealed class ScrapUpgradeView : MonoBehaviour
         UpdateEquipment();
         var b=GetComponent<ScrapBattery>();
         stats.text="FUERZA "+(robot.StrengthMultiplier*100).ToString("0.#")+" %    /    VELOCIDAD "+(robot.SpeedMultiplier*100).ToString("0.#")+" %    /    BATERÍA "+b.Energy.ToString("0")+"/"+b.Capacity.ToString("0.#")+"    /    EFICIENCIA "+robot.Efficiency.ToString("0.#")+" %";
-        slots.text="HABILIDADES "+robot.Equipped.Count+" / 2   ·   "+(robot.Equipped.Count==0?"Sin módulos equipados":string.Join("   |   ",robot.Equipped.Select(a=>(a==ScrapAbility.Flashlight?"Linterna":"Salto asistido")+" · Nv. "+robot.Level(a))));
+        slots.text="HABILIDADES "+robot.Equipped.Count+" / 2   ·   "+(robot.Equipped.Count==0?"Sin módulos equipados":string.Join("   |   ",robot.Equipped.Select(a=>ScrapRobotProgression.AbilityName(a)+" · Nv. "+robot.Level(a))));
     }
     private void Refresh()
     {
@@ -230,7 +230,7 @@ public sealed class ScrapUpgradeView : MonoBehaviour
         }
         else
         {
-            risk.text="ÉXITO "+(robot.Chance(selected)*100).ToString("0")+" %"+(selected.kind==ScrapItemKind.AbilityCore?" · "+(target==ScrapAbility.Flashlight?"LINTERNA":"SALTO ASISTIDO"):"")+"\nConsume 1 pieza también al fallar.\n"+(armed?"Confirma para realizar el intento.":"Las mejoras previas se conservan.");
+            risk.text="ÉXITO "+(robot.Chance(selected)*100).ToString("0")+" %"+(selected.kind==ScrapItemKind.AbilityCore?" · "+ScrapRobotProgression.AbilityName(target).ToUpperInvariant():"")+"\nConsume 1 pieza también al fallar.\n"+(armed?"Confirma para realizar el intento.":"Las mejoras previas se conservan.");
             action.interactable=robot.CanUse(selected,target);actionText.text=armed?"CONFIRMAR INTENTO":"PREPARAR INSTALACIÓN";
         }
     }

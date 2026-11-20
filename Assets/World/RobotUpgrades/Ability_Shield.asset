@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8464342f34da3c64792f342ea3d2f2e0, type: 3}
+  m_Name: Ability_Shield
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUpgradeItem
+  id: ability_shield
+  displayName: Escudo
+  description: "Campo protector: absorbe 45 puntos de da\xF1o durante 4 s. Coste 8 de bater\xEDa; recarga 12 s."
+  kind: 4
+  rarity: 1
+  ability: 3
+  bonus: 0
+  inventoryModel: {fileID: 3559062891212548771, guid: 44ff8fa27cd6fe54dac1b9e37c0ff1f6, type: 3}

@@ -58,7 +58,7 @@ public sealed class ScrapMinimap : MaskableGraphic
         }
         void Marker(Vector3 position,Color tint,float size,bool diamond){var p=Map(position);if(!r.Contains(p))return;if(diamond){var a=new[]{p+Vector2.up*size,p+Vector2.right*size,p+Vector2.down*size,p+Vector2.left*size};for(int i=0;i<4;i++)ScrapHudGraphic.Line(vh,a[i],a[(i+1)%4],tint,2);}else{ScrapHudGraphic.Stroke(vh,new Rect(p.x-size,p.y-size,size*2,size*2),tint,1.5f);}}
         foreach(var station in ScrapChargingStation.ActiveStations)if(station)Marker(station.transform.position,new Color(.1f,.9f,.75f),4,false);
-        foreach(var cache in ScrapLostLoot.Active)if(cache&&cache.Quantity>0)Marker(cache.transform.position,new Color(1f,.45f,.16f),7,true);
+        foreach(var cache in ScrapLostLoot.Active)if(cache&&cache.Quantity>0)Marker(cache.transform.position,cache.IsReward?new Color(.4f,.7f,1):new Color(1f,.45f,.16f),cache.IsReward?5:7,!cache.IsReward);
         var tutorial=ScrapWorkshopTutorial.Active;
         var modules=player.GetComponent<ScrapRobotModules>();
         if(modules&&!modules.Owned)Marker(modules.PickupPosition,new Color(1,.64f,.08f),7,true);

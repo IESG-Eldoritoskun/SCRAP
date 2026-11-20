@@ -82,6 +82,7 @@ public sealed class ScrapBattery : MonoBehaviour
     }
     public void TakeDamage(float amount)
     {
+        LastDamageAmount=0;var combat=GetComponent<ScrapCombatAbilities>();if(combat)amount=combat.FilterDamage(amount);
         if(amount<=0)return;
         charging=false;
         LastDamageAmount=Mathf.Min(energy,amount);
@@ -102,4 +103,5 @@ public sealed class ScrapBattery : MonoBehaviour
         charging = false;
         lastDamageTime = float.NegativeInfinity;
     }
+    public void RestoreEnergy(float value){energy=Mathf.Clamp(value,0,Capacity);charging=false;lastDamageTime=float.NegativeInfinity;}
 }

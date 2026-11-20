@@ -1551,3 +1551,24 @@ Thumbs.db
 !/Assets/Scripts/ScrapInteractionAudio.cs.meta
 !/Assets/Scripts/ScrapDoorAudio.cs
 !/Assets/Scripts/ScrapDoorAudio.cs.meta
+
+# Combate y guardado local de SCRAP
+!/Assets/Scripts/ScrapSaveSystem.cs
+!/Assets/Scripts/ScrapSaveSystem.cs.meta
+!/Assets/Scripts/ScrapSaveData.cs
+!/Assets/Scripts/ScrapSaveData.cs.meta
+!/Assets/Scripts/ScrapPersistentId.cs
+!/Assets/Scripts/ScrapPersistentId.cs.meta
+
+# NPCs seleccionados de Asset Store
+!/Assets/Sci_fi_Drones.meta
+!/Assets/Sci_fi_Drones/
+!/Assets/Sci_fi_Drones/**
+!/Assets/VoodooPlay.meta
+!/Assets/VoodooPlay/
+!/Assets/VoodooPlay/**
+
+# Acabado industrial del exterior
+!/Assets/World/ExteriorPolish.meta
+!/Assets/World/ExteriorPolish/
+!/Assets/World/ExteriorPolish/**

@@ -9,7 +9,7 @@ public sealed class ScrapRobotProgression : MonoBehaviour
     [SerializeField] private ScrapUpgradeItem[] catalog;
     [SerializeField] private List<Stack> inventory=new List<Stack>();
     private readonly List<ScrapAbility> equipped=new List<ScrapAbility>();
-    private readonly int[] levels={1,1};
+    private readonly int[] levels={1,1,1,1,1,1,1,1,1};
     private float strength, speed, capacity, efficiency;
     private int failures;
     public event Action Changed;
@@ -25,6 +25,21 @@ public sealed class ScrapRobotProgression : MonoBehaviour
     public string Feedback { get; private set; }="Recupera piezas para mejorar el robot.";
     public int Level(ScrapAbility ability)=>levels[(int)ability];
     public bool IsEquipped(ScrapAbility ability)=>equipped.Contains(ability);
+    public static string AbilityName(ScrapAbility ability) => new[]{"Linterna","Salto asistido","Pulso eléctrico","Escudo","Impulsor evasivo","Cañón de chatarra","Rifle de arco","Emisor de energía","Carabina láser"}[(int)ability];
+    public ScrapSaveData.Progress ExportProgress()
+    {
+        var state=new ScrapSaveData.Progress{strength=strength,speed=speed,capacity=capacity,efficiency=efficiency,failures=failures,levels=(int[])levels.Clone(),equipped=equipped.ConvertAll(a=>(int)a).ToArray()};
+        foreach(var stack in inventory)if(stack.item&&stack.count>0)state.inventory.Add(new ScrapSaveData.Item{ id=stack.item.id,count=stack.count });
+        return state;
+    }
+    public void ImportProgress(ScrapSaveData.Progress state)
+    {
+        inventory.Clear();equipped.Clear();strength=Mathf.Clamp(state.strength,0,100);speed=Mathf.Clamp(state.speed,0,50);capacity=Mathf.Clamp(state.capacity,0,100);efficiency=Mathf.Clamp(state.efficiency,0,50);failures=Mathf.Max(0,state.failures);
+        for(int i=0;i<levels.Length;i++)levels[i]=state.levels!=null&&i<state.levels.Length?Mathf.Clamp(state.levels[i],1,5):1;
+        foreach(var entry in state.inventory){var item=Array.Find(catalog,x=>x&&x.id==entry.id);if(item&&entry.count>0)inventory.Add(new Stack{item=item,count=entry.count});}
+        foreach(int value in state.equipped)if(value>=0&&value<levels.Length&&equipped.Count<2&&Owns((ScrapAbility)value)&&!equipped.Contains((ScrapAbility)value))equipped.Add((ScrapAbility)value);
+        Changed?.Invoke();
+    }
     public int Count(ScrapUpgradeItem item) { var s=inventory.Find(x=>x.item==item);return s==null?0:s.count; }
     public bool Owns(ScrapAbility ability)=>inventory.Exists(s=>s.item&&s.item.kind==ScrapItemKind.Ability&&s.item.ability==ability&&s.count>0);
     public ScrapUpgradeItem Find(ScrapItemKind kind,ScrapRarity rarity)=>Array.Find(catalog,x=>x&&x.kind==kind&&x.rarity==rarity);

@@ -1,0 +1,180 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public sealed class ScrapCombatAbilities : MonoBehaviour
+{
+    public Material effectMaterial;
+    public GameObject cannonModel,rifleModel,energyModel,laserModel;
+    public Transform thirdPersonMount;
+    private ScrapRobotProgression robot;
+    private ScrapRobotModules modules;
+    private ScrapBattery battery;
+    private ScrapRobotIntegrity health;
+    private ScrapFirstPersonPlayer player;
+    private Camera aim;
+    private readonly float[] readyAt=new float[9];
+    private float shieldUntil,shieldPoints;
+    private GameObject weapon;
+    private ScrapAbility shownWeapon=(ScrapAbility)(-1),activeWeapon=ScrapAbility.ScrapCannon;
+    private bool third;
+    private GameObject shieldVisual;
+    private float recoil,hitUntil;
+    private float recoilVelocity;
+    private Transform muzzle;
+    public bool ConfirmedHit=>Time.time<hitUntil;
+    public void ConfirmHit()=>hitUntil=Time.time+.18f;
+    public string TargetInfo {get;private set;}="";
+    public float ShieldPoints=>Time.time<shieldUntil?shieldPoints:0;
+    private void Awake(){robot=GetComponent<ScrapRobotProgression>();modules=GetComponent<ScrapRobotModules>();battery=GetComponent<ScrapBattery>();health=GetComponent<ScrapRobotIntegrity>();player=GetComponent<ScrapFirstPersonPlayer>();aim=GetComponentInChildren<Camera>();}
+    public float Cooldown(ScrapAbility ability)=>Mathf.Max(0,readyAt[(int)ability]-Time.time);
+    public string SlotText(int slot)
+    {
+        if(slot>=robot.Equipped.Count)return (slot==0?"Q":"C")+" / VACÍO";
+        var a=robot.Equipped[slot];string key=a==ScrapAbility.Flashlight?"F":a==ScrapAbility.JumpAssist?"ESPACIO":slot==0?"Q":"C";
+        return key+" / "+ScrapRobotProgression.AbilityName(a).ToUpperInvariant()+(a==ScrapAbility.Shield&&ShieldPoints>0?" · "+ShieldPoints.ToString("0"):Cooldown(a)>.1f?" · "+Cooldown(a).ToString("0.0")+" s":"");
+    }
+    private bool CanAct=>player.enabled&&!health.IsDead&&!modules.BlocksGameplayInput&&Time.timeScale>0;
+    private bool Pay(ScrapAbility ability,float cost,float cooldown)
+    {
+        if(!CanAct||!robot.IsEquipped(ability)||Cooldown(ability)>0)return false;
+        if(!battery.TrySpend(cost*robot.EnergyMultiplier)){modules.ShowWorldNotice("ENERGÍA INSUFICIENTE · Recarga antes de usar el módulo");return false;}
+        if(health.IsDead)return false;
+        readyAt[(int)ability]=Time.time+Mathf.Max(.1f,cooldown-(robot.Level(ability)-1)*cooldown*.08f);return true;
+    }
+    public bool UseSlot(int index)
+    {
+        if(index<0||index>=robot.Equipped.Count||!CanAct)return false;
+        switch(robot.Equipped[index])
+        {
+            case ScrapAbility.Flashlight:return modules.ToggleLight();
+            case ScrapAbility.JumpAssist:modules.ShowWorldNotice("SALTO ASISTIDO · Usa Espacio para saltar");return false;
+            case ScrapAbility.ElectricPulse:return Pulse();
+            case ScrapAbility.Shield:return Shield();
+            case ScrapAbility.Dash:return Dash();
+            default:activeWeapon=robot.Equipped[index];return Fire(activeWeapon);
+        }
+    }
+    public bool Pulse()
+    {
+        if(!Pay(ScrapAbility.ElectricPulse,8,7))return false;
+        float range=5+(robot.Level(ScrapAbility.ElectricPulse)-1)*.4f;
+        foreach(var enemy in FindObjectsByType<ScrapEnemyVitality>())
+        {
+            var center=enemy.transform.position+Vector3.up*.8f;
+            if(Vector3.Distance(transform.position,enemy.transform.position)>range||!ClearLine(transform.position+Vector3.up,center,enemy.transform))continue;
+            enemy.TakeDamage(25+(robot.Level(ScrapAbility.ElectricPulse)-1)*5,center,true);
+        }
+        Ring(transform.position+Vector3.up*.2f,range,new Color(.15f,.85f,1),.35f);
+        ScrapCombatFeedback.Sound("pulse",transform.position,true,.3f);
+        modules.ShowWorldNotice("PULSO ELÉCTRICO · Drones aturdidos; el blindaje pesado reduce su efecto");return true;
+    }
+    public bool Shield()
+    {
+        if(!Pay(ScrapAbility.Shield,8,12))return false;
+        shieldUntil=Time.time+4+(robot.Level(ScrapAbility.Shield)-1)*.5f;shieldPoints=45+(robot.Level(ScrapAbility.Shield)-1)*10;
+        Ring(transform.position+Vector3.up*.9f,1.1f,new Color(.1f,.9f,.75f),.6f);
+        ScrapCombatFeedback.Sound("shield",transform.position,true,.22f);
+        modules.ShowWorldNotice("ESCUDO ACTIVO · "+shieldPoints.ToString("0")+" puntos de absorción");return true;
+    }
+    public float FilterDamage(float amount)
+    {
+        if(player.IsDashing)return 0;
+        if(!robot.IsEquipped(ScrapAbility.Shield)||Time.time>=shieldUntil||shieldPoints<=0)return amount;
+        float absorbed=Mathf.Min(shieldPoints,amount);shieldPoints-=absorbed;
+        if(absorbed>0){ScrapCombatFeedback.Burst(effectMaterial,transform.position+transform.forward*.6f+Vector3.up,new Color(.1f,.9f,.75f));ScrapCombatFeedback.Sound("shieldhit",transform.position,true,.18f);}
+        modules.ShowWorldNotice("ESCUDO · Impacto absorbido · Reserva "+shieldPoints.ToString("0"));return amount-absorbed;
+    }
+    public bool Dash()
+    {
+        if(!Pay(ScrapAbility.Dash,5,3.5f))return false;
+        Vector3 direction=transform.forward;var key=Keyboard.current;
+        if(key!=null){float x=(key.dKey.isPressed?1:0)-(key.aKey.isPressed?1:0);float z=(key.wKey.isPressed?1:0)-(key.sKey.isPressed?1:0);if(x*x+z*z>0)direction=(transform.right*x+transform.forward*z).normalized;}
+        player.BeginDash(direction,2.7f+(robot.Level(ScrapAbility.Dash)-1)*.15f,.18f);
+        ScrapCombatFeedback.Sound("dash",transform.position,true,.28f);
+        ScrapCombatFeedback.Burst(effectMaterial,transform.position+Vector3.up*.4f,new Color(.15f,.8f,1));return true;
+    }
+    public bool Fire(ScrapAbility ability)
+    {
+        bool cannon=ability==ScrapAbility.ScrapCannon;
+        bool energy=ability==ScrapAbility.EnergyGun,laser=ability==ScrapAbility.LaserCarbine;
+        if(!IsWeapon(ability)||!Pay(ability,energy?6:laser?1:cannon?4:1.5f,energy?.9f:laser?.15f:cannon?.65f:.22f))return false;
+        activeWeapon=ability;UpdateWeapon();
+        var start=aim.transform.position;var direction=aim.transform.forward;float range=energy?35:laser?22:cannon?30:24;var end=start+direction*range;
+        var hits=Physics.RaycastAll(start,direction,range,~0,QueryTriggerInteraction.Ignore);System.Array.Sort(hits,(a,b)=>a.distance.CompareTo(b.distance));
+        foreach(var hit in hits)
+        {
+            if(hit.transform.IsChildOf(transform))continue;
+            end=hit.point;break;
+        }
+        var origin=muzzle?muzzle.position:start+aim.transform.forward*.85f+aim.transform.right*.25f-aim.transform.up*.15f;
+        // The camera chooses the aim point, but cover between the physical muzzle and target stops the shot.
+        var barrelHits=Physics.RaycastAll(origin,(end-origin).normalized,Vector3.Distance(origin,end)+.03f,~0,QueryTriggerInteraction.Ignore);System.Array.Sort(barrelHits,(a,b)=>a.distance.CompareTo(b.distance));
+        foreach(var hit in barrelHits)
+        {
+            if(hit.transform.IsChildOf(transform)||weapon&&hit.transform.IsChildOf(weapon.transform))continue;
+            end=hit.point;var enemy=hit.transform.GetComponentInParent<ScrapEnemyVitality>();if(enemy)enemy.TakeDamage((energy?42:laser?7:cannon?28:10)*(1+(robot.Level(ability)-1)*.15f),hit.point);
+            else ScrapCombatFeedback.Burst(effectMaterial,hit.point+hit.normal*.02f,new Color(1,.65f,.2f));break;
+        }
+        var tint=energy?new Color(.35f,1,.55f):laser?new Color(1,.3f,.15f):cannon?new Color(1,.62f,.12f):new Color(.2f,.8f,1);
+        ScrapCombatFeedback.Beam(effectMaterial,origin,end,tint,energy?.07f:cannon?.05f:.025f);
+        ScrapCombatFeedback.Flash(effectMaterial,origin,(end-origin).normalized,tint,energy||cannon);
+        ScrapCombatFeedback.Sound(cannon||energy?"cannon":"rifle",transform.position,true,cannon||energy?.32f:.2f);
+        recoil=Mathf.Min(1.4f,recoil+(energy?1.2f:cannon?1:laser?.3f:.45f));recoilVelocity=0;return true;
+    }
+    private static bool IsWeapon(ScrapAbility ability)=>(int)ability>=5&&(int)ability<=8;
+    private void LateUpdate()
+    {
+        if(Time.timeScale<=0)return;
+        recoil=Mathf.SmoothDamp(recoil,0,ref recoilVelocity,.09f,20,Time.deltaTime);
+        if(weapon&&weapon.activeSelf)
+        {
+            float settle=Mathf.Sin(Time.time*1.8f)*.0015f;
+            weapon.transform.localPosition=(third?new Vector3(.1f,0,.2f):new Vector3(.28f,-.38f,.7f))+new Vector3(recoil*.008f,settle+recoil*.015f,-recoil*.075f);
+            weapon.transform.localRotation=(third?Quaternion.Euler(0,90,90):Quaternion.identity)*Quaternion.Euler(-recoil*6,recoil*.7f,-recoil*1.5f);
+            if(third)
+            {
+                weapon.transform.rotation=aim.transform.rotation*Quaternion.Euler(-recoil*6,recoil*.7f,-recoil*1.5f);
+                weapon.transform.position-=aim.transform.forward*recoil*.075f;
+            }
+        }
+    }
+    private bool ClearLine(Vector3 start,Vector3 end,Transform target)
+    {foreach(var hit in Physics.RaycastAll(start,(end-start).normalized,Vector3.Distance(start,end),~0,QueryTriggerInteraction.Ignore))if(!hit.transform.IsChildOf(transform)&&!hit.transform.IsChildOf(target))return false;return true;}
+    private LineRenderer Line(string name,Color tint,float width)
+    {var go=new GameObject(name);var line=go.AddComponent<LineRenderer>();line.sharedMaterial=effectMaterial;line.startColor=line.endColor=tint;line.startWidth=line.endWidth=width;line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;line.renderingLayerMask=3;return line;}
+    private void Ring(Vector3 center,float radius,Color color,float duration)
+    {ScrapCombatFeedback.Wave(effectMaterial,center,radius,color,duration);}
+    private void Update()
+    {
+        UpdateWeapon();TargetInfo="";
+        if(!shieldVisual&&ShieldPoints>0)
+        {
+            shieldVisual=new GameObject("Campo de escudo");shieldVisual.transform.SetParent(transform,false);
+            for(int ring=0;ring<3;ring++){var line=Line("Arco de escudo",new Color(.15f,.8f,.75f,.5f),.014f);line.transform.SetParent(shieldVisual.transform,false);line.useWorldSpace=false;line.positionCount=49;for(int i=0;i<49;i++){float a=i*Mathf.PI/24;float x=Mathf.Cos(a)*1.05f,y=Mathf.Sin(a)*1.05f;line.SetPosition(i,new Vector3(ring==0?x:ring==1?0:x,ring==0?y+.9f:ring==1?y+.9f:.9f,ring==0?0:ring==1?x:y));}}
+        }
+        if(shieldVisual)shieldVisual.SetActive(ShieldPoints>0&&robot.IsEquipped(ScrapAbility.Shield)&&!health.IsDead);
+        if(shieldVisual&&shieldVisual.activeSelf)shieldVisual.transform.Rotate(0,Time.deltaTime*28,0);
+        if(!CanAct)return;
+        var key=Keyboard.current;var mouse=Mouse.current;
+        if(Application.isFocused)
+        {
+            if(key!=null){if(key.qKey.wasPressedThisFrame)UseSlot(0);if(key.cKey.wasPressedThisFrame)UseSlot(1);if(key.leftAltKey.wasPressedThisFrame)Dash();}
+            if(mouse!=null&&mouse.leftButton.isPressed)Fire(activeWeapon);
+        }
+        if(Physics.Raycast(aim.transform.position,aim.transform.forward,out var hit,35,~0,QueryTriggerInteraction.Ignore))
+        {var enemy=hit.transform.GetComponentInParent<ScrapEnemyVitality>();if(enemy)TargetInfo=(enemy.Heavy?"PESADO":"DRON")+" · "+Mathf.CeilToInt(enemy.Current)+" / "+enemy.maximum+(enemy.Heavy?" · Núcleo vulnerable tras atacar":"");}
+    }
+    private void UpdateWeapon()
+    {
+        if(!robot.IsEquipped(activeWeapon)){activeWeapon=ScrapAbility.ScrapCannon;foreach(var a in robot.Equipped)if(IsWeapon(a)){activeWeapon=a;break;}}
+        bool present=robot.IsEquipped(activeWeapon)&&!modules.PanelOpen&&!health.IsDead;
+        if(!present){if(weapon)weapon.SetActive(false);return;}
+        bool thirdPerson=player.IsThirdPerson;
+        if(!weapon||shownWeapon!=activeWeapon)
+        {if(weapon)Destroy(weapon);var prefab=activeWeapon==ScrapAbility.EnergyGun?energyModel:activeWeapon==ScrapAbility.LaserCarbine?laserModel:activeWeapon==ScrapAbility.ScrapCannon?cannonModel:rifleModel;if(!prefab)return;weapon=Instantiate(prefab);muzzle=weapon.transform.Find("Muzzle");recoil=0;recoilVelocity=0;foreach(var t in weapon.GetComponentsInChildren<Transform>())t.gameObject.layer=9;foreach(var r in weapon.GetComponentsInChildren<Renderer>())r.renderingLayerMask=3;shownWeapon=activeWeapon;third=!thirdPerson;}
+        if(third!=thirdPerson||!weapon.transform.parent)
+        {third=thirdPerson;weapon.transform.SetParent(third&&thirdPersonMount?thirdPersonMount:aim.transform,false);weapon.transform.localPosition=third?new Vector3(.1f,0,.2f):new Vector3(.28f,-.38f,.7f);weapon.transform.localRotation=third?Quaternion.Euler(0,90,90):Quaternion.identity;weapon.transform.localScale=Vector3.one*(third?.8f:.65f);foreach(var r in weapon.GetComponentsInChildren<Renderer>())r.shadowCastingMode=third?UnityEngine.Rendering.ShadowCastingMode.On:UnityEngine.Rendering.ShadowCastingMode.Off;}
+        weapon.SetActive(true);
+    }
+}

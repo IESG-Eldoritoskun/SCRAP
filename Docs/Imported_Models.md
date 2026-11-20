@@ -67,4 +67,80 @@ Las puertas del encuentro de Ensamblaje vuelven a abrirse al reiniciar si su puz
 
 ScrapLostLoot conserva piezas sin instalar, núcleos y habilidades sin equipar al morir por integridad o batería. Cada muerte con objetos crea un contenedor independiente con luz tenue pulsante y una marca naranja en el minimapa y mapa M. E recupera todo el contenido a menos de 2,5 m con visión despejada; no se puede recuperar a distancia, a través de paredes ni estando muerto. No se repite la ayuda de adquisición y el contenedor se elimina tras una sola recuperación. Las muertes sin botín no dejan contenedores vacíos. Los anteriores no se borran al volver a morir. Las mejoras instaladas y una unidad de cada módulo equipado permanecen con el robot.
 
-Los contenedores duran durante la partida actual. Volver al menú finaliza esa sesión, igual que el resto del progreso todavía no persistente.
+Los contenedores se conservan mediante el guardado, incluso al volver al menú y continuar después.
+
+## Combate mediante módulos y guardado
+
+Se mantienen dos espacios libres para cualquier habilidad. Además de Linterna y Salto asistido, hay Pulso eléctrico, Escudo, Impulsor evasivo, Cañón de chatarra y Rifle de arco. Los cinco módulos nuevos se encuentran en el Taller, en la fila X=6..18, Z=17. Se equipan desde I o Tab y todos se mejoran con el mismo núcleo universal. Q activa el primer espacio; C, el segundo. F y Espacio conservan linterna y salto; Alt activa el impulsor equipado y clic izquierdo dispara el arma equipada. Costes afectados por eficiencia y niveles limitados a cinco.
+
+Balance inicial: pulso 8 de batería, radio 5 m, daño 25 y aturdimiento de drones 3 s, recarga 7 s; escudo 8 de batería, 45 puntos y duración 4 s, recarga 12 s; impulso 5 de batería y 2,7 m en 0,18 s, recarga 3,5 s, colisión mediante CharacterController. El escudo absorbe daño de batería e integridad y el impulso proporciona evasión breve. Los módulos respetan menús, muerte y dos espacios; los enfriamientos impiden activaciones repetidas.
+
+Cyborg Weapon, de Enalrem (CC BY 4.0, https://sketchfab.com/3d-models/cyborg-weapon-8bf111f38ff34ad38068739819fdaf0d), se usa como Cañón de chatarra: 28 de daño, 4 de energía y alcance 30 m. Scifi Gun, de Slav92 (CC BY 4.0, https://sketchfab.com/3d-models/scifi-gun-7d5065a2ee0b44cf97aa560ed3c3b1fa), se usa como Rifle de arco: 10 de daño, 1,5 de energía y alcance 24 m. Texturas de hasta 2048 px, materiales URP y modelos visibles en primera y tercera persona. Se conservaron los originales de Descargas. Es una primera versión funcional sin animaciones específicas de disparo de brazos.
+
+Los drones tienen 45 de integridad; el guardián, 240, y el artillero, 180. El blindaje pesado recibe el 35 % del daño salvo durante la recuperación de su ataque, cuando recibe el total. Los robots amistosos no son dañables. Un dron derrotado deja una pieza; un pesado, tres tiradas con al menos un núcleo y rareza Rara o Épica. La recompensa se recoge con E y se genera una sola vez. Las manadas eligen un líder vivo si el anterior cae.
+
+ScrapSaveSystem guarda automáticamente cada 20 s, al cambiar inventario o equipo, morir, derrotar enemigos, recuperar botín, pausar la aplicación o cerrarla. F5 fuerza el guardado. Formato JSON versionado, escritura temporal y reemplazo con copia .bak. Archivo SCRAP_Save_v1.json en Application.persistentDataPath, separado del repositorio. El menú permite Continuar o Nueva partida con confirmación. Conserva posición, integridad, energía, estadísticas, niveles, dos módulos equipados, tutorial de linterna, puerta del Taller, atajos, puzzle resuelto de Ensamblaje, caja, recogibles, vida y bajas enemigas, y todos los contenedores. Continuar un guardado de muerte devuelve al Taller y conserva el botín en el mundo. Identificadores persistentes explícitos evitan depender de nombres u orden de jerarquía. Si falta un objeto de catálogo, se omite sin bloquear los demás.
+
+Pruebas de integración: absorción de ambos tipos de daño; desplazamiento de 2,7 m y bloqueo ante paredes; pulso, aturdimiento, disparo y recompensa única; cobertura y blindaje; recarga completa tras cerrar Play; copia de respaldo ante JSON corrupto; continuidad de botín tras muerte; confirmación y cancelación de Nueva partida. Las pruebas usan una carpeta propia en visualizations para no tocar las partidas reales. Los objetivos por zona se mantienen pendientes.
+
+## Menú de pausa
+
+Esc abre la pausa durante el juego y vuelve a continuar; en Opciones o la confirmación, Esc vuelve al panel principal. Si hay inventario, mapa o ayuda abiertos, Esc cierra primero ese panel. La pausa congela el tiempo y el audio y bloquea movimiento, habilidades e interacciones. Incluye Continuar, Guardar partida, Opciones (volumen, sensibilidad y pantalla completa) y Volver al menú con confirmación y guardado previo. Las preferencias se comparten con el menú principal. La pantalla de muerte conserva su flujo independiente. Verificado que energía y enemigos no avanzan durante la pausa y que volver al menú restaura tiempo y audio.
+
+## Respuesta visual y sonora de combate
+
+Las ondas del pulso y del escudo se expanden y desvanecen, el escudo gira lentamente, los impactos generan trazos cortos y las bajas una ráfaga mayor. Los disparos tienen trazo que se desvanece y retroceso suave del arma sin mover la cámara. El HUD confirma los impactos. Impulso, salto y aterrizaje incorporan respuesta sonora; pulso, escudo, absorción, armas, impactos y bajas tienen sonidos diferenciados sintetizados localmente (sin recursos externos). Los sonidos respetan volumen general, distancia y pausa. Los efectos no añaden luces ni sombras y están limitados a 48 objetos breves simultáneos. Su tiempo y limpieza siguen la pausa del juego. Se mantienen las animaciones del esqueleto existentes. Pruebas en partida separada: activación y absorción correctas, pausa de 16 efectos y limpieza al reanudar, audio no silencioso con picos inferiores a 0,65, compilación correcta.
+
+## Revisión de paquetes Asset Store y sonidos Kenney
+
+Revisados los paquetes descargados sin importar sus escenas, scripts ni ajustes globales. Las cifras son triángulos de las mallas fuente (sin LOD), contados en Blender o en FBX ASCII:
+
+| Modelo | Triángulos aprox. | Uso propuesto | Preparación pendiente |
+|---|---:|---|---|
+| Low poly combat drone | 1.362 | Hostil ligero flotante | Material URP y conectar IA existente |
+| Robot Scout | 2.372 | Explorador hostil o vigilancia | Material URP y conectar IA |
+| Robot Guardian | 2.608 | Guardia hostil | Material URP y conectar IA |
+| Robot Invader | 1.490 | Hostil de ataque | Material URP y conectar IA |
+| Robot Collector | 3.502 | Robot recolector amistoso | Material URP y movimiento de servicio |
+| Scout Rockie | 5.004 | Variante exploradora | Material URP y conectar IA |
+| Scout HyperX | 15.144 | Variante avanzada | Material URP y conectar IA |
+| Robot Sphere | 42.406 | Unidad rodante que se despliega | Adaptar materiales y conectar clips incluidos; 45 mallas y rig de 10 huesos |
+| The Assault Mech | 23.512 | Enemigo pesado | Paquete antiguo; revisar sus Takes de animación y adaptar materiales. No aplicar sus instrucciones de cambiar renderer/AA al proyecto |
+| Robot Humanoid lowpoly | 18.806 | Trabajador amistoso | No tiene esqueleto ni clips; preparar rig antes de caminar |
+| Engie / Robert | 45.868 / 46.332 | NPCs especiales | Rig presente, sin clips; el autor indica preparar un rig nuevo en Mixamo. Sin LODs |
+| Catherine / Paperman | 70.446 / 69.350 | NPCs especiales | Rig presente, sin clips; más costosos, sin LODs |
+
+Ningún robot nuevo se ha colocado en el mapa en esta revisión. Previsualizaciones y datos detallados de auditoría están en la carpeta RobotAssetAudit de visualizations.
+
+Integrados diez sonidos de Kenney Sci-Fi Sounds (CC0) desde Downloads/Sonidos; originales conservados. Destino Assets/Resources/ScrapAudio/Combat. Mapeo: pulse=forceField_002; shield=forceField_000; shieldhit=forceField_003; dash=thrusterFire_002; cannon=laserLarge_000; rifle=laserSmall_001; impact=impactMetal_001; defeat=explosionCrunch_000; jump=thrusterFire_000; landing=impactMetal_002. Se usan en lugar de la síntesis anterior, que queda como respaldo si falta un archivo. Impulso limitado a 0,36 s, salto a 0,2 s y absorción/impacto/aterrizaje a 0,3 s, con entrada y salida suaves. Clips cargados y muestras no silenciosas verificados en Play; licencia incluida junto a los archivos. Los VFX de Asset Store siguen pendientes de integración.
+
+## Integración de NPCs de Asset Store
+
+Integrados exclusivamente los modelos no jugables de Sci fi Drones (Lukas Bobor) y Low poly combat drone (VoodooPlay), adquiridos por el usuario mediante Unity Asset Store. Se importaron solo modelos, texturas, materiales y prefabs necesarios: Scout, Guardian, Invader, Collector y Drone; sin scripts de demostración, escenas ni cambios de configuración del paquete. Materiales convertidos a URP/Lit conservando albedo, normales, metal y emisión. Versiones normalizadas en Assets/World/ImportedModels/Prefabs/Store_*_Visual.prefab.
+
+En Exterior_Fabrica se cambiaron los modelos de 10 de los 13 drones hostiles: 2 Scout, 3 Guardian, 3 Invader y 2 CombatDrone. Se cambiaron 11 de los 16 robots amistosos por Collector, incluidos el asistente del Taller y unidades de las rutas de Ensamblaje y Reciclaje. No se añadieron actores: el total se conserva en 31 (15 hostiles contando los dos pesados existentes, 16 amistosos). Se mantienen rutas, grupos, colisiones, recarga, vida, recompensas e identificadores de guardado. El modelo Guardian de este paquete se comporta como enemigo ligero, distinto del guardián pesado existente.
+
+Se omitieron los modelos humanoides para personaje jugable. Robot Sphere y Assault Mech siguen sin integrarse, pendientes de su preparación específica. Ningún archivo del modelo del jugador fue modificado.
+
+Validación en Play con guardado de prueba independiente: 21/21 agentes modificados sobre NavMesh con rutas completas; movimiento observado; 21/21 renderers con texturas y shader compatible; Guardian entra en ATAQUE y daña batería; baja produce recompensa; Collector no tiene IA hostil. Los 34 identificadores persistentes siguen siendo únicos. Captura del Collector junto al Taller en visualizations/SCRAP-Collector-Integrated.png.
+
+## Pulido del exterior y dos armas adicionales
+
+Se remodelaron las cuatro estaciones de carga exteriores con gabinete biselado, base, panel de energía, rejillas, tornillos, conector y manguera. Las seis señales reciben placa biselada, perfiles, remaches y soportes; los cuatro letreros de estación usan una placa más baja para despejar el terminal. Se preservan destinos, distancias y los puntos de recarga. Los recogibles anteriores no se alteraron. Geometría decorativa agrupada por material para reducir llamadas de dibujo. Recursos reutilizables en Assets/World/ExteriorPolish.
+
+El disparo incorpora retroceso con recuperación amortiguada, destello corto en una boca definida por arma y alineación con la cámara en tercera persona. El punto de mira elige el destino, pero un segundo trazado desde la boca impide atravesar cobertura. Es animación del arma; no se añadieron clips de brazos al esqueleto.
+
+Dos habilidades añadidas al final del enum para conservar las partidas existentes:
+- Emisor de energía (EnergyGun): 42 de daño, 6 de batería, 0,9 s entre tiros, alcance 35 m. Recogible en Ensamblaje, posición (181; 0,65; 91).
+- Carabina láser (LaserCarbine): 7 de daño, 1 de batería, 0,15 s entre tiros, alcance 22 m. Recogible en Reciclaje, posición (169; 0,65; -151).
+
+Se mantiene el límite de dos módulos equipados y las mejoras con núcleo universal. Catálogo de 34 entradas, interfaz y ayuda adaptadas a nueve habilidades. Los guardados con siete niveles restauran los anteriores y asignan nivel 1 a las habilidades nuevas. Cada recogible nuevo tiene un identificador persistente único.
+
+Atribución de los modelos originales descargados por el usuario, ambos CC BY 4.0, convertidos y adaptados a Unity URP con texturas de hasta 2048 px:
+- Energy gun — DailyArt (https://sketchfab.com/D.art), https://sketchfab.com/3d-models/energy-gun-739f663205ec4635a93293a3427246f8
+- Laser Gun — Delincoter (https://sketchfab.com/Delincoter), https://sketchfab.com/3d-models/laser-gun-40d21fa900cc42ee9393e4459e1d4e60
+Licencia: https://creativecommons.org/licenses/by/4.0/
+
+Validación: compilación correcta; daño del emisor 42, cadencia, remate con carabina, bloqueo por pared y guardado de ambas habilidades verificados en una partida de prueba separada. Recarga funcional comprobada (energía 80 a 95,8). Comprobadas la asociación del arma a la cámara en primera persona y la alineación en tercera persona (producto escalar 1). Escenas guardadas y todos los identificadores persistentes únicos. Informe WeaponPolishTest.json y capturas en la carpeta de visualizations de esta sesión.
+
+Revisión acotada del acabado: forma de estaciones/señales 4/5 — carcasas y soportes definidos en la paleta existente; respuesta del disparo 4/5 — recuperación y destello diferenciados. Las animaciones de brazos específicas permanecen pendientes para una pasada posterior.

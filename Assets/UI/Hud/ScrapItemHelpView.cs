@@ -111,11 +111,11 @@ public sealed class ScrapItemHelpView : MonoBehaviour
         title=Text("Título",frame.transform,"",150,265,810,48,29);
         subtitle=Text("Subtítulo",frame.transform,"",150,222,810,35,18);subtitle.color=teal;
         body=Text("Contenido",frame.transform,"",150,-35,810,450,21);body.alignment=TextAlignmentOptions.TopLeft;body.lineSpacing=7;
-        string[] names={"FUERZA","VELOCIDAD","BATERÍA","EFICIENCIA","NÚCLEO UNIVERSAL","LINTERNA","SALTO ASISTIDO"};
+        string[] names={"FUERZA","VELOCIDAD","BATERÍA","EFICIENCIA","NÚCLEO UNIVERSAL","LINTERNA","SALTO ASISTIDO","PULSO ELÉCTRICO","ESCUDO","IMPULSOR EVASIVO","CAÑÓN DE CHATARRA","RIFLE DE ARCO","EMISOR DE ENERGÍA","CARABINA LÁSER"};
         for(int n=0;n<names.Length;n++)
         {
-            int index=n;var example=n<5?robot.Catalog.FirstOrDefault(i=>i&&i.kind==(n==4?ScrapItemKind.AbilityCore:(ScrapItemKind)n)&&i.rarity==ScrapRarity.Common):robot.Catalog.FirstOrDefault(i=>i&&i.kind==ScrapItemKind.Ability&&i.ability==(n==5?ScrapAbility.Flashlight:ScrapAbility.JumpAssist));
-            examples.Add(example);topics.Add(Button(names[n],frame.transform,-450,143-n*61,270,49,()=>Display(examples[index])));
+            int index=n;var example=n<5?robot.Catalog.FirstOrDefault(i=>i&&i.kind==(n==4?ScrapItemKind.AbilityCore:(ScrapItemKind)n)&&i.rarity==ScrapRarity.Common):robot.Catalog.FirstOrDefault(i=>i&&i.kind==ScrapItemKind.Ability&&i.ability==(ScrapAbility)(n-5));
+            examples.Add(example);topics.Add(Button(names[n],frame.transform,-450,163-n*34,270,29,()=>Display(examples[index])));
         }
         Text("Volver a consultar",frame.transform,"Puedes releer estas fichas desde I o Tab → ? AYUDA.\nESC · Cerrar esta ficha",-100,-340,900,70,18);
         close=Button("ENTENDIDO",frame.transform,470,-345,220,54,Dismiss);
@@ -132,11 +132,12 @@ public sealed class ScrapItemHelpView : MonoBehaviour
             case ScrapItemKind.Speed:content="<b>PARA QUÉ SIRVE</b>\nAumenta la velocidad al caminar, correr y moverte agachado.\n\n<b>CÓMO USARLO</b>\nSelecciona el servomotor en I y confirma la instalación. La bonificación se acumula hasta +50 %. No ocupa espacios de habilidades.";break;
             case ScrapItemKind.Capacity:content="<b>PARA QUÉ SIRVE</b>\nAmplía la capacidad máxima de batería, hasta 200 unidades.\n\n<b>CÓMO USARLO</b>\nInstala la celda desde I. Después busca una estación y pulsa E para recargar: la capacidad adicional no llega llena.";break;
             case ScrapItemKind.Efficiency:content="<b>PARA QUÉ SIRVE</b>\nReduce el gasto al desplazarte y usar habilidades, hasta un 50 % de ahorro. Los costes fijos de abrir atajos se mantienen.\n\n<b>CÓMO USARLO</b>\nSelecciona el circuito en I y confirma su instalación. Se aplica automáticamente al acertar.";break;
-            case ScrapItemKind.AbilityCore:content="<b>PARA QUÉ SIRVE</b>\nSube un nivel de una habilidad recuperada, hasta nivel 5. Es el mismo consumible para todas las habilidades.\n\n<b>CÓMO USARLO</b>\nI → núcleo → elige Linterna o Asistente de salto → revisa probabilidad → Preparar → Confirmar. La habilidad debe estar recuperada; no necesita estar equipada.";break;
+            case ScrapItemKind.AbilityCore:content="<b>PARA QUÉ SIRVE</b>\nSube un nivel de una habilidad recuperada, hasta nivel 5. Es el mismo consumible para todas las habilidades.\n\n<b>CÓMO USARLO</b>\nI → núcleo → pulsa Cambiar módulo destino y elige la habilidad → revisa probabilidad → Preparar → Confirmar. La habilidad debe estar recuperada; no necesita estar equipada.";break;
             default:content=item.ability==ScrapAbility.Flashlight?"<b>PARA QUÉ SIRVE</b>\nIlumina interiores y caminos oscuros. Consume batería mientras está encendida.\n\n<b>CÓMO USARLA</b>\nI o Tab → Linterna → Equipar habilidad. Cierra el inventario y pulsa F para encender o apagar. Equipada ocupa uno de los dos espacios.\n\n<b>CÓMO MEJORARLA</b>\nUsa un núcleo universal con destino Linterna. Mejora alcance y eficiencia hasta nivel 5.":"<b>PARA QUÉ SIRVE</b>\nAumenta la altura del salto: +25 % al nivel 1, hasta +75 % al nivel 5.\n\n<b>CÓMO USARLO</b>\nEquípalo desde I o Tab y pulsa Espacio estando de pie y en el suelo. Consume 2 de energía por salto antes de aplicar eficiencia. Sin energía suficiente haces un salto normal.\n\n<b>CÓMO MEJORARLO</b>\nUsa un núcleo universal con destino Asistente de salto.";break;
         }
         if(item.kind!=ScrapItemKind.Ability)content+="\n\n<b>RIESGO DE INSTALACIÓN</b>\nÉxito por rareza: 60 / 70 / 80 / 90 / 95 %. Se consume una pieza incluso al fallar. Cada fallo añade 10 puntos al siguiente intento (máx. 95 %). Las mejoras anteriores se conservan.";
         else content+="\n\n<b>EQUIPAMIENTO SEGURO</b>\nEquipar o retirar no consume el módulo. Solo las mejoras con núcleo tienen riesgo.";
+        if(item.kind==ScrapItemKind.Ability && (int)item.ability>=2)content="<b>PARA QUÉ SIRVE</b>\n"+item.description+"\n\n<b>CÓMO USARLO</b>\nEquípalo desde I o Tab. Usa Q para el primer espacio y C para el segundo. El impulsor también usa Alt; las armas, clic izquierdo. Consume batería y tiene un tiempo de recarga.\n\n<b>MEJORAS</b>\nUsa núcleos universales con esta habilidad como destino, hasta nivel 5.";
         body.text=content;
         for(int i=0;i<topics.Count;i++){bool active=examples[i]&&(examples[i].kind==item.kind&&(item.kind!=ScrapItemKind.Ability||examples[i].ability==item.ability));var g=topics[i].GetComponent<ScrapHudGraphic>();g.outline=active?teal:ivory;g.SetVerticesDirty();}
     }

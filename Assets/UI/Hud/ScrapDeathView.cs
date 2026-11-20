@@ -78,6 +78,7 @@ public sealed class ScrapDeathView : MonoBehaviour
         if (!paused || leaving || Time.unscaledTime - openedAt < .35f) return;
         leaving = true;
         workshopButton.interactable = menuButton.interactable = false;
+        ScrapSaveSystem.Active?.SaveNow();
         description.text = "Volviendo al menú principal…";
         StartCoroutine(LoadMenu());
     }

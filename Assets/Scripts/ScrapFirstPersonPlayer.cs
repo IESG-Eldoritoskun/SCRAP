@@ -18,6 +18,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float jumpAnimationStart = 0.30f;
     [SerializeField, Range(0f, 1f)] private float jumpAnimationEnd = 0.60f;
     [SerializeField] private float mouseSensitivity = 0.12f;
+    public void ApplyMouseSensitivity(float value) => mouseSensitivity = value;
     [SerializeField] private float thirdPersonDistance = 3.5f;
     [SerializeField] private float cameraCollisionRadius = 0.2f;
     private Vector3 firstPersonPosition;
@@ -37,6 +38,10 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private ScrapRobotProgression progression;
     private ScrapRobotIntegrity integrity;
     private float verticalSpeed;
+    private Vector3 dashVelocity;
+    private float dashRemaining;
+    public bool IsDashing=>dashRemaining>0;
+    public void BeginDash(Vector3 direction,float distance,float duration){dashVelocity=direction.normalized*(distance/duration);dashRemaining=duration;}
     private float jumpLaunchSpeed;
     private float pitch;
     private const float Gravity = 20f;
@@ -160,8 +165,11 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         var velocity = (transform.right * input.x + transform.forward * input.y)
             * (crouched ? crouchSpeed : running ? runSpeed : walkSpeed) * (battery ? battery.MovementMultiplier : 1f) * (progression?progression.SpeedMultiplier:1f);
         velocity.y = verticalSpeed;
+        float dashStep=IsDashing?Mathf.Min(Time.deltaTime,dashRemaining):0;
+        if(dashStep>0&&Time.deltaTime>0){velocity.x=dashVelocity.x*dashStep/Time.deltaTime;velocity.z=dashVelocity.z*dashStep/Time.deltaTime;}
         var beforeMove = transform.position;
         controller.Move(velocity * Time.deltaTime);
+        dashRemaining=Mathf.Max(0,dashRemaining-dashStep);
         if (battery)
         {
             var displacement = transform.position - beforeMove;
@@ -329,6 +337,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         controller.center = standingCenter;
         crouched = false;
         verticalSpeed = -2f;
+        dashRemaining=0;
         timeWithoutGround = jumpLaunchSpeed = visualGroundOffset = 0;
         pitch = 0;
         currentViewPosition = firstPersonPosition;

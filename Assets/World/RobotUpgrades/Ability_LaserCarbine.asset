@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8464342f34da3c64792f342ea3d2f2e0, type: 3}
+  m_Name: Ability_LaserCarbine
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUpgradeItem
+  id: ability_lasercarbine
+  displayName: "Carabina l\xE1ser"
+  description: "Carabina r\xE1pida: 7 de da\xF1o por disparo, 1 de bater\xEDa, alcance de 22 m y recarga de 0,15 s. Mejora con n\xFAcleos universales."
+  kind: 4
+  rarity: 2
+  ability: 8
+  bonus: 0
+  inventoryModel: {fileID: 1559148927280829357, guid: cb6182fc3177c934280a72196a642777, type: 3}

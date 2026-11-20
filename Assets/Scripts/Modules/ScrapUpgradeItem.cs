@@ -2,7 +2,7 @@ using UnityEngine;
 
 public enum ScrapItemKind { Strength, Speed, Capacity, Efficiency, Ability, AbilityCore }
 public enum ScrapRarity { Common, Uncommon, Rare, Epic, Legendary }
-public enum ScrapAbility { Flashlight, JumpAssist }
+public enum ScrapAbility { Flashlight, JumpAssist, ElectricPulse, Shield, Dash, ScrapCannon, ArcRifle, EnergyGun, LaserCarbine }
 
 [CreateAssetMenu(menuName="SCRAP/Objeto de mejora")]
 public sealed class ScrapUpgradeItem : ScriptableObject

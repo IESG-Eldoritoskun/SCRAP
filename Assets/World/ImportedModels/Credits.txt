@@ -67,4 +67,39 @@ Las puertas del encuentro de Ensamblaje vuelven a abrirse al reiniciar si su puz
 
 ScrapLostLoot conserva piezas sin instalar, núcleos y habilidades sin equipar al morir por integridad o batería. Cada muerte con objetos crea un contenedor independiente con luz tenue pulsante y una marca naranja en el minimapa y mapa M. E recupera todo el contenido a menos de 2,5 m con visión despejada; no se puede recuperar a distancia, a través de paredes ni estando muerto. No se repite la ayuda de adquisición y el contenedor se elimina tras una sola recuperación. Las muertes sin botín no dejan contenedores vacíos. Los anteriores no se borran al volver a morir. Las mejoras instaladas y una unidad de cada módulo equipado permanecen con el robot.
 
-Los contenedores duran durante la partida actual. Volver al menú finaliza esa sesión, igual que el resto del progreso todavía no persistente.
+Los contenedores se conservan mediante el guardado, incluso al volver al menú y continuar después.
+
+## Combate mediante módulos y guardado
+
+Se mantienen dos espacios libres para cualquier habilidad. Además de Linterna y Salto asistido, hay Pulso eléctrico, Escudo, Impulsor evasivo, Cañón de chatarra y Rifle de arco. Los cinco módulos nuevos se encuentran en el Taller, en la fila X=6..18, Z=17. Se equipan desde I o Tab y todos se mejoran con el mismo núcleo universal. Q activa el primer espacio; C, el segundo. F y Espacio conservan linterna y salto; Alt activa el impulsor equipado y clic izquierdo dispara el arma equipada. Costes afectados por eficiencia y niveles limitados a cinco.
+
+Balance inicial: pulso 8 de batería, radio 5 m, daño 25 y aturdimiento de drones 3 s, recarga 7 s; escudo 8 de batería, 45 puntos y duración 4 s, recarga 12 s; impulso 5 de batería y 2,7 m en 0,18 s, recarga 3,5 s, colisión mediante CharacterController. El escudo absorbe daño de batería e integridad y el impulso proporciona evasión breve. Los módulos respetan menús, muerte y dos espacios; los enfriamientos impiden activaciones repetidas.
+
+Cyborg Weapon, de Enalrem (CC BY 4.0, https://sketchfab.com/3d-models/cyborg-weapon-8bf111f38ff34ad38068739819fdaf0d), se usa como Cañón de chatarra: 28 de daño, 4 de energía y alcance 30 m. Scifi Gun, de Slav92 (CC BY 4.0, https://sketchfab.com/3d-models/scifi-gun-7d5065a2ee0b44cf97aa560ed3c3b1fa), se usa como Rifle de arco: 10 de daño, 1,5 de energía y alcance 24 m. Texturas de hasta 2048 px, materiales URP y modelos visibles en primera y tercera persona. Se conservaron los originales de Descargas. Es una primera versión funcional sin animaciones específicas de disparo de brazos.
+
+Los drones tienen 45 de integridad; el guardián, 240, y el artillero, 180. El blindaje pesado recibe el 35 % del daño salvo durante la recuperación de su ataque, cuando recibe el total. Los robots amistosos no son dañables. Un dron derrotado deja una pieza; un pesado, tres tiradas con al menos un núcleo y rareza Rara o Épica. La recompensa se recoge con E y se genera una sola vez. Las manadas eligen un líder vivo si el anterior cae.
+
+ScrapSaveSystem guarda automáticamente cada 20 s, al cambiar inventario o equipo, morir, derrotar enemigos, recuperar botín, pausar la aplicación o cerrarla. F5 fuerza el guardado. Formato JSON versionado, escritura temporal y reemplazo con copia .bak. Archivo SCRAP_Save_v1.json en Application.persistentDataPath, separado del repositorio. El menú permite Continuar o Nueva partida con confirmación. Conserva posición, integridad, energía, estadísticas, niveles, dos módulos equipados, tutorial de linterna, puerta del Taller, atajos, puzzle resuelto de Ensamblaje, caja, recogibles, vida y bajas enemigas, y todos los contenedores. Continuar un guardado de muerte devuelve al Taller y conserva el botín en el mundo. Identificadores persistentes explícitos evitan depender de nombres u orden de jerarquía. Si falta un objeto de catálogo, se omite sin bloquear los demás.
+
+Pruebas de integración: absorción de ambos tipos de daño; desplazamiento de 2,7 m y bloqueo ante paredes; pulso, aturdimiento, disparo y recompensa única; cobertura y blindaje; recarga completa tras cerrar Play; copia de respaldo ante JSON corrupto; continuidad de botín tras muerte; confirmación y cancelación de Nueva partida. Las pruebas usan una carpeta propia en visualizations para no tocar las partidas reales. Los objetivos por zona se mantienen pendientes.
+
+## Pulido del exterior y dos armas adicionales
+
+Se remodelaron las cuatro estaciones de carga exteriores con gabinete biselado, base, panel de energía, rejillas, tornillos, conector y manguera. Las seis señales reciben placa biselada, perfiles, remaches y soportes; los cuatro letreros de estación usan una placa más baja para despejar el terminal. Se preservan destinos, distancias y los puntos de recarga. Los recogibles anteriores no se alteraron. Geometría decorativa agrupada por material para reducir llamadas de dibujo. Recursos reutilizables en Assets/World/ExteriorPolish.
+
+El disparo incorpora retroceso con recuperación amortiguada, destello corto en una boca definida por arma y alineación con la cámara en tercera persona. El punto de mira elige el destino, pero un segundo trazado desde la boca impide atravesar cobertura. Es animación del arma; no se añadieron clips de brazos al esqueleto.
+
+Dos habilidades añadidas al final del enum para conservar las partidas existentes:
+- Emisor de energía (EnergyGun): 42 de daño, 6 de batería, 0,9 s entre tiros, alcance 35 m. Recogible en Ensamblaje, posición (181; 0,65; 91).
+- Carabina láser (LaserCarbine): 7 de daño, 1 de batería, 0,15 s entre tiros, alcance 22 m. Recogible en Reciclaje, posición (169; 0,65; -151).
+
+Se mantiene el límite de dos módulos equipados y las mejoras con núcleo universal. Catálogo de 34 entradas, interfaz y ayuda adaptadas a nueve habilidades. Los guardados con siete niveles restauran los anteriores y asignan nivel 1 a las habilidades nuevas. Cada recogible nuevo tiene un identificador persistente único.
+
+Atribución de los modelos originales descargados por el usuario, ambos CC BY 4.0, convertidos y adaptados a Unity URP con texturas de hasta 2048 px:
+- Energy gun — DailyArt (https://sketchfab.com/D.art), https://sketchfab.com/3d-models/energy-gun-739f663205ec4635a93293a3427246f8
+- Laser Gun — Delincoter (https://sketchfab.com/Delincoter), https://sketchfab.com/3d-models/laser-gun-40d21fa900cc42ee9393e4459e1d4e60
+Licencia: https://creativecommons.org/licenses/by/4.0/
+
+Validación: compilación correcta; daño del emisor 42, cadencia, remate con carabina, bloqueo por pared y guardado de ambas habilidades verificados en una partida de prueba separada. Recarga funcional comprobada (energía 80 a 95,8). Comprobadas la asociación del arma a la cámara en primera persona y la alineación en tercera persona (producto escalar 1). Escenas guardadas y todos los identificadores persistentes únicos. Informe WeaponPolishTest.json y capturas en la carpeta de visualizations de esta sesión.
+
+Revisión acotada del acabado: forma de estaciones/señales 4/5 — carcasas y soportes definidos en la paleta existente; respuesta del disparo 4/5 — recuperación y destello diferenciados. Las animaciones de brazos específicas permanecen pendientes para una pasada posterior.

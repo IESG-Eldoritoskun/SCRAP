@@ -1,0 +1,58 @@
+{
+  "source": {
+    "extras": {
+      "author": "Delincoter (https://sketchfab.com/Delincoter)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/laser-gun-40d21fa900cc42ee9393e4459e1d4e60",
+      "title": "Laser Gun"
+    },
+    "generator": "Sketchfab-12.63.0",
+    "version": "2.0"
+  },
+  "materials": [
+    {
+      "name": "lambert1",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 1,
+      "roughness": 1,
+      "emission": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alpha": "OPAQUE",
+      "doubleSided": true,
+      "baseMap": "Textures/Image_0_Base.png",
+      "normalMap": "Textures/Image_3_Normal.png",
+      "emissionMap": "Textures/Image_2_Emission.png",
+      "metallicMap": "Textures/lambert1_MetallicSmoothness.png"
+    },
+    {
+      "name": "lambert10",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        0.0862233232
+      ],
+      "metallic": 1,
+      "roughness": 0.0,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "alpha": "BLEND",
+      "doubleSided": true,
+      "baseMap": null,
+      "normalMap": null,
+      "emissionMap": null,
+      "metallicMap": null
+    }
+  ]
+}

@@ -13,6 +13,8 @@ public sealed class ScrapLostLoot : MonoBehaviour
     private bool collected;
     private Vector3 rest;
     public int Quantity { get; private set; }
+    public bool IsReward;
+    public IReadOnlyList<ScrapRobotProgression.Stack> Contents => contents;
 
     private void Awake() { if (visual) rest = visual.localPosition; }
     private void OnEnable() => active.Add(this);
@@ -21,7 +23,7 @@ public sealed class ScrapLostLoot : MonoBehaviour
     {
         contents.AddRange(loot);
         foreach (var entry in loot) Quantity += entry.count;
-        if (label) label.text = "BOTÍN PERDIDO";
+        if (label) label.text = IsReward?"PIEZAS RECUPERABLES":"BOTÍN PERDIDO";
     }
 
     public static ScrapLostLoot Nearby(Vector3 position)
@@ -55,6 +57,7 @@ public sealed class ScrapLostLoot : MonoBehaviour
         if (modules) modules.ShowWorldNotice("BOTÍN RECUPERADO · " + Quantity + " objetos devueltos al inventario");
         Quantity = 0;
         gameObject.SetActive(false);
+        ScrapSaveSystem.Active?.SaveNow();
         Destroy(gameObject);
         return true;
     }

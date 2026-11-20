@@ -23,6 +23,8 @@ public sealed class ScrapMainMenu : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Button quitCancel;
     [SerializeField] private UnityEngine.UI.Button quitConfirm;
     [SerializeField] private UnityEngine.UI.Button loadingBack;
+    [SerializeField] private UnityEngine.UI.Button newGameButton,newGameConfirm,newGameCancel;
+    [SerializeField] private GameObject newGamePanel;
     [SerializeField] private UnityEngine.UI.Slider volumeSlider;
     [SerializeField] private UnityEngine.UI.Slider sensitivitySlider;
     [SerializeField] private UnityEngine.UI.Toggle fullscreenToggle;
@@ -58,7 +60,11 @@ public sealed class ScrapMainMenu : MonoBehaviour
         if (!Application.isEditor) Screen.fullScreen = fullscreen;
         UpdateValues();
 
-        playButton.onClick.AddListener(Play);
+        playButton.onClick.AddListener(()=>{ScrapSaveSystem.ResumeRequested=true;Play();});
+        if(newGameButton)newGameButton.onClick.AddListener(()=>ShowPanel(newGamePanel,newGameConfirm.gameObject));
+        if(newGameConfirm)newGameConfirm.onClick.AddListener(()=>{ScrapSaveSystem.ResumeRequested=false;Play();});
+        if(newGameCancel)newGameCancel.onClick.AddListener(Back);
+        var playLabel=playButton.GetComponentsInChildren<TextMeshProUGUI>(true);foreach(var label in playLabel)if(label.text=="JUGAR")label.text=ScrapSaveSystem.HasSave?"CONTINUAR":"JUGAR";
         optionsButton.onClick.AddListener(() => ShowPanel(optionsPanel, volumeSlider.gameObject));
         creditsButton.onClick.AddListener(() => ShowPanel(creditsPanel, creditsBack.gameObject));
         quitButton.onClick.AddListener(() => ShowPanel(quitPanel, quitCancel.gameObject));
@@ -102,7 +108,7 @@ public sealed class ScrapMainMenu : MonoBehaviour
         int direction = Keyboard.current.sKey.wasPressedThisFrame ? 1 :
             Keyboard.current.wKey.wasPressedThisFrame ? -1 : 0;
         if (direction == 0) return;
-        var buttons = new[] { playButton, optionsButton, creditsButton, quitButton };
+        var buttons = newGameButton?new[] { playButton, newGameButton, optionsButton, creditsButton, quitButton }:new[] { playButton, optionsButton, creditsButton, quitButton };
         int index = Array.FindIndex(buttons, b => b.gameObject == EventSystem.current.currentSelectedGameObject);
         index = (index + direction + buttons.Length) % buttons.Length;
         EventSystem.current.SetSelectedGameObject(buttons[index].gameObject);
@@ -115,6 +121,7 @@ public sealed class ScrapMainMenu : MonoBehaviour
         creditsPanel.SetActive(panel == creditsPanel);
         quitPanel.SetActive(panel == quitPanel);
         currentPanel = panel;
+        if(newGamePanel)newGamePanel.SetActive(panel==newGamePanel);
         if (EventSystem.current) EventSystem.current.SetSelectedGameObject(selection);
     }
 
@@ -171,6 +178,7 @@ public sealed class ScrapMainMenu : MonoBehaviour
         optionsPanel.SetActive(false);
         creditsPanel.SetActive(false);
         quitPanel.SetActive(false);
+        if(newGamePanel)newGamePanel.SetActive(false);
         loadingPanel.SetActive(true);
         if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
         SetLoadingProgress(0f);
@@ -212,6 +220,7 @@ public sealed class ScrapMainMenu : MonoBehaviour
             foreach (var listener in FindObjectsByType<AudioListener>())
                 listener.enabled = playerCamera && listener.gameObject == playerCamera.gameObject;
         }
+        if(player)player.GetComponent<ScrapSaveSystem>()?.BeginSession();
         SetLoadingProgress(1f);
         loadingText.text = "TODO LISTO";
         yield return new WaitForSecondsRealtime(.35f);

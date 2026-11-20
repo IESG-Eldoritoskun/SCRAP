@@ -1,0 +1,36 @@
+{
+  "source": {
+    "extras": {
+      "author": "Enalrem (https://sketchfab.com/enalrem)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/cyborg-weapon-8bf111f38ff34ad38068739819fdaf0d",
+      "title": "Cyborg Weapon"
+    },
+    "generator": "Sketchfab-12.67.0",
+    "version": "2.0"
+  },
+  "materials": [
+    {
+      "name": "Cyborg_Weapon_mat",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 1,
+      "roughness": 1,
+      "emission": [
+        0,
+        0,
+        0
+      ],
+      "alpha": "OPAQUE",
+      "doubleSided": true,
+      "baseMap": "Textures/Image_0_Base.png",
+      "normalMap": "Textures/Image_2_Normal.png",
+      "emissionMap": null,
+      "metallicMap": "Textures/Cyborg_Weapon_mat_MetallicSmoothness.png"
+    }
+  ]
+}

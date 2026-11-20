@@ -24,6 +24,8 @@ public sealed class ScrapRobotIntegrity : MonoBehaviour
     public bool IsDead { get; private set; }
     public Failure Cause { get; private set; }
     public int DroppedQuantity { get; private set; }
+    public ScrapLostLoot LootPrefab => lootPrefab;
+    public void RestoreIntegrity(float value){current=Mathf.Clamp(value,1,Maximum);IsDead=false;lastHit=float.NegativeInfinity;}
     public bool IsProtected => Time.unscaledTime < protectedUntil;
 
     private void Awake()
@@ -40,6 +42,7 @@ public sealed class ScrapRobotIntegrity : MonoBehaviour
     public bool TakeDamage(float amount)
     {
         if (amount <= 0 || !player.enabled || IsDead || IsProtected || (modules && modules.BlocksGameplayInput)) return false;
+        var combat=GetComponent<ScrapCombatAbilities>();if(combat)amount=combat.FilterDamage(amount);if(amount<=0)return false;
         LastDamageAmount = Mathf.Min(current, amount);
         current = Mathf.Max(0, current - amount);
         lastHit = Time.unscaledTime;

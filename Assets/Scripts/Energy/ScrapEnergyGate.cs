@@ -8,6 +8,10 @@ public sealed class ScrapEnergyGate : MonoBehaviour
     [SerializeField] private Transform gatePanel;
     [SerializeField, Min(0)] private float activationCost = 12f;
     private bool opened;
+    private Vector3 closedPosition;
+    public bool Opened => opened;
+    private void Awake(){if(gatePanel)closedPosition=gatePanel.localPosition;}
+    public void RestoreOpened(bool value){StopAllCoroutines();opened=value;if(gatePanel)gatePanel.localPosition=closedPosition+(value?Vector3.up*3.4f:Vector3.zero);}
     public string Prompt => "E · Abrir atajo (" + activationCost.ToString("0") + " de energía)";
     private void OnEnable() { if (!ActiveGates.Contains(this)) ActiveGates.Add(this); }
     private void OnDisable() => ActiveGates.Remove(this);

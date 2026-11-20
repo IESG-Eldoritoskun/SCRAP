@@ -114,6 +114,7 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
     private void Update()
     {
         if (!agent || !agent.enabled) return;
+        var vitality=GetComponent<ScrapEnemyVitality>();if(vitality&&vitality.IsStunned){if(agent.isOnNavMesh)agent.isStopped=true;CancelAttack();State="ATURDIDO";return;}
         if (!agent.isOnNavMesh)
         {
             if (Time.time < nextThink) return;

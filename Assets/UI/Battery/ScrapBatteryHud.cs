@@ -43,7 +43,7 @@ public sealed class ScrapBatteryHud : MonoBehaviour
         var pickup=ScrapUpgradePickup.Nearby(battery.transform.position);
         if(pickup && pickup.item)promptText.text="E · Recuperar "+pickup.item.displayName;
         var lostLoot=ScrapLostLoot.Nearby(battery.transform.position);
-        if(lostLoot)promptText.text="E · Recuperar botín perdido ("+lostLoot.Quantity+(lostLoot.Quantity==1?" objeto)":" objetos)");
+        if(lostLoot)promptText.text="E · Recuperar "+(lostLoot.IsReward?"piezas del robot (":"botín perdido (")+lostLoot.Quantity+(lostLoot.Quantity==1?" objeto)":" objetos)");
         if(battery.RecentlyDamaged)promptText.text="IMPACTO HOSTIL · −"+battery.LastDamageAmount.ToString("0.#")+" de batería · Aléjate o busca cobertura";
         if(integrity&&integrity.RecentlyDamaged)promptText.text="IMPACTO PESADO · −"+integrity.LastDamageAmount.ToString("0.#")+" de integridad · Esquiva o busca cobertura";
         if (interactionPanel) interactionPanel.SetActive(!string.IsNullOrEmpty(promptText.text));

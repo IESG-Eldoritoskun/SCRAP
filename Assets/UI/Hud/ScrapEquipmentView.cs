@@ -55,6 +55,7 @@ public sealed class ScrapEquipmentView : MonoBehaviour
     {
         hudChip.text = !modules.Owned ? "TAB  /  MÓDULOS DEL ROBOT" : !modules.Equipped ? "TAB  /  LINTERNA SIN EQUIPAR" :
             "F  /  LUZ " + (modules.IsOn ? "ENCENDIDA" : "APAGADA") + "   ·   " + (modules.Level == 2 ? "II" : "I") + "\n<size=15>TAB  /  EQUIPAMIENTO</size>";
+        var combat=modules.GetComponent<ScrapCombatAbilities>();if(combat)hudChip.text=combat.SlotText(0)+"\n"+combat.SlotText(1)+"\n<size=13>Tab · Equipo   Alt · Esquiva   Clic · Arma</size>";
         if (modules.PanelOpen) Refresh();
     }
     private void Refresh()
