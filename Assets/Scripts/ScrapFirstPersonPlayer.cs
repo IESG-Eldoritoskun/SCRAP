@@ -37,6 +37,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private ScrapRobotModules modules;
     private ScrapRobotProgression progression;
     private ScrapRobotIntegrity integrity;
+    private ScrapCombatAbilities combat;
     private float verticalSpeed;
     private Vector3 dashVelocity;
     private float dashRemaining;
@@ -73,6 +74,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         modules = GetComponent<ScrapRobotModules>();
         progression = GetComponent<ScrapRobotProgression>();
         integrity = GetComponent<ScrapRobotIntegrity>();
+        combat = GetComponent<ScrapCombatAbilities>();
         mouseSensitivity = PlayerPrefs.GetFloat("SCRAP.MouseSensitivity", mouseSensitivity);
         if (robotAnimator)
         {
@@ -195,9 +197,9 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
             robotAnimator.SetFloat(JumpPhaseId, Mathf.Lerp(jumpAnimationStart, jumpAnimationEnd, flight));
 
             // Face the mesh toward travel, including strafing and walking backward.
-            if (input.sqrMagnitude > 0.01f && speed > 0.08f)
+            if ((combat && combat.HasEquippedWeapon) || (input.sqrMagnitude > 0.01f && speed > 0.08f))
             {
-                var facing = Quaternion.Euler(0f, Mathf.Atan2(input.x, input.y) * Mathf.Rad2Deg, 0f) * visualForward;
+                var facing = combat && combat.HasEquippedWeapon ? visualForward : Quaternion.Euler(0f, Mathf.Atan2(input.x, input.y) * Mathf.Rad2Deg, 0f) * visualForward;
                 robotAnimator.transform.localRotation = Quaternion.Slerp(robotAnimator.transform.localRotation,
                     facing, 1f - Mathf.Exp(-12f * Time.deltaTime));
             }
@@ -213,10 +215,10 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         if (equipmentMount)
             equipmentMount.localPosition = standingEquipmentPosition + Vector3.up * (currentViewPosition.y - firstPersonPosition.y);
         var cameraTransform = playerCamera.transform;
-        cameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        cameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f) * (combat ? combat.ViewReaction : Quaternion.identity);
         if (!thirdPerson)
         {
-            cameraTransform.localPosition = currentViewPosition;
+            cameraTransform.localPosition = currentViewPosition + (combat ? combat.ViewDisplacement : Vector3.zero);
             playerCamera.cullingMask = originalCameraMask & ~(1 << 2);
             return;
         }

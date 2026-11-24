@@ -352399,6 +352399,54 @@ Transform:
   - {fileID: 485153187}
   m_Father: {fileID: 176523108}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1752417763
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1752417765}
+  - component: {fileID: 1752417764}
+  m_Layer: 0
+  m_Name: "SCRAP \xB7 Ambiente vivo"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1752417764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752417763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffd82ef23a2f2f84a8a11dd021429748, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapWorldLife
+  dustPrefab: {fileID: 4286355034539479826, guid: dbbe518019b652c4d9a9d491ae061d98, type: 3}
+  fogPrefab: {fileID: 5225287546694376282, guid: 631ee972754e43f46b676ae1393331c1, type: 3}
+  steamPrefab: {fileID: 2810528562517069156, guid: adaea7ed7fa153d4e839c2b125b3d9cd, type: 3}
+  stationHum: {fileID: 8300000, guid: f0b9e3be9e65fe14aaa120cd504cd298, type: 3}
+--- !u!4 &1752417765
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752417763}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1752810555
 GameObject:
   m_ObjectHideFlags: 0
@@ -424338,3 +424386,4 @@ SceneRoots:
   - {fileID: 15922685}
   - {fileID: 314047327}
   - {fileID: 2123584630}
+  - {fileID: 1752417765}

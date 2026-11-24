@@ -82,7 +82,13 @@ public sealed class ScrapItemModelPreview : MonoBehaviour
             if (texture) { texture.Release(); Destroy(texture); }
             throw;
         }
-        finally { stage.SetActive(false); Destroy(stage); }
+        finally
+        {
+            stage.SetActive(false); Destroy(stage);
+            // Offscreen Camera.Render can invalidate existing Canvas batches in URP.
+            // This runs only for a newly cached model, never for a cached thumbnail.
+            foreach(var graphic in FindObjectsByType<UnityEngine.UI.Graphic>())graphic.SetAllDirty();
+        }
     }
 
     private static void AddLight(Transform parent, Vector3 center, Vector3 offset, float radius, float intensity, Color color)

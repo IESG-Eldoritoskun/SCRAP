@@ -6,12 +6,36 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
 {
     private static readonly Dictionary<string,AudioClip> clips=new Dictionary<string,AudioClip>();
     private static int live;
+    private static GameObject poolRoot;
+    private static readonly Stack<ScrapCombatFeedback> available=new Stack<ScrapCombatFeedback>();
+    private static readonly List<ScrapCombatFeedback> all=new List<ScrapCombatFeedback>();
+    private AudioSource audioSource;
     private LineRenderer line;
     private Color tint;
     private float age,duration,radius,width;
     private bool ring,counted;
     private Vector3 origin,direction;
     private Vector3[] points;
+    public static void Prepare(UnityEngine.SceneManagement.Scene scene)
+    {
+        if(poolRoot&&poolRoot.scene==scene)return;Shutdown();poolRoot=new GameObject("SCRAP · Banco respuesta corta");
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(poolRoot,scene);
+        for(int n=0;n<48;n++)
+        {
+            var go=new GameObject("Respuesta "+n);go.transform.SetParent(poolRoot.transform,false);
+            var effect=go.AddComponent<ScrapCombatFeedback>();effect.line=go.AddComponent<LineRenderer>();effect.line.enabled=false;
+            effect.audioSource=go.AddComponent<AudioSource>();effect.audioSource.playOnAwake=false;go.SetActive(false);all.Add(effect);available.Push(effect);
+        }
+    }
+    public static void Shutdown(){foreach(var effect in all)if(effect)effect.counted=false;if(poolRoot)Destroy(poolRoot);poolRoot=null;all.Clear();available.Clear();live=0;}
+    private static ScrapCombatFeedback Acquire(Vector3 position,float seconds)
+    {
+        if(!poolRoot)Prepare(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+        if(available.Count==0)return null;var effect=available.Pop();
+        effect.audioSource.Stop();effect.line.enabled=false;effect.line.positionCount=0;effect.age=0;effect.duration=seconds;effect.ring=false;effect.points=null;effect.direction=Vector3.zero;effect.origin=position;
+        effect.transform.position=position;effect.counted=true;live++;effect.gameObject.SetActive(true);return effect;
+    }
+    private void Release(){if(!counted)return;counted=false;live--;audioSource.Stop();gameObject.SetActive(false);available.Push(this);}
     public static void Sound(string kind,Vector3 position,bool local=false,float volume=.25f)
     {
         if(Time.timeScale<=0 || AudioListener.pause)return;
@@ -55,16 +79,14 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
         }
         // One-shots are scene-owned, capped and paused by the shared listener.
         if(live>=48)return;
-        var go=new GameObject("Sonido · "+kind);go.transform.position=position;
-        var effect=go.AddComponent<ScrapCombatFeedback>();effect.duration=clip.length+.1f;effect.counted=true;live++;
-        var source=go.AddComponent<AudioSource>();source.playOnAwake=false;source.spatialBlend=local?0:1;source.minDistance=2;source.maxDistance=28;source.rolloffMode=AudioRolloffMode.Linear;source.dopplerLevel=0;source.volume=volume;source.pitch=Random.Range(.96f,1.04f);source.clip=clip;source.Play();
+        var effect=Acquire(position,clip.length+.1f);if(!effect)return;
+        var source=effect.audioSource;source.spatialBlend=local?0:1;source.minDistance=2;source.maxDistance=28;source.rolloffMode=AudioRolloffMode.Linear;source.dopplerLevel=0;source.volume=volume;source.pitch=Random.Range(.96f,1.04f);source.clip=clip;source.Play();
     }
     private static ScrapCombatFeedback Create(Material material,Vector3 center,Color color,float seconds,float thickness)
     {
         if(!material||live>=48)return null;
-        var go=new GameObject("SCRAP · Efecto de combate");go.transform.position=center;
-        var effect=go.AddComponent<ScrapCombatFeedback>();effect.counted=true;live++;effect.origin=center;effect.tint=color;effect.duration=seconds;effect.width=thickness;
-        effect.line=go.AddComponent<LineRenderer>();effect.line.sharedMaterial=material;effect.line.useWorldSpace=true;effect.line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;effect.line.receiveShadows=false;effect.line.renderingLayerMask=3;effect.line.numCapVertices=2;
+        var effect=Acquire(center,seconds);if(!effect)return null;effect.tint=color;effect.width=thickness;
+        effect.line.enabled=true;effect.line.sharedMaterial=material;effect.line.useWorldSpace=true;effect.line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;effect.line.receiveShadows=false;effect.line.renderingLayerMask=3;effect.line.numCapVertices=2;
         effect.line.startWidth=effect.line.endWidth=thickness;effect.line.startColor=effect.line.endColor=color;return effect;
     }
     public static void Wave(Material material,Vector3 center,float radius,Color color,float seconds)
@@ -94,8 +116,8 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
     }
     private void Update()
     {
-        age+=Time.deltaTime;if(age>=duration){Destroy(gameObject);return;}
-        if(line)Draw(age/duration);
+        age+=Time.deltaTime;if(age>=duration){Release();return;}
+        if(line&&line.enabled)Draw(age/duration);
     }
     private void Draw(float u)
     {

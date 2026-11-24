@@ -70,7 +70,8 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
         if(Time.time<nextThink)return;nextThink=Time.time+.2f;
         float distance=Vector3.Distance(transform.position,player.transform.position);
         bool inTerritory=group?group.InTerritory(player.transform.position):Vector3.Distance(home,player.transform.position)<leashDistance;
-        bool sight=inTerritory&&distance<loseDistance&&ClearSight();
+        var combat=player.GetComponent<ScrapCombatAbilities>();
+        bool sight=(!combat||!combat.IsCloaked)&&inTerritory&&distance<loseDistance&&ClearSight();
         float detect=player.IsCrouched?detectionDistance*.6f:detectionDistance;
         if(sight&&(distance<detect||State=="PERSECUCIÓN"||State=="ATAQUE")){lastSeen=Time.time;lastKnown=player.transform.position;if(group)group.ReportContact(lastKnown);}
         if(group&&group.GetContact(out var shared)){lastKnown=shared;lastSeen=group.ContactTime;}

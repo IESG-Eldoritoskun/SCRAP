@@ -14,12 +14,12 @@ public sealed class ScrapEnemyVitality : MonoBehaviour
     {
         if(current<=0||amount<=0)return false;
         var heavy=GetComponent<ScrapHeavyRobotEnemy>();float armor=heavy&&heavy.State!="RECUPERANDO"?.35f:1f;
-        current=Mathf.Max(0,current-amount*armor);if(pulse)stunUntil=Time.time+(Heavy?.8f:3f);
+        float applied=Mathf.Min(current,amount*armor);current=Mathf.Max(0,current-applied);if(pulse)stunUntil=Time.time+(Heavy?.8f:3f);
         var combat=ScrapSaveSystem.Active?ScrapSaveSystem.Active.GetComponent<ScrapCombatAbilities>():FindAnyObjectByType<ScrapCombatAbilities>();
         if(combat)
         {
-            combat.ConfirmHit();
-            ScrapCombatFeedback.Burst(combat.effectMaterial,point,current<=0?new Color(1,.65f,.18f):new Color(.2f,.8f,1),current<=0);
+            combat.ConfirmHit(applied,current<=0,armor<1);
+            if(current<=0){var fx=combat.GetComponent<ScrapImpactDirector>();if(fx)fx.Impact(point,Vector3.up,true,true);}
             ScrapCombatFeedback.Sound(current<=0?"defeat":"impact",point,false,current<=0?.32f:.13f);
         }
         if(current<=0){DropRewards();gameObject.SetActive(false);ScrapSaveSystem.Active?.SaveNow();}

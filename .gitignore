@@ -1572,3 +1572,149 @@ Thumbs.db
 !/Assets/World/ExteriorPolish.meta
 !/Assets/World/ExteriorPolish/
 !/Assets/World/ExteriorPolish/**
+
+# VFX seleccionados y adaptados para SCRAP
+!/Assets/F_StylizedImpactAndExplosions.meta
+!/Assets/F_StylizedImpactAndExplosions/
+!/Assets/F_StylizedImpactAndExplosions/Materials.meta
+!/Assets/F_StylizedImpactAndExplosions/Materials/
+!/Assets/F_StylizedImpactAndExplosions/Materials/VFX_1.meta
+!/Assets/F_StylizedImpactAndExplosions/Materials/VFX_1/
+!/Assets/F_StylizedImpactAndExplosions/Materials/VFX_1/MAT_VFX_1_Main.mat
+!/Assets/F_StylizedImpactAndExplosions/Materials/VFX_1/MAT_VFX_1_Main.mat.meta
+!/Assets/F_StylizedImpactAndExplosions/Materials/VFX_1/MAT_VFX_1_Particle.mat
+!/Assets/F_StylizedImpactAndExplosions/Materials/VFX_1/MAT_VFX_1_Particle.mat.meta
+!/Assets/F_StylizedImpactAndExplosions/Materials/VFX_1/MAT_VFX_1_Shockwave.mat
+!/Assets/F_StylizedImpactAndExplosions/Materials/VFX_1/MAT_VFX_1_Shockwave.mat.meta
+!/Assets/F_StylizedImpactAndExplosions/Sprites.meta
+!/Assets/F_StylizedImpactAndExplosions/Sprites/
+!/Assets/F_StylizedImpactAndExplosions/Sprites/burst3.png
+!/Assets/F_StylizedImpactAndExplosions/Sprites/burst3.png.meta
+!/Assets/F_StylizedImpactAndExplosions/Sprites/EnergyBall.png
+!/Assets/F_StylizedImpactAndExplosions/Sprites/EnergyBall.png.meta
+!/Assets/F_StylizedImpactAndExplosions/Sprites/Noise3_transparent.png
+!/Assets/F_StylizedImpactAndExplosions/Sprites/Noise3_transparent.png.meta
+!/Assets/F_StylizedImpactAndExplosions/VFX_1.prefab
+!/Assets/F_StylizedImpactAndExplosions/VFX_1.prefab.meta
+!/Assets/RainSnowCloudEffect.meta
+!/Assets/RainSnowCloudEffect/
+!/Assets/RainSnowCloudEffect/Materials.meta
+!/Assets/RainSnowCloudEffect/Materials/
+!/Assets/RainSnowCloudEffect/Materials/M_Fog_Ground_URP.mat
+!/Assets/RainSnowCloudEffect/Materials/M_Fog_Ground_URP.mat.meta
+!/Assets/RainSnowCloudEffect/Prefabs.meta
+!/Assets/RainSnowCloudEffect/Prefabs/
+!/Assets/RainSnowCloudEffect/Prefabs/PF_Fog_Ground.prefab
+!/Assets/RainSnowCloudEffect/Prefabs/PF_Fog_Ground.prefab.meta
+!/Assets/RainSnowCloudEffect/Textures.meta
+!/Assets/RainSnowCloudEffect/Textures/
+!/Assets/RainSnowCloudEffect/Textures/T_Fog_Main.png
+!/Assets/RainSnowCloudEffect/Textures/T_Fog_Main.png.meta
+!/Assets/UnityTechnologies.meta
+!/Assets/UnityTechnologies/
+!/Assets/UnityTechnologies/ParticlePack.meta
+!/Assets/UnityTechnologies/ParticlePack/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Materials.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Materials/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Materials/Embers.mat
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Materials/Embers.mat.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Materials/Explosion.mat
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Materials/Explosion.mat.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Materials/ExplosionDistortion.mat
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Materials/ExplosionDistortion.mat.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Materials/SmokeDark.mat
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Materials/SmokeDark.mat.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Prefabs.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Prefabs/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Prefabs/SmallExplosion.prefab
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Prefabs/SmallExplosion.prefab.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/ramp01.png
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/ramp01.png.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/Ramp03.png
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/Ramp03.png.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects/Materials.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects/Materials/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects/Materials/DustMote.mat
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects/Materials/DustMote.mat.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects/Prefabs.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects/Prefabs/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects/Prefabs/DustMotesEffect.prefab
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects/Prefabs/DustMotesEffect.prefab.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects/Textures.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects/Textures/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects/Textures/DustMote.png
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Misc Effects/Textures/DustMote.png.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Materials.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Materials/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Materials/SmokeySteam01.mat
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Materials/SmokeySteam01.mat.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Prefabs.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Prefabs/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Prefabs/PressurisedSteam.prefab
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Prefabs/PressurisedSteam.prefab.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Materials.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Materials/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Materials/BulletDecalMetal.mat
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Materials/BulletDecalMetal.mat.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Materials/DustPuffParticle.mat
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Materials/DustPuffParticle.mat.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Materials/MetalSparks.mat
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Materials/MetalSparks.mat.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Materials/MetalSurface.mat
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Materials/MetalSurface.mat.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Prefabs.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Prefabs/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Prefabs/MetalImpacts.prefab
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Prefabs/MetalImpacts.prefab.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Textures.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Textures/
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Textures/DustPuffSmallParticleSheet.png
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Textures/DustPuffSmallParticleSheet.png.meta
+!/Assets/Vefects.meta
+!/Assets/Vefects/
+!/Assets/Vefects/Invisible VFX HDRP.meta
+!/Assets/Vefects/Invisible VFX HDRP/
+!/Assets/Vefects/Invisible VFX HDRP/VFX.meta
+!/Assets/Vefects/Invisible VFX HDRP/VFX/
+!/Assets/Vefects/Invisible VFX HDRP/VFX/Textures.meta
+!/Assets/Vefects/Invisible VFX HDRP/VFX/Textures/
+!/Assets/Vefects/Invisible VFX HDRP/VFX/Textures/Masks.meta
+!/Assets/Vefects/Invisible VFX HDRP/VFX/Textures/Masks/
+!/Assets/Vefects/Invisible VFX HDRP/VFX/Textures/Masks/T_VFX_Invisible_Noises_Packed_01.tga
+!/Assets/Vefects/Invisible VFX HDRP/VFX/Textures/Masks/T_VFX_Invisible_Noises_Packed_01.tga.meta
+!/Assets/Shaders/
+!/Assets/Shaders.meta
+!/Assets/Shaders/ScrapCamouflage.shader
+!/Assets/Shaders/ScrapCamouflage.shader.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/Explosion.tif
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/Explosion.tif.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/ExplosionEmission.tif
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/ExplosionEmission.tif.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/shockwave.tif
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/shockwave.tif.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/SmokePuff01.tif
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/SmokePuff01.tif.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/SphereNormal.tif
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Fire & Explosion Effects/Textures/SphereNormal.tif.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Textures/smokeysteam.tif
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Textures/smokeysteam.tif.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Textures/BulletHoleMetalThroughAlbedo.tif
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Textures/BulletHoleMetalThroughAlbedo.tif.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Textures/BulletHoleMetalThroughNormal.tif
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Textures/BulletHoleMetalThroughNormal.tif.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Textures/SparkParticle.tif
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Textures/SparkParticle.tif.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Textures.meta
+!/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Textures/

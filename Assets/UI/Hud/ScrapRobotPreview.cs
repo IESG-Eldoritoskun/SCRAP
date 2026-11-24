@@ -20,7 +20,7 @@ public sealed class ScrapRobotPreview : MonoBehaviour
         foreach(var script in model.GetComponentsInChildren<MonoBehaviour>(true))script.enabled=false;
         foreach(var collider in model.GetComponentsInChildren<Collider>(true))collider.enabled=false;
         foreach(var t in model.GetComponentsInChildren<Transform>(true))t.gameObject.layer=PreviewLayer;
-        foreach(var renderer in model.GetComponentsInChildren<Renderer>(true)){renderer.enabled=true;renderer.renderingLayerMask=PreviewLighting;}
+        foreach(var renderer in model.GetComponentsInChildren<Renderer>(true)){renderer.enabled=renderer.name!="SCRAP · Brazos primera persona";renderer.renderingLayerMask=PreviewLighting;}
         animator=model.GetComponent<Animator>();animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;animator.applyRootMotion=false;animator.updateMode=AnimatorUpdateMode.UnscaledTime;
         animator.Rebind();animator.SetFloat("Speed",0);animator.SetBool("Grounded",true);animator.SetBool("Crouched",false);animator.Update(0);
         var renderers=model.GetComponentsInChildren<Renderer>();var bounds=renderers[0].bounds;foreach(var r in renderers)bounds.Encapsulate(r.bounds);

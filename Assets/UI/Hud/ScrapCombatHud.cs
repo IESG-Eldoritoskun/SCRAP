@@ -10,7 +10,7 @@ public sealed class ScrapCombatHud : MonoBehaviour
     {
         if(!combat)return;
         var modules=combat.GetComponent<ScrapRobotModules>();var health=combat.GetComponent<ScrapRobotIntegrity>();
-        if(target)target.text=!modules.BlocksGameplayInput&&!health.IsDead?(combat.ConfirmedHit?"<color=#37DCC8>IMPACTO</color>\n":"")+combat.TargetInfo:"";
+        if(target)target.text=!modules.BlocksGameplayInput&&!health.IsDead?(combat.ConfirmedHit?"<color=#37DCC8>"+combat.HitLabel+"</color>\n":"")+combat.TargetInfo:"";
         if(saveStatus)saveStatus.text=ScrapSaveSystem.Active?ScrapSaveSystem.Active.Status+" · F5":"";
     }
 }

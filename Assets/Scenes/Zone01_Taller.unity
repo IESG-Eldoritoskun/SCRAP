@@ -10138,6 +10138,8 @@ GameObject:
   - component: {fileID: 111504636}
   - component: {fileID: 111504637}
   - component: {fileID: 111504638}
+  - component: {fileID: 111504640}
+  - component: {fileID: 111504639}
   m_Layer: 0
   m_Name: SCRAP - Jugador provisional
   m_TagString: Untagged
@@ -10338,6 +10340,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 22a241616bd1a3546a53929e9ed065ca, type: 2}
   - {fileID: 11400000, guid: f1d42938ac21387449a2ee2c36a31296, type: 2}
   - {fileID: 11400000, guid: 6605796f48958034889ec9daba324386, type: 2}
+  - {fileID: 11400000, guid: c009ee7cc789c4a44aeabd0a27f4b0d2, type: 2}
   inventory: []
 --- !u!114 &111504634
 MonoBehaviour:
@@ -10408,6 +10411,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e07238ad19edd0d4291377d11c0941c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapPauseView
+--- !u!114 &111504639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111504624}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db7d92b1e7d146545b083f8bb4af2d6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapCloakModule
+  cloakTemplate: {fileID: 2100000, guid: f6ee5e69cd30cb74290d82b64f093154, type: 2}
+--- !u!114 &111504640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111504624}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6229c5c1c6586ab44ac30768ceea11e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapImpactDirector
+  metalImpact: {fileID: 2092900067068574298, guid: efcc889698edb23449d6c771331db347, type: 3}
+  solidImpact: {fileID: 7533038597382446359, guid: ddd08f5ccbd7f6143a2e5c589566a04f, type: 3}
+  shutdownImpact: {fileID: 7012627897247014996, guid: ff6573859c2f6374e86a84ad64bda109, type: 3}
 --- !u!1 &114064575
 GameObject:
   m_ObjectHideFlags: 0
@@ -39979,7 +40010,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5371700192050205580, guid: 92959d90424982d4f9cf94f8635f79ec, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 440641820}
   m_SourcePrefab: {fileID: 100100000, guid: 92959d90424982d4f9cf94f8635f79ec, type: 3}
 --- !u!4 &440641817 stripped
 Transform:
@@ -39991,6 +40025,24 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 6555595148795252590, guid: 92959d90424982d4f9cf94f8635f79ec, type: 3}
   m_PrefabInstance: {fileID: 440641816}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &440641819 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5371700192050205580, guid: 92959d90424982d4f9cf94f8635f79ec, type: 3}
+  m_PrefabInstance: {fileID: 440641816}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &440641820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440641819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd21eaaa3832f6d45aa0f69336194f29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapWeaponPose
+  firstPersonArms: {fileID: 4300000, guid: adff86d08bf33b5478d4bfadc61a77cc, type: 2}
 --- !u!1 &440956680
 GameObject:
   m_ObjectHideFlags: 0

@@ -31,6 +31,7 @@ public sealed class ScrapItemIcon : MaskableGraphic
                 if(item.ability==ScrapAbility.ElectricPulse){Ring(34);Ring(19);L(-8,26,6,4,4);L(6,4,-6,4,4);L(-6,4,8,-24,4);}
                 else if(item.ability==ScrapAbility.Shield){L(-30,30,0,40);L(0,40,30,30);L(30,30,24,-10);L(24,-10,0,-36);L(0,-36,-24,-10);L(-24,-10,-30,30);L(0,20,0,-12);L(-13,4,13,4);}
                 else if(item.ability==ScrapAbility.Dash){L(-30,-28,0,0,6);L(0,0,-30,28,6);L(0,-28,30,0,6);L(30,0,0,28,6);}
+                else if(item.ability==ScrapAbility.Camouflage){Ring(25);L(-35,-30,35,30,5);L(-40,0,-25,13);L(25,-13,40,0);}
                 else if((int)item.ability>=5){Box(-34,-4,60,22);Box(-12,-32,16,28);L(26,5,42,5,7);L(-26,23,8,23);}
                 else if(item.ability==ScrapAbility.Flashlight){Box(-35,-11,37,22);L(2,-11,17,-23);L(2,11,17,23);L(17,-23,17,23,4);L(24,-15,40,-25,2);L(24,0,44,0,2);L(24,15,40,25,2);}
                 else {Box(-25,-28,18,50);L(-7,-28,30,-28,5);L(-7,-12,25,-16,5);L(10,0,10,35);L(10,35,-2,22);L(10,35,22,22);L(-36,-36,35,-36,2);}break;

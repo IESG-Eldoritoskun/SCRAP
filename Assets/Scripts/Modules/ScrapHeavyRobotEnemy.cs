@@ -178,7 +178,8 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
         nextThink = Time.time + .25f;
         float distance = Vector3.Distance(transform.position, player.transform.position);
         float detect = detectionDistance * (player.IsCrouched ? .6f : 1f);
-        bool visible = inTerritory && distance < detectionDistance + 5f && ClearLine(PlayerCenter);
+        var combat=player.GetComponent<ScrapCombatAbilities>();
+        bool visible = (!combat || !combat.IsCloaked) && inTerritory && distance < detectionDistance + 5f && ClearLine(PlayerCenter);
         if (visible && (distance < detect || State == "PERSECUCIÓN" || Time.time - lastSeen < 3f))
         { lastSeen = Time.time; lastKnown = player.transform.position; }
         if (inTerritory && Time.time - lastSeen < 3f)

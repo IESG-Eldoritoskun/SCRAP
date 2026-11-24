@@ -103,3 +103,11 @@ Licencia: https://creativecommons.org/licenses/by/4.0/
 Validación: compilación correcta; daño del emisor 42, cadencia, remate con carabina, bloqueo por pared y guardado de ambas habilidades verificados en una partida de prueba separada. Recarga funcional comprobada (energía 80 a 95,8). Comprobadas la asociación del arma a la cámara en primera persona y la alineación en tercera persona (producto escalar 1). Escenas guardadas y todos los identificadores persistentes únicos. Informe WeaponPolishTest.json y capturas en la carpeta de visualizations de esta sesión.
 
 Revisión acotada del acabado: forma de estaciones/señales 4/5 — carcasas y soportes definidos en la paleta existente; respuesta del disparo 4/5 — recuperación y destello diferenciados. Las animaciones de brazos específicas permanecen pendientes para una pasada posterior.
+
+VFX y ambiente (selección adaptada a URP):
+- Particle Pack | Starter Assets — Unity Technologies.
+- Free Stylized Impacts and Explosions URP — Captivest Games.
+- FREE Cinematic Weather VFX Bundle — Lotus Studio Pvt Ltd.
+- Invisible VFX HDRP — Vefects; se usa únicamente su máscara de ruido en un shader URP propio.
+Paquetes de Asset Store descargados por el usuario; se conservan sus licencias de Asset Store.
+- StationHum.ogg: engineCircular_000.ogg, Kenney Sci-Fi Sounds (2020), CC0, www.kenney.nl.
