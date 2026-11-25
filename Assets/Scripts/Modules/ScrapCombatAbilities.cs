@@ -17,9 +17,10 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     private readonly float[] readyAt=new float[10];
     private ScrapImpactDirector effects;
     private ScrapCloakModule cloak;
+    private ScrapAbilityPresentation presentation;
     public Transform WeaponTransform=>weapon?weapon.transform:null;
     public bool IsCloaked=>cloak&&cloak.IsActive;
-    public Quaternion ViewReaction=>effects?effects.ViewRotation:Quaternion.identity;
+    public Quaternion ViewReaction=>(effects?effects.ViewRotation:Quaternion.identity)*(presentation?presentation.ViewRotation:Quaternion.identity);
     public Vector3 ViewDisplacement=>effects?effects.ViewOffset:Vector3.zero;
     public string HitLabel {get;private set;}="IMPACTO";
     private float shieldUntil,shieldPoints;
@@ -46,6 +47,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     {
         robot=GetComponent<ScrapRobotProgression>();modules=GetComponent<ScrapRobotModules>();battery=GetComponent<ScrapBattery>();health=GetComponent<ScrapRobotIntegrity>();player=GetComponent<ScrapFirstPersonPlayer>();aim=GetComponentInChildren<Camera>();
         effects=GetComponent<ScrapImpactDirector>();cloak=GetComponent<ScrapCloakModule>();
+        presentation=GetComponent<ScrapAbilityPresentation>();if(!presentation)presentation=gameObject.AddComponent<ScrapAbilityPresentation>();
         var animator=GetComponentInChildren<Animator>();if(!animator||!animator.isHuman)return;
         chest=animator.GetBoneTransform(HumanBodyBones.Chest);
         for(int n=0;n<2;n++)
@@ -97,6 +99,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
             enemy.TakeDamage(25+(robot.Level(ScrapAbility.ElectricPulse)-1)*5,center,true);
         }
         Ring(transform.position+Vector3.up*.2f,range,new Color(.15f,.85f,1),.35f);
+        presentation.Activate(ScrapAbility.ElectricPulse,range);
         ScrapCombatFeedback.Sound("pulse",transform.position,true,.3f);
         modules.ShowWorldNotice("PULSO ELÉCTRICO · Drones aturdidos; el blindaje pesado reduce su efecto");return true;
     }
@@ -106,6 +109,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         shieldUntil=Time.time+4+(robot.Level(ScrapAbility.Shield)-1)*.5f;shieldPoints=45+(robot.Level(ScrapAbility.Shield)-1)*10;
         Ring(transform.position+Vector3.up*.9f,1.1f,new Color(.1f,.9f,.75f),.6f);
         ScrapCombatFeedback.Sound("shield",transform.position,true,.22f);
+        presentation.Activate(ScrapAbility.Shield);
         modules.ShowWorldNotice("ESCUDO ACTIVO · "+shieldPoints.ToString("0")+" puntos de absorción");return true;
     }
     public float FilterDamage(float amount)
@@ -113,7 +117,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         if(player.IsDashing)return 0;
         if(!robot.IsEquipped(ScrapAbility.Shield)||Time.time>=shieldUntil||shieldPoints<=0)return amount;
         float absorbed=Mathf.Min(shieldPoints,amount);shieldPoints-=absorbed;
-        if(absorbed>0){ScrapCombatFeedback.Burst(effectMaterial,transform.position+transform.forward*.6f+Vector3.up,new Color(.1f,.9f,.75f));ScrapCombatFeedback.Sound("shieldhit",transform.position,true,.18f);}
+        if(absorbed>0){presentation.ShieldImpact();ScrapCombatFeedback.Burst(effectMaterial,transform.position+transform.forward*.6f+Vector3.up,new Color(.1f,.9f,.75f));ScrapCombatFeedback.Sound("shieldhit",transform.position,true,.18f);}
         modules.ShowWorldNotice("ESCUDO · Impacto absorbido · Reserva "+shieldPoints.ToString("0"));return amount-absorbed;
     }
     public bool Dash()
@@ -123,6 +127,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         if(key!=null){float x=(key.dKey.isPressed?1:0)-(key.aKey.isPressed?1:0);float z=(key.wKey.isPressed?1:0)-(key.sKey.isPressed?1:0);if(x*x+z*z>0)direction=(transform.right*x+transform.forward*z).normalized;}
         player.BeginDash(direction,2.7f+(robot.Level(ScrapAbility.Dash)-1)*.15f,.18f);
         ScrapCombatFeedback.Sound("dash",transform.position,true,.28f);
+        presentation.Activate(ScrapAbility.Dash);
         ScrapCombatFeedback.Burst(effectMaterial,transform.position+Vector3.up*.4f,new Color(.15f,.8f,1));return true;
     }
     public bool Fire(ScrapAbility ability)
@@ -155,11 +160,12 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         var tint=energy?new Color(.35f,1,.55f):laser?new Color(1,.3f,.15f):cannon?new Color(1,.62f,.12f):new Color(.2f,.8f,1);
         ScrapCombatFeedback.Beam(effectMaterial,origin,end,tint,energy?.07f:cannon?.05f:.025f);
         ScrapCombatFeedback.Flash(effectMaterial,origin,(end-origin).normalized,tint,energy||cannon);
-        ScrapCombatFeedback.Sound(cannon||energy?"cannon":"rifle",transform.position,true,cannon||energy?.32f:.2f);
+        presentation.Muzzle(origin,(end-origin).normalized,tint,energy||cannon);
+        ScrapCombatFeedback.Sound(energy?"energy":laser?"laser":cannon?"cannon":"arc",transform.position,true,cannon||energy?.32f:.2f);
         if(effects)effects.Punch(energy||cannon?.75f:.35f);
         recoil=Mathf.Min(1.4f,recoil+(energy?1.2f:cannon?1:laser?.3f:.45f));recoilVelocity=0;return true;
     }
-    public bool Camouflage(){if(!cloak||!Pay(ScrapAbility.Camouflage,10,18))return false;cloak.Activate(6+robot.Level(ScrapAbility.Camouflage)-1);modules.ShowWorldNotice("CAMUFLAJE ÓPTICO · Disparar te vuelve visible");return true;}
+    public bool Camouflage(){if(!cloak||!Pay(ScrapAbility.Camouflage,10,18))return false;cloak.Activate(6+robot.Level(ScrapAbility.Camouflage)-1);presentation.Activate(ScrapAbility.Camouflage);modules.ShowWorldNotice("CAMUFLAJE ÓPTICO · Disparar te vuelve visible");return true;}
     private static bool IsWeapon(ScrapAbility ability)=>(int)ability>=5&&(int)ability<=8;
     private void LateUpdate()
     {

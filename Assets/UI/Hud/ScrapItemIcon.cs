@@ -1,14 +1,17 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Technical pictograms matching the existing HUD; no texture or render camera needed.
+// Approved custom artwork, with procedural fallback while the texture is unavailable.
 [RequireComponent(typeof(CanvasRenderer))]
 public sealed class ScrapItemIcon : MaskableGraphic
 {
     public ScrapUpgradeItem item;
+    public override Texture mainTexture => ScrapIconAtlas.Item(item) >= 0 && ScrapIconAtlas.Texture ? ScrapIconAtlas.Texture : base.mainTexture;
     protected override void OnPopulateMesh(VertexHelper vh)
     {
         vh.Clear();if(!item)return;
+        int iconIndex = ScrapIconAtlas.Item(item);
+        if (iconIndex >= 0 && ScrapIconAtlas.Texture) { ScrapIconAtlas.Draw(vh, rectTransform.rect, iconIndex, color.a); return; }
         var r=rectTransform.rect;float s=Mathf.Min(r.width,r.height)/100;
         Vector2 P(float x,float y)=>r.center+new Vector2(x,y)*s;
         void L(float x,float y,float a,float b,float w=3)=>ScrapHudGraphic.Line(vh,P(x,y),P(a,b),color,w*s);

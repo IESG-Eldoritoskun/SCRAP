@@ -41,10 +41,11 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
         if(Time.timeScale<=0 || AudioListener.pause)return;
         if(!clips.TryGetValue(kind,out var imported)||!imported)
         {
-            imported=Resources.Load<AudioClip>("ScrapAudio/Combat/"+kind);
-            if(imported&&(kind=="dash"||kind=="jump"||kind=="shieldhit"||kind=="impact"||kind=="landing"))
+            string path=kind=="moduleon"?"Interactions/switch_on":kind=="moduleoff"||kind=="cloakoff"?"Interactions/switch_off":kind=="cloak"?"Interactions/spark_01":kind=="boost"?"Combat/jump":kind=="laser"||kind=="arc"?"Combat/rifle":kind=="energy"?"Combat/cannon":"Combat/"+kind;
+            imported=Resources.Load<AudioClip>("ScrapAudio/"+path);
+            if(imported&&(kind=="dash"||kind=="jump"||kind=="boost"||kind=="laser"||kind=="shieldhit"||kind=="impact"||kind=="landing"))
             {
-                float limit=kind=="dash"?.36f:kind=="jump"?.2f:.3f;
+                float limit=kind=="dash"?.36f:kind=="boost"?.4f:kind=="jump"?.2f:kind=="laser"?.12f:.3f;
                 int frames=Mathf.Min(imported.samples,Mathf.RoundToInt(imported.frequency*limit));
                 var samples=new float[frames*imported.channels];
                 if(imported.GetData(samples,0))
@@ -79,8 +80,9 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
         }
         // One-shots are scene-owned, capped and paused by the shared listener.
         if(live>=48)return;
-        var effect=Acquire(position,clip.length+.1f);if(!effect)return;
-        var source=effect.audioSource;source.spatialBlend=local?0:1;source.minDistance=2;source.maxDistance=28;source.rolloffMode=AudioRolloffMode.Linear;source.dopplerLevel=0;source.volume=volume;source.pitch=Random.Range(.96f,1.04f);source.clip=clip;source.Play();
+        float pitch=kind=="laser"?1.4f:kind=="arc"?.82f:kind=="energy"?.78f:kind=="boost"?.85f:1;
+        var effect=Acquire(position,clip.length/(pitch*.96f)+.1f);if(!effect)return;
+        var source=effect.audioSource;source.spatialBlend=local?0:1;source.minDistance=2;source.maxDistance=28;source.rolloffMode=AudioRolloffMode.Linear;source.dopplerLevel=0;source.volume=volume;source.pitch=pitch*Random.Range(.96f,1.04f);source.clip=clip;source.Play();
     }
     private static ScrapCombatFeedback Create(Material material,Vector3 center,Color color,float seconds,float thickness)
     {

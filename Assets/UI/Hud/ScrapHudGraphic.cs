@@ -12,9 +12,12 @@ public sealed class ScrapHudGraphic : MaskableGraphic
     public Color accent = new Color(.1f,.85f,.72f,1);
     public float cut = 15f;
     public bool details = true;
+    public override Texture mainTexture => ScrapIconAtlas.Hud(shape) >= 0 && ScrapIconAtlas.Texture ? ScrapIconAtlas.Texture : base.mainTexture;
     protected override void OnPopulateMesh(VertexHelper vh)
     {
         vh.Clear(); var r=rectTransform.rect;
+        int iconIndex = ScrapIconAtlas.Hud(shape);
+        if (iconIndex >= 0 && ScrapIconAtlas.Texture) { ScrapIconAtlas.Draw(vh, r, iconIndex, color.a); return; }
         if(shape==Shape.Shield)
         {
             var c=r.center;float s=Mathf.Min(r.width,r.height)/100f;

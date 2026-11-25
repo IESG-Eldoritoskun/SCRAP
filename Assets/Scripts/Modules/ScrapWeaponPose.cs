@@ -9,6 +9,7 @@ public sealed class ScrapWeaponPose : MonoBehaviour
     private Animator animator;
     private ScrapFirstPersonPlayer player;
     private ScrapCombatAbilities combat;
+    private ScrapAbilityPresentation abilities;
     private SkinnedMeshRenderer arms;
     private float weight;
     private Arm right,left;
@@ -32,6 +33,7 @@ public sealed class ScrapWeaponPose : MonoBehaviour
         animator=GetComponent<Animator>();player=GetComponentInParent<ScrapFirstPersonPlayer>();
         if(!player||player.GetComponentInChildren<Animator>()!=animator||!animator.isHuman){enabled=false;return;}
         combat=player.GetComponent<ScrapCombatAbilities>();if(!combat){enabled=false;return;}
+        abilities=player.GetComponent<ScrapAbilityPresentation>();
         animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
         right=BuildArm(true);left=BuildArm(false);
         foreach(var arm in new[]{right,left})
@@ -76,16 +78,22 @@ public sealed class ScrapWeaponPose : MonoBehaviour
     {
         if(!animator||!animator.isActiveAndEnabled||!player||!combat)return;
         bool visible=combat.WeaponPresented;
-        if(arms)arms.enabled=visible&&!player.IsThirdPerson&&player.enabled;
+        float cast=abilities?abilities.GestureWeight:0;
+        if(arms)arms.enabled=(visible||cast>0)&&!player.IsThirdPerson&&player.enabled;
         if(Time.timeScale<=0||Time.deltaTime<=0)
         {
-            if(weight>0&&visible)for(int n=0;n<posedBones.Count;n++)if(posedBones[n])posedBones[n].localRotation=pausedRotations[n];
+            if(weight>0&&visible||cast>0)for(int n=0;n<posedBones.Count;n++)if(posedBones[n])posedBones[n].localRotation=pausedRotations[n];
             return;
         }
         if(!player.enabled)return;
         weight=Mathf.MoveTowards(weight,visible?1:0,Time.deltaTime*6);
-        if(weight<=0)return;
-        Pose(right,true);Pose(left,false);
+        if(weight<=0&&cast<=0)return;
+        if(weight>0){Pose(right,true);Pose(left,false);}
+        if(cast>0)
+        {
+            if(abilities.TryGesture(true,out var rt,out var rr))Solve(right,true,rt,rr,cast);
+            if(abilities.TryGesture(false,out var lt,out var lr))Solve(left,false,lt,lr,cast);
+        }
         CachePose();
     }
     private void CachePose(){for(int n=0;n<posedBones.Count;n++)if(posedBones[n])pausedRotations[n]=posedBones[n].localRotation;}
@@ -102,6 +110,11 @@ public sealed class ScrapWeaponPose : MonoBehaviour
             if(!arm.hasTarget)return;
             target=player.transform.TransformPoint(arm.lastTarget);rotation=player.transform.rotation*arm.lastRotation;
         }
+        Solve(arm,isRight,target,rotation,weight);
+    }
+    private void Solve(Arm arm,bool isRight,Vector3 target,Quaternion rotation,float blend)
+    {
+        if(arm==null||!arm.upper||!arm.lower||!arm.hand)return;
         Vector3 shoulder=arm.upper.position;
         float upperLength=Vector3.Distance(shoulder,arm.lower.position),lowerLength=Vector3.Distance(arm.lower.position,arm.hand.position);
         if(upperLength<.001f||lowerLength<.001f)return;
@@ -112,12 +125,12 @@ public sealed class ScrapWeaponPose : MonoBehaviour
         float along=(upperLength*upperLength-lowerLength*lowerLength+distance*distance)/(2*distance);
         float height=Mathf.Sqrt(Mathf.Max(0,upperLength*upperLength-along*along));
         Vector3 elbow=shoulder+direction*along+bend*height,wrist=shoulder+direction*distance;
-        arm.upper.rotation=Quaternion.Slerp(arm.upper.rotation,Quaternion.FromToRotation(arm.lower.position-shoulder,elbow-shoulder)*arm.upper.rotation,weight);
-        arm.lower.rotation=Quaternion.Slerp(arm.lower.rotation,Quaternion.FromToRotation(arm.hand.position-arm.lower.position,wrist-arm.lower.position)*arm.lower.rotation,weight);
+        arm.upper.rotation=Quaternion.Slerp(arm.upper.rotation,Quaternion.FromToRotation(arm.lower.position-shoulder,elbow-shoulder)*arm.upper.rotation,blend);
+        arm.lower.rotation=Quaternion.Slerp(arm.lower.rotation,Quaternion.FromToRotation(arm.hand.position-arm.lower.position,wrist-arm.lower.position)*arm.lower.rotation,blend);
         Vector3 palm=rotation*(isRight?Vector3.left:Vector3.up);
         Quaternion handRotation=Quaternion.LookRotation(rotation*(isRight?Vector3.forward:Vector3.right),palm)*Quaternion.Inverse(arm.localFrame);
-        arm.hand.rotation=Quaternion.Slerp(arm.hand.rotation,handRotation,weight);
-        foreach(var finger in arm.fingers)finger.bone.localRotation*=Quaternion.AngleAxis(finger.angle*weight,finger.axis);
+        arm.hand.rotation=Quaternion.Slerp(arm.hand.rotation,handRotation,blend);
+        foreach(var finger in arm.fingers)finger.bone.localRotation*=Quaternion.AngleAxis(finger.angle*blend,finger.axis);
     }
     private void OnDisable(){if(arms)arms.enabled=false;weight=0;}
     private void OnDestroy(){if(arms)Destroy(arms.gameObject);}

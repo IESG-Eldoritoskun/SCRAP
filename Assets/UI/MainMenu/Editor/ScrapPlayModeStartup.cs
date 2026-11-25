@@ -17,5 +17,6 @@ internal static class ScrapPlayModeStartup
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;
         var menu = AssetDatabase.LoadAssetAtPath<SceneAsset>(MenuPath);
         if (menu) EditorSceneManager.playModeStartScene = menu;
+        ScrapDevelopmentArenaBuilder.SyncPlayStartScene();
     }
 }

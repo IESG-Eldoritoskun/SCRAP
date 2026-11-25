@@ -156,6 +156,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
                 float boost=1;if(progression)progression.TryJumpBoost(out boost);
                 verticalSpeed = Mathf.Sqrt(jumpHeight * boost * 2f * Gravity);
                 jumpLaunchSpeed=verticalSpeed;
+                if(boost>1)GetComponent<ScrapAbilityPresentation>()?.Activate(ScrapAbility.JumpAssist);
             }
         }
         if (controller.isGrounded && verticalSpeed < 0f) verticalSpeed = -2f;

@@ -119,8 +119,9 @@ public sealed class ScrapPlayerAudio : MonoBehaviour
         {
             PlayStep(1.25f);
             ScrapCombatFeedback.Sound("landing",transform.position,true,.16f);
+            GetComponent<ScrapAbilityPresentation>()?.Land(airborneSeconds);
         }
-        if(!grounded && groundedLastFrame && !blocked && controller.velocity.y>1f)
+        if(!grounded && groundedLastFrame && !blocked && controller.velocity.y>1f && !(GetComponent<ScrapAbilityPresentation>()?.LastJumpBoosted ?? false))
             ScrapCombatFeedback.Sound("jump",transform.position,true,.1f);
         if (grounded) airborneSeconds = 0f;
         groundedLastFrame = grounded;

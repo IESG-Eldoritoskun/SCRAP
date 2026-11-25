@@ -21,6 +21,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     private ScrapItemHelpView helpView;
     private AudioSource switchAudio;
     private bool lightWasOn;
+    private float lampResponse = 1;
     private CursorLockMode previousLock;
     private bool previousCursor;
     private int panelChangedFrame = -1;
@@ -100,6 +101,11 @@ public sealed class ScrapRobotModules : MonoBehaviour
         if (!flashlight || !lampMount || !aimCamera) return;
         // The beam starts on the robot, including in third person, and follows the viewing direction.
         flashlight.transform.SetPositionAndRotation(lampMount.position, aimCamera.transform.rotation);
+        if (IsOn && Equipped)
+        {
+            lampResponse = Mathf.MoveTowards(lampResponse, 1, Time.deltaTime * 7);
+            flashlight.intensity = (Level >= 2 ? 900 : 600) * Mathf.SmoothStep(.15f, 1, lampResponse);
+        }
     }
     public bool TryCollect()
     {
@@ -127,6 +133,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
         if (!Equipped) { Notify(Owned ? "TAB · Equipa la linterna para utilizarla" : "Recoge primero la linterna del Taller"); return false; }
         if (!IsOn && battery.Energy <= 0) { Notify("SIN ENERGÍA · Recarga la batería"); return false; }
         IsOn = !IsOn;
+        if (IsOn) GetComponent<ScrapAbilityPresentation>()?.Activate(ScrapAbility.Flashlight);
         if (IsOn) Tested = true;
         ApplyLight();
         return true;
@@ -223,6 +230,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
         if (lightData) lightData.renderingLayers = (UnityEngine.RenderingLayerMask)uint.MaxValue;
         flashlight.renderMode = LightRenderMode.ForcePixel;
         bool next = Equipped && IsOn;
+        if (next && !lightWasOn) lampResponse = 0;
         if (next != lightWasOn) switchAudio.PlayOneShot(ScrapInteractionAudio.Clip(next ? "switch_on" : "switch_off"), .32f);
         lightWasOn = next;
         flashlight.enabled = next;

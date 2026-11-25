@@ -1718,3 +1718,19 @@ Thumbs.db
 !/Assets/UnityTechnologies/ParticlePack/EffectExamples/Weapon Effects/Textures/SparkParticle.tif.meta
 !/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Textures.meta
 !/Assets/UnityTechnologies/ParticlePack/EffectExamples/Smoke & Steam Effects/Textures/
+
+# Iconos originales SCRAP, propuesta 01
+!/Assets/Resources/
+!/Assets/Resources/UI.meta
+!/Assets/Resources/UI/
+!/Assets/Resources/UI/**
+
+# Escena y herramientas de desarrollo SCRAP
+!/Assets/Development.meta
+!/Assets/Development/
+!/Assets/Development/**
+
+# Efectos de habilidades adaptados de los paquetes importados
+!/Assets/Resources/ScrapAbilityFX.meta
+!/Assets/Resources/ScrapAbilityFX/
+!/Assets/Resources/ScrapAbilityFX/**
