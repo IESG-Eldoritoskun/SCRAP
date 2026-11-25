@@ -65,8 +65,8 @@ public sealed class ScrapWorkshopTutorial : MonoBehaviour
         if (lockedSign) lockedSign.SetActive(false);
         if (statusText) statusText.text = "ACCESO HABILITADO\nE · ABRIR / CERRAR";
         var block = new MaterialPropertyBlock();
-        block.SetColor("_BaseColor", new Color(.15f, 1f, .65f));
-        block.SetColor("_EmissionColor", new Color(.1f, 2f, .9f));
+        block.SetColor("_BaseColor", new Color(50f / 255f, 223f / 255f, 192f / 255f));
+        block.SetColor("_EmissionColor", new Color(50f / 255f, 223f / 255f, 192f / 255f) * 2f);
         foreach (var indicator in plateIndicators) if (indicator) indicator.SetPropertyBlock(block);
     }
     private void Update()
