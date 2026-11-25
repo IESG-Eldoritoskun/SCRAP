@@ -34,6 +34,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cloak: 0
+    - _Distortion: 0.022
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Tint: {r: 0.079999976, g: 0.75, b: 0.68, a: 1}

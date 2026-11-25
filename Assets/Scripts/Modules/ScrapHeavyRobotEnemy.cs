@@ -56,7 +56,7 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
     {
         Vector3 delta = end - Muzzle;
         foreach (var hit in Physics.RaycastAll(Muzzle, delta.normalized, delta.magnitude, ~0, QueryTriggerInteraction.Ignore))
-            if (!hit.transform.IsChildOf(transform) && !hit.transform.IsChildOf(player.transform)) return false;
+            if (!hit.transform.IsChildOf(transform) && !hit.transform.IsChildOf(player.transform) && !hit.collider.GetComponent<ScrapBarrierPanel>()) return false;
         return true;
     }
 
@@ -73,6 +73,7 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
 
     private void Hurt(float amount)
     {
+        if(ScrapDeployableBarrier.AbsorbBetween(Muzzle,PlayerCenter,amount))return;
         if (!integrity || !integrity.TakeDamage(amount)) return;
         Hits++;
         if (modules) modules.ShowWorldNotice((role == Role.Guardian ? "GUARDIÁN" : "ARTILLERO") + " · −" + amount.ToString("0") + " de integridad");
@@ -164,6 +165,7 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
             foreach (var hit in hits)
             {
                 if (hit.transform.IsChildOf(transform)) continue;
+                var panel=hit.collider.GetComponent<ScrapBarrierPanel>();if(panel){panel.Absorb(damage,hit.point);break;}
                 if (hit.transform.IsChildOf(player.transform)) Hurt(damage);
                 break;
             }

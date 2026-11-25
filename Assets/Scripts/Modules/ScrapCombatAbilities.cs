@@ -14,10 +14,12 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     private ScrapRobotIntegrity health;
     private ScrapFirstPersonPlayer player;
     private Camera aim;
-    private readonly float[] readyAt=new float[10];
+    private readonly float[] readyAt=new float[System.Enum.GetValues(typeof(ScrapAbility)).Length];
     private ScrapImpactDirector effects;
     private ScrapCloakModule cloak;
     private ScrapAbilityPresentation presentation;
+    private ScrapPersonalShieldVisual shieldSurface;
+    private ScrapDeployableBarrier barrier;
     public Transform WeaponTransform=>weapon?weapon.transform:null;
     public bool IsCloaked=>cloak&&cloak.IsActive;
     public Quaternion ViewReaction=>(effects?effects.ViewRotation:Quaternion.identity)*(presentation?presentation.ViewRotation:Quaternion.identity);
@@ -27,7 +29,6 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     private GameObject weapon;
     private ScrapAbility shownWeapon=(ScrapAbility)(-1),activeWeapon=ScrapAbility.ScrapCannon;
     private bool third;
-    private GameObject shieldVisual;
     private float recoil,hitUntil;
     private float recoilVelocity;
     private Transform muzzle;
@@ -48,6 +49,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         robot=GetComponent<ScrapRobotProgression>();modules=GetComponent<ScrapRobotModules>();battery=GetComponent<ScrapBattery>();health=GetComponent<ScrapRobotIntegrity>();player=GetComponent<ScrapFirstPersonPlayer>();aim=GetComponentInChildren<Camera>();
         effects=GetComponent<ScrapImpactDirector>();cloak=GetComponent<ScrapCloakModule>();
         presentation=GetComponent<ScrapAbilityPresentation>();if(!presentation)presentation=gameObject.AddComponent<ScrapAbilityPresentation>();
+        shieldSurface=GetComponent<ScrapPersonalShieldVisual>();if(!shieldSurface)shieldSurface=gameObject.AddComponent<ScrapPersonalShieldVisual>();
         var animator=GetComponentInChildren<Animator>();if(!animator||!animator.isHuman)return;
         chest=animator.GetBoneTransform(HumanBodyBones.Chest);
         for(int n=0;n<2;n++)
@@ -64,6 +66,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         if(slot>=robot.Equipped.Count)return (slot==0?"Q":"C")+" / VACÍO";
         var a=robot.Equipped[slot];string key=a==ScrapAbility.Flashlight?"F":a==ScrapAbility.JumpAssist?"ESPACIO":slot==0?"Q":"C";
         if(a==ScrapAbility.Camouflage&&IsCloaked)return key+" / CAMUFLAJE · "+cloak.Remaining.ToString("0.0")+" s";
+        if(a==ScrapAbility.DeployableBarrier&&barrier)return key+" / BARRERA · "+barrier.Remaining.ToString("0.0")+" s";
         return key+" / "+ScrapRobotProgression.AbilityName(a).ToUpperInvariant()+(a==ScrapAbility.Shield&&ShieldPoints>0?" · "+ShieldPoints.ToString("0"):Cooldown(a)>.1f?" · "+Cooldown(a).ToString("0.0")+" s":"");
     }
     private bool CanAct=>player.enabled&&!health.IsDead&&!modules.BlocksGameplayInput&&Time.timeScale>0;
@@ -85,6 +88,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
             case ScrapAbility.Shield:return Shield();
             case ScrapAbility.Dash:return Dash();
             case ScrapAbility.Camouflage:return Camouflage();
+            case ScrapAbility.DeployableBarrier:return DeployBarrier();
             default:activeWeapon=robot.Equipped[index];return Fire(activeWeapon);
         }
     }
@@ -117,7 +121,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         if(player.IsDashing)return 0;
         if(!robot.IsEquipped(ScrapAbility.Shield)||Time.time>=shieldUntil||shieldPoints<=0)return amount;
         float absorbed=Mathf.Min(shieldPoints,amount);shieldPoints-=absorbed;
-        if(absorbed>0){presentation.ShieldImpact();ScrapCombatFeedback.Burst(effectMaterial,transform.position+transform.forward*.6f+Vector3.up,new Color(.1f,.9f,.75f));ScrapCombatFeedback.Sound("shieldhit",transform.position,true,.18f);}
+        if(absorbed>0){shieldSurface.Hit();presentation.ShieldImpact();ScrapCombatFeedback.Burst(effectMaterial,transform.position+transform.forward*.6f+Vector3.up,new Color(.1f,.9f,.75f));ScrapCombatFeedback.Sound("shieldhit",transform.position,true,.18f);}
         modules.ShowWorldNotice("ESCUDO · Impacto absorbido · Reserva "+shieldPoints.ToString("0"));return amount-absorbed;
     }
     public bool Dash()
@@ -143,6 +147,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         foreach(var hit in hits)
         {
             if(hit.transform.IsChildOf(transform))continue;
+            var panel=hit.collider.GetComponent<ScrapBarrierPanel>();if(panel&&panel.AllowsPlayerShot(start))continue;
             end=hit.point;break;
         }
         var origin=muzzle?muzzle.position:start+aim.transform.forward*.85f+aim.transform.right*.25f-aim.transform.up*.15f;
@@ -151,6 +156,8 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         foreach(var hit in barrelHits)
         {
             if(hit.transform.IsChildOf(transform)||weapon&&hit.transform.IsChildOf(weapon.transform))continue;
+            var panel=hit.collider.GetComponent<ScrapBarrierPanel>();if(panel&&panel.AllowsPlayerShot(origin))continue;
+            if(panel)panel.Absorb((energy?42:laser?7:cannon?28:10)*(1+(robot.Level(ability)-1)*.15f),hit.point);
             end=hit.point;var enemy=hit.transform.GetComponentInParent<ScrapEnemyVitality>();if(enemy)enemy.TakeDamage((energy?42:laser?7:cannon?28:10)*(1+(robot.Level(ability)-1)*.15f),hit.point);
             if(effects)effects.Impact(hit.point,hit.normal,enemy!=null,false);
             else if(!enemy)ScrapCombatFeedback.Burst(effectMaterial,hit.point+hit.normal*.02f,new Color(1,.65f,.2f));
@@ -166,6 +173,16 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         recoil=Mathf.Min(1.4f,recoil+(energy?1.2f:cannon?1:laser?.3f:.45f));recoilVelocity=0;return true;
     }
     public bool Camouflage(){if(!cloak||!Pay(ScrapAbility.Camouflage,10,18))return false;cloak.Activate(6+robot.Level(ScrapAbility.Camouflage)-1);presentation.Activate(ScrapAbility.Camouflage);modules.ShowWorldNotice("CAMUFLAJE ÓPTICO · Disparar te vuelve visible");return true;}
+    public bool DeployBarrier()
+    {
+        if(!CanAct||!robot.IsEquipped(ScrapAbility.DeployableBarrier)||Cooldown(ScrapAbility.DeployableBarrier)>0)return false;
+        if(!ScrapDeployableBarrier.FindPlacement(transform,out var position,out var rotation))
+        {modules.ShowWorldNotice("BARRERA · Busca suelo plano y espacio libre delante");return false;}
+        if(!Pay(ScrapAbility.DeployableBarrier,12,24))return false;
+        if(barrier)Destroy(barrier.gameObject);
+        barrier=ScrapDeployableBarrier.Create(position,rotation,robot.Level(ScrapAbility.DeployableBarrier),gameObject);
+        presentation.Activate(ScrapAbility.DeployableBarrier);modules.ShowWorldNotice("BARRERA DESPLEGADA · Dispara desde detrás; los paneles pueden romperse");return true;
+    }
     private static bool IsWeapon(ScrapAbility ability)=>(int)ability>=5&&(int)ability<=8;
     private void LateUpdate()
     {
@@ -206,8 +223,6 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     }
     private bool ClearLine(Vector3 start,Vector3 end,Transform target)
     {foreach(var hit in Physics.RaycastAll(start,(end-start).normalized,Vector3.Distance(start,end),~0,QueryTriggerInteraction.Ignore))if(!hit.transform.IsChildOf(transform)&&!hit.transform.IsChildOf(target))return false;return true;}
-    private LineRenderer Line(string name,Color tint,float width)
-    {var go=new GameObject(name);var line=go.AddComponent<LineRenderer>();line.sharedMaterial=effectMaterial;line.startColor=line.endColor=tint;line.startWidth=line.endWidth=width;line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;line.renderingLayerMask=3;return line;}
     private void Ring(Vector3 center,float radius,Color color,float duration)
     {ScrapCombatFeedback.Wave(effectMaterial,center,radius,color,duration);}
     private void Update()
@@ -219,13 +234,6 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
             bool aiming=CanAct&&WeaponPresented&&Mouse.current!=null&&Mouse.current.rightButton.isPressed;
             aimWeight=Mathf.MoveTowards(aimWeight,aiming?1:0,Time.deltaTime*5);
         }
-        if(!shieldVisual&&ShieldPoints>0)
-        {
-            shieldVisual=new GameObject("Campo de escudo");shieldVisual.transform.SetParent(transform,false);
-            for(int ring=0;ring<3;ring++){var line=Line("Arco de escudo",new Color(.15f,.8f,.75f,.5f),.014f);line.transform.SetParent(shieldVisual.transform,false);line.useWorldSpace=false;line.positionCount=49;for(int i=0;i<49;i++){float a=i*Mathf.PI/24;float x=Mathf.Cos(a)*1.05f,y=Mathf.Sin(a)*1.05f;line.SetPosition(i,new Vector3(ring==0?x:ring==1?0:x,ring==0?y+.9f:ring==1?y+.9f:.9f,ring==0?0:ring==1?x:y));}}
-        }
-        if(shieldVisual)shieldVisual.SetActive(ShieldPoints>0&&robot.IsEquipped(ScrapAbility.Shield)&&!health.IsDead);
-        if(shieldVisual&&shieldVisual.activeSelf)shieldVisual.transform.Rotate(0,Time.deltaTime*28,0);
         if(!CanAct)return;
         var key=Keyboard.current;var mouse=Mouse.current;
         if(Application.isFocused)
@@ -233,8 +241,15 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
             if(key!=null){if(key.qKey.wasPressedThisFrame)UseSlot(0);if(key.cKey.wasPressedThisFrame)UseSlot(1);if(key.leftAltKey.wasPressedThisFrame)Dash();}
             if(mouse!=null&&mouse.leftButton.isPressed)Fire(activeWeapon);
         }
-        if(Physics.Raycast(aim.transform.position,aim.transform.forward,out var hit,35,~0,QueryTriggerInteraction.Ignore))
-        {var enemy=hit.transform.GetComponentInParent<ScrapEnemyVitality>();if(enemy)TargetInfo=(enemy.Heavy?"PESADO":"DRON")+" · "+Mathf.CeilToInt(enemy.Current)+" / "+enemy.maximum+(enemy.Heavy?" · Núcleo vulnerable tras atacar":"");}
+        var targets=Physics.RaycastAll(aim.transform.position,aim.transform.forward,35,~0,QueryTriggerInteraction.Ignore);
+        System.Array.Sort(targets,(a,b)=>a.distance.CompareTo(b.distance));
+        foreach(var hit in targets)
+        {
+            if(hit.transform.IsChildOf(transform))continue;
+            var panel=hit.collider.GetComponent<ScrapBarrierPanel>();if(panel&&panel.AllowsPlayerShot(aim.transform.position))continue;
+            var enemy=hit.transform.GetComponentInParent<ScrapEnemyVitality>();if(enemy)TargetInfo=(enemy.Heavy?"PESADO":"DRON")+" · "+Mathf.CeilToInt(enemy.Current)+" / "+enemy.maximum+(enemy.Heavy?" · Núcleo vulnerable tras atacar":"");
+            break;
+        }
     }
     private void UpdateWeapon()
     {

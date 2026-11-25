@@ -9,7 +9,7 @@ public sealed class ScrapRobotProgression : MonoBehaviour
     [SerializeField] private ScrapUpgradeItem[] catalog;
     [SerializeField] private List<Stack> inventory=new List<Stack>();
     private readonly List<ScrapAbility> equipped=new List<ScrapAbility>();
-    private readonly int[] levels={1,1,1,1,1,1,1,1,1,1};
+    private readonly int[] levels={1,1,1,1,1,1,1,1,1,1,1};
     private float strength, speed, capacity, efficiency;
     private int failures;
     public event Action Changed;
@@ -25,7 +25,7 @@ public sealed class ScrapRobotProgression : MonoBehaviour
     public string Feedback { get; private set; }="Recupera piezas para mejorar el robot.";
     public int Level(ScrapAbility ability)=>levels[(int)ability];
     public bool IsEquipped(ScrapAbility ability)=>equipped.Contains(ability);
-    public static string AbilityName(ScrapAbility ability) => new[]{"Linterna","Salto asistido","Pulso eléctrico","Escudo","Impulsor evasivo","Cañón de chatarra","Rifle de arco","Emisor de energía","Carabina láser","Camuflaje óptico"}[(int)ability];
+    public static string AbilityName(ScrapAbility ability) => new[]{"Linterna","Salto asistido","Pulso eléctrico","Escudo personal","Impulsor evasivo","Cañón de chatarra","Rifle de arco","Emisor de energía","Carabina láser","Camuflaje óptico","Barrera desplegable"}[(int)ability];
     public ScrapSaveData.Progress ExportProgress()
     {
         var state=new ScrapSaveData.Progress{strength=strength,speed=speed,capacity=capacity,efficiency=efficiency,failures=failures,levels=(int[])levels.Clone(),equipped=equipped.ConvertAll(a=>(int)a).ToArray()};

@@ -1734,3 +1734,10 @@ Thumbs.db
 !/Assets/Resources/ScrapAbilityFX.meta
 !/Assets/Resources/ScrapAbilityFX/
 !/Assets/Resources/ScrapAbilityFX/**
+
+# Defensas energéticas y barrera desplegable
+!/Assets/Shaders/ScrapEnergyDefense.shader
+!/Assets/Shaders/ScrapEnergyDefense.shader.meta
+!/Assets/Resources/ScrapDefenses.meta
+!/Assets/Resources/ScrapDefenses/
+!/Assets/Resources/ScrapDefenses/**

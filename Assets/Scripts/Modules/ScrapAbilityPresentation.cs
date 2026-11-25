@@ -77,6 +77,7 @@ public sealed class ScrapAbilityPresentation : MonoBehaviour
                 if (combat) GetComponent<ScrapImpactDirector>()?.Punch(.3f);
                 break;
             case ScrapAbility.Shield:
+            case ScrapAbility.DeployableBarrier:
                 Emit(Effect.Shield, transform.position + Vector3.up, Quaternion.identity, 1, true);
                 ScrapCombatFeedback.Sound("moduleon", transform.position, true, .12f); break;
             case ScrapAbility.Dash:
@@ -114,7 +115,7 @@ public sealed class ScrapAbilityPresentation : MonoBehaviour
         var local = new Vector3(sign * .28f, 1.12f, .26f);
         if (gesture == ScrapAbility.Flashlight) local = new Vector3(sign * .24f, right ? 1.42f : 1.03f, .25f);
         else if (gesture == ScrapAbility.ElectricPulse) local += new Vector3(sign * .08f, .05f, .18f) * extend;
-        else if (gesture == ScrapAbility.Shield) local = new Vector3(sign * .22f, right ? 1.08f : 1.3f, right ? .24f : .45f);
+        else if (gesture == ScrapAbility.Shield || gesture == ScrapAbility.DeployableBarrier) local = new Vector3(sign * .22f, right ? 1.08f : 1.3f, right ? .24f : .45f);
         else if (gesture == ScrapAbility.Camouflage) local = new Vector3(-sign * .1f, 1.18f, .28f);
         else local = new Vector3(sign * .28f, .95f, .19f);
         target = transform.TransformPoint(local); rotation = transform.rotation * Quaternion.Euler(-15 * extend, 0, sign * 8);

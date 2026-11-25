@@ -19,7 +19,7 @@ public sealed class ScrapSaveData
     {
         public float strength,speed,capacity,efficiency;
         public int failures;
-        public int[] levels=new[]{1,1,1,1,1,1,1,1,1,1};
+        public int[] levels=new[]{1,1,1,1,1,1,1,1,1,1,1};
         public int[] equipped=Array.Empty<int>();
         public List<Item> inventory=new List<Item>();
     }

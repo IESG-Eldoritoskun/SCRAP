@@ -24,6 +24,7 @@ public static class ScrapIconAtlas
                     case ScrapAbility.JumpAssist: return 7;
                     case ScrapAbility.ElectricPulse: return 10;
                     case ScrapAbility.Shield: return 8;
+                    case ScrapAbility.DeployableBarrier: return 8;
                     case ScrapAbility.Dash: return 3;
                     case ScrapAbility.Camouflage: return 9;
                     default: return 11;

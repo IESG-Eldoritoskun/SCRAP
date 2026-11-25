@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8464342f34da3c64792f342ea3d2f2e0, type: 3}
+  m_Name: Ability_DeployableBarrier
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUpgradeItem
+  id: ability_deployable_barrier
+  displayName: Barrera desplegable
+  description: "Coloca una pared energ\xE9tica de seis paneles sobre suelo plano. Protege de ataques frontales; desde detr\xE1s puedes disparar a trav\xE9s. Los paneles se rompen por separado. Consume 12 de bater\xEDa, dura 14 s y recarga en 24 s. Cada nivel a\xF1ade 2 s y 10 puntos por panel."
+  kind: 4
+  rarity: 2
+  ability: 10
+  bonus: 0
+  inventoryModel: {fileID: 8296395373443984474, guid: c672c6263c88898439b7ba2a7d5f9202, type: 3}

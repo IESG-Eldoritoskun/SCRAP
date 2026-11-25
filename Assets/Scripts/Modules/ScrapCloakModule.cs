@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public sealed class ScrapCloakModule : MonoBehaviour
 {
@@ -15,7 +16,12 @@ public sealed class ScrapCloakModule : MonoBehaviour
     private float until,blend;
     public bool IsActive=>Time.time<until&&robot&&robot.IsEquipped(ScrapAbility.Camouflage)&&health&&!health.IsDead;
     public float Remaining=>IsActive?until-Time.time:0;
-    private void Awake(){block=new MaterialPropertyBlock();robot=GetComponent<ScrapRobotProgression>();health=GetComponent<ScrapRobotIntegrity>();combat=GetComponent<ScrapCombatAbilities>();}
+    private void Awake()
+    {
+        block=new MaterialPropertyBlock();robot=GetComponent<ScrapRobotProgression>();health=GetComponent<ScrapRobotIntegrity>();combat=GetComponent<ScrapCombatAbilities>();
+        var camera=GetComponentInChildren<Camera>();
+        if(camera)camera.GetUniversalAdditionalCameraData().requiresColorOption=UnityEngine.Rendering.Universal.CameraOverrideOption.On;
+    }
     public void Activate(float duration)
     {
         until=Time.time+duration;
@@ -30,7 +36,7 @@ public sealed class ScrapCloakModule : MonoBehaviour
     }
     private void Capture(Renderer r)
     {
-        if(!r||!cloakTemplate||targets.Exists(t=>t.renderer==r))return;
+        if(!r||r.name.StartsWith("SCRAP · Escudo")||!cloakTemplate||targets.Exists(t=>t.renderer==r))return;
         var original=r.sharedMaterials;var changed=new Material[original.Length];
         for(int n=0;n<original.Length;n++)
         {

@@ -37,6 +37,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
         var hits=Physics.RaycastAll(start,(end-start).normalized,(end-start).magnitude,~0,QueryTriggerInteraction.Ignore);
         foreach(var hit in hits)
         {
+            if(hit.collider.GetComponent<ScrapBarrierPanel>())continue;
             if(hit.transform.IsChildOf(transform)||hit.transform.IsChildOf(player.transform))continue;
             return false;
         }
@@ -83,7 +84,9 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
             State="ATAQUE";agent.isStopped=true;
             if(Time.time>=nextAttack&&battery&&battery.Energy>0&&(!group||group.TryAttack()))
             {
-                nextAttack=Time.time+attackInterval;battery.TakeDamage(batteryDamage);if(battery.LastDamageAmount<=0)return;Hits++;
+                nextAttack=Time.time+attackInterval;
+                if(ScrapDeployableBarrier.AbsorbBetween(transform.position+Vector3.up*.65f,playerCollider.bounds.center,batteryDamage))return;
+                battery.TakeDamage(batteryDamage);if(battery.LastDamageAmount<=0)return;Hits++;
                 if(modules)modules.ShowWorldNotice("DRON HOSTIL · −"+batteryDamage.ToString("0")+" de batería · Aléjate o rompe su visión");
             }
         }

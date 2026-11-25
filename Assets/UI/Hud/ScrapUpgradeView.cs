@@ -148,7 +148,7 @@ public sealed class ScrapUpgradeView : MonoBehaviour
         foreach(ScrapAbility ability in System.Enum.GetValues(typeof(ScrapAbility)))
         {
             var captured=ability;
-            var button=Button("Módulo "+ability,area,"",290+(abilityCards.Count%2)*300,-95-(abilityCards.Count/2)*61,290,56,()=>Toggle(captured));
+            var button=Button("Módulo "+ability,area,"",290+(abilityCards.Count%2)*300,-95-(abilityCards.Count/2)*51,290,50,()=>Toggle(captured));
             var cell=new Cell{button=button,frame=button.GetComponent<ScrapHudGraphic>()};
             cell.model=Rect("Modelo del objeto",button.transform,-115,0,52,52).gameObject.AddComponent<UnityEngine.UI.RawImage>();cell.model.raycastTarget=false;
             cell.name=Text("Label",button.transform,"",29,9,218,28,13);cell.name.enableAutoSizing=true;cell.name.fontSizeMin=10;cell.name.fontSizeMax=13;
