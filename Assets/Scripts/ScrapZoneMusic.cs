@@ -16,6 +16,8 @@ public sealed class ScrapZoneMusic : MonoBehaviour
     private readonly Bounds startingBay = new Bounds(new Vector3(5.4f, 3f, 0f), new Vector3(10.8f, 16f, 12.8f));
     private AudioSource[] tracks;
     private ScrapFirstPersonPlayer player;
+    private ScrapRobotIntegrity integrity;
+    private ScrapBattery battery;
     private int currentZone = -1;
     private bool paused;
     private float checkTimer;
@@ -23,14 +25,15 @@ public sealed class ScrapZoneMusic : MonoBehaviour
     private void Awake()
     {
         player = GetComponent<ScrapFirstPersonPlayer>();
-        string[] names = { "Taller", "Ensamblaje", "Reciclaje", "Nucleo" };
+        integrity=GetComponent<ScrapRobotIntegrity>();battery=GetComponent<ScrapBattery>();
+        string[] names = { "Taller", "Ensamblaje", "Reciclaje", "Nucleo", "Exterior" };
         tracks = new AudioSource[names.Length];
         for (int i = 0; i < tracks.Length; i++)
         {
             var child = new GameObject("Musica - " + names[i]);
             child.transform.SetParent(transform, false);
             var source = child.AddComponent<AudioSource>();
-            source.clip = Resources.Load<AudioClip>("ScrapAudio/Music/" + names[i]);
+            source.clip = Resources.Load<AudioClip>("ScrapAudio/Score/" + names[i]);
             source.playOnAwake = false;
             source.loop = true;
             source.spatialBlend = 0f;
@@ -42,6 +45,7 @@ public sealed class ScrapZoneMusic : MonoBehaviour
 
     private bool Inside(int zone, Vector3 point, float margin)
     {
+        if(zone>=zones.Length)return false;
         var bounds = zones[zone];
         bounds.Expand(margin * 2f);
         if (bounds.Contains(point)) return true;
@@ -71,10 +75,12 @@ public sealed class ScrapZoneMusic : MonoBehaviour
                     if (Inside(i, transform.position, 0f)) { currentZone = i; break; }
             }
         }
+        bool damaged=integrity&&integrity.RecentlyDamaged||battery&&battery.RecentlyDamaged;
         for (int i = 0; i < tracks.Length; i++)
         {
             var source = tracks[i];
-            float target = i == currentZone ? musicVolume : 0f;
+            int active=currentZone<0?4:currentZone;
+            float target = i == active ? musicVolume*.65f*ScrapInterfaceAudio.MusicGain*(damaged?.55f:1f) : 0f;
             if (target > 0f && !source.isPlaying && source.clip) source.Play();
             source.volume = Mathf.MoveTowards(source.volume, target, Time.deltaTime * musicVolume / fadeSeconds);
             if (target == 0f && source.volume <= 0f && source.isPlaying) source.Stop();

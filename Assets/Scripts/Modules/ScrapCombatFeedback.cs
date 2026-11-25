@@ -42,6 +42,9 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
         if(!clips.TryGetValue(kind,out var imported)||!imported)
         {
             string path=kind=="moduleon"?"Interactions/switch_on":kind=="moduleoff"||kind=="cloakoff"?"Interactions/switch_off":kind=="cloak"?"Interactions/spark_01":kind=="boost"?"Combat/jump":kind=="laser"||kind=="arc"?"Combat/rifle":kind=="energy"?"Combat/cannon":"Combat/"+kind;
+            if(kind=="shield")path="Combat/FieldDeploy";
+            else if(kind=="shieldhit")path="Combat/FieldImpact";
+            else if(kind=="shieldbreak")path="Combat/FieldBreak";
             imported=Resources.Load<AudioClip>("ScrapAudio/"+path);
             if(imported&&(kind=="dash"||kind=="jump"||kind=="boost"||kind=="laser"||kind=="shieldhit"||kind=="impact"||kind=="landing"))
             {

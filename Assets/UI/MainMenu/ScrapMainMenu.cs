@@ -40,6 +40,7 @@ public sealed class ScrapMainMenu : MonoBehaviour
         "Assets/Scenes/Exterior_Fabrica.unity"
     };
     private bool loading;
+    public bool IsLoading=>loading;
     private GameObject currentPanel;
     private const string VolumeKey = "SCRAP.MasterVolume";
     private const string SensitivityKey = "SCRAP.MouseSensitivity";

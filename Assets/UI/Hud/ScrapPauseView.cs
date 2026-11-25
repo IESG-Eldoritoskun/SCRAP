@@ -43,12 +43,14 @@ public sealed class ScrapPauseView : MonoBehaviour
             createdInput.GetComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>().AssignDefaultActions();
         }
         window.SetActive(true); status.text="El mundo está en pausa. Tu batería está a salvo."; ShowMain();
+        ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Open);
     }
     public void Resume()
     {
         if(!IsOpen || leaving) return;
         Restore(); window.SetActive(false); if(EventSystem.current)EventSystem.current.SetSelectedGameObject(null);
         if(createdInput)Destroy(createdInput);
+        ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Back);
     }
     private void Restore()
     {

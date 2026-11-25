@@ -121,7 +121,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         if(player.IsDashing)return 0;
         if(!robot.IsEquipped(ScrapAbility.Shield)||Time.time>=shieldUntil||shieldPoints<=0)return amount;
         float absorbed=Mathf.Min(shieldPoints,amount);shieldPoints-=absorbed;
-        if(absorbed>0){shieldSurface.Hit();presentation.ShieldImpact();ScrapCombatFeedback.Burst(effectMaterial,transform.position+transform.forward*.6f+Vector3.up,new Color(.1f,.9f,.75f));ScrapCombatFeedback.Sound("shieldhit",transform.position,true,.18f);}
+        if(absorbed>0){shieldSurface.Hit();presentation.ShieldImpact();ScrapCombatFeedback.Burst(effectMaterial,transform.position+transform.forward*.6f+Vector3.up,new Color(.1f,.9f,.75f));ScrapCombatFeedback.Sound(shieldPoints>0?"shieldhit":"shieldbreak",transform.position,true,.18f);}
         modules.ShowWorldNotice("ESCUDO · Impacto absorbido · Reserva "+shieldPoints.ToString("0"));return amount-absorbed;
     }
     public bool Dash()

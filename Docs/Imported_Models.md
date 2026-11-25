@@ -169,3 +169,23 @@ Validación en partida separada LiveEffects-QA: coste 10, duración 6, recarga 1
 Paleta común para el catálogo: común gris claro, poco común verde, rara azul, épica morada y legendaria dorada. Cada casilla conserva el borde de su rareza incluso seleccionada; franja y etiqueta refuerzan la identificación y el acento turquesa indica la selección. Las dos ranuras y las diez tarjetas de módulos muestran miniaturas obtenidas del modelo 3D real, igual que el inventario y su vista ampliada. No cambia estadísticas, rarezas asignadas ni las reglas de instalación.
 
 Se reutiliza una textura por modelo compartido. Se ajustaron tamaños y textos de las tarjetas, el nombre largo de camuflaje y el refresco de Canvas después del renderizado de una nueva miniatura. Validación visual y de datos con los 35 objetos en una partida de prueba RarityModels-QA.
+
+## Vegetación low-poly y presentación sonora
+
+Se integran recursos seleccionados de los paquetes descargados por el equipo, sin importar escenas de demostración ni cambiar el renderizador. Assets/World/LowPolyNature contiene tres variantes derivadas de Cartoon low poly tree (create smth): árbol frondoso, árbol seco y conífera. Atlas derivado con follaje verde hoja y madera mate; se preservan los originales. Ocho bosquetes exteriores, 24 árboles y 24 568 vértices de malla en total, con troncos sólidos, obstáculos de navegación, descarte a distancia y viento suave cercano. No se cambia la distribución de las zonas.
+
+Música nueva en Resources/ScrapAudio/Score, reproducida por streaming estéreo Vorbis a 32 kHz, con precarga desactivada:
+- Menú: Into The Fray, Armazi Sounds.
+- Taller: Safehouse1, FREE Sci-Fi Horror Music, Tom Feldmann.
+- Exterior: Atmosphere15, del mismo paquete.
+- Reciclaje: Atmosphere20, del mismo paquete.
+- Ensamblaje: MiragePort_LOOP, Industrial Sci-Fi Vol.I, Riccardo GamesSounds.
+- Núcleo: Underground's_junction_LOOP, del mismo paquete.
+
+La música del menú se desvanece al iniciar la carga; la campaña cruza las cinco pistas por ubicación y reduce el nivel al recibir daño. Se mantienen el control de volumen general, el silencio al perder el foco y la pausa. No se reproduce una pista de combate encima de los temas de exploración.
+
+Force Field - Sci-Fi Collection (Alpine Audio): sonidos de despliegue, impacto y rotura aplicados a escudo y barrera. De estos transitorios se derivan seis sonidos breves de interfaz (foco, confirmar, volver, abrir, éxito y fallo), mono PCM, con filtro, fundidos y pico máximo 0,55. Una instancia persistente con tres voces evita acumular AudioSources; los sonidos de interfaz siguen disponibles durante la pausa y respetan el volumen general. Se conectan a botones, deslizadores, toggles, inventario, equipamiento, mapa, pausa e instalaciones.
+
+Selección de estilo: se mantienen URP y los perfiles de color existentes. No se añaden los efectos globales de Amplify Bloom ni los shaders HDRP; no hacen falta para conseguir el acabado low-poly acordado. Los iconos 3D del paquete de interfaces no sustituyen los modelos reales de los objetos del inventario.
+
+Validación: compilación completada; las cinco ubicaciones reproducen la pista esperada al terminar el fundido (nivel 0,091), y la música del menú llega a cero en campaña. MusicGain=0 silencia las cinco fuentes. Comprobados los seis transitorios de interfaz (45 a 210 ms, pico 0,55), prioridad de confirmación sobre foco, banco fijo de tres voces y reproducción con AudioListener.pause=true. Escudo probado: despliegue, impacto y rotura usan los clips importados. Vegetación: 24 instancias, tres siluetas, materiales URP válidos y vista final revisada; la copa cúbica se sustituyó por follaje redondeado. Pruebas en carpeta separada StyleAudio-QA, sin modificar el guardado de campaña con los datos de prueba.

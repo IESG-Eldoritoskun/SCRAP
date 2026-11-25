@@ -111,3 +111,11 @@ VFX y ambiente (selección adaptada a URP):
 - Invisible VFX HDRP — Vefects; se usa únicamente su máscara de ruido en un shader URP propio.
 Paquetes de Asset Store descargados por el usuario; se conservan sus licencias de Asset Store.
 - StationHum.ogg: engineCircular_000.ogg, Kenney Sci-Fi Sounds (2020), CC0, www.kenney.nl.
+
+Vegetación y audio importados de Asset Store (selección del equipo):
+Cartoon low poly tree — create smth; geometría original y atlas adaptado a la paleta de SCRAP.
+Into The Fray Main Theme for Shooter Games — Armazi Sounds; música del menú.
+FREE Sci-Fi Horror Music — Tom Feldmann; Safehouse1 (Taller), Atmosphere15 (Exterior), Atmosphere20 (Reciclaje).
+Industrial Sci-fi VolI — Riccardo GamesSounds; MiragePort_LOOP (Ensamblaje), Underground's_junction_LOOP (Núcleo).
+Force Field - Sci-Fi Collection — Alpine Audio; Deploy_v1a, Impact_Light_v1a, Break_v1b. Versiones breves filtradas para interfaz.
+Se conservan las licencias de Asset Store de los paquetes originales descargados por el usuario.

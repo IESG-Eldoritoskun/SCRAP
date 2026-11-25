@@ -14,7 +14,7 @@ public sealed class ScrapBarrierPanel : MonoBehaviour
         if(current<=0||damage<=0)return;
         current=Mathf.Max(0,current-damage);hitTime=Time.time;
         var local=transform.InverseTransformPoint(point);hitUV=new Vector3(local.x+.5f,local.y+.5f,0);
-        ScrapCombatFeedback.Sound(current>0?"shieldhit":"defeat",point,false,current>0?.18f:.22f);
+        ScrapCombatFeedback.Sound(current>0?"shieldhit":"shieldbreak",point,false,current>0?.18f:.22f);
         if(current<=0)gameObject.SetActive(false);else Refresh();
     }
     private void Refresh()

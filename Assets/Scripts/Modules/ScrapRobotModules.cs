@@ -173,6 +173,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
         }
         else { Cursor.lockState = previousLock; Cursor.visible = previousCursor; }
         if(upgradeView)upgradeView.Show(open,false);else equipmentView.Show(open);
+        ScrapInterfaceAudio.Play(open?ScrapInterfaceAudio.Cue.Open:ScrapInterfaceAudio.Cue.Back);
     }
     public void SetInventoryOpen(bool open)
     {
@@ -189,6 +190,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
         }
         else { Cursor.lockState = previousLock; Cursor.visible = previousCursor; }
         if(upgradeView)upgradeView.Show(open,true);else inventoryView.Show(open);
+        ScrapInterfaceAudio.Play(open?ScrapInterfaceAudio.Cue.Open:ScrapInterfaceAudio.Cue.Back);
     }
     public void SetMapOpen(bool open)
     {
@@ -205,6 +207,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
         }
         else { Cursor.lockState = previousLock; Cursor.visible = previousCursor; }
         mapView.Show(open);
+        ScrapInterfaceAudio.Play(open?ScrapInterfaceAudio.Cue.Open:ScrapInterfaceAudio.Cue.Back);
     }
     private void Notify(string value) { notice = value; noticeUntil = Time.unscaledTime + 4f; }
     public void ShowWorldNotice(string value)=>Notify(value);

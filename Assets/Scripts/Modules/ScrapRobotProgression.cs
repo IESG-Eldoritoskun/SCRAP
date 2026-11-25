@@ -104,7 +104,7 @@ public sealed class ScrapRobotProgression : MonoBehaviour
             Feedback="INSTALACIÓN EXITOSA · "+item.BonusText;
         }
         else {failures++;Feedback="INSTALACIÓN FALLIDA · Pieza consumida. +10 puntos de probabilidad al próximo intento (máx. 95 %).";}
-        Changed?.Invoke();return success;
+        Changed?.Invoke();ScrapInterfaceAudio.Play(success?ScrapInterfaceAudio.Cue.Success:ScrapInterfaceAudio.Cue.Denied);return success;
     }
     public bool ToggleAbility(ScrapAbility ability)
     {

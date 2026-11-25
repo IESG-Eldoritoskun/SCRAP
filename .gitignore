@@ -1741,3 +1741,12 @@ Thumbs.db
 !/Assets/Resources/ScrapDefenses.meta
 !/Assets/Resources/ScrapDefenses/
 !/Assets/Resources/ScrapDefenses/**
+
+# Vegetacion low-poly seleccionada
+!/Assets/Cartoon low poly tree.meta
+!/Assets/Cartoon low poly tree/
+!/Assets/Cartoon low poly tree/**
+!/Assets/Scripts/ScrapInterfaceAudio.cs
+!/Assets/Scripts/ScrapInterfaceAudio.cs.meta
+!/Assets/Scripts/ScrapUiSound.cs
+!/Assets/Scripts/ScrapUiSound.cs.meta
