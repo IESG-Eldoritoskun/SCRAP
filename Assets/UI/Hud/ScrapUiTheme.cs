@@ -39,6 +39,20 @@ public static class ScrapUiTheme
 
     public static void Apply(GameObject root)
     {
+        bool inGame=root.scene.IsValid()&&root.scene.name!="MainMenu";
+        var canvas=root.GetComponent<Canvas>();
+        if(inGame&&canvas&&canvas.sortingOrder<50)
+            foreach(var plate in root.GetComponentsInChildren<ScrapHudGraphic>(true))
+                if(plate.shape==ScrapHudGraphic.Shape.Frame)
+                    plate.color=Alpha(plate.color,Mathf.Min(plate.color.a,.85f));
+        if(inGame&&canvas&&canvas.sortingOrder>=50)
+        {
+            if(root.TryGetComponent<Image>(out var scrim))scrim.color=Alpha(Hex(0x111925),.16f);
+            foreach(var plate in root.GetComponentsInChildren<ScrapHudGraphic>(true))
+                if(plate.shape==ScrapHudGraphic.Shape.Frame&&plate.rectTransform.rect.width>=500)
+                    plate.color=Alpha(plate.color,Mathf.Min(plate.color.a,.78f));
+            if(!root.GetComponent<ScrapUiPanelMotion>())root.AddComponent<ScrapUiPanelMotion>();
+        }
         foreach (var text in root.GetComponentsInChildren<TextMeshProUGUI>(true))
         {
             bool strong = text.fontSize >= 24 || (text.fontStyle & FontStyles.Bold) != 0 || text.GetComponentInParent<Button>();
@@ -81,7 +95,10 @@ public static class ScrapUiTheme
         {
             button.transition = Selectable.Transition.None;
             if (!button.GetComponent<ScrapUiButtonMotion>()) button.gameObject.AddComponent<ScrapUiButtonMotion>();
+            if(Application.isPlaying&&!button.GetComponent<ScrapUiSound>())button.gameObject.AddComponent<ScrapUiSound>();
         }
+        if(inGame)foreach(var image in root.GetComponentsInChildren<RawImage>(true))
+            if((image.name=="Vista ampliada"||image.name=="Modelo del objeto")&&!image.GetComponent<ScrapUiObjectMotion>())image.gameObject.AddComponent<ScrapUiObjectMotion>();
         foreach (var slider in root.GetComponentsInChildren<Slider>(true))
         {
             if (slider.fillRect && slider.fillRect.TryGetComponent<Image>(out var fill)) fill.color = Leaf;
