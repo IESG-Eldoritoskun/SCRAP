@@ -12,6 +12,7 @@ public sealed class ScrapHudGraphic : MaskableGraphic
     public Color accent = new Color(.1f,.85f,.72f,1);
     public float cut = 15f;
     public bool details = true;
+    [System.NonSerialized] public float interaction;
     public override Texture mainTexture => ScrapIconAtlas.Hud(shape) >= 0 && ScrapIconAtlas.Texture ? ScrapIconAtlas.Texture : base.mainTexture;
     protected override void OnPopulateMesh(VertexHelper vh)
     {
@@ -44,8 +45,17 @@ public sealed class ScrapHudGraphic : MaskableGraphic
         if(shape==Shape.Battery){float x=r.xMin+r.width*.18f,w=r.width*.64f;var box=new Rect(x,r.yMin+2,w,r.height-8);Stroke(vh,box,outline,1.6f);Line(vh,new Vector2(x+w*.3f,r.yMax-2),new Vector2(x+w*.7f,r.yMax-2),outline,3);var c=r.center;Polygon(vh,new[]{c+new Vector2(4,15),c+new Vector2(-9,-3),c+new Vector2(0,-3),c+new Vector2(-4,-17),c+new Vector2(10,4),c+new Vector2(1,4)},accent);return;}
         float k=Mathf.Min(cut,Mathf.Min(r.width,r.height)*.25f);
         var points=new[]{new Vector2(r.xMin+k,r.yMin),new Vector2(r.xMax-k,r.yMin),new Vector2(r.xMax,r.yMin+k),new Vector2(r.xMax,r.yMax-k),new Vector2(r.xMax-k,r.yMax),new Vector2(r.xMin+k,r.yMax),new Vector2(r.xMin,r.yMax-k),new Vector2(r.xMin,r.yMin+k)};
-        Polygon(vh,points,color);for(int i=0;i<points.Length;i++)Line(vh,points[i],points[(i+1)%points.Length],outline,shape==Shape.Key?1.6f:1.1f);
-        if(details&&shape==Shape.Frame){for(int i=0;i<2;i++){float x=r.xMax-37+i*13;Polygon(vh,new[]{new Vector2(x,r.yMin),new Vector2(x+8,r.yMin),new Vector2(x+15,r.yMin+8),new Vector2(x+7,r.yMin+8)},accent);}Line(vh,new Vector2(r.xMax-55,r.yMax-1),new Vector2(r.xMax-42,r.yMax-6),new Color(.8f,.78f,.6f,.35f),.7f);}
+        var fill=Color.Lerp(ScrapUiTheme.PanelColor(color),ScrapUiTheme.Alpha(ScrapUiTheme.Raised,color.a),interaction*.6f);
+        var edge=Color.Lerp(ScrapUiTheme.StrokeColor(outline),ScrapUiTheme.Leaf,interaction*.8f);
+        Polygon(vh,points,fill);
+        for(int i=0;i<points.Length;i++)Line(vh,points[i],points[(i+1)%points.Length],edge,shape==Shape.Key?1.8f:1.4f);
+        if(fill.a>.05f)
+        {
+            Line(vh,new Vector2(r.xMin+k+2,r.yMax-2),new Vector2(r.xMax-k-2,r.yMax-2),new Color(.8f,.87f,1f,.12f*fill.a),1.5f);
+            Line(vh,new Vector2(r.xMin+k+2,r.yMin+2),new Vector2(r.xMax-k-2,r.yMin+2),new Color(0,0,0,.24f*fill.a),3);
+        }
+        if(details&&shape==Shape.Frame)
+            Line(vh,new Vector2(r.xMin+k+7,r.yMax-5),new Vector2(r.xMin+k+40,r.yMax-5),ScrapUiTheme.TextColor(accent),3);
     }
     public static void Polygon(VertexHelper vh, Vector2[] points, Color tint)
     {int start=vh.currentVertCount;foreach(var p in points)vh.AddVert(p,tint,Vector2.zero);for(int i=1;i<points.Length-1;i++)vh.AddTriangle(start,start+i,start+i+1);}

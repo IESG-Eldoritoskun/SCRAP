@@ -1750,3 +1750,14 @@ Thumbs.db
 !/Assets/Scripts/ScrapInterfaceAudio.cs.meta
 !/Assets/Scripts/ScrapUiSound.cs
 !/Assets/Scripts/ScrapUiSound.cs.meta
+
+# Tipografía y atlas de la interfaz low-poly
+!/Assets/Fonts.meta
+!/Assets/Fonts/
+!/Assets/Fonts/Barlow.meta
+!/Assets/Fonts/Barlow/
+!/Assets/Fonts/Barlow/**
+!/Assets/Resources/
+!/Assets/Resources/ScrapUI.meta
+!/Assets/Resources/ScrapUI/
+!/Assets/Resources/ScrapUI/**

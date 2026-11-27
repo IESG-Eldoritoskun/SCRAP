@@ -89,6 +89,17 @@ public sealed class ScrapSaveSystem : MonoBehaviour
             var cache=Instantiate(health.LootPrefab,entry.position,Quaternion.identity);cache.IsReward=entry.reward;cache.Initialize(loot);
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cache.gameObject,gameObject.scene);
         }
+        // Older saves can hide a collected module even though it is no longer
+        // owned or recoverable in a loot cache. Make that unique module available again.
+        foreach(var pickup in FindObjectsByType<ScrapUpgradePickup>(FindObjectsInactive.Include))
+        {
+            if(!pickup.item||pickup.item.kind!=ScrapItemKind.Ability||pickup.gameObject.activeSelf)continue;
+            var id=pickup.GetComponent<ScrapPersistentId>();
+            var entry=id?data.world.FirstOrDefault(e=>e.id==id.id):null;
+            if(entry==null||entry.active||progression.Owns(pickup.item.ability))continue;
+            bool recoverable=data.caches.Any(c=>c.items.Any(i=>i.id==pickup.item.id&&i.count>0));
+            if(!recoverable)pickup.gameObject.SetActive(true);
+        }
         if(!data.dead&&data.health>0&&data.battery>0)
         {
             GetComponent<ScrapFirstPersonPlayer>().ResetAfterReboot(data.position,data.rotation);

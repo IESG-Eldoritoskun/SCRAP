@@ -25,7 +25,7 @@ public sealed class ScrapItemHelpView : MonoBehaviour
     private bool previousCursor;
     private string automaticKey;
     private int openedFrame;
-    private readonly Color ivory=new Color(.88f,.85f,.74f), teal=new Color(.2f,.87f,.75f);
+    private readonly Color ivory=ScrapUiTheme.Text, teal=ScrapUiTheme.Leaf;
     public bool IsOpen => window && window.activeSelf;
     public static string HelpKey(ScrapUpgradeItem item)=>"SCRAP.ItemHelp.v1."+(item.kind==ScrapItemKind.Ability?"Ability."+item.ability:item.kind.ToString());
 
@@ -95,7 +95,7 @@ public sealed class ScrapItemHelpView : MonoBehaviour
     }
     private UnityEngine.UI.Button Button(string name,Transform parent,float x,float y,float w,float h,UnityEngine.Events.UnityAction callback)
     {
-        var r=Rect(name,parent,x,y,w,h);var g=r.gameObject.AddComponent<ScrapHudGraphic>();g.shape=ScrapHudGraphic.Shape.Key;g.color=new Color(.025f,.08f,.07f,1);g.outline=ivory;g.accent=teal;g.details=false;
+        var r=Rect(name,parent,x,y,w,h);var g=r.gameObject.AddComponent<ScrapHudGraphic>();g.shape=ScrapHudGraphic.Shape.Key;g.color=ScrapUiTheme.Alpha(ScrapUiTheme.Surface, 1);g.outline=ivory;g.accent=teal;g.details=false;
         var b=r.gameObject.AddComponent<UnityEngine.UI.Button>();b.targetGraphic=g;b.onClick.AddListener(callback);b.navigation=new UnityEngine.UI.Navigation{mode=UnityEngine.UI.Navigation.Mode.None};Text("Texto",r,name,0,0,w-24,h,18).alignment=TextAlignmentOptions.Center;return b;
     }
     private void Build()
@@ -105,20 +105,21 @@ public sealed class ScrapItemHelpView : MonoBehaviour
         var canvas=window.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=100;
         var scaler=window.GetComponent<UnityEngine.UI.CanvasScaler>();scaler.uiScaleMode=UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1920,1080);scaler.matchWidthOrHeight=.5f;
         window.AddComponent<UnityEngine.UI.Image>().color=new Color(.003f,.012f,.01f,.9f);
-        var frame=Rect("Ficha",window.transform,0,0,1280,840).gameObject.AddComponent<ScrapHudGraphic>();frame.shape=ScrapHudGraphic.Shape.Frame;frame.cut=24;frame.color=new Color(.015f,.045f,.04f,1);frame.outline=ivory;frame.accent=teal;frame.raycastTarget=false;
+        var frame=Rect("Ficha",window.transform,0,0,1280,840).gameObject.AddComponent<ScrapHudGraphic>();frame.shape=ScrapHudGraphic.Shape.Frame;frame.cut=24;frame.color=ScrapUiTheme.Alpha(ScrapUiTheme.Panel, 1);frame.outline=ivory;frame.accent=teal;frame.raycastTarget=false;
         heading=Text("Encabezado",frame.transform,"",0,345,1160,50,27);heading.color=teal;
         icon=Rect("Icono",frame.transform,-450,245,90,90).gameObject.AddComponent<ScrapItemIcon>();icon.raycastTarget=false;
         title=Text("Título",frame.transform,"",150,265,810,48,29);
         subtitle=Text("Subtítulo",frame.transform,"",150,222,810,35,18);subtitle.color=teal;
         body=Text("Contenido",frame.transform,"",150,-35,810,450,21);body.alignment=TextAlignmentOptions.TopLeft;body.lineSpacing=7;
-        string[] names={"FUERZA","VELOCIDAD","BATERÍA","EFICIENCIA","NÚCLEO UNIVERSAL","LINTERNA","SALTO ASISTIDO","PULSO ELÉCTRICO","ESCUDO","IMPULSOR EVASIVO","CAÑÓN DE CHATARRA","RIFLE DE ARCO","EMISOR DE ENERGÍA","CARABINA LÁSER","CAMUFLAJE ÓPTICO"};
+        string[] names={"FUERZA","VELOCIDAD","BATERÍA","EFICIENCIA","NÚCLEO UNIVERSAL","LINTERNA","SALTO ASISTIDO","PULSO ELÉCTRICO","ESCUDO","IMPULSOR EVASIVO","CAÑÓN DE CHATARRA","RIFLE DE ARCO","EMISOR DE ENERGÍA","CARABINA LÁSER","CAMUFLAJE ÓPTICO","BARRERA DESPLEGABLE"};
         for(int n=0;n<names.Length;n++)
         {
             int index=n;var example=n<5?robot.Catalog.FirstOrDefault(i=>i&&i.kind==(n==4?ScrapItemKind.AbilityCore:(ScrapItemKind)n)&&i.rarity==ScrapRarity.Common):robot.Catalog.FirstOrDefault(i=>i&&i.kind==ScrapItemKind.Ability&&i.ability==(ScrapAbility)(n-5));
-            examples.Add(example);topics.Add(Button(names[n],frame.transform,-450,163-n*31,270,27,()=>Display(examples[index])));
+            examples.Add(example);topics.Add(Button(names[n],frame.transform,-450,163-n*29,270,27,()=>Display(examples[index])));
         }
         Text("Volver a consultar",frame.transform,"Puedes releer estas fichas desde I o Tab → ? AYUDA.\nESC · Cerrar esta ficha",-100,-340,900,70,18);
         close=Button("ENTENDIDO",frame.transform,470,-345,220,54,Dismiss);
+        ScrapUiTheme.Apply(window);
     }
     private void Display(ScrapUpgradeItem item)
     {

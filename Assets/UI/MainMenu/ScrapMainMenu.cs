@@ -65,7 +65,7 @@ public sealed class ScrapMainMenu : MonoBehaviour
         if(newGameButton)newGameButton.onClick.AddListener(()=>ShowPanel(newGamePanel,newGameConfirm.gameObject));
         if(newGameConfirm)newGameConfirm.onClick.AddListener(()=>{ScrapSaveSystem.ResumeRequested=false;Play();});
         if(newGameCancel)newGameCancel.onClick.AddListener(Back);
-        var playLabel=playButton.GetComponentsInChildren<TextMeshProUGUI>(true);foreach(var label in playLabel)if(label.text=="JUGAR")label.text=ScrapSaveSystem.HasSave?"CONTINUAR":"JUGAR";
+        var playLabel=playButton.GetComponentsInChildren<TextMeshProUGUI>(true);foreach(var label in playLabel)if(label.text=="JUGAR"||label.text=="Jugar")label.text=ScrapSaveSystem.HasSave?"Continuar":"Jugar";
         optionsButton.onClick.AddListener(() => ShowPanel(optionsPanel, volumeSlider.gameObject));
         creditsButton.onClick.AddListener(() => ShowPanel(creditsPanel, creditsBack.gameObject));
         quitButton.onClick.AddListener(() => ShowPanel(quitPanel, quitCancel.gameObject));

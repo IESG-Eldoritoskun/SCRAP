@@ -1,0 +1,274 @@
+[
+  {
+    "name": "Crouched To Standing.fbx",
+    "meshes": [],
+    "rigs": [
+      {
+        "name": "Armature",
+        "bones": 57,
+        "height": 0.0169314878367004
+      }
+    ],
+    "bounds": [],
+    "actions": [
+      {
+        "name": "Armature|mixamo.com|Layer0",
+        "frames": [
+          1.0,
+          26.0
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "name": "Crouched Walking.fbx",
+    "meshes": [],
+    "rigs": [
+      {
+        "name": "Armature",
+        "bones": 57,
+        "height": 0.0169314878367004
+      }
+    ],
+    "bounds": [],
+    "actions": [
+      {
+        "name": "Armature|mixamo.com|Layer0",
+        "frames": [
+          1.0,
+          32.0
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "name": "Crouching Idle.fbx",
+    "meshes": [],
+    "rigs": [
+      {
+        "name": "Armature",
+        "bones": 57,
+        "height": 0.0169314878367004
+      }
+    ],
+    "bounds": [],
+    "actions": [
+      {
+        "name": "Armature|mixamo.com|Layer0",
+        "frames": [
+          1.0,
+          76.0
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "name": "Standing To Crouched.fbx",
+    "meshes": [],
+    "rigs": [
+      {
+        "name": "Armature",
+        "bones": 57,
+        "height": 0.0169314878367004
+      }
+    ],
+    "bounds": [],
+    "actions": [
+      {
+        "name": "Armature|mixamo.com|Layer0",
+        "frames": [
+          1.0,
+          20.0
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "name": "SUBIR A MIXAMO@Breathing Idle.fbx",
+    "meshes": [],
+    "rigs": [
+      {
+        "name": "Armature",
+        "bones": 57,
+        "height": 0.016927828299230896
+      }
+    ],
+    "bounds": [],
+    "actions": [
+      {
+        "name": "Armature|mixamo.com|Layer0",
+        "frames": [
+          1.0,
+          299.0
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "name": "SUBIR A MIXAMO@Idle.fbx",
+    "meshes": [],
+    "rigs": [
+      {
+        "name": "Armature",
+        "bones": 57,
+        "height": 0.016927828299230896
+      }
+    ],
+    "bounds": [],
+    "actions": [
+      {
+        "name": "Armature|mixamo.com|Layer0",
+        "frames": [
+          1.0,
+          251.0
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "name": "SUBIR A MIXAMO@Run To Stop.fbx",
+    "meshes": [],
+    "rigs": [
+      {
+        "name": "Armature",
+        "bones": 57,
+        "height": 0.0169314878367004
+      }
+    ],
+    "bounds": [],
+    "actions": [
+      {
+        "name": "Armature|mixamo.com|Layer0",
+        "frames": [
+          1.0,
+          28.0
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "name": "SUBIR A MIXAMO@Running.fbx",
+    "meshes": [],
+    "rigs": [
+      {
+        "name": "Armature",
+        "bones": 57,
+        "height": 0.016927828299230896
+      }
+    ],
+    "bounds": [],
+    "actions": [
+      {
+        "name": "Armature|mixamo.com|Layer0",
+        "frames": [
+          1.0,
+          20.0
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "name": "SUBIR A MIXAMO@Standard Run.fbx",
+    "meshes": [],
+    "rigs": [
+      {
+        "name": "Armature",
+        "bones": 57,
+        "height": 0.016927828299230896
+      }
+    ],
+    "bounds": [],
+    "actions": [
+      {
+        "name": "Armature|mixamo.com|Layer0",
+        "frames": [
+          1.0,
+          23.0
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "name": "SUBIR A MIXAMO@Taking Item.fbx",
+    "meshes": [],
+    "rigs": [
+      {
+        "name": "Armature",
+        "bones": 57,
+        "height": 0.0169314878367004
+      }
+    ],
+    "bounds": [],
+    "actions": [
+      {
+        "name": "Armature|mixamo.com|Layer0",
+        "frames": [
+          1.0,
+          142.0
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "name": "SUBIR A MIXAMO@Walking.fbx",
+    "meshes": [
+      {
+        "name": "SCRAP_Player_LowPoly",
+        "vertices": 5942,
+        "materials": [
+          "RobotMaterialmat"
+        ]
+      }
+    ],
+    "rigs": [
+      {
+        "name": "Armature",
+        "bones": 57,
+        "height": 0.01690236966169323
+      }
+    ],
+    "bounds": [
+      [
+        -0.0050067296251654625,
+        0.0050067296251654625
+      ],
+      [
+        -0.002145799808204174,
+        0.0021458007395267487
+      ],
+      [
+        1.408228811339285e-10,
+        0.017000000923871994
+      ]
+    ],
+    "actions": [
+      {
+        "name": "Armature|mixamo.com|Layer0",
+        "frames": [
+          1.0,
+          32.0
+        ]
+      }
+    ],
+    "images": [
+      {
+        "name": "robot_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "packed": true
+      }
+    ]
+  }
+]

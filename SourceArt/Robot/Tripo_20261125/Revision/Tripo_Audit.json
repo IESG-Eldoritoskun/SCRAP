@@ -1,0 +1,286 @@
+[
+  {
+    "file": "tripo_convert_668b87ee-5fe8-471e-b26d-7d207f03f6c3.fbx",
+    "blender": "5.2.3 LTS",
+    "objects": [
+      {
+        "name": "tripo_node_668b87ee",
+        "type": "MESH",
+        "scale": [
+          0.009999999776482582,
+          0.009999999776482582,
+          0.009999999776482582
+        ],
+        "parent": null
+      }
+    ],
+    "meshes": [
+      {
+        "name": "tripo_node_668b87ee",
+        "vertices": 5942,
+        "polygons": 11854,
+        "triangles": 11854,
+        "materials": [
+          "tripo_mat_668b87ee"
+        ],
+        "groups": 0,
+        "modifiers": [],
+        "uv_layers": 1
+      }
+    ],
+    "armatures": [],
+    "actions": [],
+    "images": [
+      {
+        "name": "Diffuse Texture",
+        "size": [
+          2048,
+          2048
+        ],
+        "packed": true,
+        "path": "C:\\Users\\etant\\Documents\\SCRAP\\SourceArt\\Robot\\Tripo_20261125\\Originals\\..\\..\\..\\..\\..\\..\\..\\robot_character_3d_model-_no_rigg_roughness.png"
+      },
+      {
+        "name": "Diffuse Texture.001",
+        "size": [
+          2048,
+          2048
+        ],
+        "packed": true,
+        "path": "C:\\Users\\etant\\Documents\\SCRAP\\SourceArt\\Robot\\Tripo_20261125\\Originals\\..\\..\\..\\..\\..\\..\\..\\robot_character_3d_model-_no_rigg_metallic.png"
+      },
+      {
+        "name": "Diffuse Texture.002",
+        "size": [
+          2048,
+          2048
+        ],
+        "packed": true,
+        "path": "C:\\Users\\etant\\Documents\\SCRAP\\SourceArt\\Robot\\Tripo_20261125\\Originals\\..\\..\\..\\..\\..\\..\\..\\robot_character_3d_model-_no_rigg_normal.png"
+      },
+      {
+        "name": "Diffuse Texture.003",
+        "size": [
+          2048,
+          2048
+        ],
+        "packed": true,
+        "path": "C:\\Users\\etant\\Documents\\SCRAP\\SourceArt\\Robot\\Tripo_20261125\\Originals\\..\\..\\..\\..\\..\\..\\..\\robot_character_3d_model-_no_rigg_basecolor.png"
+      },
+      {
+        "name": "Diffuse Texture.004",
+        "size": [
+          2048,
+          2048
+        ],
+        "packed": true,
+        "path": "C:\\Users\\etant\\Documents\\SCRAP\\SourceArt\\Robot\\Tripo_20261125\\Originals\\..\\..\\..\\..\\..\\..\\..\\robot_character_3d_model-_no_rigg_rm.png"
+      },
+      {
+        "name": "Diffuse Texture.005",
+        "size": [
+          2048,
+          2048
+        ],
+        "packed": true,
+        "path": "C:\\Users\\etant\\Documents\\SCRAP\\SourceArt\\Robot\\Tripo_20261125\\Originals\\..\\..\\..\\..\\..\\..\\..\\robot_character_3d_model-_no_rigg_basecolor.png"
+      }
+    ],
+    "bounds": {
+      "min": [
+        -0.2883300483226776,
+        -0.12357334047555923,
+        1.2967046814083005e-07
+      ],
+      "max": [
+        0.28832992911338806,
+        0.12357338517904282,
+        0.97900390625
+      ]
+    }
+  },
+  {
+    "file": "tripo_convert_ac2dc5e0-eb6d-47d0-bcee-4a661113b86b.fbx",
+    "blender": "5.2.3 LTS",
+    "objects": [
+      {
+        "name": "Armature",
+        "type": "ARMATURE",
+        "scale": [
+          0.009999999776482582,
+          0.009999999776482582,
+          0.009999999776482582
+        ],
+        "parent": null
+      },
+      {
+        "name": "tripo_node_ac2dc5e0",
+        "type": "MESH",
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "parent": "Armature"
+      }
+    ],
+    "meshes": [
+      {
+        "name": "tripo_node_ac2dc5e0",
+        "vertices": 5942,
+        "polygons": 11854,
+        "triangles": 11854,
+        "materials": [
+          "tripo_mat_ac2dc5e0"
+        ],
+        "groups": 50,
+        "modifiers": [
+          "ARMATURE"
+        ],
+        "uv_layers": 1
+      }
+    ],
+    "armatures": [
+      {
+        "name": "Armature",
+        "bones": 65,
+        "names": [
+          "mixamorig:Hips",
+          "mixamorig:LeftUpLeg",
+          "mixamorig:LeftLeg",
+          "mixamorig:LeftFoot",
+          "mixamorig:LeftToeBase",
+          "mixamorig:LeftToe_End",
+          "mixamorig:Spine",
+          "mixamorig:Spine1",
+          "mixamorig:Spine2",
+          "mixamorig:LeftShoulder",
+          "mixamorig:LeftArm",
+          "mixamorig:LeftForeArm",
+          "mixamorig:LeftHand",
+          "mixamorig:LeftHandIndex1",
+          "mixamorig:LeftHandIndex2",
+          "mixamorig:LeftHandIndex3",
+          "mixamorig:LeftHandIndex4",
+          "mixamorig:LeftHandMiddle1",
+          "mixamorig:LeftHandMiddle2",
+          "mixamorig:LeftHandMiddle3",
+          "mixamorig:LeftHandMiddle4",
+          "mixamorig:LeftHandPinky1",
+          "mixamorig:LeftHandPinky2",
+          "mixamorig:LeftHandPinky3",
+          "mixamorig:LeftHandPinky4",
+          "mixamorig:LeftHandRing1",
+          "mixamorig:LeftHandRing2",
+          "mixamorig:LeftHandRing3",
+          "mixamorig:LeftHandRing4",
+          "mixamorig:LeftHandThumb1",
+          "mixamorig:LeftHandThumb2",
+          "mixamorig:LeftHandThumb3",
+          "mixamorig:LeftHandThumb4",
+          "mixamorig:Neck",
+          "mixamorig:Head",
+          "mixamorig:HeadTop_End",
+          "mixamorig:RightShoulder",
+          "mixamorig:RightArm",
+          "mixamorig:RightForeArm",
+          "mixamorig:RightHand",
+          "mixamorig:RightHandIndex1",
+          "mixamorig:RightHandIndex2",
+          "mixamorig:RightHandIndex3",
+          "mixamorig:RightHandIndex4",
+          "mixamorig:RightHandMiddle1",
+          "mixamorig:RightHandMiddle2",
+          "mixamorig:RightHandMiddle3",
+          "mixamorig:RightHandMiddle4",
+          "mixamorig:RightHandPinky1",
+          "mixamorig:RightHandPinky2",
+          "mixamorig:RightHandPinky3",
+          "mixamorig:RightHandPinky4",
+          "mixamorig:RightHandRing1",
+          "mixamorig:RightHandRing2",
+          "mixamorig:RightHandRing3",
+          "mixamorig:RightHandRing4",
+          "mixamorig:RightHandThumb1",
+          "mixamorig:RightHandThumb2",
+          "mixamorig:RightHandThumb3",
+          "mixamorig:RightHandThumb4",
+          "mixamorig:RightUpLeg",
+          "mixamorig:RightLeg",
+          "mixamorig:RightFoot",
+          "mixamorig:RightToeBase",
+          "mixamorig:RightToe_End"
+        ]
+      }
+    ],
+    "actions": [],
+    "images": [
+      {
+        "name": "Diffuse Texture",
+        "size": [
+          2048,
+          2048
+        ],
+        "packed": true,
+        "path": "C:\\Users\\etant\\Documents\\SCRAP\\SourceArt\\Robot\\Tripo_20261125\\Originals\\..\\..\\..\\..\\..\\..\\..\\robot_character_3d_model_normal.png"
+      },
+      {
+        "name": "Diffuse Texture.001",
+        "size": [
+          2048,
+          2048
+        ],
+        "packed": true,
+        "path": "C:\\Users\\etant\\Documents\\SCRAP\\SourceArt\\Robot\\Tripo_20261125\\Originals\\..\\..\\..\\..\\..\\..\\..\\robot_character_3d_model_roughness.png"
+      },
+      {
+        "name": "Diffuse Texture.002",
+        "size": [
+          2048,
+          2048
+        ],
+        "packed": true,
+        "path": "C:\\Users\\etant\\Documents\\SCRAP\\SourceArt\\Robot\\Tripo_20261125\\Originals\\..\\..\\..\\..\\..\\..\\..\\robot_character_3d_model_metallic.png"
+      },
+      {
+        "name": "Diffuse Texture.003",
+        "size": [
+          2048,
+          2048
+        ],
+        "packed": true,
+        "path": "C:\\Users\\etant\\Documents\\SCRAP\\SourceArt\\Robot\\Tripo_20261125\\Originals\\..\\..\\..\\..\\..\\..\\..\\robot_character_3d_model_rm.png"
+      },
+      {
+        "name": "Diffuse Texture.004",
+        "size": [
+          2048,
+          2048
+        ],
+        "packed": true,
+        "path": "C:\\Users\\etant\\Documents\\SCRAP\\SourceArt\\Robot\\Tripo_20261125\\Originals\\..\\..\\..\\..\\..\\..\\..\\robot_character_3d_model_basecolor.png"
+      },
+      {
+        "name": "Diffuse Texture.005",
+        "size": [
+          2048,
+          2048
+        ],
+        "packed": true,
+        "path": "C:\\Users\\etant\\Documents\\SCRAP\\SourceArt\\Robot\\Tripo_20261125\\Originals\\..\\..\\..\\..\\..\\..\\..\\robot_character_3d_model_basecolor.png"
+      }
+    ],
+    "bounds": {
+      "min": [
+        -0.2883301377296448,
+        -0.12357324361801147,
+        -2.6457351509634464e-07
+      ],
+      "max": [
+        0.2883298993110657,
+        0.12357332557439804,
+        0.9790039658546448
+      ]
+    }
+  }
+]

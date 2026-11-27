@@ -51,6 +51,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private Vector3 visualRestPosition;
     private Transform leftFoot, rightFoot, leftToes, rightToes;
     private float visualGroundOffset;
+    private float visualGroundOffsetVelocity;
     private readonly RaycastHit[] footGroundHits = new RaycastHit[16];
     private static readonly int SpeedId = Animator.StringToHash("Speed");
     private static readonly int GroundedId = Animator.StringToHash("Grounded");
@@ -82,6 +83,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
             visualForward = robotAnimator.transform.localRotation;
             visualRestPosition = robotAnimator.transform.localPosition;
             visualGroundOffset = 0f;
+            visualGroundOffsetVelocity = 0f;
             if (robotAnimator.isHuman)
             {
                 leftFoot = robotAnimator.GetBoneTransform(HumanBodyBones.LeftFoot);
@@ -255,7 +257,10 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
             if (!float.IsPositiveInfinity(gap))
                 targetOffset = Mathf.Clamp(visualGroundOffset - gap / Mathf.Max(.01f, Mathf.Abs(transform.lossyScale.y)), -.45f, .20f);
         }
-        visualGroundOffset = Mathf.MoveTowards(visualGroundOffset, targetOffset, 2.5f * Time.deltaTime);
+        // Following every airborne footfall makes the whole robot hop at stride rate.
+        // Ease the terrain correction while preserving the clip's smaller body motion.
+        visualGroundOffset = Mathf.SmoothDamp(visualGroundOffset, targetOffset,
+            ref visualGroundOffsetVelocity, .18f, 1f, Time.deltaTime);
         robotAnimator.transform.localPosition = visualRestPosition + Vector3.up * visualGroundOffset;
     }
 

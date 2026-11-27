@@ -59,6 +59,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     }
     private void Awake()
     {
+        if (!upgradeView) upgradeView = GetComponent<ScrapUpgradeView>();
         progression=GetComponent<ScrapRobotProgression>();
         helpView=GetComponent<ScrapItemHelpView>();
         if(progression)progression.Changed+=SyncAbilities;
@@ -163,7 +164,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
             SetInventoryOpen(false);
             if (!open) return;
         }
-        if (PanelOpen == open || !equipmentView) return;
+        if (PanelOpen == open || (!upgradeView && !equipmentView)) return;
         panelChangedFrame = Time.frameCount;
         PanelOpen = open;
         if (open)
@@ -178,7 +179,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     public void SetInventoryOpen(bool open)
     {
         if (open && integrity && integrity.IsDead) return;
-        if (!inventoryView || InventoryOpen == open) return;
+        if ((!upgradeView && !inventoryView) || InventoryOpen == open) return;
         if (open && PanelOpen) SetPanelOpen(false);
         panelChangedFrame = Time.frameCount;
         InventoryOpen = open;

@@ -9,8 +9,8 @@ public sealed class ScrapWorldMapView : MonoBehaviour
     private GameObject createdEventSystem;
     private ScrapRobotModules modules;
     private TextMeshProUGUI energy;
-    private readonly Color ivory = new Color(.88f,.85f,.74f);
-    private readonly Color teal = new Color(.20f,.87f,.75f);
+    private readonly Color ivory = ScrapUiTheme.Text;
+    private readonly Color teal = ScrapUiTheme.Leaf;
     private TMP_FontAsset font;
 
     public void Show(bool open)
@@ -56,14 +56,14 @@ public sealed class ScrapWorldMapView : MonoBehaviour
         window.transform.SetParent(transform,false);
         var canvas=window.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=60;
         var scaler=window.GetComponent<UnityEngine.UI.CanvasScaler>();scaler.uiScaleMode=UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1920,1080);scaler.matchWidthOrHeight=.5f;
-        var back=window.AddComponent<UnityEngine.UI.Image>();back.color=new Color(.008f,.022f,.021f,.99f);
+        var back=window.AddComponent<UnityEngine.UI.Image>();back.color=ScrapUiTheme.Alpha(ScrapUiTheme.Panel, .99f);
         var frame=Rect("Marco",window.transform,0,0,1440,900).gameObject.AddComponent<ScrapHudGraphic>();
-        frame.shape=ScrapHudGraphic.Shape.Frame;frame.cut=24;frame.color=new Color(.015f,.045f,.04f,1);frame.outline=ivory;frame.accent=teal;frame.raycastTarget=false;
+        frame.shape=ScrapHudGraphic.Shape.Frame;frame.cut=24;frame.color=ScrapUiTheme.Alpha(ScrapUiTheme.Panel, 1);frame.outline=ivory;frame.accent=teal;frame.raycastTarget=false;
         Label("Título",frame.transform,"MAPA / COMPLEJO INDUSTRIAL",-80,382,1160,60,32);
         Label("Norte",frame.transform,"N ↑",-350,323,660,34,18).color=teal;
         var mapRect=Rect("Plano",frame.transform,-350,-25,660,660);
         var map=mapRect.gameObject.AddComponent<ScrapMinimap>();map.player=transform;map.worldOverview=true;map.raycastTarget=false;
-        var mapFrame=Rect("Borde plano",frame.transform,-350,-25,672,672).gameObject.AddComponent<ScrapHudGraphic>();mapFrame.shape=ScrapHudGraphic.Shape.Frame;mapFrame.color=Color.clear;mapFrame.outline=new Color(.54f,.66f,.64f,.5f);mapFrame.accent=teal;mapFrame.raycastTarget=false;
+        var mapFrame=Rect("Borde plano",frame.transform,-350,-25,672,672).gameObject.AddComponent<ScrapHudGraphic>();mapFrame.shape=ScrapHudGraphic.Shape.Frame;mapFrame.color=Color.clear;mapFrame.outline=ScrapUiTheme.Alpha(ScrapUiTheme.Muted, .5f);mapFrame.accent=teal;mapFrame.raycastTarget=false;
         void Zone(string text,float x,float z){var t=Label(text,mapRect,text,(x-210)*660/520,(z+25)*660/520+26,180,26,15);t.alignment=TextAlignmentOptions.Center;}
         Zone("01 / TALLER",18.4f,0);Zone("02 / ENSAMBLAJE",200,90);Zone("03 / RECICLAJE",196,-150);Zone("04 / NÚCLEO",420,0);
         Label("Leyenda",frame.transform,"LECTURA DEL MAPA",355,280,510,46,23).color=teal;
@@ -74,6 +74,7 @@ public sealed class ScrapWorldMapView : MonoBehaviour
         var close=Rect("Cerrar",frame.transform,610,382,100,44);var graphic=close.gameObject.AddComponent<ScrapHudGraphic>();graphic.shape=ScrapHudGraphic.Shape.Key;graphic.color=new Color(.03f,.10f,.09f);graphic.outline=teal;graphic.accent=teal;
         var button=close.gameObject.AddComponent<UnityEngine.UI.Button>();button.targetGraphic=graphic;button.onClick.AddListener(()=>modules.SetMapOpen(false));
         Label("Texto",close,"CERRAR",0,0,90,40,16).alignment=TextAlignmentOptions.Center;
+        ScrapUiTheme.Apply(window);
     }
 
     private void OnDisable(){if(window)window.SetActive(false);if(createdEventSystem)Destroy(createdEventSystem);}

@@ -20,12 +20,12 @@ public sealed class ScrapIntegrityHud : MonoBehaviour
         if (!integrity) return;
         bool hidden = modules && (modules.PanelOpen || modules.HelpOpen);
         if (panel) panel.SetActive(!hidden);
-        var tint = integrity.RecentlyDamaged || integrity.Fraction <= .25f ? new Color(1f, .24f, .14f) : new Color(.95f, .68f, .25f);
+        var tint = integrity.RecentlyDamaged || integrity.Fraction <= .25f ? ScrapUiTheme.Danger : ScrapUiTheme.Teal;
         if (value) value.text = Mathf.CeilToInt(integrity.Fraction * 100f) + "%";
         if (icon) { icon.accent = tint; icon.SetVerticesDirty(); }
         if (segments != null)
             for (int i = 0; i < segments.Length; i++) if (segments[i])
-                segments[i].color = integrity.Fraction > i / (float)segments.Length ? tint : new Color(.26f, .29f, .27f, .8f);
+                segments[i].color = integrity.Fraction > i / (float)segments.Length ? tint : ScrapUiTheme.Alpha(ScrapUiTheme.Raised,.8f);
         if (status)
         {
             status.text = integrity.IsDead ? "SISTEMA FUERA DE SERVICIO" : integrity.IsProtected ? "PROTECCIÓN DE REINICIO" :

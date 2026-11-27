@@ -178,15 +178,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Navegar
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4288915594
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -213,10 +213,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -227,7 +227,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -306,7 +306,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.97}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.97}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -314,8 +314,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 6
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.7}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.7}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
   cut: 5
   details: 0
 --- !u!222 &32368343
@@ -376,7 +376,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.97}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -384,9 +384,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.7}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.7}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &36300838
 CanvasRenderer:
@@ -455,15 +455,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 03
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4288915594
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -490,10 +490,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -504,7 +504,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -592,15 +592,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Peque\xF1as piezas, grandes respuestas."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -627,10 +627,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -641,7 +641,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -852,8 +852,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 6
-  outline: {r: 0.88, g: 0.85, b: 0.74, a: 1}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 1}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
   cut: 4
   details: 0
 --- !u!222 &67400670
@@ -930,7 +930,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.98}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.98}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -967,6 +967,7 @@ GameObject:
   - component: {fileID: 85527009}
   - component: {fileID: 85527008}
   - component: {fileID: 85527010}
+  - component: {fileID: 85527011}
   m_Layer: 0
   m_Name: Cancel
   m_TagString: Untagged
@@ -1007,7 +1008,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.04, g: 0.15, b: 0.12, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1015,9 +1016,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.82, g: 0.77, b: 0.57, a: 1}
-  accent: {r: 0.1, g: 0.85, b: 0.72, a: 1}
-  cut: 15
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 1}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &85527009
 CanvasRenderer:
@@ -1071,6 +1072,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &85527011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 85527006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df44d3755e4136143b4e4443dadd5b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUiButtonMotion
 --- !u!1 &94173082
 GameObject:
   m_ObjectHideFlags: 0
@@ -1130,15 +1143,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\xBFSALIR DE SCRAP?"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1161,14 +1174,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 3
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -1179,7 +1192,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -1258,7 +1271,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.9}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.9}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1267,8 +1280,8 @@ MonoBehaviour:
       m_Calls: []
   shape: 6
   outline: {r: 0.42, g: 0.57, b: 0.51, a: 0.6}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 0
 --- !u!222 &120633818
 CanvasRenderer:
@@ -1328,7 +1341,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.97}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1336,9 +1349,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.7}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.7}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &142727084
 CanvasRenderer:
@@ -1362,6 +1375,7 @@ GameObject:
   - component: {fileID: 180168932}
   - component: {fileID: 180168929}
   - component: {fileID: 180168928}
+  - component: {fileID: 180168933}
   m_Layer: 0
   m_Name: CreditsButton
   m_TagString: Untagged
@@ -1445,7 +1459,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.78}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.78}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1514,6 +1528,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &180168933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 180168926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df44d3755e4136143b4e4443dadd5b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUiButtonMotion
 --- !u!1 &181982121
 GameObject:
   m_ObjectHideFlags: 0
@@ -1647,8 +1673,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 6
-  outline: {r: 0.88, g: 0.85, b: 0.74, a: 1}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 1}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
   cut: 4
   details: 0
 --- !u!222 &190240638
@@ -1793,15 +1819,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Seleccionar
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4288915594
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1828,10 +1854,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -1842,7 +1868,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -1922,7 +1948,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.003, g: 0.014, b: 0.012, a: 1}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2018,15 +2044,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Volumen general
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2053,10 +2079,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -2067,7 +2093,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -2110,6 +2136,7 @@ GameObject:
   - component: {fileID: 250174947}
   - component: {fileID: 250174944}
   - component: {fileID: 250174943}
+  - component: {fileID: 250174948}
   m_Layer: 0
   m_Name: LoadingBackButton
   m_TagString: Untagged
@@ -2191,7 +2218,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.78}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.78}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2260,6 +2287,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &250174948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250174941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df44d3755e4136143b4e4443dadd5b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUiButtonMotion
 --- !u!1 &267463432
 GameObject:
   m_ObjectHideFlags: 0
@@ -2395,15 +2434,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "CR\xC9DITOS"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2426,14 +2465,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 3
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -2444,7 +2483,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -2568,15 +2607,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "W/S o \u2191/\u2193  \xB7  Navegar     Enter  \xB7  Seleccionar"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4291813608
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2603,10 +2642,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -2617,7 +2656,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -2742,15 +2781,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: INICIAR DE NUEVO
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.9, g: 0.85, b: 0.7, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2777,10 +2816,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -2791,7 +2830,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -2870,7 +2909,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.9}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.9}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2879,8 +2918,8 @@ MonoBehaviour:
       m_Calls: []
   shape: 6
   outline: {r: 0.42, g: 0.57, b: 0.51, a: 0.6}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 0
 --- !u!222 &369227766
 CanvasRenderer:
@@ -2940,7 +2979,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.2, g: 0.87, b: 0.75, a: 1}
+  m_Color: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3099,15 +3138,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "PEQUE\xD1AS PIEZAS  /  GRANDES RESPUESTAS"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3134,10 +3173,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -3148,7 +3187,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 00000000u
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -3275,17 +3314,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SALIR
+  m_text: Salir
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4290632160
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3308,14 +3347,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 2
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -3326,7 +3365,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -3405,7 +3444,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.2, g: 0.87, b: 0.75, a: 1}
+  m_Color: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3565,8 +3604,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.54, g: 0.66, b: 0.64, a: 0.6}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.6}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
   cut: 8
   details: 1
 --- !u!222 &509271409
@@ -3631,7 +3670,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.06, b: 0.05, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3639,9 +3678,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.82, g: 0.77, b: 0.57, a: 1}
-  accent: {r: 0.1, g: 0.85, b: 0.72, a: 1}
-  cut: 15
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 1}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &525746068
 CanvasRenderer:
@@ -3710,15 +3749,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Ajusta tu experiencia antes de explorar la f\xE1brica."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3745,10 +3784,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -3759,7 +3798,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -3847,15 +3886,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: ESC
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3872,8 +3911,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12
-  m_fontSizeBase: 12
+  m_fontSize: 14
+  m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -3882,10 +3921,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -3896,7 +3935,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 00000000u
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -4046,7 +4085,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.9}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.9}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4054,9 +4093,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 6
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.6}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.6}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &544864471
 CanvasRenderer:
@@ -4208,15 +4247,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "PREPARANDO LA F\xC1BRICA"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4243,10 +4282,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 3
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -4257,7 +4296,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -4328,7 +4367,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.9}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.9}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4337,8 +4376,8 @@ MonoBehaviour:
       m_Calls: []
   shape: 6
   outline: {r: 0.42, g: 0.57, b: 0.51, a: 0.6}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 0
 --- !u!222 &626766698
 CanvasRenderer:
@@ -4543,7 +4582,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.97}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4551,9 +4590,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.7}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.7}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &657359848
 CanvasRenderer:
@@ -4697,15 +4736,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: W/S
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4290632160
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4722,8 +4761,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 13
-  m_fontSizeBase: 13
+  m_fontSize: 14
+  m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4732,10 +4771,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -4746,7 +4785,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -4907,7 +4946,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 9a17fa09979359f4a8e180014557a7c1, type: 3}
+  m_Texture: {fileID: 2800000, guid: a63d26affd254c8ebd8a4c3399f8d297, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -4987,6 +5026,7 @@ GameObject:
   - component: {fileID: 723092093}
   - component: {fileID: 723092090}
   - component: {fileID: 723092089}
+  - component: {fileID: 723092094}
   m_Layer: 0
   m_Name: BackButton
   m_TagString: Untagged
@@ -5068,7 +5108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.78}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.78}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5137,6 +5177,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &723092094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 723092087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df44d3755e4136143b4e4443dadd5b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUiButtonMotion
 --- !u!1 &730787718
 GameObject:
   m_ObjectHideFlags: 0
@@ -5196,15 +5248,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Se reemplazar\xE1 el guardado actual.\n\xBFQuieres iniciar una partida desde cero?"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.9, g: 0.85, b: 0.7, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5231,10 +5283,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -5245,7 +5297,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -5324,7 +5376,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.9}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.9}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5332,9 +5384,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.6}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.6}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &798692144
 CanvasRenderer:
@@ -5403,15 +5455,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: ENTER
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4290632160
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5428,8 +5480,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12
-  m_fontSizeBase: 12
+  m_fontSize: 14
+  m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5438,10 +5490,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -5452,7 +5504,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -5531,7 +5583,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.97}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5539,9 +5591,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.7}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.7}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &805689330
 CanvasRenderer:
@@ -5565,6 +5617,7 @@ GameObject:
   - component: {fileID: 860797962}
   - component: {fileID: 860797959}
   - component: {fileID: 860797958}
+  - component: {fileID: 860797963}
   m_Layer: 0
   m_Name: QuitButton
   m_TagString: Untagged
@@ -5648,7 +5701,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.78}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.78}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5717,6 +5770,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &860797963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860797956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df44d3755e4136143b4e4443dadd5b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUiButtonMotion
 --- !u!1 &873860455
 GameObject:
   m_ObjectHideFlags: 0
@@ -5776,15 +5841,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 05
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4288915594
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5811,10 +5876,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -5825,7 +5890,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -5904,7 +5969,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.9}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.9}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5912,9 +5977,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.6}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.6}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &874241785
 CanvasRenderer:
@@ -5975,7 +6040,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.005, g: 0.015, b: 0.015, a: 0.97}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6050,7 +6115,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.97}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.97}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6058,9 +6123,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.7}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 20
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.7}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &902902992
 CanvasRenderer:
@@ -6129,15 +6194,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "PLANIFICA TU RUTA\nLa bater\xEDa tambi\xE9n cuenta: una zona cercana puede ser tu mejor opci\xF3n."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6164,10 +6229,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -6178,7 +6243,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 00000000u
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -6461,15 +6526,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Volver
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6496,10 +6561,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -6510,7 +6575,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 00000000u
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -6553,6 +6618,7 @@ GameObject:
   - component: {fileID: 919653862}
   - component: {fileID: 919653859}
   - component: {fileID: 919653858}
+  - component: {fileID: 919653863}
   m_Layer: 0
   m_Name: CancelButton
   m_TagString: Untagged
@@ -6634,7 +6700,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.78}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.78}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6703,6 +6769,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &919653863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919653856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df44d3755e4136143b4e4443dadd5b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUiButtonMotion
 --- !u!1 &925020998
 GameObject:
   m_ObjectHideFlags: 0
@@ -6832,15 +6910,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 04
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4288915594
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6867,10 +6945,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -6881,7 +6959,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -6969,15 +7047,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "INICIANDO EXPLORACI\xD3N"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7004,10 +7082,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -7018,7 +7096,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 00000000u
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -7106,15 +7184,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Sensibilidad de c\xE1mara"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7141,10 +7219,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -7155,7 +7233,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -7234,7 +7312,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.2, g: 0.87, b: 0.75, a: 1}
+  m_Color: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7273,6 +7351,7 @@ GameObject:
   - component: {fileID: 966268727}
   - component: {fileID: 966268724}
   - component: {fileID: 966268723}
+  - component: {fileID: 966268728}
   m_Layer: 0
   m_Name: ConfirmButton
   m_TagString: Untagged
@@ -7354,7 +7433,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.78}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.78}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7423,6 +7502,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &966268728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 966268721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df44d3755e4136143b4e4443dadd5b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUiButtonMotion
 --- !u!1 &986436099
 GameObject:
   m_ObjectHideFlags: 0
@@ -7482,15 +7573,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: VOLVER
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.9, g: 0.85, b: 0.7, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7517,10 +7608,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -7531,7 +7622,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -7619,15 +7710,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Volver
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7654,10 +7745,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -7668,7 +7759,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 00000000u
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -7756,15 +7847,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Pantalla completa
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7791,10 +7882,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -7805,7 +7896,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -7848,6 +7939,7 @@ GameObject:
   - component: {fileID: 1081124436}
   - component: {fileID: 1081124433}
   - component: {fileID: 1081124432}
+  - component: {fileID: 1081124437}
   m_Layer: 0
   m_Name: NewGameButton
   m_TagString: Untagged
@@ -7931,7 +8023,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.78}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.78}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8000,6 +8092,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1081124437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1081124430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df44d3755e4136143b4e4443dadd5b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUiButtonMotion
 --- !u!1 &1094548909
 GameObject:
   m_ObjectHideFlags: 0
@@ -8134,15 +8238,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Volver
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -8169,10 +8273,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -8183,7 +8287,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 00000000u
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -8262,7 +8366,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.9}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.9}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8270,9 +8374,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.6}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.6}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &1108103644
 CanvasRenderer:
@@ -8296,6 +8400,7 @@ GameObject:
   - component: {fileID: 1110135074}
   - component: {fileID: 1110135071}
   - component: {fileID: 1110135070}
+  - component: {fileID: 1110135075}
   m_Layer: 0
   m_Name: OptionsButton
   m_TagString: Untagged
@@ -8379,7 +8484,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.78}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.78}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8448,6 +8553,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1110135075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1110135068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df44d3755e4136143b4e4443dadd5b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUiButtonMotion
 --- !u!1 &1119930526
 GameObject:
   m_ObjectHideFlags: 0
@@ -8574,7 +8691,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.003, g: 0.014, b: 0.012, a: 0.77}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.77}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8656,17 +8773,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: NUEVA PARTIDA
+  m_text: Nueva partida
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4290632160
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -8689,14 +8806,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 2
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -8707,7 +8824,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -8795,15 +8912,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: VOLVER
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -8826,14 +8943,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 2
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -8844,7 +8961,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -8924,7 +9041,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.003, g: 0.014, b: 0.012, a: 0.77}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.77}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9006,17 +9123,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: OPCIONES
+  m_text: Opciones
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4290632160
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9039,14 +9156,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 2
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -9057,7 +9174,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -9136,7 +9253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.9}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.9}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9145,8 +9262,8 @@ MonoBehaviour:
       m_Calls: []
   shape: 6
   outline: {r: 0.42, g: 0.57, b: 0.51, a: 0.6}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 0
 --- !u!222 &1167956233
 CanvasRenderer:
@@ -9216,7 +9333,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.98}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.98}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9366,7 +9483,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.97}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.97}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9374,9 +9491,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.7}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 20
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.7}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &1217091389
 CanvasRenderer:
@@ -9443,17 +9560,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SALIR
+  m_text: Salir
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9476,14 +9593,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 2
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -9494,7 +9611,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -9573,7 +9690,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.97}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.97}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9581,9 +9698,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.7}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 20
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.7}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &1226959755
 CanvasRenderer:
@@ -9691,15 +9808,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: VOLVER
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9722,14 +9839,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 2
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -9740,7 +9857,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -9819,7 +9936,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.9}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.9}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9827,9 +9944,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.6}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.6}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &1250639939
 CanvasRenderer:
@@ -9906,15 +10023,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.2, g: 0.87, b: 0.75, a: 1}
+  m_fontColor: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9941,10 +10058,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 4
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -9955,7 +10072,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -10115,7 +10232,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.008, g: 0.022, b: 0.021, a: 1}
+  m_Color: {r: 0.06666667, g: 0.09803922, b: 0.14509805, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10218,6 +10335,7 @@ GameObject:
   - component: {fileID: 1279932215}
   - component: {fileID: 1279932212}
   - component: {fileID: 1279932211}
+  - component: {fileID: 1279932216}
   m_Layer: 0
   m_Name: BackButton
   m_TagString: Untagged
@@ -10299,7 +10417,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.78}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.78}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10368,6 +10486,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1279932216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279932209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df44d3755e4136143b4e4443dadd5b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUiButtonMotion
 --- !u!1 &1285788569
 GameObject:
   m_ObjectHideFlags: 0
@@ -10418,7 +10548,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.9}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.9}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10427,8 +10557,8 @@ MonoBehaviour:
       m_Calls: []
   shape: 6
   outline: {r: 0.42, g: 0.57, b: 0.51, a: 0.6}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 0
 --- !u!222 &1285788572
 CanvasRenderer:
@@ -10573,7 +10703,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.98}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.98}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10665,15 +10795,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.2, g: 0.87, b: 0.75, a: 1}
+  m_fontColor: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -10700,10 +10830,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 4
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -10714,7 +10844,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -10826,6 +10956,7 @@ GameObject:
   - component: {fileID: 1328641964}
   - component: {fileID: 1328641963}
   - component: {fileID: 1328641965}
+  - component: {fileID: 1328641966}
   m_Layer: 0
   m_Name: Confirm
   m_TagString: Untagged
@@ -10866,7 +10997,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.04, g: 0.15, b: 0.12, a: 1}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10874,9 +11005,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.82, g: 0.77, b: 0.57, a: 1}
-  accent: {r: 0.1, g: 0.85, b: 0.72, a: 1}
-  cut: 15
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 1}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &1328641964
 CanvasRenderer:
@@ -10930,6 +11061,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1328641966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1328641961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df44d3755e4136143b4e4443dadd5b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUiButtonMotion
 --- !u!1 &1334338964
 GameObject:
   m_ObjectHideFlags: 0
@@ -10989,15 +11132,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "La f\xE1brica seguir\xE1 aqu\xED cuando regreses."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -11024,10 +11167,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -11038,7 +11181,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -11126,15 +11269,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: S C R A P
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -11157,14 +11300,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 18
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -11175,7 +11318,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -11338,15 +11481,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 01
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4288915594
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -11373,10 +11516,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -11387,7 +11530,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -11466,7 +11609,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.97}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.97}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -11474,8 +11617,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 6
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.7}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.7}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
   cut: 5
   details: 0
 --- !u!222 &1491813729
@@ -11500,6 +11643,7 @@ GameObject:
   - component: {fileID: 1493591853}
   - component: {fileID: 1493591850}
   - component: {fileID: 1493591849}
+  - component: {fileID: 1493591854}
   m_Layer: 0
   m_Name: PlayButton
   m_TagString: Untagged
@@ -11583,7 +11727,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.78}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.78}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -11652,6 +11796,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1493591854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1493591847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df44d3755e4136143b4e4443dadd5b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapUiButtonMotion
 --- !u!1 &1528729581
 GameObject:
   m_ObjectHideFlags: 0
@@ -11711,15 +11867,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 02
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4288915594
-  m_fontColor: {r: 0.54, g: 0.66, b: 0.64, a: 1}
+  m_fontColor: {r: 0.6862745, g: 0.7490196, b: 0.7882353, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -11746,10 +11902,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -11760,7 +11916,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -11839,7 +11995,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.9}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.9}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -11847,9 +12003,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.6}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.6}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &1555714832
 CanvasRenderer:
@@ -11946,7 +12102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.9}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.9}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -11954,9 +12110,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 6
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.6}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.6}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &1584856714
 CanvasRenderer:
@@ -12016,7 +12172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.97}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -12024,9 +12180,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.7}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 12
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.7}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &1604809579
 CanvasRenderer:
@@ -12237,7 +12393,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.003, g: 0.014, b: 0.012, a: 0.77}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0.77}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -12321,15 +12477,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "<b>Un proyecto del equipo de SCRAP</b>\n\n<size=19>MODELOS ADICIONALES \xB7 CC BY 4.0\nMech Drone \u2014 Willy Decarpentrie\nUtility Robot \u2014 nickheitzman\nMaintenance Robot \u2014 (Andy An)norbyscook\nFlcl core \u2014 tehsourse \xB7 NGI 000 \u2014 VIRKM\nCombat Robot \u2014 ILUSHANDRO\nRobot with Minigun \u2014 Netiks\nCyborg Weapon \u2014 Enalrem \xB7 SciFi Gun \u2014 Slav92</size>\n\nEnergy gun \xB7 DailyArt / Laser Gun \xB7 Delincoter\nCC BY 4.0 \xB7 Modelos adaptados a Unity URP\nhttps://sketchfab.com/3d-models/energy-gun-739f663205ec4635a93293a3427246f8\nhttps://sketchfab.com/3d-models/laser-gun-40d21fa900cc42ee9393e4459e1d4e60"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -12356,7 +12512,7 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 8
@@ -12370,7 +12526,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -12458,15 +12614,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "MEN\xDA PRINCIPAL"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4290632160
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -12493,10 +12649,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 2
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -12507,7 +12663,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -12595,15 +12751,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: ESC
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -12620,8 +12776,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12
-  m_fontSizeBase: 12
+  m_fontSize: 14
+  m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -12630,10 +12786,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -12644,7 +12800,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 00000000u
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -12732,15 +12888,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: ESC
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
+  m_sharedMaterial: {fileID: 3630614870548673213, guid: b0b1eb5695d53c84dabf64b6ed6220ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -12757,8 +12913,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12
-  m_fontSizeBase: 12
+  m_fontSize: 14
+  m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -12767,10 +12923,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.15
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -12781,7 +12937,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 00000000u
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -12915,7 +13071,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -12999,15 +13155,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: NUEVA PARTIDA
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.9, g: 0.85, b: 0.7, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -13034,10 +13190,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -13048,7 +13204,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -13182,7 +13338,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -13303,15 +13459,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: VOLVER
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -13334,14 +13490,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 2
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -13352,7 +13508,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -13697,15 +13853,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: OPCIONES
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -13728,14 +13884,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 3
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -13746,7 +13902,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -13826,7 +13982,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_Color: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -13944,17 +14100,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "CR\xC9DITOS"
+  m_text: "Cr\xE9ditos"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4290632160
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -13977,14 +14133,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 2
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -13995,7 +14151,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -14083,15 +14239,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: VOLVER
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -14114,14 +14270,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 2
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -14132,7 +14288,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -14287,7 +14443,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_Color: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -14563,7 +14719,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_Color: {r: 0.1254902, g: 0.1764706, b: 0.24313726, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -14674,7 +14830,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.97}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -14682,8 +14838,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 6
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.7}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.7}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
   cut: 6
   details: 0
 --- !u!222 &2064080084
@@ -14857,17 +15013,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: JUGAR
+  m_text: Jugar
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4290632160
-  m_fontColor: {r: 0.88, g: 0.85, b: 0.74, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.91764706, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -14890,14 +15046,14 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
-  m_characterSpacing: 2
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -14908,7 +15064,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
@@ -14987,7 +15143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.97}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.97}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -14995,8 +15151,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 6
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.7}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.7}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
   cut: 5
   details: 0
 --- !u!222 &2079362809
@@ -15057,7 +15213,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHudGraphic
   m_Material: {fileID: 0}
-  m_Color: {r: 0.015, g: 0.045, b: 0.04, a: 0.97}
+  m_Color: {r: 0.1764706, g: 0.24313726, b: 0.32156864, a: 0.97}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -15065,9 +15221,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   shape: 0
-  outline: {r: 0.68, g: 0.69, b: 0.58, a: 0.7}
-  accent: {r: 0.2, g: 0.87, b: 0.75, a: 1}
-  cut: 20
+  outline: {r: 0.3764706, g: 0.45882353, b: 0.5411765, a: 0.7}
+  accent: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
+  cut: 10
   details: 1
 --- !u!222 &2089557984
 CanvasRenderer:
@@ -15211,15 +15367,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0%
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
+  m_sharedMaterial: {fileID: -1356209766748967813, guid: 2f363b6c44a40234b9d901b2a63ac480, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.2, g: 0.87, b: 0.75, a: 1}
+  m_fontColor: {r: 0.654902, g: 0.80784315, b: 0.49019608, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -15246,10 +15402,10 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.7
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 2
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -15260,7 +15416,7 @@ MonoBehaviour:
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
   m_ActiveFontFeatures: 00000000u
-  m_enableExtraPadding: 0
+  m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1

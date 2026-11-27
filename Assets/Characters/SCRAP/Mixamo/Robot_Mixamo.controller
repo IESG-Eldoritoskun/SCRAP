@@ -22,7 +22,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -203655887218126122, guid: fd41583ebedca334db4632beada14e1f, type: 3}
+  m_Motion: {fileID: 7400000, guid: 2ee5817d8201b1147b96159f3d00cd65, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -48,7 +48,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -203655887218126122, guid: fb960b91b08dc044aab9e5d7b534a516, type: 3}
+  m_Motion: {fileID: 7400000, guid: f3d5d7df5aa4f194c98584394f40f3a7, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -143,7 +143,7 @@ BlendTree:
   m_Name: Crouch Idle Walk
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: -203655887218126122, guid: 6077754c1433fbc4894bd25934fbeee2, type: 3}
+    m_Motion: {fileID: 7400000, guid: cd577792cab58444391e849cd9ee5dfb, type: 2}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -151,7 +151,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: -203655887218126122, guid: d1c3a2f993dcccf479d2407c56c9ae77, type: 3}
+    m_Motion: {fileID: 7400000, guid: 1332444d4807b05469bd1e1ae4cb5c41, type: 2}
     m_Threshold: 1.1
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -329,7 +329,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -203655887218126122, guid: d1c3a2f993dcccf479d2407c56c9ae77, type: 3}
+  m_Motion: {fileID: 7400000, guid: 1332444d4807b05469bd1e1ae4cb5c41, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -432,7 +432,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -203655887218126122, guid: 5fb9a3f365e09754991f4026472f55d1, type: 3}
+  m_Motion: {fileID: 7400000, guid: 11c8c35e4141beb42a966df4f6849f54, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -460,7 +460,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -203655887218126122, guid: addb093a077cf4348b6ff730394f9c97, type: 3}
+  m_Motion: {fileID: 7400000, guid: 63630c722fdf5dd44ba80020981eed59, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -489,7 +489,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 6e27d57a461a76b4998ebddfdfff82af, type: 2}
+  m_Motion: {fileID: 7400000, guid: b3c8740eda1b0934fa9410d77446d42f, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -565,7 +565,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -203655887218126122, guid: ca9e9d28f3a40a34fae0d525638be147, type: 3}
+  m_Motion: {fileID: 7400000, guid: f3d5d7df5aa4f194c98584394f40f3a7, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -591,7 +591,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -203655887218126122, guid: 6077754c1433fbc4894bd25934fbeee2, type: 3}
+  m_Motion: {fileID: 7400000, guid: cd577792cab58444391e849cd9ee5dfb, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -606,7 +606,7 @@ BlendTree:
   m_Name: Idle Walk Run
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: -203655887218126122, guid: 72f4a2a6f4ac3e44db815d869acd3bdf, type: 3}
+    m_Motion: {fileID: 7400000, guid: ee0fad4ff26cbb14fac5d9dc7166b7e2, type: 2}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -614,7 +614,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: -203655887218126122, guid: 0284c0f2e22d8474f90accd7edc8b658, type: 3}
+    m_Motion: {fileID: 7400000, guid: 6ab1d1e6377f2eb4d9e2e02431765326, type: 2}
     m_Threshold: 2.2
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1.5
@@ -622,7 +622,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: -203655887218126122, guid: f348a3c598c7132438e7710fe25a8b87, type: 3}
+    m_Motion: {fileID: 7400000, guid: ab25c391415d42442b52d8acfd94dbb9, type: 2}
     m_Threshold: 5.5
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1.2
@@ -656,7 +656,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -203655887218126122, guid: e7101aa2baaebaa4c85a059fe8269451, type: 3}
+  m_Motion: {fileID: 7400000, guid: fd889a095390b7b4386b3c0381b4a5c6, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -736,7 +736,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 1
-  m_Motion: {fileID: 7400000, guid: 6e27d57a461a76b4998ebddfdfff82af, type: 2}
+  m_Motion: {fileID: 7400000, guid: b3c8740eda1b0934fa9410d77446d42f, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 

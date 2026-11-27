@@ -25,14 +25,14 @@ public sealed class ScrapBatteryHud : MonoBehaviour
         if ((modules && modules.PanelOpen) || (integrity && integrity.IsDead)) { interactionPanel.SetActive(false); return; }
         fill.fillAmount = battery.Fraction;
         fill.rectTransform.localScale = new Vector3(battery.Fraction, 1, 1);
-        fill.color = battery.Fraction <= .1f ? new Color(1,.3f,.2f) :
-            battery.Fraction <= .25f ? new Color(1,.7f,.2f) : new Color(.2f,.85f,.8f);
-        if(battery.RecentlyDamaged)fill.color=new Color(1f,.22f,.12f);
+        fill.color = battery.Fraction <= .1f ? ScrapUiTheme.Danger :
+            battery.Fraction <= .25f ? ScrapUiTheme.Amber : ScrapUiTheme.Leaf;
+        if(battery.RecentlyDamaged)fill.color=ScrapUiTheme.Danger;
         energyText.text = Mathf.CeilToInt(battery.Fraction * 100) + "%";
         rangeText.text = battery.Energy <= 0 ? "RESERVA · Marcha de emergencia" :
             "AUTONOMÍA · " + Mathf.FloorToInt(battery.WalkingRange) + " m";
         if (segments != null) for (int i=0;i<segments.Length;i++) if(segments[i])
-            segments[i].color = battery.Fraction > i/(float)segments.Length ? fill.color : new Color(.26f,.29f,.27f,.8f);
+            segments[i].color = battery.Fraction > i/(float)segments.Length ? fill.color : ScrapUiTheme.Alpha(ScrapUiTheme.Raised,.8f);
         var gate = ScrapEnergyGate.Nearby(battery.transform.position);
         promptText.text = !battery.NearbyStation ? (gate ? gate.Prompt : "") : battery.IsCharging ? "RECARGANDO…  ·  Muévete para cancelar" :
             battery.Fraction >= .999f ? "BATERÍA COMPLETA" : "E  ·  Recargar batería";

@@ -20,18 +20,18 @@ public sealed class ScrapPauseView : MonoBehaviour
     private bool previousAudio, previousCursor, leaving;
     private CursorLockMode previousLock;
     private int changedFrame = -1;
-    private readonly Color ivory = new Color(.88f,.85f,.73f), teal = new Color(.12f,.85f,.77f);
+    private readonly Color ivory = ScrapUiTheme.Text, teal = ScrapUiTheme.Leaf;
 
     private void Awake() { Active=this; modules=GetComponent<ScrapRobotModules>(); health=GetComponent<ScrapRobotIntegrity>(); }
     private void Update()
     {
         if (!Application.isFocused || leaving || Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
         if (IsOpen) { if(options.activeSelf || confirmation.activeSelf) ShowMain(); else Resume(); }
-        else if (!health.IsDead && !modules.PanelOpen && !modules.HelpOpen && Time.timeScale>0 && !FindAnyObjectByType<ScrapMainMenu>()) Open();
+        else if (!health.IsDead && !modules.PanelOpen && !modules.InventoryOpen && !modules.MapOpen && !modules.HelpOpen && Time.timeScale>0 && !FindAnyObjectByType<ScrapMainMenu>()) Open();
     }
     public void Open()
     {
-        if(IsOpen || leaving || health.IsDead || modules.PanelOpen || modules.HelpOpen || Time.timeScale<=0) return;
+        if(IsOpen || leaving || health.IsDead || modules.PanelOpen || modules.InventoryOpen || modules.MapOpen || modules.HelpOpen || Time.timeScale<=0) return;
         if(!window) Build();
         previousScale=Time.timeScale; previousAudio=AudioListener.pause;
         previousLock=Cursor.lockState; previousCursor=Cursor.visible;
@@ -108,7 +108,7 @@ public sealed class ScrapPauseView : MonoBehaviour
     }
     private UnityEngine.UI.Button Button(string label,Transform parent,float x,float y,float w,UnityEngine.Events.UnityAction action)
     {
-        var r=Rect(label,parent,x,y,w,62);var g=r.gameObject.AddComponent<ScrapHudGraphic>();g.shape=ScrapHudGraphic.Shape.Key;g.color=new Color(.025f,.08f,.07f);g.outline=ivory;g.accent=teal;g.details=false;
+        var r=Rect(label,parent,x,y,w,62);var g=r.gameObject.AddComponent<ScrapHudGraphic>();g.shape=ScrapHudGraphic.Shape.Key;g.color=ScrapUiTheme.Surface;g.outline=ivory;g.accent=teal;g.details=false;
         var b=r.gameObject.AddComponent<UnityEngine.UI.Button>();b.targetGraphic=g;b.onClick.AddListener(action);
         var colors=b.colors;colors.highlightedColor=new Color(.4f,1, .9f);colors.selectedColor=colors.highlightedColor;b.colors=colors;
         Text("Texto",r,label,0,0,w-32,62,23).alignment=TextAlignmentOptions.Center;return b;
@@ -120,9 +120,9 @@ public sealed class ScrapPauseView : MonoBehaviour
         var canvas=window.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=200;
         var scaler=window.GetComponent<UnityEngine.UI.CanvasScaler>();scaler.uiScaleMode=UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1920,1080);scaler.matchWidthOrHeight=.5f;
         window.AddComponent<UnityEngine.UI.Image>().color=new Color(.003f,.012f,.01f,.88f);
-        var frame=Rect("Panel",window.transform,0,0,850,790).gameObject.AddComponent<ScrapHudGraphic>();frame.shape=ScrapHudGraphic.Shape.Frame;frame.cut=26;frame.color=new Color(.015f,.045f,.04f,1);frame.outline=ivory;frame.accent=teal;frame.raycastTarget=false;
+        var frame=Rect("Panel",window.transform,0,0,850,790).gameObject.AddComponent<ScrapHudGraphic>();frame.shape=ScrapHudGraphic.Shape.Frame;frame.cut=26;frame.color=ScrapUiTheme.Alpha(ScrapUiTheme.Panel, 1);frame.outline=ivory;frame.accent=teal;frame.raycastTarget=false;
         Text("Marca",frame.transform,"S C R A P  /  SISTEMA DEL ROBOT",0,322,710,36,19).color=teal;
-        Text("Título",frame.transform,"EN PAUSA",0,250,710,70,48);
+        Text("Título",frame.transform,"Un momento de calma",0,250,710,70,42);
         status=Text("Estado",frame.transform,"",0,-270,710,60,19);
         Text("Ayuda",frame.transform,"ESC · Volver     /     Flechas · Navegar     /     Enter · Seleccionar",0,-335,710,35,17).color=teal;
         main=Rect("Principal",frame.transform,0,0,720,420).gameObject;
@@ -139,6 +139,7 @@ public sealed class ScrapPauseView : MonoBehaviour
         Text("Mensaje",confirmation.transform,"¿VOLVER AL MENÚ PRINCIPAL?\n\nSe guardará tu progreso antes de salir.\nPodrás retomarlo con Continuar.",0,65,710,170,25);
         Button("GUARDAR Y VOLVER",confirmation.transform,0,-75,710,ReturnToMenu);
         cancel=Button("CANCELAR",confirmation.transform,0,-160,710,ShowMain);
+        ScrapUiTheme.Apply(window);
         window.SetActive(false);
     }
     private void OnDisable(){if(IsOpen){Restore();if(window)window.SetActive(false);}if(createdInput)Destroy(createdInput);}

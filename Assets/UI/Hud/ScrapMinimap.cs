@@ -44,7 +44,7 @@ public sealed class ScrapMinimap : MaskableGraphic
         else if(Vector2.Distance(new Vector2(center.x,center.z),new Vector2(420,0))<24){center=new Vector3(420,0,1.41f);span=52;}
         if(worldOverview){center=new Vector3(210,0,-25);span=520;}
         Vector2 Map(Vector3 p)=>r.center+new Vector2(p.x-center.x,p.z-center.z)*(r.width/span);
-        Color grid=new Color(.22f,.42f,.40f,.13f);
+        Color grid=ScrapUiTheme.Alpha(ScrapUiTheme.Border,.18f);
         for(int i=0;i<=8;i++){float x=Mathf.Lerp(r.xMin,r.xMax,i/8f),y=Mathf.Lerp(r.yMin,r.yMax,i/8f);ScrapHudGraphic.Line(vh,new Vector2(x,r.yMin),new Vector2(x,r.yMax),grid,.6f);ScrapHudGraphic.Line(vh,new Vector2(r.xMin,y),new Vector2(r.xMax,y),grid,.6f);}
         foreach(var f in footprints)
         {
@@ -52,9 +52,9 @@ public sealed class ScrapMinimap : MaskableGraphic
             var lo=Map(f.bounds.min);var hi=Map(f.bounds.max);
             if(hi.x<r.xMin||lo.x>r.xMax||hi.y<r.yMin||lo.y>r.yMax)continue;
             lo=Vector2.Max(lo,r.min);hi=Vector2.Min(hi,r.max);var box=Rect.MinMaxRect(lo.x,lo.y,hi.x,hi.y);
-            var tint=f.floor?new Color(.15f,.28f,.26f,.35f):new Color(.58f,.60f,.47f,.13f);
+            var tint=f.floor?ScrapUiTheme.Alpha(ScrapUiTheme.Raised,.4f):ScrapUiTheme.Alpha(ScrapUiTheme.Muted,.13f);
             ScrapHudGraphic.Polygon(vh,new[]{lo,new Vector2(hi.x,lo.y),hi,new Vector2(lo.x,hi.y)},tint);
-            if(!f.floor)ScrapHudGraphic.Stroke(vh,box,f.wall?new Color(.86f,.81f,.62f,.85f):new Color(.62f,.64f,.52f,.35f),f.wall?1.5f:.7f);
+            if(!f.floor)ScrapHudGraphic.Stroke(vh,box,f.wall?ScrapUiTheme.Alpha(ScrapUiTheme.Text,.85f):ScrapUiTheme.Alpha(ScrapUiTheme.Muted,.35f),f.wall?1.5f:.7f);
         }
         void Marker(Vector3 position,Color tint,float size,bool diamond){var p=Map(position);if(!r.Contains(p))return;if(diamond){var a=new[]{p+Vector2.up*size,p+Vector2.right*size,p+Vector2.down*size,p+Vector2.left*size};for(int i=0;i<4;i++)ScrapHudGraphic.Line(vh,a[i],a[(i+1)%4],tint,2);}else{ScrapHudGraphic.Stroke(vh,new Rect(p.x-size,p.y-size,size*2,size*2),tint,1.5f);}}
         foreach(var station in ScrapChargingStation.ActiveStations)if(station)Marker(station.transform.position,new Color(.1f,.9f,.75f),4,false);

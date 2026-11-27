@@ -27,19 +27,19 @@ public sealed class ScrapMenuItem : MonoBehaviour, ISelectHandler, IDeselectHand
     private void Refresh()
     {
         bool active = selected || hovered;
-        if (label) label.color = active ? new Color(.20f, .87f, .75f) : new Color(.88f, .85f, .74f);
+        if (label) label.color = active ? ScrapUiTheme.Leaf : ScrapUiTheme.Text;
         if (accent)
         {
             accent.enabled = active;
-            accent.color = new Color(.20f, .87f, .75f);
+            accent.color = ScrapUiTheme.Leaf;
         }
-        if (background) background.color = new Color(.015f, .045f, .04f, active ? .94f : .78f);
+        if (background) background.color = ScrapUiTheme.Alpha(ScrapUiTheme.Panel, active ? .94f : .78f);
         if (frame)
         {
-            frame.color = new Color(.015f, .045f, .04f, active ? .97f : .90f);
-            frame.outline = active ? new Color(.20f, .87f, .75f) : new Color(.68f, .69f, .58f, .60f);
-            frame.accent = active ? new Color(.20f, .87f, .75f) : new Color(.14f, .43f, .36f, .65f);
+            frame.color = ScrapUiTheme.Alpha(ScrapUiTheme.Panel, active ? .97f : .90f);
+            frame.outline = active ? ScrapUiTheme.Leaf : new Color(.68f, .69f, .58f, .60f);
+            frame.accent = active ? ScrapUiTheme.Leaf : new Color(.14f, .43f, .36f, .65f);
         }
-        if (indexLabel) indexLabel.color = active ? new Color(.20f, .87f, .75f) : new Color(.54f, .66f, .64f);
+        if (indexLabel) indexLabel.color = active ? ScrapUiTheme.Leaf : ScrapUiTheme.Muted;
     }
 }

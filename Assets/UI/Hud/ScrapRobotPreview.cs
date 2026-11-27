@@ -25,7 +25,7 @@ public sealed class ScrapRobotPreview : MonoBehaviour
         animator.Rebind();animator.SetFloat("Speed",0);animator.SetBool("Grounded",true);animator.SetBool("Crouched",false);animator.Update(0);
         var renderers=model.GetComponentsInChildren<Renderer>();var bounds=renderers[0].bounds;foreach(var r in renderers)bounds.Encapsulate(r.bounds);
         var cameraObject=new GameObject("Cámara de equipamiento",typeof(Camera));cameraObject.transform.SetParent(stage.transform,false);
-        var camera=cameraObject.GetComponent<Camera>();camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.015f,.045f,.04f,1);camera.cullingMask=1<<PreviewLayer;camera.nearClipPlane=.05f;camera.farClipPlane=15;camera.fieldOfView=30;
+        var camera=cameraObject.GetComponent<Camera>();camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=ScrapUiTheme.Panel;camera.cullingMask=1<<PreviewLayer;camera.nearClipPlane=.05f;camera.farClipPlane=15;camera.fieldOfView=30;
         float distance=bounds.size.y*.5f/Mathf.Tan(15*Mathf.Deg2Rad)*1.13f;
         cameraObject.transform.position=bounds.center+new Vector3(0,0,-distance);cameraObject.transform.LookAt(bounds.center);
         var data=camera.GetUniversalAdditionalCameraData();data.renderPostProcessing=false;data.renderShadows=false;data.volumeLayerMask=0;
@@ -35,7 +35,7 @@ public sealed class ScrapRobotPreview : MonoBehaviour
             var go=new GameObject(name,typeof(Light));go.transform.SetParent(stage.transform,false);go.transform.position=bounds.center+position;go.transform.LookAt(bounds.center);
             var light=go.GetComponent<Light>();light.type=LightType.Spot;light.spotAngle=65;light.range=12;light.intensity=intensity;light.color=color;light.cullingMask=1<<PreviewLayer;light.renderingLayerMask=(int)PreviewLighting;light.shadows=LightShadows.None;go.AddComponent<UniversalAdditionalLightData>().renderingLayers=(RenderingLayerMask)PreviewLighting;return light;
         }
-        Lamp("Luz principal",new Vector3(-1,1,-2),16,new Color(.9f,.96f,1));Lamp("Relleno turquesa",new Vector3(1,.3f,-1.5f),7,new Color(.3f,1,.85f));
+        Lamp("Luz principal",new Vector3(-1,1,-2),10,new Color(.9f,.96f,1));Lamp("Relleno turquesa",new Vector3(1,.3f,-1.5f),3,new Color(.3f,1,.85f));
         stage.SetActive(false);
     }
     public void SetVisible(bool visible){if(stage)stage.SetActive(visible);}

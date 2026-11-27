@@ -15,6 +15,8 @@ public sealed class ScrapWeaponPose : MonoBehaviour
     private Arm right,left;
     private readonly List<Transform> posedBones=new List<Transform>();
     private Quaternion[] pausedRotations;
+    private Quaternion[] animatedRotations;
+    private bool hasAnimatedPose;
     private sealed class Finger { public Transform bone; public Vector3 axis; public float angle; }
     private sealed class Arm
     {
@@ -41,7 +43,8 @@ public sealed class ScrapWeaponPose : MonoBehaviour
             posedBones.Add(arm.upper);posedBones.Add(arm.lower);posedBones.Add(arm.hand);
             foreach(var finger in arm.fingers)posedBones.Add(finger.bone);
         }
-        pausedRotations=new Quaternion[posedBones.Count];CachePose();
+        pausedRotations=new Quaternion[posedBones.Count];
+        animatedRotations=new Quaternion[posedBones.Count];CachePose();
         if(firstPersonArms)
         {
             var source=animator.GetComponentInChildren<SkinnedMeshRenderer>();
@@ -69,10 +72,23 @@ public sealed class ScrapWeaponPose : MonoBehaviour
             for(int joint=0;joint<3;joint++)
             {
                 var bone=animator.GetBoneTransform((HumanBodyBones)((int)names[finger]+joint));if(!bone)continue;
-                arm.fingers.Add(new Finger{bone=bone,axis=bone.InverseTransformDirection(Vector3.Cross(forward,normal)).normalized,angle=-1.6f*(finger==0?12:finger==1?12:joint==1?32:22)});
+                arm.fingers.Add(new Finger{bone=bone,axis=bone.InverseTransformDirection(Vector3.Cross(forward,normal)).normalized,angle=-.75f*(finger==0?12:finger==1?12:joint==1?32:22)});
             }
         }
         return arm;
+    }
+    private void Update()
+    {
+        // Remove last frame's procedural offsets before the Animator evaluates.
+        // Clips with Write Defaults disabled may not rewrite every finger joint.
+        if(!hasAnimatedPose||Time.timeScale<=0||Time.deltaTime<=0)return;
+        RestoreAnimatedPose();
+    }
+    private void RestoreAnimatedPose()
+    {
+        if(!hasAnimatedPose)return;
+        for(int i=0;i<posedBones.Count;i++)if(posedBones[i])posedBones[i].localRotation=animatedRotations[i];
+        hasAnimatedPose=false;
     }
     private void LateUpdate()
     {
@@ -88,6 +104,8 @@ public sealed class ScrapWeaponPose : MonoBehaviour
         if(!player.enabled)return;
         weight=Mathf.MoveTowards(weight,visible?1:0,Time.deltaTime*6);
         if(weight<=0&&cast<=0)return;
+        for(int i=0;i<posedBones.Count;i++)if(posedBones[i])animatedRotations[i]=posedBones[i].localRotation;
+        hasAnimatedPose=true;
         if(weight>0){Pose(right,true);Pose(left,false);}
         if(cast>0)
         {
@@ -132,6 +150,6 @@ public sealed class ScrapWeaponPose : MonoBehaviour
         arm.hand.rotation=Quaternion.Slerp(arm.hand.rotation,handRotation,blend);
         foreach(var finger in arm.fingers)finger.bone.localRotation*=Quaternion.AngleAxis(finger.angle*blend,finger.axis);
     }
-    private void OnDisable(){if(arms)arms.enabled=false;weight=0;}
+    private void OnDisable(){RestoreAnimatedPose();if(arms)arms.enabled=false;weight=0;}
     private void OnDestroy(){if(arms)Destroy(arms.gameObject);}
 }
