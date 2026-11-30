@@ -7,13 +7,13 @@ public sealed class ScrapEnemyVitality : MonoBehaviour
     public float Current=>current;
     public bool IsStunned=>Time.time<stunUntil;
     public bool IsDefeated=>current<=0;
-    public bool Heavy=>GetComponent<ScrapHeavyRobotEnemy>();
+    public bool Heavy{get{var enemy=GetComponent<ScrapHeavyRobotEnemy>();return enemy&&!enemy.lightVariant;}}
     private void Awake(){current=maximum;}
     public void Restore(float value,bool active){current=Mathf.Clamp(value,0,maximum);gameObject.SetActive(active&&current>0);}
     public bool TakeDamage(float amount,Vector3 point,bool pulse=false)
     {
         if(current<=0||amount<=0)return false;
-        var heavy=GetComponent<ScrapHeavyRobotEnemy>();float armor=heavy&&heavy.State!="RECUPERANDO"?.35f:1f;
+        var heavy=GetComponent<ScrapHeavyRobotEnemy>();float armor=Heavy&&heavy.State!="RECUPERANDO"?.35f:1f;
         float applied=Mathf.Min(current,amount*armor);current=Mathf.Max(0,current-applied);if(pulse)stunUntil=Time.time+(Heavy?.8f:3f);
         var combat=ScrapSaveSystem.Active?ScrapSaveSystem.Active.GetComponent<ScrapCombatAbilities>():FindAnyObjectByType<ScrapCombatAbilities>();
         if(combat)

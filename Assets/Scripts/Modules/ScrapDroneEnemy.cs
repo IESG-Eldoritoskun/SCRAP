@@ -11,6 +11,9 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     public float attackDistance=1.8f;
     public float batteryDamage=5f;
     public float attackInterval=1.5f;
+    public float patrolSpeed=1.2f;
+    public float chaseSpeed=2.8f;
+    public ScrapMeleeStrike melee;
     public Light statusLight;
     public ScrapRobotGroup group;
     private NavMeshAgent agent;
@@ -22,7 +25,9 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     private int point;
     private float nextThink,lastSeen=-100,nextAttack;
     public string State {get;private set;}="PATRULLA";
-    public int Hits {get;private set;}
+    private int directHits;
+    public int Hits=>directHits+(melee?melee.Hits:0);
+    public void Alert(Vector3 position){lastKnown=position;lastSeen=Time.time;if(group)group.ReportContact(position);}
     private void Start()
     {
         agent=GetComponent<NavMeshAgent>();home=transform.position;
@@ -53,7 +58,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     private void Update()
     {
         if(!agent||!agent.enabled)return;
-        var vitality=GetComponent<ScrapEnemyVitality>();if(vitality&&vitality.IsStunned){if(agent.isOnNavMesh)agent.isStopped=true;State="ATURDIDO";return;}
+        var vitality=GetComponent<ScrapEnemyVitality>();if(vitality&&vitality.IsStunned){if(melee)melee.CancelStrike();if(agent.isOnNavMesh)agent.isStopped=true;State="ATURDIDO";return;}
         if(!agent.isOnNavMesh)
         {
             if(Time.time<nextThink)return;
@@ -68,6 +73,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
             playerCollider=player.GetComponent<CharacterController>();
         }
         if(!player.enabled||(modules&&modules.BlocksGameplayInput)){agent.isStopped=true;return;}
+        if(melee&&melee.IsBusy){agent.isStopped=true;State=melee.State;return;}
         if(Time.time<nextThink)return;nextThink=Time.time+.2f;
         float distance=Vector3.Distance(transform.position,player.transform.position);
         bool inTerritory=group?group.InTerritory(player.transform.position):Vector3.Distance(home,player.transform.position)<leashDistance;
@@ -85,19 +91,20 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
             if(Time.time>=nextAttack&&battery&&battery.Energy>0&&(!group||group.TryAttack()))
             {
                 nextAttack=Time.time+attackInterval;
+                if(melee){melee.BeginStrike(player,battery,modules,batteryDamage);return;}
                 if(ScrapDeployableBarrier.AbsorbBetween(transform.position+Vector3.up*.65f,playerCollider.bounds.center,batteryDamage))return;
-                battery.TakeDamage(batteryDamage);if(battery.LastDamageAmount<=0)return;Hits++;
+                battery.TakeDamage(batteryDamage);if(battery.LastDamageAmount<=0)return;directHits++;
                 if(modules)modules.ShowWorldNotice("DRON HOSTIL · −"+batteryDamage.ToString("0")+" de batería · Aléjate o rompe su visión");
             }
         }
         else if(pursue)
         {
-            State="PERSECUCIÓN";agent.speed=2.8f;
+            State="PERSECUCIÓN";agent.speed=chaseSpeed;
             if(!Go(group?group.PursuitDestination(agent,lastKnown):lastKnown))lastSeen=-100;
         }
         else
         {
-            State=group&&group.Regrouping(agent)?"REAGRUPANDO":"PATRULLA";agent.speed=group?group.Speed(agent,1.2f):1.2f;
+            State=group&&group.Regrouping(agent)?"REAGRUPANDO":"PATRULLA";agent.speed=group?group.Speed(agent,patrolSpeed):patrolSpeed;
             if(group){Go(group.PatrolDestination(agent));}
             else{
             // The arrival threshold must include stoppingDistance, or patrol stalls forever.

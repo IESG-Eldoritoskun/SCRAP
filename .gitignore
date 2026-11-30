@@ -1785,3 +1785,13 @@ Thumbs.db
 !/Assets/Resources/ScrapUI.meta
 !/Assets/Resources/ScrapUI/
 !/Assets/Resources/ScrapUI/**
+
+# Versiones derivadas low-poly de robots NPC
+!/Assets/World/LowPolyRobots.meta
+!/Assets/World/LowPolyRobots/
+!/Assets/World/LowPolyRobots/**
+
+# Robots originales generados para SCRAP con Tripo
+!/Assets/Characters/Enemies.meta
+!/Assets/Characters/Enemies/
+!/Assets/Characters/Enemies/**

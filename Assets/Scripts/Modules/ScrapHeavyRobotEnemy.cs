@@ -7,6 +7,9 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
 {
     public enum Role { Guardian, Gunner }
     public Role role;
+    public bool lightVariant;
+    public ScrapRobotGroup group;
+    public Material shotMaterial;
     public Vector3[] patrolPoints;
     public Animator animator;
     public Transform muzzle;
@@ -32,6 +35,10 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
     private bool charging;
     public string State { get; private set; } = "PATRULLA";
     public int Hits { get; private set; }
+    public bool IsAttacking => charging || shots > 0 || Time.time < recoverUntil;
+    public float ChargeProgress => charging ? Mathf.Clamp01(1f-(attackAt-Time.time)/Mathf.Max(.01f,windup)) : shots > 0 || Time.time < beamUntil ? 1f : 0f;
+    public Vector3 AimPoint => aim;
+    public void Alert(Vector3 position){lastKnown=position;lastSeen=Time.time;if(group)group.ReportContact(position);}
 
     private void Start()
     {
@@ -74,9 +81,14 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
     private void Hurt(float amount)
     {
         if(ScrapDeployableBarrier.AbsorbBetween(Muzzle,PlayerCenter,amount))return;
-        if (!integrity || !integrity.TakeDamage(amount)) return;
+        if(lightVariant)
+        {
+            var battery=player.GetComponent<ScrapBattery>();if(!battery)return;
+            battery.TakeDamage(amount);if(battery.LastDamageAmount<=0)return;
+        }
+        else if (!integrity || !integrity.TakeDamage(amount)) return;
         Hits++;
-        if (modules) modules.ShowWorldNotice((role == Role.Guardian ? "GUARDIÁN" : "ARTILLERO") + " · −" + amount.ToString("0") + " de integridad");
+        if (modules) modules.ShowWorldNotice((role == Role.Guardian ? "GUARDIÁN" : "ARTILLERO") + " · −" + amount.ToString("0") + (lightVariant?" de batería":" de integridad"));
     }
 
     private void DrawWarning()
@@ -139,7 +151,7 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
         }
         if (animator) animator.SetFloat("Speed", agent.velocity.magnitude);
         if (statusLight) statusLight.color = charging ? Color.red : new Color(1f, .35f, .06f);
-        bool inTerritory = Vector3.Distance(home, player.transform.position) < territoryRadius;
+        bool inTerritory = group ? group.InTerritory(player.transform.position) : Vector3.Distance(home, player.transform.position) < territoryRadius;
         if (!inTerritory && (charging || shots > 0)) { CancelAttack(); recoverUntil = Time.time + recovery; }
         if (charging && Time.time >= attackAt)
         {
@@ -149,6 +161,7 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
             if (animator) animator.SetTrigger("Fire");
             if (role == Role.Guardian)
             {
+                ScrapCombatFeedback.Sound("impact",Muzzle,false,.24f);
                 beamUntil = Time.time + .2f;
                 var delta = player.transform.position - transform.position;
                 float vertical = Mathf.Abs(delta.y); delta.y = 0;
@@ -160,6 +173,8 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
         {
             shots--; nextShot = Time.time + .18f; beamUntil = Time.time + .09f;
             Vector3 delta = aim - Muzzle;
+            ScrapCombatFeedback.Sound("rifle",Muzzle,false,lightVariant?.12f:.19f);
+            if(shotMaterial)ScrapCombatFeedback.Flash(shotMaterial,Muzzle,delta.normalized,new Color(1f,.65f,.25f),!lightVariant);
             var hits = Physics.RaycastAll(Muzzle, delta.normalized, delta.magnitude + .3f, ~0, QueryTriggerInteraction.Ignore);
             System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
             foreach (var hit in hits)
@@ -182,26 +197,28 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
         float detect = detectionDistance * (player.IsCrouched ? .6f : 1f);
         var combat=player.GetComponent<ScrapCombatAbilities>();
         bool visible = (!combat || !combat.IsCloaked) && inTerritory && distance < detectionDistance + 5f && ClearLine(PlayerCenter);
+        if(group&&group.GetContact(out var shared)){lastKnown=shared;lastSeen=group.ContactTime;}
         if (visible && (distance < detect || State == "PERSECUCIÓN" || Time.time - lastSeen < 3f))
-        { lastSeen = Time.time; lastKnown = player.transform.position; }
+        { lastSeen = Time.time; lastKnown = player.transform.position;if(group)group.ReportContact(lastKnown); }
         if (inTerritory && Time.time - lastSeen < 3f)
         {
             if (visible && distance <= attackRange)
             {
                 agent.isStopped = true;
+                if(group&&!group.TryAttack())return;
                 Vector3 direction = player.transform.position - transform.position; direction.y = 0;
                 if (direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
                 aim = PlayerCenter;
                 charging = true; attackAt = Time.time + windup; State = "CARGANDO";
                 if (modules) modules.ShowWorldNotice(role == Role.Guardian ? "GUARDIÁN · Sal del círculo de impacto" : "ARTILLERO · Apártate de la línea de tiro");
             }
-            else { State = "PERSECUCIÓN"; Go(lastKnown, chaseSpeed); }
+            else { State = "PERSECUCIÓN"; Go(group?group.PursuitDestination(agent,lastKnown):lastKnown, chaseSpeed); }
         }
         else
         {
             State = "PATRULLA";
             if (!agent.pathPending && (!agent.hasPath || agent.remainingDistance <= agent.stoppingDistance + .25f)) waypoint = (waypoint + 1) % patrolPoints.Length;
-            Go(patrolPoints[waypoint], patrolSpeed);
+            Go(group?group.PatrolDestination(agent):patrolPoints[waypoint], patrolSpeed);
         }
     }
 

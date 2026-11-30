@@ -16,16 +16,17 @@ public sealed class ScrapServiceRobot : MonoBehaviour
     private Vector3 rest;
     private Quaternion rotation;
     private ScrapFirstPersonPlayer player;
+    private bool animatedVisual;
     private void Start()
     {
-        if(visual){rest=visual.localPosition;rotation=visual.localRotation;}
+        if(visual){rest=visual.localPosition;rotation=visual.localRotation;animatedVisual=visual.GetComponent<ScrapRobotVisualMotion>();}
         player=FindAnyObjectByType<ScrapFirstPersonPlayer>();
         agent=GetComponent<NavMeshAgent>();
     }
     private void Update()
     {
         UpdatePatrol();
-        if(visual){visual.localPosition=rest+Vector3.up*(hover?Mathf.Sin(Time.time*1.2f)*.045f:0);visual.localRotation=rotation*Quaternion.Euler(0,Mathf.Sin(Time.time*.35f)*8,0);}
+        if(visual&&!animatedVisual){visual.localPosition=rest+Vector3.up*(hover?Mathf.Sin(Time.time*1.2f)*.045f:0);visual.localRotation=rotation*Quaternion.Euler(0,Mathf.Sin(Time.time*.35f)*8,0);}
         if(label&&Camera.main)
         {
             label.rotation=Quaternion.LookRotation(label.position-Camera.main.transform.position);
