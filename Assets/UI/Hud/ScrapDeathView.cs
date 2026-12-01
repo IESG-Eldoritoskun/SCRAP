@@ -19,10 +19,22 @@ public sealed class ScrapDeathView : MonoBehaviour
     private void Start()
     {
         screen.SetActive(false);
+        StyleButton(workshopButton, ScrapUiTheme.Hex(0x264247), ScrapUiTheme.Teal);
+        StyleButton(menuButton, ScrapUiTheme.Hex(0x253445), ScrapUiTheme.Border);
         workshopButton.onClick.AddListener(ReturnToWorkshop);
         menuButton.onClick.AddListener(ReturnToMenu);
         if (integrity) integrity.Died += Show;
         if (integrity && integrity.IsDead) Show();
+    }
+
+    private static void StyleButton(UnityEngine.UI.Button button, Color fill, Color outline)
+    {
+        if (button.targetGraphic is ScrapHudGraphic frame)
+        {
+            frame.color = fill;
+            frame.outline = outline;
+            frame.SetVerticesDirty();
+        }
     }
 
     private void Show()

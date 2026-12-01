@@ -4,7 +4,7 @@ using UnityEngine;
 [DefaultExecutionOrder(250), DisallowMultipleComponent]
 public sealed class ScrapAbilityPresentation : MonoBehaviour
 {
-    private enum Effect { Pulse, Shield, ShieldHit, Dash, Jump, Landing, Cloak, Muzzle }
+    private enum Effect { Pulse, Shield, ShieldHit, Dash, Jump, Landing, Cloak }
     private sealed class Slot
     {
         public GameObject root;
@@ -13,8 +13,8 @@ public sealed class ScrapAbilityPresentation : MonoBehaviour
         public bool follow;
         public Vector3 offset;
     }
-    private readonly Slot[,] bank = new Slot[8, 3];
-    private readonly int[] cursors = new int[8];
+    private readonly Slot[,] bank = new Slot[(int)Effect.Cloak + 1, 3];
+    private readonly int[] cursors = new int[(int)Effect.Cloak + 1];
     private GameObject bankRoot;
     private ScrapCombatAbilities combat;
     private ScrapRobotModules modules;
@@ -40,7 +40,7 @@ public sealed class ScrapAbilityPresentation : MonoBehaviour
         initialized = true;
         bankRoot = new GameObject("SCRAP · Efectos de habilidades");
         UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(bankRoot, gameObject.scene);
-        for (int type = 0; type < 8; type++)
+        for (int type = 0; type < bank.GetLength(0); type++)
         {
             var prefab = Resources.Load<GameObject>("ScrapAbilityFX/" + (Effect)type);
             if (!prefab) continue;
@@ -56,7 +56,7 @@ public sealed class ScrapAbilityPresentation : MonoBehaviour
         hum.clip = Resources.Load<AudioClip>("ScrapAudio/Ambient/StationHum");
         var filter = audio.AddComponent<AudioLowPassFilter>(); filter.cutoffFrequency = 1800;
     }
-    private void Emit(Effect effect, Vector3 position, Quaternion rotation, float scale, bool follow = false, Color? tint = null)
+    private void Emit(Effect effect, Vector3 position, Quaternion rotation, float scale, bool follow = false)
     {
         Initialize();
         int type = (int)effect; var slot = bank[type, cursors[type]++ % 3]; if (slot == null) return;
@@ -64,7 +64,7 @@ public sealed class ScrapAbilityPresentation : MonoBehaviour
         slot.root.transform.SetPositionAndRotation(position, rotation); slot.root.transform.localScale = Vector3.one * scale;
         slot.follow = follow; slot.offset = transform.InverseTransformPoint(position); slot.remaining = 1.25f;
         slot.root.SetActive(true);
-        foreach (var ps in slot.particles) { if (tint.HasValue) { var main = ps.main; main.startColor = tint.Value; } ps.Play(false); }
+        foreach (var ps in slot.particles) ps.Play(false);
     }
     public void Activate(ScrapAbility ability, float radius = 1)
     {
@@ -97,10 +97,6 @@ public sealed class ScrapAbilityPresentation : MonoBehaviour
         if (Time.time < shieldHitAt) return;
         shieldHitAt = Time.time + .12f;
         Emit(Effect.ShieldHit, transform.position + Vector3.up + transform.forward * .7f, transform.rotation, 1);
-    }
-    public void Muzzle(Vector3 position, Vector3 direction, Color color, bool heavy)
-    {
-        Emit(Effect.Muzzle, position, Quaternion.LookRotation(direction), heavy ? .7f : .35f, false, color);
     }
     public void Land(float airTime)
     {

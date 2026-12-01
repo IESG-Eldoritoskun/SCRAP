@@ -77,8 +77,87 @@ public sealed class ScrapMainMenu : MonoBehaviour
         volumeSlider.onValueChanged.AddListener(SetVolume);
         sensitivitySlider.onValueChanged.AddListener(SetSensitivity);
         fullscreenToggle.onValueChanged.AddListener(SetFullscreen);
+        StyleLoadingPanel();
         ShowPanel(mainPanel, playButton.gameObject);
         loadingPanel.SetActive(false);
+    }
+
+    private void StyleLoadingPanel()
+    {
+        var root = (RectTransform)loadingPanel.transform;
+        var artwork = Resources.Load<Texture2D>("ScrapStory/Opening/01-aislamiento");
+        if (artwork)
+        {
+            var background = new GameObject("Fábrica al atardecer", typeof(RectTransform), typeof(UnityEngine.UI.RawImage));
+            var rect = (RectTransform)background.transform;
+            Place(rect, root, 0, 0, 1, 1);
+            rect.SetAsFirstSibling();
+            var image = background.GetComponent<UnityEngine.UI.RawImage>();
+            image.texture = artwork;
+            image.color = new Color(.77f, .81f, .86f);
+            image.raycastTarget = false;
+            var fit = background.AddComponent<UnityEngine.UI.AspectRatioFitter>();
+            fit.aspectMode = UnityEngine.UI.AspectRatioFitter.AspectMode.EnvelopeParent;
+            fit.aspectRatio = (float)artwork.width / artwork.height;
+        }
+
+        var frame = (RectTransform)root.Find("LoadingFrame");
+        frame.SetAsLastSibling();
+        Place(frame, root, .055f, .244f, .491f, .756f);
+        var panel = frame.Find("Frame").GetComponent<ScrapHudGraphic>();
+        panel.color = ScrapUiTheme.Hex(0x101B25, .96f);
+        panel.outline = ScrapUiTheme.Border;
+        panel.accent = ScrapUiTheme.Amber;
+        panel.cut = 28f;
+
+        var title = root.Find("Title").GetComponent<TextMeshProUGUI>();
+        title.text = "SCRAP";
+        title.characterSpacing = 4f;
+        StyleLoadingLabel(title, frame, .69f, .89f, 104f, ScrapUiTheme.Text);
+        StyleLoadingLabel(root.Find("LoadingHeading").GetComponent<TextMeshProUGUI>(), frame, .88f, .96f, 26f, ScrapUiTheme.Teal);
+        StyleLoadingLabel(loadingText, frame, .49f, .67f, 32f, ScrapUiTheme.Text);
+        StyleLoadingLabel(loadingPercent, frame, .49f, .60f, 38f, ScrapUiTheme.Teal, TextAlignmentOptions.MidlineRight);
+        loadingText.rectTransform.anchorMax = new Vector2(.73f, .67f);
+        loadingText.rectTransform.offsetMax = Vector2.zero;
+        loadingPercent.rectTransform.anchorMin = new Vector2(.74f, .49f);
+        loadingPercent.rectTransform.offsetMin = Vector2.zero;
+
+        var track = (RectTransform)root.Find("ProgressTrack");
+        var trackFrame = (RectTransform)root.Find("ProgressFrame");
+        Place(trackFrame, frame, .085f, .415f, .915f, .462f);
+        Place(track, frame, .096f, .427f, .904f, .450f);
+        loadingProgress.color = ScrapUiTheme.Teal;
+        var progressBorder = trackFrame.GetComponent<ScrapHudGraphic>();
+        progressBorder.color = ScrapUiTheme.Hex(0x203541);
+        progressBorder.accent = ScrapUiTheme.Teal;
+        progressBorder.details = false;
+
+        var tip = root.Find("Tip").GetComponent<TextMeshProUGUI>();
+        tip.text = "Antes de salir, revisa tu batería y elige una ruta.";
+        StyleLoadingLabel(tip, frame, .21f, .36f, 26f, ScrapUiTheme.Muted);
+        Place((RectTransform)loadingBack.transform, frame, .085f, .065f, .40f, .18f);
+        root.Find("LoadingFooter").gameObject.SetActive(false);
+        loadingSpinner.gameObject.SetActive(false);
+        frame.gameObject.SetActive(true);
+    }
+
+    private static void Place(RectTransform rect, RectTransform parent, float left, float bottom, float right, float top)
+    {
+        if (rect.parent != parent) rect.SetParent(parent, false);
+        rect.anchorMin = new Vector2(left, bottom);
+        rect.anchorMax = new Vector2(right, top);
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+    }
+
+    private static void StyleLoadingLabel(TextMeshProUGUI label, RectTransform parent, float bottom, float top, float fontSize, Color color,
+        TextAlignmentOptions alignment = TextAlignmentOptions.MidlineLeft)
+    {
+        Place(label.rectTransform, parent, .085f, bottom, .915f, top);
+        label.alignment = alignment;
+        label.color = color;
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 15f;
+        label.fontSizeMax = fontSize;
     }
 
     private IEnumerator Start()
@@ -98,7 +177,6 @@ public sealed class ScrapMainMenu : MonoBehaviour
 
     private void Update()
     {
-        if (loading && loadingSpinner) loadingSpinner.Rotate(0f, 0f, -45f * Time.unscaledDeltaTime);
         if (loading || Keyboard.current == null) return;
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
