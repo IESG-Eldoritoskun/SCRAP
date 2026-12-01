@@ -12,10 +12,13 @@ public sealed class ScrapAssemblyLockdown : MonoBehaviour
     private Bounds[] doorwayBounds;
     private ScrapFirstPersonPlayer player;
     private float opening = 1f;
+    private bool maintenanceRelease;
     private ScrapDoorAudio[] doorAudio;
     public bool Entered { get; private set; }
     public bool Resolved { get; private set; }
-    public bool IsSealed => Entered && !Resolved && opening <= .001f;
+    public ScrapZoneBossEncounter combatEncounter;
+    public bool IsSealed => (combatEncounter ? combatEncounter.BlocksExit : Entered && !Resolved) && opening <= .001f;
+    public Bounds RoomBounds => innerBounds;
 
     private void Awake()
     {
@@ -31,8 +34,11 @@ public sealed class ScrapAssemblyLockdown : MonoBehaviour
     {
         if (!player) player = FindFirstObjectByType<ScrapFirstPersonPlayer>();
         if (!player || !player.isActiveAndEnabled || Time.deltaTime <= 0f) return;
-        if (!Entered && innerBounds.Contains(player.transform.position)) Entered = true;
-        float target = Entered && !Resolved ? 0f : 1f;
+        bool inside = innerBounds.Contains(player.transform.position);
+        if (maintenanceRelease && !inside) { maintenanceRelease = false; Entered = false; }
+        if (!maintenanceRelease && !Entered && inside) Entered = true;
+        bool locked = combatEncounter ? combatEncounter.BlocksExit : Entered && !Resolved;
+        float target = locked && (!maintenanceRelease || combatEncounter && combatEncounter.BlocksExit) ? 0f : 1f;
         if (target < opening && NearDoorway())
         {
             foreach (var audio in doorAudio) audio.SetMotion(opening, opening);
@@ -82,10 +88,18 @@ public sealed class ScrapAssemblyLockdown : MonoBehaviour
         Resolved = true;
     }
 
+    // An unfinished puzzle must never prevent returning for missing story prerequisites.
+    public bool ReleaseForMaintenance()
+    {
+        if (combatEncounter && combatEncounter.BlocksExit) return false;
+        maintenanceRelease = true; return true;
+    }
+
     // Reopening an unfinished encounter prevents a reboot outside from locking it out.
     public void ResetAfterPlayerReboot()
     {
         if (Resolved) return;
+        maintenanceRelease = false;
         Entered = false;
         opening = 1f;
         ApplyShutters();

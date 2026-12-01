@@ -16,6 +16,16 @@ public sealed class ScrapLootGlow : MonoBehaviour
     private Quaternion groundRotation;
     private float radius, phase, height;
 
+    private void OnEnable()
+    {
+        // Runtime children survive an Editor reload; readonly arrays and property blocks do not.
+        if (!halo) { var node = transform.Find("Brillo de rareza"); if (node) halo = node.GetComponent<MeshRenderer>(); }
+        for (int i = 0; i < beams.Length; i++)
+            if (!beams[i]) { var node = transform.Find("Columna de rareza " + i); if (node) beams[i] = node.GetComponent<MeshRenderer>(); }
+        if (!sparks) { var node = transform.Find("Particulas de rareza"); if (node) sparks = node.GetComponent<ParticleSystem>(); }
+        if (properties == null) properties = new MaterialPropertyBlock();
+    }
+
     public void Configure(ScrapRarity rarity, float size = .29f)
     {
         color = ScrapUpgradeItem.RarityColor(rarity);
@@ -133,6 +143,7 @@ public sealed class ScrapLootGlow : MonoBehaviour
     private void Apply()
     {
         if (!halo) return;
+        if (properties == null) properties = new MaterialPropertyBlock();
         float pulse = Mathf.Sin(Time.time * 1.7f + phase);
         halo.transform.SetPositionAndRotation(ground, groundRotation);
         float scale = radius * (1 + pulse * .035f);

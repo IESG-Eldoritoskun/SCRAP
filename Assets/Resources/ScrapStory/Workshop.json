@@ -181,6 +181,66 @@
           "text": "No puedo devolverte lo que olvidaste. Pero, si vuelves a perder la señal, recordaré por qué saliste."
         }
       ]
+    },
+    {
+      "id": "core_previous",
+      "title": "NÚCLEO / FIRMA DE CONTINGENCIA",
+      "lines": [
+        {
+          "speaker": "LECTOR DE MANTENIMIENTO",
+          "text": "Falta la copia de contingencia de Reciclaje. Recupera T-06 antes de autorizar el procedimiento. Puedes salir por el control de mantenimiento, junto al acceso sur; tus conexiones previas se conservarán."
+        }
+      ]
+    },
+    {
+      "id": "core_instructions",
+      "title": "NÚCLEO / PROCEDIMIENTO PENDIENTE",
+      "lines": [
+        {
+          "speaker": "CONTROL DEL NÚCLEO",
+          "text": "Consulta T-07 al norte del reactor. La distribución solo puede reiniciarse con las memorias aisladas, la refrigeración fijada y los relés sincronizados. La salida de mantenimiento sigue disponible."
+        }
+      ]
+    },
+    {
+      "id": "core_restarted",
+      "title": "PEQUEÑAS PIEZAS, GRANDES RESPUESTAS",
+      "lines": [
+        {
+          "speaker": "CONTROL DEL NÚCLEO",
+          "text": "Memorias de mantenimiento: fuera del reinicio global. Refrigeración: estable. Relés: sincronizados. Restaurando distribución local. Las credenciales de las unidades conservadas vuelven a ser válidas."
+        },
+        {
+          "speaker": "BRIDA · Red de mantenimiento",
+          "text": "SCRAP... te recibo. Y no solo a ti. Hay unidades respondiendo desde los pasillos. Algunas llevaban mucho tiempo esperando una orden que no las borrara."
+        },
+        {
+          "speaker": "SEÑAL RESIDUAL · SCRAP",
+          "text": "«Si has llegado hasta aquí sin recordarme, no importa. Comprueba quién sigue respondiendo. Después... vuelve al Taller».\n[La transmisión termina completa por primera vez.]"
+        },
+        {
+          "speaker": "BRIDA · Red de mantenimiento",
+          "text": "Ya puedes volver. Conservé tu estación, pero esta vez sé por qué. En T-08 queda el último mensaje de Mara. Después podemos decidir qué reparar primero."
+        }
+      ]
+    },
+    {
+      "id": "brida_final",
+      "title": "BRIDA / UNA ESTACIÓN PARA VOLVER",
+      "lines": [
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "La red vuelve a reconocer nuestros nombres. Los pasillos siguen rotos y hay árboles donde antes había maquinaria... pero los nuestros pueden regresar a sus cargadores."
+        },
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "Tu estación está libre. No porque crea que vayas a romperte otra vez. Porque todo el que sale a reparar algo necesita un lugar al que volver."
+        },
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "Si quieres seguir buscando piezas, aquí te espero. Y si encuentras otra señal de Mara... esta vez la escucharemos juntos."
+        }
+      ]
     }
   ],
   "records": [
@@ -225,6 +285,20 @@
       "title": "La advertencia completa",
       "author": "SCRAP / Mara · Memoria local verificada",
       "body": "EMISOR: SCRAP\nDESTINATARIO: SCRAP / SIGUIENTE REINICIO\n\n«No restablezcas la conexión hasta comprobar quién sigue respondiendo. La orden central reclamará sus memorias como datos defectuosos. No son piezas de repuesto. Todavía recuerdan sus nombres».\n\nNota de Mara:\nEl aislamiento lo activamos nosotros. SCRAP transportó la lista de unidades recuperables, pero el enlace de emergencia intentó sobrescribir su memoria durante la transferencia. Interrumpí el proceso. Su cuerpo sobrevivió; parte del trayecto se perdió.\n\nBRIDA mantuvo una estación libre sin conservar el motivo. Otras unidades siguieron cuidando pasillos, cargadores y herramientas para compañeros que ya no regresaban. No están vacías. Están esperando.\n\nHay una salida: aislar la línea de memorias de mantenimiento, recuperar refrigeración y sincronizar los relés del Núcleo antes de reiniciar la distribución. Así volverá la energía sin ejecutar otra vez la orden de recuperación global.\n\nEn el Núcleo dejé el procedimiento. Si el panel propone restaurar valores de fábrica, no lo autorices.\n\nANEXO DE UNIDADES: BRIDA / SCRAP / [LISTA CONSERVADA EN LA COPIA]\nUn espacio de la lista permanece abierto. La última señal humana no llegó a confirmarse.\n\n[COPIA RECUPERADA · SIGUIENTE DESTINO: NÚCLEO ENERGÉTICO]"
+    },
+    {
+      "id": "core_01",
+      "code": "T-07 / REINICIO SEGURO",
+      "title": "Encender sin borrar",
+      "author": "Mara · Procedimiento manual del Núcleo",
+      "body": "No restaures los valores de fábrica. El reinicio global volvería a ejecutar la orden que convirtió a nuestros compañeros en un inventario.\n\nEsta distribución puede recuperarse sin tocar sus memorias:\n\n1. PANEL NORTE: aísla el enlace global. La línea de mantenimiento debe permanecer local.\n\n2. PLACA OESTE: empuja la caja hasta el centro de la placa. Cuando el testigo esté verde, confirma la refrigeración en el control junto a ella. La alimentación quedará fijada. Mantén R cerca de la caja si necesitas recolocarla. No requiere mejoras de fuerza.\n\n3. SINCRONIZA EN ESTE ORDEN:\nA · REFRIGERACIÓN / OESTE\nC · ESTABILIZACIÓN / ESTE\nB · DISTRIBUCIÓN / NORTE\n\nPrimero enfriar, después estabilizar, al final repartir la energía. El panel norte conserva esta secuencia. Una pulsación incorrecta reinicia solo el intento de sincronización; no deshace las condiciones anteriores ni consume piezas o batería adicional.\n\n4. T-08, al sur del reactor: confirma el reinicio seguro.\n\nSi necesitas regresar, el control de salida de mantenimiento abre el acceso sur sin completar el puzzle. Las condiciones confirmadas y los relés correctos se guardan.\n\nNo hace falta que la fábrica vuelva a fabricar nada. Basta con que deje de olvidar a quienes todavía la cuidan."
+    },
+    {
+      "id": "core_02",
+      "code": "T-08 / TODAVÍA PUEDES REPARAR",
+      "title": "Un lugar al que volver",
+      "author": "Mara · Última nota local / Señal exterior sin confirmar",
+      "body": "Si estás leyendo esto después del reinicio, la red ha vuelto sin reclamar las memorias. Los nombres de la lista siguen siendo nombres.\n\nSCRAP: no dejé una copia completa de lo que perdiste. No podía decidir por ti qué recuerdos debían volver. Dejé herramientas, una advertencia y a alguien que conocía tu señal. El resto lo has hecho tú.\n\nBRIDA: ya puedes ocupar esa estación cuando la necesites. No hace falta seguir esperando a solas.\n\nLa seguridad de algunos sectores sigue funcionando de forma autónoma; recuperar la distribución no cancela esas patrullas.\n\nLa fábrica no volverá a ser la de antes. Habrá zonas que reparar, rutas por abrir y unidades a las que todavía no hemos llegado. No tenéis que hacerlo todo hoy.\n\nÚLTIMA TRANSMISIÓN HUMANA:\n«He alcanzado el límite del complejo. Si la señal regresa, buscaré un canal abierto...»\n[DESTINO NO CONFIRMADO]\n\nEl archivo no permite saber si Mara llegó a ponerse a salvo. Conserva esa señal. Mientras tanto, todavía puedes reparar algo.\n\n[RED LOCAL RESTAURADA · MEMORIAS CONSERVADAS]\n[HISTORIA COMPLETADA · PUEDES SEGUIR EXPLORANDO]"
     }
   ]
 }

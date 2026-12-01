@@ -23,6 +23,9 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
     public float damage = 18f;
     public float windup = 1.3f;
     public float recovery = 2.6f;
+    public int burstShots = 3;
+    public float shotInterval = .18f;
+    public float recoveryStrafeSpeed;
 
     private NavMeshAgent agent;
     private ScrapFirstPersonPlayer player;
@@ -39,6 +42,11 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
     public float ChargeProgress => charging ? Mathf.Clamp01(1f-(attackAt-Time.time)/Mathf.Max(.01f,windup)) : shots > 0 || Time.time < beamUntil ? 1f : 0f;
     public Vector3 AimPoint => aim;
     public void Alert(Vector3 position){lastKnown=position;lastSeen=Time.time;if(group)group.ReportContact(position);}
+    public void SuspendCombat()
+    {
+        CancelAttack(); recoverUntil = 0; lastSeen = -100; State = "PATRULLA";
+        if (agent && agent.enabled && agent.isOnNavMesh) { agent.isStopped = true; agent.ResetPath(); }
+    }
 
     private void Start()
     {
@@ -69,6 +77,8 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
 
     private bool Go(Vector3 destination, float speed)
     {
+        var arena = GetComponentInParent<ScrapZoneBossEncounter>();
+        if (arena) destination = arena.Constrain(destination);
         if (!NavMesh.SamplePosition(destination, out var hit, 2f, agent.areaMask)) return false;
         var path = new NavMeshPath();
         if (!agent.CalculatePath(hit.position, path) || path.status != NavMeshPathStatus.PathComplete) return false;
@@ -167,11 +177,11 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
                 float vertical = Mathf.Abs(delta.y); delta.y = 0;
                 if (delta.magnitude <= attackRange && vertical < 2f && ClearLine(PlayerCenter)) Hurt(damage);
             }
-            else { shots = 3; nextShot = Time.time; }
+            else { shots = Mathf.Max(1, burstShots); nextShot = Time.time; }
         }
         if (shots > 0 && Time.time >= nextShot)
         {
-            shots--; nextShot = Time.time + .18f; beamUntil = Time.time + .09f;
+            shots--; nextShot = Time.time + Mathf.Max(.08f, shotInterval); beamUntil = Time.time + .09f;
             Vector3 delta = aim - Muzzle;
             ScrapCombatFeedback.Sound("rifle",Muzzle,false,lightVariant?.12f:.19f);
             if(shotMaterial)ScrapCombatFeedback.Flash(shotMaterial,Muzzle,delta.normalized,new Color(1f,.65f,.25f),!lightVariant);
@@ -188,6 +198,12 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
         DrawWarning();
         if (charging || Time.time < recoverUntil)
         {
+            if (!charging && shots == 0 && recoveryStrafeSpeed > 0 && patrolPoints.Length > 1)
+            {
+                if (!agent.pathPending && (!agent.hasPath || agent.remainingDistance < .4f)) waypoint = (waypoint + 1) % patrolPoints.Length;
+                if (Time.time >= nextThink) { nextThink = Time.time + .25f; Go(patrolPoints[waypoint], recoveryStrafeSpeed); }
+                return;
+            }
             agent.isStopped = true;
             return;
         }

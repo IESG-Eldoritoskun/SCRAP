@@ -31,7 +31,8 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
     private float[] footSoles;
     private Quaternion[] footRotations;
     private Vector3[] legPoles;
-    private Transform leftFoot, rightFoot;
+    private Transform leftFoot, rightFoot, headBone;
+    private float headTop;
     private float groundOffset;
     private Quaternion terrainTilt = Quaternion.identity;
     private float clock, gait, yaw, turn, leftSole, rightSole, stateAge, rotorSpeed, aimWeight;
@@ -40,6 +41,9 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
     private static readonly int LocomotionRate = Animator.StringToHash("LocomotionRate");
     private bool Flight => kind == Kind.Scout || kind == Kind.RepairDrone;
     private readonly RaycastHit[] groundHits = new RaycastHit[24];
+    private CapsuleCollider[] bodyCapsules;
+    private BoxCollider[] bodyBoxes;
+    private float fixedBottom;
 
     private void Awake()
     {
@@ -49,6 +53,12 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
         melee = owner.GetComponent<ScrapMeleeStrike>();
         vitality = owner.GetComponent<ScrapEnemyVitality>();
         rest = transform.localPosition; rotation = transform.localRotation; yaw = owner.eulerAngles.y;
+        bodyCapsules = owner.GetComponents<CapsuleCollider>();
+        bodyBoxes = owner.GetComponents<BoxCollider>();
+        fixedBottom = float.PositiveInfinity;
+        foreach (var renderer in GetComponentsInChildren<Renderer>())
+            if (renderer is MeshRenderer || renderer is SkinnedMeshRenderer) fixedBottom = Mathf.Min(fixedBottom, renderer.bounds.min.y - owner.position.y);
+        if (fixedBottom == float.PositiveInfinity) fixedBottom = 0;
         gait = Mathf.Repeat(owner.position.x * .13f + owner.position.z * .07f, 1f);
         if(animator)foreach(var parameter in animator.parameters)
             if(parameter.nameHash==LocomotionRate&&parameter.type==AnimatorControllerParameterType.Float)hasLocomotionRate=true;
@@ -69,6 +79,8 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
             footSoles[i] = sole ? Mathf.Max(.025f, feet[i].position.y - sole.bounds.min.y) : .05f;
         }
         if (!animator || !animator.isHuman) return;
+        headBone = animator.GetBoneTransform(HumanBodyBones.Head);
+        headTop = MeasureHeadTop(headBone);
         upperArm = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
         forearm = animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
         hand = animator.GetBoneTransform(HumanBodyBones.RightHand);
@@ -169,6 +181,7 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
             }
         }
         if (animator && leftFoot && rightFoot) GroundHumanoid();
+        else if (!Flight && kind != Kind.Transporter) GroundFixed();
     }
 
     private void PoseHammer(Transform arm, Transform elbow, Transform wrist, float side, float raise)
@@ -194,6 +207,7 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
         }
         transform.localPosition = rest + Vector3.up * (groundOffset-.04f + Mathf.Sin(gait*Mathf.PI*4)*.012f*Mathf.Clamp01(speed));
         transform.localRotation = terrainTilt*Quaternion.Euler(Mathf.Min(speed,2)*.7f,0,Mathf.Clamp(-turn*.01f,-2,2))*rotation;
+        if (Ground(owner.position + Vector3.up * .6f, out var bodyGround, 3)) AlignColliders(bodyGround.point.y);
         Vector3 direction=velocity.sqrMagnitude>.0025f?velocity.normalized:owner.forward;
         for (int i = 0; i < feet.Length && i < hips.Length && i < knees.Length; i++)
         {
@@ -220,7 +234,7 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
         {
             var hit = groundHits[i];
             if (hit.transform.IsChildOf(owner) || hit.collider.GetComponentInParent<ScrapFirstPersonPlayer>()) continue;
-            if (hit.normal.y < .55f || hit.point.y > owner.position.y + (kind==Kind.Transporter?.9f:.45f) ||
+            if (hit.normal.y < .55f || hit.point.y > owner.position.y + (kind==Kind.Transporter?.9f:.75f) ||
                 hit.collider.GetComponentInParent<NavMeshAgent>()) continue;
             if (hit.distance >= nearest) continue;
             nearest = hit.distance; result = hit;
@@ -253,14 +267,68 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
     private void GroundHumanoid()
     {
         float gap = float.PositiveInfinity;
-        if (Ground(leftFoot.position + Vector3.up * .3f, out var left, 1.8f))
+        var leftStart = new Vector3(leftFoot.position.x, Mathf.Max(owner.position.y + .6f, leftFoot.position.y + .3f), leftFoot.position.z);
+        var rightStart = new Vector3(rightFoot.position.x, Mathf.Max(owner.position.y + .6f, rightFoot.position.y + .3f), rightFoot.position.z);
+        if (Ground(leftStart, out var left, 4))
             gap = leftFoot.position.y - leftSole - left.point.y;
-        if (Ground(rightFoot.position + Vector3.up * .3f, out var right, 1.8f))
+        if (Ground(rightStart, out var right, 4))
             gap = Mathf.Min(gap, rightFoot.position.y - rightSole - right.point.y);
         if (gap == float.PositiveInfinity) return;
-        float target = Mathf.Clamp(groundOffset - gap, -.45f, .45f);
+        float range = Mathf.Max(1.5f, stature * .9f);
+        float target = Mathf.Clamp(groundOffset - gap, -range, range);
         groundOffset = Mathf.Lerp(groundOffset, target, 1f - Mathf.Exp(-14f * Time.deltaTime));
         transform.localPosition = rest + Vector3.up * groundOffset;
+        if (Ground(owner.position + Vector3.up * .6f, out var center, 3)) AlignColliders(center.point.y);
+    }
+
+    private void GroundFixed()
+    {
+        if (!Ground(owner.position + Vector3.up * .6f, out var ground, 3)) return;
+        float target = Mathf.Clamp(ground.point.y - owner.position.y - fixedBottom, -1.5f, 1.5f);
+        groundOffset = Mathf.Lerp(groundOffset, target, 1 - Mathf.Exp(-14 * Time.deltaTime));
+        transform.localPosition = rest + Vector3.up * groundOffset;
+        AlignColliders(ground.point.y);
+    }
+
+    private void AlignColliders(float floor)
+    {
+        // Navigation still owns the root. Physics hitboxes follow the real floor instead of an approximate NavMesh height.
+        float localFloor = owner.InverseTransformPoint(new Vector3(owner.position.x, floor + .02f, owner.position.z)).y;
+        if (bodyCapsules != null) foreach (var capsule in bodyCapsules) if (capsule && capsule.direction == 1)
+        {
+            if (headBone)
+            {
+                float top = owner.InverseTransformPoint(headBone.position + Vector3.up * headTop).y;
+                capsule.height = Mathf.Max(capsule.radius * 2, top - localFloor);
+            }
+            var center = capsule.center; center.y = localFloor + Mathf.Max(capsule.height * .5f, capsule.radius); capsule.center = center;
+        }
+        if (bodyBoxes != null) foreach (var box in bodyBoxes) if (box)
+        {
+            var center = box.center; center.y = localFloor + box.size.y * .5f; box.center = center;
+        }
+    }
+
+    private float MeasureHeadTop(Transform head)
+    {
+        if (!head) return stature * .14f;
+        float highest = float.NegativeInfinity;
+        foreach (var skin in GetComponentsInChildren<SkinnedMeshRenderer>())
+        {
+            var mesh = skin.sharedMesh; int bone = System.Array.IndexOf(skin.bones, head);
+            if (bone < 0 || !mesh || !mesh.isReadable) continue;
+            var vertices = mesh.vertices; var weights = mesh.boneWeights;
+            var matrix = head.localToWorldMatrix * mesh.bindposes[bone];
+            // Segment meshes can retain unused vertices. Only rendered triangles define the head shape.
+            foreach (int i in mesh.triangles)
+            {
+                var w = weights[i];
+                if ((w.boneIndex0 == bone && w.weight0 > .5f) || (w.boneIndex1 == bone && w.weight1 > .5f) ||
+                    (w.boneIndex2 == bone && w.weight2 > .5f) || (w.boneIndex3 == bone && w.weight3 > .5f))
+                    highest = Mathf.Max(highest, matrix.MultiplyPoint3x4(vertices[i]).y);
+            }
+        }
+        return highest > float.NegativeInfinity ? Mathf.Clamp(highest - head.position.y, .08f, stature * .3f) : stature * .14f;
     }
 
     private void OnAnimatorIK(int layer)

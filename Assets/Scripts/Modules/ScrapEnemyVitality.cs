@@ -28,11 +28,12 @@ public sealed class ScrapEnemyVitality : MonoBehaviour
     private void DropRewards()
     {
         var player=FindAnyObjectByType<ScrapRobotProgression>();if(!player)return;var health=player.GetComponent<ScrapRobotIntegrity>();if(!health||!health.LootPrefab)return;
-        var loot=new System.Collections.Generic.List<ScrapRobotProgression.Stack>();int rolls=Heavy?4:2;
+        var encounter=GetComponentInParent<ScrapZoneBossEncounter>();bool boss=encounter&&encounter.boss==this;
+        var loot=new System.Collections.Generic.List<ScrapRobotProgression.Stack>();int rolls=boss?(gameObject.scene.name=="Zone04_NucleoEnergetico"?6:4):Heavy?4:2;
         for(int i=0;i<rolls;i++)
         {
-            float roll=Random.value;var rarity=Heavy?(roll<.75f?ScrapRarity.Rare:ScrapRarity.Epic):roll<.6f?ScrapRarity.Common:roll<.85f?ScrapRarity.Uncommon:roll<.96f?ScrapRarity.Rare:roll<.995f?ScrapRarity.Epic:ScrapRarity.Legendary;
-            var kind=Heavy&&i==0?ScrapItemKind.AbilityCore:(ScrapItemKind)Random.Range(0,4);var item=player.Find(kind,rarity);if(item)loot.Add(new ScrapRobotProgression.Stack{item=item,count=1});
+            float roll=Random.value;var rarity=Heavy||boss?(roll<.75f?ScrapRarity.Rare:ScrapRarity.Epic):roll<.6f?ScrapRarity.Common:roll<.85f?ScrapRarity.Uncommon:roll<.96f?ScrapRarity.Rare:roll<.995f?ScrapRarity.Epic:ScrapRarity.Legendary;
+            var kind=(Heavy||boss)&&i==0?ScrapItemKind.AbilityCore:(ScrapItemKind)Random.Range(0,4);var item=player.Find(kind,rarity);if(item)loot.Add(new ScrapRobotProgression.Stack{item=item,count=1});
         }
         for (int i = 0; i < loot.Count; i++)
         {

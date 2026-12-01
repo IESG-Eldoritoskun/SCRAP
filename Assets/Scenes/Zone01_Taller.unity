@@ -10499,6 +10499,7 @@ GameObject:
   - component: {fileID: 111504638}
   - component: {fileID: 111504640}
   - component: {fileID: 111504639}
+  - component: {fileID: 111504641}
   m_Layer: 0
   m_Name: SCRAP - Jugador provisional
   m_TagString: Untagged
@@ -10759,6 +10760,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d2683eb077340a4bbd2f030edd2a754, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapSaveSystem
+  sessionSavePath: 
 --- !u!114 &111504638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10800,6 +10802,19 @@ MonoBehaviour:
   solidImpact: {fileID: 7533038597382446359, guid: ddd08f5ccbd7f6143a2e5c589566a04f, type: 3}
   shutdownImpact: {fileID: 7012627897247014996, guid: ff6573859c2f6374e86a84ad64bda109, type: 3}
   damageCameraStrength: 0.75
+--- !u!114 &111504641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111504624}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 434829e984306a043b16e58b2d3a0e01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapGameplayViewGuard
+  gameplayCamera: {fileID: 1611517007}
 --- !u!1 &114064575
 GameObject:
   m_ObjectHideFlags: 0

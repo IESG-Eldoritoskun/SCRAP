@@ -25,6 +25,8 @@ public sealed class ScrapSaveData
         public bool assemblyPowerConfirmed;
         public int recyclingRelays;
         public bool recyclingPumped;
+        public bool coreIsolated, coreCoolingLatched, coreRestored;
+        public int coreSequenceProgress;
         public List<string> records = new List<string>();
     }
     [Serializable] public sealed class Item { public string id; public int count; }

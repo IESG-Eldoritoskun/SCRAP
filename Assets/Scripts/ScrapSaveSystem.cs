@@ -9,7 +9,9 @@ public sealed class ScrapSaveSystem : MonoBehaviour
     public static ScrapSaveSystem Active {get;private set;}
     public static string TestDirectory;
     public static bool ResumeRequested=true;
-    public static string SavePath=>Path.Combine(string.IsNullOrEmpty(TestDirectory)?Application.persistentDataPath:TestDirectory,"SCRAP_Save_v1.json");
+    // Keep the destination for the whole session, including Editor assembly reloads.
+    [SerializeField, HideInInspector] private string sessionSavePath;
+    public static string SavePath=>Active&&!string.IsNullOrEmpty(Active.sessionSavePath)?Active.sessionSavePath:Path.Combine(string.IsNullOrEmpty(TestDirectory)?Application.persistentDataPath:TestDirectory,"SCRAP_Save_v1.json");
     public static bool HasSave=>ReadFile()!=null;
     private bool ready,restoring,dirty;
     private float nextSave;
@@ -22,6 +24,7 @@ public sealed class ScrapSaveSystem : MonoBehaviour
     public void BeginSession()
     {
         if(ready)return;
+        sessionSavePath=Path.Combine(string.IsNullOrEmpty(TestDirectory)?Application.persistentDataPath:TestDirectory,"SCRAP_Save_v1.json");
         var data=ResumeRequested?ReadFile():null;
         if(data==null && ScrapHybridWorld.Active)ScrapHybridWorld.Active.Initialize(UnityEngine.Random.Range(1,int.MaxValue),null);
         if(data!=null){restoring=true;Restore(data);restoring=false;}

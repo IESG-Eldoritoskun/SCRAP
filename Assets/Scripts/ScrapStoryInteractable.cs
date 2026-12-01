@@ -3,7 +3,7 @@ using UnityEngine;
 
 public sealed class ScrapStoryInteractable : MonoBehaviour
 {
-    public enum Kind { MaintenanceRobot, Terminal, CircuitSelector, DistributionConfirm, RecyclingRelay, RecyclingPump }
+    public enum Kind { MaintenanceRobot, Terminal, CircuitSelector, DistributionConfirm, RecyclingRelay, RecyclingPump, CoreIsolation, CoreCooling, CoreRelay, CoreRestart, CoreExit }
     public Kind kind;
     public string recordId;
     public string displayName;
@@ -19,13 +19,37 @@ public sealed class ScrapStoryInteractable : MonoBehaviour
     private static readonly List<ScrapStoryInteractable> active = new List<ScrapStoryInteractable>();
     private void OnEnable() => active.Add(this);
     private void OnDisable() => active.Remove(this);
-    public string Prompt => "E · " + (kind == Kind.MaintenanceRobot ? "Hablar con " : kind == Kind.CircuitSelector ? (ScrapWorkshopStory.Active && ScrapWorkshopStory.Active.CircuitActive(circuitIndex) ? "Desactivar " : "Activar ") : kind == Kind.DistributionConfirm ? "Confirmar " : kind == Kind.RecyclingRelay ? (ScrapWorkshopStory.Active && ScrapWorkshopStory.Active.RelayActive(circuitIndex) ? "Comprobar " : "Conectar ") : kind == Kind.RecyclingPump && !(ScrapWorkshopStory.Active && ScrapWorkshopStory.Active.RecyclingPumped) ? "Iniciar bombeo · " : "Consultar ") + displayName;
+    public bool IsCoreControl => kind >= Kind.CoreIsolation && kind <= Kind.CoreExit;
+    public string Prompt
+    {
+        get
+        {
+            var story = ScrapWorkshopStory.Active;
+            string verb;
+            switch (kind)
+            {
+                case Kind.MaintenanceRobot: verb = "Hablar con "; break;
+                case Kind.CircuitSelector: verb = story && story.CircuitActive(circuitIndex) ? "Desactivar " : "Activar "; break;
+                case Kind.DistributionConfirm: verb = "Confirmar "; break;
+                case Kind.RecyclingRelay: verb = story && story.RelayActive(circuitIndex) ? "Comprobar " : "Conectar "; break;
+                case Kind.RecyclingPump: verb = story && story.RecyclingPumped ? "Consultar " : "Iniciar bombeo · "; break;
+                case Kind.CoreIsolation: verb = story && story.CoreIsolated ? "Comprobar " : "Aislar "; break;
+                case Kind.CoreCooling: verb = "Confirmar "; break;
+                case Kind.CoreRelay: verb = "Sincronizar "; break;
+                case Kind.CoreRestart: verb = story && story.CoreRestored ? "Consultar " : "Restaurar "; break;
+                case Kind.CoreExit: verb = "Abrir "; break;
+                default: verb = "Consultar "; break;
+            }
+            return "E · " + verb + displayName;
+        }
+    }
     private void Update()
     {
         bool recycling = kind == Kind.RecyclingRelay || kind == Kind.RecyclingPump;
-        if (kind != Kind.CircuitSelector && kind != Kind.DistributionConfirm && !recycling) return;
+        if (kind != Kind.CircuitSelector && kind != Kind.DistributionConfirm && !recycling && !IsCoreControl) return;
         var story = ScrapWorkshopStory.Active;
         bool on = story && (recycling ? kind == Kind.RecyclingRelay ? story.RelayActive(circuitIndex) : story.RecyclingPumped : kind == Kind.CircuitSelector ? story.CircuitActive(circuitIndex) : story.AssemblyPowerConfirmed);
+        if (IsCoreControl) on = kind == Kind.CoreExit || story && (kind == Kind.CoreIsolation ? story.CoreIsolated : kind == Kind.CoreCooling ? story.CoreCoolingLatched || ScrapCorePuzzle.Active && ScrapCorePuzzle.Active.LoadReady : kind == Kind.CoreRelay ? story.CoreRelayActive(circuitIndex) : story.CoreRestored);
         if (selector) selector.localRotation = Quaternion.Slerp(selector.localRotation, selectorRest * Quaternion.Euler(0, 0, on ? -30 : 30), 1 - Mathf.Exp(-12 * Time.deltaTime));
         if (statusIndicator)
         {
@@ -38,7 +62,7 @@ public sealed class ScrapStoryInteractable : MonoBehaviour
         }
         if (statusText && story)
         {
-            string text = recycling ? story.RecyclingStatus : story.DistributionStatus;
+            string text = IsCoreControl ? story.CoreStatus : recycling ? story.RecyclingStatus : story.DistributionStatus;
             if (statusText.text != text) statusText.text = text;
         }
     }
@@ -55,7 +79,7 @@ public sealed class ScrapStoryInteractable : MonoBehaviour
             float distance = (target - start).sqrMagnitude;
             if (distance > point.range * point.range) continue;
             float score = distance;
-            if (camera && (point.kind == Kind.CircuitSelector || point.kind == Kind.DistributionConfirm))
+            if (camera && (point.kind == Kind.CircuitSelector || point.kind == Kind.DistributionConfirm || point.IsCoreControl))
             {
                 float facing = Vector3.Dot(camera.transform.forward, (target - camera.transform.position).normalized);
                 if (facing < .5f) continue;

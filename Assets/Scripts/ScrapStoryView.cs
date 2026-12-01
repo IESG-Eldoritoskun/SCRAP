@@ -150,7 +150,8 @@ public sealed class ScrapStoryView : MonoBehaviour
         for (int i = 0; i < ScrapStoryContent.Data.records.Length; i++)
         {
             int index = i;
-            recordButtons.Add(Button("REGISTRO " + (i + 1).ToString("00"), archivePanel.transform, -450, 145 - i * 76, 285,
+            float spacing = Mathf.Min(76, 380f / Mathf.Max(1, ScrapStoryContent.Data.records.Length - 1));
+            recordButtons.Add(Button("REGISTRO " + (i + 1).ToString("00"), archivePanel.transform, -450, 145 - i * spacing, 285,
                 () => DisplayRecord(ScrapStoryContent.Data.records[index])));
         }
         dismiss = Button("VOLVER / ESC", archivePanel.transform, 440, -335, 340, Close);

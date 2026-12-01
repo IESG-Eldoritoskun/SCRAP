@@ -1819,6 +1819,11 @@ Thumbs.db
 !/Assets/Scripts/ScrapStoryInteractable.cs.meta
 !/Assets/Scripts/ScrapRecyclingPumpPresentation.cs
 !/Assets/Scripts/ScrapRecyclingPumpPresentation.cs.meta
+!/Assets/Scripts/ScrapCorePuzzle.cs
+!/Assets/Scripts/ScrapCorePuzzle.cs.meta
+!/Assets/World/BossEncounters.meta
+!/Assets/World/BossEncounters/
+!/Assets/World/BossEncounters/**
 !/Assets/Resources/ScrapStory.meta
 !/Assets/Resources/ScrapStory/
 !/Assets/Resources/ScrapStory/**

@@ -1,6 +1,6 @@
 # SCRAP — Historia y puzzles por zona
 
-Diseño de continuidad, 1 de diciembre de 2026. Los capítulos 1 y 2 ya eran jugables; esta continuación integra el capítulo 3. El capítulo 4 y los encuentros secundarios descritos aquí son diseño pendiente, no contenido ya implementado.
+Continuidad actualizada, 1 de diciembre de 2026. Los cuatro capítulos principales están integrados. Los encuentros secundarios descritos aquí siguen siendo propuestas de diseño, no contenido ya implementado.
 
 ## Intención
 
@@ -15,7 +15,7 @@ El objetivo final es recuperar energía sin sobrescribir las memorias de los rob
 | Taller | ¿Quién me esperaba? | Caja sobre placa para habilitar el control de la puerta | Empujar, recolocar, usar controles; recoger/equipar linterna y primera instalación | Jugable |
 | Ensamblaje | ¿Por qué mi propia señal me advierte? | Reserva de 3 U: B transporte 2 + C accesos 1; A prensa 3 apagada | Leer cargas y asignar energía según su función | Jugable |
 | Reciclaje | ¿A quién intenté recuperar? | Ruta elevada, dos relés persistentes y bombeo local en T-06 | Reconocer conexiones, planear el recorrido y proteger un archivo antes de alimentar maquinaria | Integrado; recorrido completo pendiente de prueba manual |
-| Núcleo | ¿Podemos encender la red sin borrarlos? | Aislar memorias, habilitar refrigeración y sincronizar tres relés | Combinar observación, manipulación y una secuencia razonada | Diseño, sin implementar |
+| Núcleo | ¿Podemos encender la red sin borrarlos? | Aislar memorias, habilitar refrigeración y sincronizar tres relés | Combinar observación, manipulación y una secuencia razonada | Integrado; ver Nucleus_Story.md |
 
 ## Capítulo 3 — Los nombres que quedan
 
@@ -31,7 +31,9 @@ T-06 completa la advertencia: «No restablezcas la conexión hasta comprobar qui
 
 **Recuperación:** las conexiones se guardan inmediatamente. Una caída no consume una pieza ni restablece el puzzle; se vuelve por los accesos existentes. Antes de añadir un peligro al agua se deberá implementar recuperación local de caída y comprobar que no permite atravesar el puzzle por debajo. La muerte conserva el sistema de botín perdido actual.
 
-## Capítulo 4 — Una red para los que quedan (diseño)
+## Capítulo 4 — Una red para los que quedan
+
+La implementación y sus comprobaciones están en [Nucleus_Story.md](Nucleus_Story.md). Los apartados siguientes conservan la intención de diseño del capítulo.
 
 ### Entrada y observación
 
