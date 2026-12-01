@@ -5,16 +5,46 @@
       "title": "REINICIO / SEÑAL INCOMPLETA",
       "lines": [
         {
+          "speaker": "FÁBRICA · DESPUÉS DE LA EVACUACIÓN",
+          "text": "La fábrica quedó aislada tras la evacuación. En el Taller, algo vuelve a responder.",
+          "illustration": "01-aislamiento",
+          "voicePitch": 0.82
+        },
+        {
           "speaker": "DIAGNÓSTICO LOCAL",
-          "text": "Unidad SCRAP operativa. Memoria de tarea incompleta. Enlace central perdido. Última orden legible: «Restablecer el enlace con el Núcleo. Quedan unidades pendientes de recuperación»."
+          "text": "Unidad SCRAP operativa. Memoria incompleta. Enlace central perdido.",
+          "illustration": "02-reinicio",
+          "voicePitch": 1.13
+        },
+        {
+          "speaker": "DIAGNÓSTICO LOCAL",
+          "text": "Última orden: «Restablecer el enlace con el Núcleo. Quedan unidades por recuperar».",
+          "illustration": "02-reinicio",
+          "voicePitch": 1.13
         },
         {
           "speaker": "TRANSMISIÓN SIN IDENTIFICAR",
-          "text": "«Unidad de mantenimiento… si puedes oírme… no restablezcas la conexión…»\n[SEÑAL INTERRUMPIDA]"
+          "text": "Unidad de mantenimiento… si puedes oírme… no restablezcas la conexión…",
+          "illustration": "03-advertencia",
+          "voicePitch": 0.74
+        },
+        {
+          "speaker": "TRANSMISIÓN SIN IDENTIFICAR",
+          "text": "[SEÑAL INTERRUMPIDA]",
+          "illustration": "03-advertencia",
+          "voicePitch": 0.74
         },
         {
           "speaker": "BRIDA · Canal de proximidad",
-          "text": "¿Una señal nueva? Estoy en el Taller, junto a la estación de reparación. Acércate. Necesito comprobar que de verdad has despertado."
+          "text": "¿Una señal nueva? Estoy en el Taller, junto a la estación de reparación.",
+          "illustration": "04-senal-de-brida",
+          "voicePitch": 1.34
+        },
+        {
+          "speaker": "BRIDA · Canal de proximidad",
+          "text": "Acércate. Necesito comprobar que de verdad has despertado.",
+          "illustration": "04-senal-de-brida",
+          "voicePitch": 1.34
         }
       ]
     },
