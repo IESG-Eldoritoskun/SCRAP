@@ -104,8 +104,12 @@ public sealed class ScrapAbilityPresentation : MonoBehaviour
     }
     public void Land(float airTime)
     {
-        if (LastJumpBoosted || airTime > .45f)
-            Emit(Effect.Landing, transform.position + Vector3.up * .04f, Quaternion.identity, LastJumpBoosted ? 1 : .6f);
+        if (LastJumpBoosted || airTime > .2f)
+        {
+            Emit(Effect.Landing, transform.position + Vector3.up * .04f, Quaternion.identity, LastJumpBoosted ? .8f : Mathf.Clamp(airTime, .25f, .6f));
+            var feedback = GetComponent<ScrapImpactDirector>();
+            if (feedback) feedback.Punch(LastJumpBoosted ? .3f : Mathf.Clamp(airTime * .35f, .06f, .22f));
+        }
         LastJumpBoosted = false;
     }
     public bool TryGesture(bool right, out Vector3 target, out Quaternion rotation)

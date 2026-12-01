@@ -1,0 +1,203 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+
+public sealed class ScrapStoryView : MonoBehaviour
+{
+    public bool IsOpen => window && window.activeSelf;
+    private GameObject window, dialoguePanel, archivePanel, createdInput, previousSelection;
+    private TextMeshProUGUI speaker, dialogue, counter, recordTitle, recordAuthor, recordBody, archiveStatus;
+    private UnityEngine.UI.Button next, dismiss;
+    private UnityEngine.UI.ScrollRect recordScroll;
+    private Canvas hud;
+    private bool hudWasEnabled;
+    private readonly List<UnityEngine.UI.Button> recordButtons = new List<UnityEngine.UI.Button>();
+    private ScrapStoryContent.Conversation conversation;
+    private Action finished;
+    private int line, openedFrame, advancedFrame = -1;
+    private float characters, previousScale;
+    private CursorLockMode previousLock;
+    private bool previousCursor;
+
+    private RectTransform Rect(string name, Transform parent, float x, float y, float w, float h)
+    {
+        var node = new GameObject(name, typeof(RectTransform));
+        var rect = (RectTransform)node.transform; rect.SetParent(parent, false);
+        rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * .5f;
+        rect.anchoredPosition = new Vector2(x, y); rect.sizeDelta = new Vector2(w, h); return rect;
+    }
+    private TextMeshProUGUI Text(string name, Transform parent, float x, float y, float w, float h, float size)
+    {
+        var text = Rect(name, parent, x, y, w, h).gameObject.AddComponent<TextMeshProUGUI>();
+        text.font = ScrapUiTheme.Body; text.fontSize = size; text.color = ScrapUiTheme.Text;
+        text.raycastTarget = false; text.alignment = TextAlignmentOptions.TopLeft; text.lineSpacing = 6;
+        return text;
+    }
+    private UnityEngine.UI.Button Button(string title, Transform parent, float x, float y, float w, UnityEngine.Events.UnityAction callback)
+    {
+        var rect = Rect(title, parent, x, y, w, 52);
+        var graphic = rect.gameObject.AddComponent<ScrapHudGraphic>(); graphic.shape = ScrapHudGraphic.Shape.Key;
+        graphic.color = ScrapUiTheme.Surface; graphic.outline = ScrapUiTheme.Border; graphic.accent = ScrapUiTheme.Leaf;
+        var button = rect.gameObject.AddComponent<UnityEngine.UI.Button>(); button.targetGraphic = graphic;
+        button.onClick.AddListener(callback);
+        var label = Text("Texto", rect, 0, 0, w - 24, 42, 20); label.alignment = TextAlignmentOptions.Center; label.text = title;
+        return button;
+    }
+    private GameObject Panel(string name, float y, float w, float h)
+    {
+        var rect = Rect(name, window.transform, 0, y, w, h);
+        var frame = rect.gameObject.AddComponent<ScrapHudGraphic>(); frame.shape = ScrapHudGraphic.Shape.Frame;
+        frame.color = ScrapUiTheme.Alpha(ScrapUiTheme.Panel, .88f); frame.outline = ScrapUiTheme.Border; frame.accent = ScrapUiTheme.Teal;
+        return rect.gameObject;
+    }
+    private void Build()
+    {
+        window = new GameObject("SCRAP · Conversaciones y registros", typeof(RectTransform), typeof(Canvas), typeof(UnityEngine.UI.CanvasScaler), typeof(UnityEngine.UI.GraphicRaycaster));
+        window.transform.SetParent(transform, false);
+        var canvas = window.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 120;
+        var scaler = window.GetComponent<UnityEngine.UI.CanvasScaler>(); scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = .5f;
+        window.AddComponent<UnityEngine.UI.Image>().color = new Color(.04f, .07f, .1f, .14f);
+        dialoguePanel = Panel("Conversación", -220, 1280, 420);
+        speaker = Text("Interlocutor", dialoguePanel.transform, 0, 145, 1150, 42, 28); speaker.color = ScrapUiTheme.Teal;
+        dialogue = Text("Diálogo", dialoguePanel.transform, 0, 6, 1150, 210, 28);
+        counter = Text("Secuencia", dialoguePanel.transform, -340, -155, 470, 38, 18);
+        next = Button("CONTINUAR", dialoguePanel.transform, 420, -145, 300, Advance);
+        archivePanel = Panel("Archivo del Taller", 0, 1360, 820);
+        var heading = Text("Archivo", archivePanel.transform, 0, 335, 1230, 48, 30); heading.text = "ARCHIVO / MEMORIA RECUPERADA"; heading.color = ScrapUiTheme.Teal;
+        archiveStatus = Text("Estado archivo", archivePanel.transform, -450, 250, 290, 62, 18);
+        recordTitle = Text("Título registro", archivePanel.transform, 185, 245, 850, 85, 30);
+        recordAuthor = Text("Origen registro", archivePanel.transform, 185, 160, 850, 42, 19); recordAuthor.color = ScrapUiTheme.Teal;
+        var viewport = Rect("Lector desplazable", archivePanel.transform, 185, -80, 850, 400);
+        viewport.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
+        viewport.gameObject.AddComponent<UnityEngine.UI.Image>().color = new Color(0, 0, 0, .001f);
+        recordScroll = viewport.gameObject.AddComponent<UnityEngine.UI.ScrollRect>();
+        recordScroll.viewport = viewport; recordScroll.horizontal = false; recordScroll.vertical = true;
+        recordScroll.movementType = UnityEngine.UI.ScrollRect.MovementType.Clamped; recordScroll.scrollSensitivity = 40;
+        recordBody = Text("Registro", viewport, 0, 0, 850, 400, 25);
+        recordBody.rectTransform.anchorMin = new Vector2(0, 1); recordBody.rectTransform.anchorMax = Vector2.one;
+        recordBody.rectTransform.pivot = new Vector2(.5f, 1); recordBody.rectTransform.sizeDelta = new Vector2(0, 400);
+        recordBody.rectTransform.anchoredPosition = Vector2.zero; recordScroll.content = recordBody.rectTransform;
+        var track = Rect("Desplazamiento del registro", archivePanel.transform, 633, -80, 10, 400);
+        track.gameObject.AddComponent<UnityEngine.UI.Image>().color = ScrapUiTheme.Alpha(ScrapUiTheme.Border, .25f);
+        var handle = Rect("Indicador de lectura", track, 0, 0, 10, 40);
+        handle.sizeDelta = Vector2.zero;
+        var handleGraphic = handle.gameObject.AddComponent<UnityEngine.UI.Image>(); handleGraphic.color = ScrapUiTheme.Leaf;
+        var scrollbar = track.gameObject.AddComponent<UnityEngine.UI.Scrollbar>(); scrollbar.handleRect = handle;
+        scrollbar.targetGraphic = handleGraphic; scrollbar.direction = UnityEngine.UI.Scrollbar.Direction.BottomToTop;
+        recordScroll.verticalScrollbar = scrollbar;
+        recordScroll.verticalScrollbarVisibility = UnityEngine.UI.ScrollRect.ScrollbarVisibility.AutoHide;
+        for (int i = 0; i < ScrapStoryContent.Data.records.Length; i++)
+        {
+            int index = i;
+            recordButtons.Add(Button("REGISTRO " + (i + 1).ToString("00"), archivePanel.transform, -450, 145 - i * 76, 285,
+                () => DisplayRecord(ScrapStoryContent.Data.records[index])));
+        }
+        dismiss = Button("VOLVER / ESC", archivePanel.transform, 440, -335, 340, Close);
+        var hint = Text("Ayuda archivo", archivePanel.transform, -245, -335, 680, 50, 18); hint.text = "Rueda del ratón · Desplazar registro\nJ · Volver a consultar el archivo";
+        ScrapUiTheme.Apply(window);
+        dialoguePanel.GetComponent<ScrapHudGraphic>().color = ScrapUiTheme.Alpha(ScrapUiTheme.Panel, .86f);
+        archivePanel.GetComponent<ScrapHudGraphic>().color = ScrapUiTheme.Alpha(ScrapUiTheme.Panel, .90f);
+        recordBody.font = ScrapUiTheme.Body; recordBody.fontSharedMaterial = ScrapUiTheme.Body.material; recordBody.fontSize = 24;
+        window.SetActive(false);
+    }
+    private void Open()
+    {
+        if (!window) Build();
+        previousScale = Time.timeScale; previousLock = Cursor.lockState; previousCursor = Cursor.visible;
+        previousSelection = EventSystem.current ? EventSystem.current.currentSelectedGameObject : null;
+        var batteryHud = FindAnyObjectByType<ScrapBatteryHud>();
+        hud = batteryHud ? batteryHud.GetComponentInParent<Canvas>() : null;
+        if (hud) { hudWasEnabled = hud.enabled; hud.enabled = false; }
+        if (!EventSystem.current)
+        {
+            createdInput = new GameObject("SCRAP · Entrada narrativa", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            createdInput.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
+        }
+        openedFrame = Time.frameCount; Time.timeScale = 0; Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+        window.SetActive(true); ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Open);
+    }
+    public void ShowConversation(ScrapStoryContent.Conversation value, Action completed = null)
+    {
+        if (IsOpen || value == null || value.lines == null || value.lines.Length == 0) return;
+        Open(); conversation = value; finished = completed; line = 0;
+        archivePanel.SetActive(false); dialoguePanel.SetActive(true); DisplayLine(); next.Select();
+    }
+    private void DisplayLine()
+    {
+        var entry = conversation.lines[line]; speaker.text = entry.speaker;
+        dialogue.text = entry.text; dialogue.ForceMeshUpdate(); dialogue.maxVisibleCharacters = 0; characters = 0;
+        counter.text = conversation.title + "  /  " + (line + 1) + " de " + conversation.lines.Length;
+        next.GetComponentInChildren<TextMeshProUGUI>().text = line + 1 == conversation.lines.Length ? "FINALIZAR" : "CONTINUAR";
+    }
+    public void Advance()
+    {
+        if (!IsOpen || conversation == null || Time.frameCount == openedFrame || Time.frameCount == advancedFrame) return;
+        advancedFrame = Time.frameCount;
+        if (dialogue.maxVisibleCharacters < dialogue.textInfo.characterCount) { dialogue.maxVisibleCharacters = int.MaxValue; return; }
+        if (++line < conversation.lines.Length) { DisplayLine(); ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Focus); }
+        else { var callback = finished; Close(); callback?.Invoke(); }
+    }
+    public void ShowArchive(ScrapStoryContent.Record selected = null)
+    {
+        if (IsOpen) return;
+        Open(); conversation = null; finished = null; dialoguePanel.SetActive(false); archivePanel.SetActive(true);
+        var story = ScrapWorkshopStory.Active; int found = 0;
+        for (int i = 0; i < recordButtons.Count; i++)
+        {
+            bool unlocked = story && story.HasRecord(ScrapStoryContent.Data.records[i].id);
+            recordButtons[i].interactable = unlocked; if (unlocked) found++;
+            recordButtons[i].GetComponentInChildren<TextMeshProUGUI>().text = unlocked ? ScrapStoryContent.Data.records[i].code : "REGISTRO BLOQUEADO";
+        }
+        archiveStatus.text = found + " / " + recordButtons.Count + " REGISTROS\nRED DE MANTENIMIENTO";
+        if (selected != null) DisplayRecord(selected);
+        else
+        {
+            recordTitle.text = "Las piezas también guardan recuerdos";
+            recordAuthor.text = "Explora las terminales para recuperar registros";
+            recordBody.text = "Aquí podrás volver a leer los mensajes encontrados.\n\nLos registros no recuperados permanecen bloqueados.";
+            FitRecord();
+        }
+        dismiss.Select();
+    }
+    private void DisplayRecord(ScrapStoryContent.Record record)
+    {
+        if (!ScrapWorkshopStory.Active || !ScrapWorkshopStory.Active.HasRecord(record.id)) return;
+        recordTitle.text = record.title; recordAuthor.text = record.author; recordBody.text = record.body;
+        FitRecord();
+        ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Focus);
+    }
+    private void FitRecord()
+    {
+        Canvas.ForceUpdateCanvases();
+        recordBody.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
+            Mathf.Max(recordScroll.viewport.rect.height, recordBody.preferredHeight + 20));
+        recordScroll.verticalNormalizedPosition = 1;
+    }
+    private void Update()
+    {
+        if (!IsOpen) return;
+        if (conversation != null)
+        {
+            characters += Time.unscaledDeltaTime * 42; dialogue.maxVisibleCharacters = Mathf.Max(dialogue.maxVisibleCharacters, Mathf.FloorToInt(characters));
+        }
+        if (Time.frameCount == openedFrame || !Application.isFocused || Keyboard.current == null) return;
+        if (Keyboard.current.escapeKey.wasPressedThisFrame || (conversation == null && Keyboard.current.jKey.wasPressedThisFrame)) Close();
+        else if (conversation != null && Keyboard.current.spaceKey.wasPressedThisFrame) Advance();
+    }
+    public void Close()
+    {
+        if (!IsOpen) return;
+        window.SetActive(false); Time.timeScale = previousScale; Cursor.lockState = previousLock; Cursor.visible = previousCursor;
+        if (hud) hud.enabled = hudWasEnabled;
+        if (EventSystem.current) EventSystem.current.SetSelectedGameObject(previousSelection);
+        if (createdInput) Destroy(createdInput);
+        ScrapWorkshopStory.Active?.NotifyClosed();
+        conversation = null; finished = null; ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Back);
+    }
+    private void OnDisable() => Close();
+}

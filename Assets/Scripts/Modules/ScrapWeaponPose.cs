@@ -17,11 +17,12 @@ public sealed class ScrapWeaponPose : MonoBehaviour
     private Quaternion[] pausedRotations;
     private Quaternion[] animatedRotations;
     private bool hasAnimatedPose;
-    private sealed class Finger { public Transform bone; public Vector3 axis; public float angle; }
+    private sealed class Finger { public Transform bone; public Vector3 axis; public float angle; public Quaternion restRotation; }
     private sealed class Arm
     {
         public Transform upper,lower,hand;
         public Quaternion localFrame;
+        public Vector3 palmOffset;
         public bool hasTarget;
         public Vector3 lastTarget;
         public Quaternion lastRotation;
@@ -62,17 +63,27 @@ public sealed class ScrapWeaponPose : MonoBehaviour
         var middle=animator.GetBoneTransform(isRight?HumanBodyBones.RightMiddleProximal:HumanBodyBones.LeftMiddleProximal);
         var index=animator.GetBoneTransform(isRight?HumanBodyBones.RightIndexProximal:HumanBodyBones.LeftIndexProximal);
         var little=animator.GetBoneTransform(isRight?HumanBodyBones.RightLittleProximal:HumanBodyBones.LeftLittleProximal);
+        if(!little)little=animator.GetBoneTransform(isRight?HumanBodyBones.RightRingProximal:HumanBodyBones.LeftRingProximal);
         Vector3 forward=middle?(middle.position-arm.hand.position).normalized:(arm.hand.position-arm.lower.position).normalized;
-        Vector3 normal=index&&little?Vector3.Cross(index.position-arm.hand.position,little.position-arm.hand.position).normalized:animator.transform.forward;
+        // The index/little cross product has opposite signs on mirrored hands.
+        // Store the actual palm normal on both sides, rather than a dorsal frame on the right.
+        Vector3 normal=index&&little?Vector3.Cross(index.position-arm.hand.position,little.position-arm.hand.position).normalized*(isRight?-1:1):animator.transform.forward;
         if(normal.sqrMagnitude<.5f)normal=animator.transform.forward;
         arm.localFrame=Quaternion.LookRotation(arm.hand.InverseTransformDirection(forward),arm.hand.InverseTransformDirection(normal));
+        arm.palmOffset=Quaternion.Inverse(arm.hand.rotation*arm.localFrame)*(middle?(middle.position-arm.hand.position)*.7f:forward*.055f);
         var names=isRight?new[]{HumanBodyBones.RightThumbProximal,HumanBodyBones.RightIndexProximal,HumanBodyBones.RightMiddleProximal,HumanBodyBones.RightRingProximal,HumanBodyBones.RightLittleProximal}:new[]{HumanBodyBones.LeftThumbProximal,HumanBodyBones.LeftIndexProximal,HumanBodyBones.LeftMiddleProximal,HumanBodyBones.LeftRingProximal,HumanBodyBones.LeftLittleProximal};
         for(int finger=0;finger<names.Length;finger++)
         {
             for(int joint=0;joint<3;joint++)
             {
                 var bone=animator.GetBoneTransform((HumanBodyBones)((int)names[finger]+joint));if(!bone)continue;
-                arm.fingers.Add(new Finger{bone=bone,axis=bone.InverseTransformDirection(Vector3.Cross(forward,normal)).normalized,angle=-.75f*(finger==0?12:finger==1?12:joint==1?32:22)});
+                Transform next=joint<2?animator.GetBoneTransform((HumanBodyBones)((int)names[finger]+joint+1)):null;
+                Vector3 segment=next?(next.position-bone.position).normalized:forward;
+                Vector3 curl=finger==0&&middle?(middle.position-bone.position).normalized:normal;
+                Vector3 axis=Vector3.Cross(segment,curl).normalized;
+                if(axis.sqrMagnitude<.1f)axis=Vector3.Cross(forward,normal).normalized;
+                float angle=finger==0?(joint==0?25:joint==1?35:25):finger==1?(joint==0?32:joint==1?55:30):(joint==0?48:joint==1?65:40);
+                arm.fingers.Add(new Finger{bone=bone,axis=bone.InverseTransformDirection(axis),angle=angle,restRotation=bone.localRotation});
             }
         }
         return arm;
@@ -128,9 +139,10 @@ public sealed class ScrapWeaponPose : MonoBehaviour
             if(!arm.hasTarget)return;
             target=player.transform.TransformPoint(arm.lastTarget);rotation=player.transform.rotation*arm.lastRotation;
         }
-        Solve(arm,isRight,target,rotation,weight);
+        // Markers describe contact at the palm, not the wrist joint behind it.
+        Solve(arm,isRight,target-rotation*arm.palmOffset,rotation,weight,true);
     }
-    private void Solve(Arm arm,bool isRight,Vector3 target,Quaternion rotation,float blend)
+    private void Solve(Arm arm,bool isRight,Vector3 target,Quaternion rotation,float blend,bool gripping=false)
     {
         if(arm==null||!arm.upper||!arm.lower||!arm.hand)return;
         Vector3 shoulder=arm.upper.position;
@@ -138,7 +150,7 @@ public sealed class ScrapWeaponPose : MonoBehaviour
         if(upperLength<.001f||lowerLength<.001f)return;
         var direction=target-shoulder;if(direction.sqrMagnitude<.0001f)return;direction.Normalize();
         float distance=Mathf.Clamp(Vector3.Distance(target,shoulder),Mathf.Abs(upperLength-lowerLength)+.005f,(upperLength+lowerLength)*.98f);
-        Vector3 pole=player.transform.right*(isRight?1:-1)*.6f-Vector3.up*.35f-rotation*Vector3.forward*.1f;
+        Vector3 pole=player.transform.right*(isRight?1:-1)*.28f-player.transform.up*.65f-player.transform.forward*.12f;
         Vector3 bend=Vector3.ProjectOnPlane(pole,direction).normalized;if(bend.sqrMagnitude<.1f)bend=Vector3.ProjectOnPlane(-player.transform.up,direction).normalized;
         float along=(upperLength*upperLength-lowerLength*lowerLength+distance*distance)/(2*distance);
         float height=Mathf.Sqrt(Mathf.Max(0,upperLength*upperLength-along*along));
@@ -146,9 +158,10 @@ public sealed class ScrapWeaponPose : MonoBehaviour
         arm.upper.rotation=Quaternion.Slerp(arm.upper.rotation,Quaternion.FromToRotation(arm.lower.position-shoulder,elbow-shoulder)*arm.upper.rotation,blend);
         arm.lower.rotation=Quaternion.Slerp(arm.lower.rotation,Quaternion.FromToRotation(arm.hand.position-arm.lower.position,wrist-arm.lower.position)*arm.lower.rotation,blend);
         Vector3 palm=rotation*(isRight?Vector3.left:Vector3.up);
-        Quaternion handRotation=Quaternion.LookRotation(rotation*(isRight?Vector3.forward:Vector3.right),palm)*Quaternion.Inverse(arm.localFrame);
+        Quaternion frame=gripping?rotation:Quaternion.LookRotation(rotation*(isRight?Vector3.forward:Vector3.right),palm);
+        Quaternion handRotation=frame*Quaternion.Inverse(arm.localFrame);
         arm.hand.rotation=Quaternion.Slerp(arm.hand.rotation,handRotation,blend);
-        foreach(var finger in arm.fingers)finger.bone.localRotation*=Quaternion.AngleAxis(finger.angle*blend,finger.axis);
+        if(gripping)foreach(var finger in arm.fingers)finger.bone.localRotation=Quaternion.Slerp(finger.bone.localRotation,finger.restRotation*Quaternion.AngleAxis(finger.angle,finger.axis),blend);
     }
     private void OnDisable(){RestoreAnimatedPose();if(arms)arms.enabled=false;weight=0;}
     private void OnDestroy(){if(arms)Destroy(arms.gameObject);}

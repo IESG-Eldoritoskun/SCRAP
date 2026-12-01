@@ -27,6 +27,7 @@ public sealed class ScrapAssemblyMachinery : MonoBehaviour
     private float motionTime, speed, sparkTimer;
     private bool active;
     private AudioSource sparkAudio;
+    public Vector3 SoundPosition => conveyors != null && conveyors.Length > 0 && conveyors[0].slats.Length > 0 ? conveyors[0].slats[0].position : transform.position;
 
     private void Awake()
     {

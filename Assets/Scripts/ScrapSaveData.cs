@@ -14,6 +14,17 @@ public sealed class ScrapSaveData
     public Progress progress=new Progress();
     public List<Entity> world=new List<Entity>();
     public List<Cache> caches=new List<Cache>();
+    public Story story;
+    public int worldSeed;
+    public List<string> discoveredSectors = new List<string>();
+    [Serializable] public sealed class Story
+    {
+        public int stage;
+        public bool introSeen, contactDone, recharged, gateOpened, enemyDefeated, lootRecovered, installAttempted, returnDone;
+        public int assemblyCircuits;
+        public bool assemblyPowerConfirmed;
+        public List<string> records = new List<string>();
+    }
     [Serializable] public sealed class Item { public string id; public int count; }
     [Serializable] public sealed class Progress
     {
@@ -34,6 +45,7 @@ public sealed class ScrapSaveData
     {
         public Vector3 position;
         public bool reward;
+        public string sourceId;
         public List<Item> items=new List<Item>();
     }
 }

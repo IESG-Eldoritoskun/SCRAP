@@ -10,6 +10,7 @@ public sealed class ScrapBattery : MonoBehaviour
     [SerializeField, Min(1)] private float rechargePerSecond = 15f;
     private float energy;
     public event System.Action Depleted;
+    public event System.Action<float, Vector3> Damaged;
     private bool charging;
     private ScrapRobotProgression progression;
     public float Energy => Mathf.Min(energy,Capacity);
@@ -80,7 +81,8 @@ public sealed class ScrapBattery : MonoBehaviour
         charging = true;
         return true;
     }
-    public void TakeDamage(float amount)
+    public void TakeDamage(float amount) => TakeDamage(amount, transform.position + transform.forward);
+    public void TakeDamage(float amount, Vector3 source)
     {
         LastDamageAmount=0;var combat=GetComponent<ScrapCombatAbilities>();if(combat)amount=combat.FilterDamage(amount);
         if(amount<=0)return;
@@ -88,6 +90,7 @@ public sealed class ScrapBattery : MonoBehaviour
         LastDamageAmount=Mathf.Min(energy,amount);
         lastDamageTime=Time.unscaledTime;
         Spend(amount);
+        if (LastDamageAmount > 0) Damaged?.Invoke(LastDamageAmount, source);
     }
 
     private void Spend(float amount)

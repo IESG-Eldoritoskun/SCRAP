@@ -93,7 +93,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
                 nextAttack=Time.time+attackInterval;
                 if(melee){melee.BeginStrike(player,battery,modules,batteryDamage);return;}
                 if(ScrapDeployableBarrier.AbsorbBetween(transform.position+Vector3.up*.65f,playerCollider.bounds.center,batteryDamage))return;
-                battery.TakeDamage(batteryDamage);if(battery.LastDamageAmount<=0)return;directHits++;
+                battery.TakeDamage(batteryDamage,transform.position);if(battery.LastDamageAmount<=0)return;directHits++;
                 if(modules)modules.ShowWorldNotice("DRON HOSTIL · −"+batteryDamage.ToString("0")+" de batería · Aléjate o rompe su visión");
             }
         }

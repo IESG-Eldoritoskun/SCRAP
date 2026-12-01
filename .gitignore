@@ -1795,3 +1795,28 @@ Thumbs.db
 !/Assets/Characters/Enemies.meta
 !/Assets/Characters/Enemies/
 !/Assets/Characters/Enemies/**
+
+# Armas originales generadas para SCRAP con Tripo
+!/Assets/Characters/Weapons.meta
+!/Assets/Characters/Weapons/
+!/Assets/Characters/Weapons/**
+
+# Material compartido para los halos de rareza del botin
+!/Assets/Resources/ScrapWorld.meta
+!/Assets/Resources/ScrapWorld/
+!/Assets/Resources/ScrapWorld/**
+
+# Dialogos y registros del primer capitulo
+!/Assets/UI/Hud/ScrapCompactHud.cs
+!/Assets/UI/Hud/ScrapCompactHud.cs.meta
+!/Assets/Scripts/ScrapWorkshopStory.cs
+!/Assets/Scripts/ScrapWorkshopStory.cs.meta
+!/Assets/Scripts/ScrapStoryView.cs
+!/Assets/Scripts/ScrapStoryView.cs.meta
+!/Assets/Scripts/ScrapStoryContent.cs
+!/Assets/Scripts/ScrapStoryContent.cs.meta
+!/Assets/Scripts/ScrapStoryInteractable.cs
+!/Assets/Scripts/ScrapStoryInteractable.cs.meta
+!/Assets/Resources/ScrapStory.meta
+!/Assets/Resources/ScrapStory/
+!/Assets/Resources/ScrapStory/**

@@ -77,12 +77,9 @@ public sealed class ScrapMeleeStrike : MonoBehaviour
         var collider = target.GetComponent<CharacterController>();
         Vector3 end = collider ? collider.bounds.center : target.transform.position + Vector3.up;
         if (ScrapDeployableBarrier.AbsorbBetween(transform.position + Vector3.up, end, damage)) return;
-        battery.TakeDamage(damage);
+        battery.TakeDamage(damage,transform.position);
         if (battery.LastDamageAmount <= 0f) return;
         Hits++;
-        ScrapCombatFeedback.Sound("impact", end, false, .18f);
-        var feedback = target.GetComponent<ScrapImpactDirector>();
-        if (feedback) feedback.Punch(.12f);
         if (modules) modules.ShowWorldNotice("ATACANTE · −" + battery.LastDamageAmount.ToString("0") +
             " de batería · Esquiva cuando levante el brazo");
     }

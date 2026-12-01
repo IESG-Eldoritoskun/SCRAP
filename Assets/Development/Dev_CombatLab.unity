@@ -1321,6 +1321,9 @@ MonoBehaviour:
   attackDistance: 1.8
   batteryDamage: 5
   attackInterval: 1.5
+  patrolSpeed: 1.2
+  chaseSpeed: 2.8
+  melee: {fileID: 0}
   statusLight: {fileID: 1763166061}
   group: {fileID: 0}
 --- !u!136 &93296658
@@ -1925,10 +1928,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapCombatAbilities
   effectMaterial: {fileID: 2100000, guid: fd3c01b8a6e59054590cb28a4fe1e3c1, type: 2}
-  cannonModel: {fileID: 1056968327589724798, guid: d0b5ca2fd4a43864bb8d91d389a232db, type: 3}
-  rifleModel: {fileID: 5392516184354191089, guid: 039c53d560fcd8340964e6d31ec3e9e2, type: 3}
-  energyModel: {fileID: 187816553436881017, guid: a2c6f50b60e772644b5230f32038b670, type: 3}
-  laserModel: {fileID: 1559148927280829357, guid: cb6182fc3177c934280a72196a642777, type: 3}
+  cannonModel: {fileID: 1339735334463690537, guid: 71de0acaa81e5594fa39dbe18bbac909, type: 3}
+  rifleModel: {fileID: 1588377985101179191, guid: 5ca4607a4578a5647969247df241d185, type: 3}
+  energyModel: {fileID: 7417928873948772332, guid: 87e7ff877d763d04b98b80fba68a163d, type: 3}
+  laserModel: {fileID: 790584352484076292, guid: 7bbcaba0f91cdf04998e17b9720e1038, type: 3}
   thirdPersonMount: {fileID: 440641821}
 --- !u!114 &111504638
 MonoBehaviour:
@@ -8811,6 +8814,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHeavyRobotEnemy
   role: 0
+  lightVariant: 0
+  group: {fileID: 0}
+  shotMaterial: {fileID: 0}
   patrolPoints:
   - {x: 12, y: 0.1, z: 40}
   - {x: 8, y: 0.1, z: 40}
@@ -14235,6 +14241,9 @@ MonoBehaviour:
   attackDistance: 1.8
   batteryDamage: 5
   attackInterval: 1.5
+  patrolSpeed: 1.2
+  chaseSpeed: 2.8
+  melee: {fileID: 0}
   statusLight: {fileID: 595150138}
   group: {fileID: 0}
 --- !u!136 &1036041652
@@ -18943,6 +18952,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrapHeavyRobotEnemy
   role: 1
+  lightVariant: 0
+  group: {fileID: 0}
+  shotMaterial: {fileID: 0}
   patrolPoints:
   - {x: 30, y: 0.1, z: 40}
   - {x: 26, y: 0.1, z: 40}
@@ -19345,6 +19357,9 @@ MonoBehaviour:
   attackDistance: 1.8
   batteryDamage: 5
   attackInterval: 1.5
+  patrolSpeed: 1.2
+  chaseSpeed: 2.8
+  melee: {fileID: 0}
   statusLight: {fileID: 1085379911}
   group: {fileID: 0}
 --- !u!136 &1400248144
@@ -20530,6 +20545,9 @@ MonoBehaviour:
   attackDistance: 1.8
   batteryDamage: 5
   attackInterval: 1.5
+  patrolSpeed: 1.2
+  chaseSpeed: 2.8
+  melee: {fileID: 0}
   statusLight: {fileID: 376281632}
   group: {fileID: 0}
 --- !u!136 &1513766846
@@ -21511,6 +21529,9 @@ MonoBehaviour:
   attackDistance: 1.8
   batteryDamage: 5
   attackInterval: 1.5
+  patrolSpeed: 1.2
+  chaseSpeed: 2.8
+  melee: {fileID: 0}
   statusLight: {fileID: 938177514}
   group: {fileID: 0}
 --- !u!136 &1590867338
@@ -21911,6 +21932,9 @@ MonoBehaviour:
   attackDistance: 1.8
   batteryDamage: 5
   attackInterval: 1.5
+  patrolSpeed: 1.2
+  chaseSpeed: 2.8
+  melee: {fileID: 0}
   statusLight: {fileID: 450926825}
   group: {fileID: 0}
 --- !u!136 &1621576580

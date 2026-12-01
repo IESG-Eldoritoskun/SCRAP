@@ -12,6 +12,7 @@ public sealed class ScrapWorldMapView : MonoBehaviour
     private readonly Color ivory = ScrapUiTheme.Text;
     private readonly Color teal = ScrapUiTheme.Leaf;
     private TMP_FontAsset font;
+    private readonly System.Collections.Generic.List<TextMeshProUGUI> sectorLabels=new System.Collections.Generic.List<TextMeshProUGUI>();
 
     public void Show(bool open)
     {
@@ -28,7 +29,11 @@ public sealed class ScrapWorldMapView : MonoBehaviour
     private void Update()
     {
         if (window && window.activeSelf && modules)
+        {
             energy.text = "ENERGÍA DISPONIBLE\n<size=38>" + (modules.GetComponent<ScrapBattery>().Fraction*100).ToString("0") + "%</size>";
+            var world=ScrapHybridWorld.Active;
+            if(world)for(int i=0;i<sectorLabels.Count&&i<world.sites.Length;i++)sectorLabels[i].text=world.IsDiscovered(world.sites[i].id)?world.sites[i].label:"SECTOR "+(i+1).ToString("00");
+        }
     }
 
     private RectTransform Rect(string name, Transform parent, float x,float y,float w,float h)
@@ -64,10 +69,13 @@ public sealed class ScrapWorldMapView : MonoBehaviour
         var mapRect=Rect("Plano",frame.transform,-350,-25,660,660);
         var map=mapRect.gameObject.AddComponent<ScrapMinimap>();map.player=transform;map.worldOverview=true;map.raycastTarget=false;
         var mapFrame=Rect("Borde plano",frame.transform,-350,-25,672,672).gameObject.AddComponent<ScrapHudGraphic>();mapFrame.shape=ScrapHudGraphic.Shape.Frame;mapFrame.color=Color.clear;mapFrame.outline=ScrapUiTheme.Alpha(ScrapUiTheme.Muted, .5f);mapFrame.accent=teal;mapFrame.raycastTarget=false;
-        void Zone(string text,float x,float z){var t=Label(text,mapRect,text,(x-210)*660/520,(z+25)*660/520+26,180,26,15);t.alignment=TextAlignmentOptions.Center;}
+        float span=ScrapHybridWorld.Active?ScrapHybridWorld.MapSpan:520;
+        Vector3 center=ScrapHybridWorld.Active?ScrapHybridWorld.MapCenter:new Vector3(210,0,-25);
+        TextMeshProUGUI Zone(string text,float x,float z,float size=14){var t=Label(text,mapRect,text,(x-center.x)*660/span,(z-center.z)*660/span+17,180,26,size);t.alignment=TextAlignmentOptions.Center;return t;}
         Zone("01 / TALLER",18.4f,0);Zone("02 / ENSAMBLAJE",200,90);Zone("03 / RECICLAJE",196,-150);Zone("04 / NÚCLEO",420,0);
+        if(ScrapHybridWorld.Active)foreach(var site in ScrapHybridWorld.Active.sites)sectorLabels.Add(Zone(site.label,site.position.x,site.position.z,12));
         Label("Leyenda",frame.transform,"LECTURA DEL MAPA",355,280,510,46,23).color=teal;
-        Label("Símbolos",frame.transform,"<color=#33DEBF>▲  TU POSICIÓN Y ORIENTACIÓN</color>\n\n<color=#33DEBF>□  ESTACIÓN DE RECARGA</color>\n\n<color=#FFAA20>◇  OBJETIVO DEL TALLER</color>",355,155,510,190,20);
+        Label("Símbolos",frame.transform,"<color=#33DEBF>▲  TU POSICIÓN Y ORIENTACIÓN</color>\n\n<color=#33DEBF>□  ESTACIÓN DE RECARGA</color>\n\n<color=#FFAA20><>  OBJETIVO ACTUAL</color>\n\n<>  SECTOR EXPLORABLE",355,145,510,235,20);
         energy=Label("Batería",frame.transform,"",355,-30,510,105,20);energy.color=teal;
         Label("Consejo",frame.transform,"PLANIFICA TU RECORRIDO\n\nComprueba la batería antes de viajar.\nBusca una recarga cerca de tu ruta.",355,-180,510,150,21);
         Label("Pie",frame.transform,"M / ESC · Cerrar mapa     |     I · Inventario     |     TAB · Módulos",-50,-400,1250,34,18);

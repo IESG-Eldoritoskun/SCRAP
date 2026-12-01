@@ -21,6 +21,7 @@ public sealed class ScrapEnvironmentalMotion : MonoBehaviour
         [NonSerialized] public bool visibleLastTick;
     }
     [SerializeField] private Element[] elements = Array.Empty<Element>();
+    public Element[] Elements => elements;
     [SerializeField] private float activationDistance = 35f;
     private ScrapFirstPersonPlayer player;
     private float elapsed, tick;

@@ -219,7 +219,11 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     public bool TryGetGripPose(bool right,out Vector3 position,out Quaternion rotation)
     {
         if(!TryGetWeaponPose(out position,out rotation,out var scale))return false;
-        position+=rotation*(GripLocal(right)*scale);return true;
+        position+=rotation*(GripLocal(right)*scale);
+        var grip=weapon.transform.Find(right?"RightGrip":"LeftGrip");
+        // Grip rotation is a hand frame: +Z follows the fingers, +Y faces out of the palm.
+        rotation*=grip?grip.localRotation:Quaternion.LookRotation(right?Vector3.forward:Vector3.right,right?Vector3.left:Vector3.up);
+        return true;
     }
     private bool ClearLine(Vector3 start,Vector3 end,Transform target)
     {foreach(var hit in Physics.RaycastAll(start,(end-start).normalized,Vector3.Distance(start,end),~0,QueryTriggerInteraction.Ignore))if(!hit.transform.IsChildOf(transform)&&!hit.transform.IsChildOf(target))return false;return true;}

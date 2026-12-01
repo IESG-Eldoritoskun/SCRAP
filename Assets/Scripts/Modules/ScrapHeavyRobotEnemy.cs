@@ -84,9 +84,9 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
         if(lightVariant)
         {
             var battery=player.GetComponent<ScrapBattery>();if(!battery)return;
-            battery.TakeDamage(amount);if(battery.LastDamageAmount<=0)return;
+            battery.TakeDamage(amount,transform.position);if(battery.LastDamageAmount<=0)return;
         }
-        else if (!integrity || !integrity.TakeDamage(amount)) return;
+        else if (!integrity || !integrity.TakeDamage(amount,transform.position)) return;
         Hits++;
         if (modules) modules.ShowWorldNotice((role == Role.Guardian ? "GUARDIÁN" : "ARTILLERO") + " · −" + amount.ToString("0") + (lightVariant?" de batería":" de integridad"));
     }

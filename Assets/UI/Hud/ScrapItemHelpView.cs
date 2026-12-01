@@ -45,7 +45,7 @@ public sealed class ScrapItemHelpView : MonoBehaviour
     }
     private void LateUpdate()
     {
-        if(!IsOpen&&pending.Count>0)
+        if(!ScrapWorkshopStory.BlocksInput&&!IsOpen&&pending.Count>0)
         {
             var item=pending.Dequeue();automaticKey=WelcomeKey;Open(item,true);
         }

@@ -8,6 +8,14 @@ public sealed class ScrapUpgradePickup : MonoBehaviour
     private bool collected;
     private float startY;
     private void Awake()=>startY=transform.localPosition.y;
+    private void Start()
+    {
+        if (!item) return;
+        var glow = GetComponent<ScrapLootGlow>();
+        if (!glow) glow = gameObject.AddComponent<ScrapLootGlow>();
+        glow.Configure(item.rarity);
+        foreach (var marker in GetComponentsInChildren<ScrapPickupIndicator>()) marker.SetTint(item.Tint);
+    }
     private void OnEnable()=>active.Add(this);
     private void OnDisable()=>active.Remove(this);
     public static ScrapUpgradePickup Nearby(Vector3 position)

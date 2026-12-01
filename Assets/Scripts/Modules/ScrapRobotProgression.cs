@@ -14,6 +14,7 @@ public sealed class ScrapRobotProgression : MonoBehaviour
     private int failures;
     public event Action Changed;
     public event Action<ScrapUpgradeItem> ItemAcquired;
+    public event Action<ScrapUpgradeItem,bool> InstallAttempted;
     public IReadOnlyList<ScrapUpgradeItem> Catalog => catalog;
     public IReadOnlyList<Stack> Inventory => inventory;
     public IReadOnlyList<ScrapAbility> Equipped => equipped;
@@ -104,7 +105,7 @@ public sealed class ScrapRobotProgression : MonoBehaviour
             Feedback="INSTALACIÓN EXITOSA · "+item.BonusText;
         }
         else {failures++;Feedback="INSTALACIÓN FALLIDA · Pieza consumida. +10 puntos de probabilidad al próximo intento (máx. 95 %).";}
-        Changed?.Invoke();ScrapInterfaceAudio.Play(success?ScrapInterfaceAudio.Cue.Success:ScrapInterfaceAudio.Cue.Denied);return success;
+        Changed?.Invoke();InstallAttempted?.Invoke(item,success);ScrapInterfaceAudio.Play(success?ScrapInterfaceAudio.Cue.Success:ScrapInterfaceAudio.Cue.Denied);return success;
     }
     public bool ToggleAbility(ScrapAbility ability)
     {

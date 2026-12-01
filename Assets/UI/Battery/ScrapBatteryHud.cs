@@ -44,6 +44,9 @@ public sealed class ScrapBatteryHud : MonoBehaviour
         if(pickup && pickup.item)promptText.text="E · Recuperar "+pickup.item.displayName;
         var lostLoot=ScrapLostLoot.Nearby(battery.transform.position);
         if(lostLoot)promptText.text="E · Recuperar "+(lostLoot.IsReward?"piezas del robot (":"botín perdido (")+lostLoot.Quantity+(lostLoot.Quantity==1?" objeto)":" objetos)");
+        var storyPoint=ScrapStoryInteractable.Nearby(battery.transform.position);
+        if(storyPoint)promptText.text=storyPoint.Prompt;
+        if(ScrapWorkshopStory.BlocksInput)promptText.text="";
         if(battery.RecentlyDamaged)promptText.text="IMPACTO HOSTIL · −"+battery.LastDamageAmount.ToString("0.#")+" de batería · Aléjate o busca cobertura";
         if(integrity&&integrity.RecentlyDamaged)promptText.text="IMPACTO PESADO · −"+integrity.LastDamageAmount.ToString("0.#")+" de integridad · Esquiva o busca cobertura";
         if (interactionPanel) interactionPanel.SetActive(!string.IsNullOrEmpty(promptText.text));
@@ -77,5 +80,6 @@ public sealed class ScrapBatteryHud : MonoBehaviour
             ? "<b>ACTIVA LA SALIDA</b>\n<size=22><color=#E0D9BE>Empuja la caja hasta la placa\nde carga pesada.</color></size>"
             : "<b>EXPLORA LA FÁBRICA</b>\n<size=22><color=#E0D9BE>Elige tu ruta y controla la batería para regresar.</color></size>";
         if (modules && !modules.TutorialComplete && objectiveText) objectiveText.text = modules.TutorialObjective;
+        if (ScrapWorkshopStory.Active && objectiveText) objectiveText.text = ScrapWorkshopStory.Active.Objective;
     }
 }

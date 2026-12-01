@@ -38,7 +38,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     public bool InventoryOpen { get; private set; }
     public bool MapOpen { get; private set; }
     public bool HelpOpen => helpView && helpView.IsOpen;
-    public bool BlocksGameplayInput => ScrapPauseView.BlocksInput || PanelOpen || HelpOpen || panelChangedFrame == Time.frameCount || (integrity && integrity.IsDead);
+    public bool BlocksGameplayInput => ScrapWorkshopStory.BlocksInput || ScrapPauseView.BlocksInput || PanelOpen || HelpOpen || panelChangedFrame == Time.frameCount || (integrity && integrity.IsDead);
     public void NotifyHelpChanged()=>panelChangedFrame=Time.frameCount;
     public bool TutorialComplete => Owned && Tested && Level >= 2;
     public float Range => Level >= 2 ? 24f+(Level-2)*3f : 14f;
@@ -71,7 +71,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     }
     private void Update()
     {
-        if(ScrapPauseView.BlocksInput || HelpOpen || (integrity && integrity.IsDead))return;
+        if(ScrapWorkshopStory.BlocksInput || ScrapPauseView.BlocksInput || HelpOpen || (integrity && integrity.IsDead))return;
         var keyboard = Keyboard.current;
         if (Application.isFocused && keyboard != null)
         {

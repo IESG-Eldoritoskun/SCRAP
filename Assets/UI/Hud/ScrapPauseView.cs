@@ -25,7 +25,7 @@ public sealed class ScrapPauseView : MonoBehaviour
     private void Awake() { Active=this; modules=GetComponent<ScrapRobotModules>(); health=GetComponent<ScrapRobotIntegrity>(); }
     private void Update()
     {
-        if (!Application.isFocused || leaving || Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+        if (ScrapWorkshopStory.BlocksInput || !Application.isFocused || leaving || Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
         if (IsOpen) { if(options.activeSelf || confirmation.activeSelf) ShowMain(); else Resume(); }
         else if (!health.IsDead && !modules.PanelOpen && !modules.InventoryOpen && !modules.MapOpen && !modules.HelpOpen && Time.timeScale>0 && !FindAnyObjectByType<ScrapMainMenu>()) Open();
     }

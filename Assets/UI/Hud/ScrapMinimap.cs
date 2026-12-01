@@ -11,18 +11,24 @@ public sealed class ScrapMinimap : MaskableGraphic
     private readonly List<Footprint> footprints=new List<Footprint>();
     private readonly HashSet<UnityEngine.SceneManagement.Scene> scannedScenes=new HashSet<UnityEngine.SceneManagement.Scene>();
     private float nextRefresh;
+    private int hybridRevision = -1;
     public int FootprintCount => footprints.Count;
     private void Update()
     {
         if(!player){var p=FindAnyObjectByType<ScrapFirstPersonPlayer>();if(p)player=p.transform;}
         if(Time.unscaledTime<nextRefresh)return;nextRefresh=Time.unscaledTime+.1f;
+        var hybrid=ScrapHybridWorld.Active;
+        if(hybrid && hybrid.Revision!=hybridRevision){hybridRevision=hybrid.Revision;footprints.Clear();scannedScenes.Clear();}
         // Additive loading can finish after this Canvas has enabled.
         for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)
         {
             var scene=UnityEngine.SceneManagement.SceneManager.GetSceneAt(i);
             if(!scene.isLoaded||!scannedScenes.Add(scene))continue;
-            foreach(var root in scene.GetRootGameObjects())foreach(var col in root.GetComponentsInChildren<BoxCollider>())
+            foreach(var root in scene.GetRootGameObjects())foreach(var col in root.GetComponentsInChildren<BoxCollider>(true))
             {
+                var variant=col.GetComponentInParent<ScrapHybridVariant>();
+                if(variant && hybrid && !hybrid.IsSelected(variant))continue;
+                if(!col.gameObject.activeInHierarchy)continue;
                 if(!col.enabled||col.isTrigger||col.GetComponentInParent<ScrapPushCrate>())continue;
                 var b=col.bounds;if(b.size.x<.3f||b.size.z<.3f)continue;
                 var n=col.name.ToLowerInvariant();
@@ -42,9 +48,15 @@ public sealed class ScrapMinimap : MaskableGraphic
         else if(center.x > 186f && center.x < 214f && center.z > 60f && center.z < 106f){center=new Vector3(200,0,83);span=48;}
         else if(center.x > 176f && center.x < 216f && center.z > -169f && center.z < -131f){center=new Vector3(196,0,-150);span=48;}
         else if(Vector2.Distance(new Vector2(center.x,center.z),new Vector2(420,0))<24){center=new Vector3(420,0,1.41f);span=52;}
-        if(worldOverview){center=new Vector3(210,0,-25);span=520;}
+        if(worldOverview){center=ScrapHybridWorld.Active?ScrapHybridWorld.MapCenter:new Vector3(210,0,-25);span=ScrapHybridWorld.Active?ScrapHybridWorld.MapSpan:520;}
         Vector2 Map(Vector3 p)=>r.center+new Vector2(p.x-center.x,p.z-center.z)*(r.width/span);
         Color grid=ScrapUiTheme.Alpha(ScrapUiTheme.Border,.18f);
+        var hybrid=ScrapHybridWorld.Active;
+        if(hybrid)foreach(var route in hybrid.routes)for(int k=1;k<route.points.Length;k++)
+        {
+            var a=Map(route.points[k-1]);var b=Map(route.points[k]);
+            if(r.Contains(a)&&r.Contains(b))ScrapHudGraphic.Line(vh,a,b,ScrapUiTheme.Alpha(ScrapUiTheme.Muted,.5f),worldOverview?2:5);
+        }
         for(int i=0;i<=8;i++){float x=Mathf.Lerp(r.xMin,r.xMax,i/8f),y=Mathf.Lerp(r.yMin,r.yMax,i/8f);ScrapHudGraphic.Line(vh,new Vector2(x,r.yMin),new Vector2(x,r.yMax),grid,.6f);ScrapHudGraphic.Line(vh,new Vector2(r.xMin,y),new Vector2(r.xMax,y),grid,.6f);}
         foreach(var f in footprints)
         {
@@ -58,10 +70,12 @@ public sealed class ScrapMinimap : MaskableGraphic
         }
         void Marker(Vector3 position,Color tint,float size,bool diamond){var p=Map(position);if(!r.Contains(p))return;if(diamond){var a=new[]{p+Vector2.up*size,p+Vector2.right*size,p+Vector2.down*size,p+Vector2.left*size};for(int i=0;i<4;i++)ScrapHudGraphic.Line(vh,a[i],a[(i+1)%4],tint,2);}else{ScrapHudGraphic.Stroke(vh,new Rect(p.x-size,p.y-size,size*2,size*2),tint,1.5f);}}
         foreach(var station in ScrapChargingStation.ActiveStations)if(station)Marker(station.transform.position,new Color(.1f,.9f,.75f),4,false);
+        if(hybrid)foreach(var site in hybrid.sites)Marker(site.position,hybrid.IsDiscovered(site.id)?ScrapUiTheme.Leaf:ScrapUiTheme.Muted,worldOverview?5:6,true);
         foreach(var cache in ScrapLostLoot.Active)if(cache&&cache.Quantity>0)Marker(cache.transform.position,cache.IsReward?new Color(.4f,.7f,1):new Color(1f,.45f,.16f),cache.IsReward?5:7,!cache.IsReward);
         var tutorial=ScrapWorkshopTutorial.Active;
         var modules=player.GetComponent<ScrapRobotModules>();
-        if(modules&&!modules.Owned)Marker(modules.PickupPosition,new Color(1,.64f,.08f),7,true);
+        if(ScrapWorkshopStory.Active)Marker(ScrapWorkshopStory.Active.ObjectivePosition,ScrapUiTheme.Amber,7,true);
+        else if(modules&&!modules.Owned)Marker(modules.PickupPosition,new Color(1,.64f,.08f),7,true);
         else if(tutorial&&!tutorial.Unlocked)Marker(new Vector3(22.1f,.1f,0),new Color(1,.64f,.08f),7,true);
         else Marker(new Vector3(26.5f,2.2f,0),new Color(1,.64f,.08f),6,true);
         var pp=Map(player.position);if(!r.Contains(pp))return;

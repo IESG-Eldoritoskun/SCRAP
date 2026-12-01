@@ -1,0 +1,160 @@
+{
+  "conversations": [
+    {
+      "id": "awakening",
+      "title": "REINICIO / SEÑAL INCOMPLETA",
+      "lines": [
+        {
+          "speaker": "DIAGNÓSTICO LOCAL",
+          "text": "Unidad SCRAP operativa. Memoria de tarea incompleta. Enlace central perdido. Última orden legible: «Restablecer el enlace con el Núcleo. Quedan unidades pendientes de recuperación»."
+        },
+        {
+          "speaker": "TRANSMISIÓN SIN IDENTIFICAR",
+          "text": "«Unidad de mantenimiento… si puedes oírme… no restablezcas la conexión…»\n[SEÑAL INTERRUMPIDA]"
+        },
+        {
+          "speaker": "BRIDA · Canal de proximidad",
+          "text": "¿Una señal nueva? Estoy en el Taller, junto a la estación de reparación. Acércate. Necesito comprobar que de verdad has despertado."
+        }
+      ]
+    },
+    {
+      "id": "brida_welcome",
+      "title": "QUEDAN UNIDADES POR RECUPERAR",
+      "lines": [
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "Unidad de servicio… ¿sigues operativa?\n[SCRAP emite una confirmación breve.]\nConozco ese sonido. Creo que… ya habíamos trabajado juntos."
+        },
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "La fábrica sigue encendida, pero la red ya no nos reconoce. Primero revisa tu batería. En el banco dejé una linterna; equípala y comprueba que funciona."
+        },
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "Después lleva la caja a la placa y habilita la salida. Consulta la terminal de diagnóstico antes de salir. Hay una transmisión que no consigo completar. Y prepara un arma: las unidades de seguridad ya no distinguen a los nuestros."
+        }
+      ]
+    },
+    {
+      "id": "terminal_locked",
+      "title": "TERMINAL / ACCESO LOCAL",
+      "lines": [
+        {
+          "speaker": "SISTEMA DEL TALLER",
+          "text": "Archivo protegido por clave de mantenimiento. BRIDA debe recuperar la autorización local. Completa el diagnóstico exterior y vuelve a hablar con ella."
+        }
+      ]
+    },
+    {
+      "id": "brida_return",
+      "title": "EL TALLER RECUERDA",
+      "lines": [
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "Has vuelto. Dejé libre tu estación de reparación. No sé por qué estaba tan segura de que la necesitarías."
+        },
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "Los componentes responden. Aunque una instalación falle, el diagnóstico queda registrado. Ya puedo abrir el archivo de Mara en la terminal de la plataforma."
+        },
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "Mara te reparó antes de que todo quedara en silencio. Hay una nota suya: «No conectes esta unidad al Núcleo sin revisar el protocolo». Busca el resto del diagnóstico en Ensamblaje. Y… vuelve cuando puedas."
+        }
+      ]
+    },
+    {
+      "id": "brida_after",
+      "title": "BRIDA / ENLACE RECUPERADO",
+      "lines": [
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "Tu estación sigue aquí. He marcado Ensamblaje en el mapa. Quizá allí sepan por qué la seguridad nos considera defectuosos. Cuida la batería; prefiero escucharte regresar."
+        }
+      ]
+    },
+    {
+      "id": "assembly_instructions",
+      "title": "TABLERO / INSTRUCCIONES PENDIENTES",
+      "lines": [
+        {
+          "speaker": "CONTROL DE DISTRIBUCIÓN",
+          "text": "Consulta primero el informe de la terminal T-03. La reserva solo permite mantener tres unidades de carga. No se recomienda reactivar maquinaria sin conocer su destino."
+        }
+      ]
+    },
+    {
+      "id": "assembly_unpowered",
+      "title": "DIAGNÓSTICO / ENLACE SIN ALIMENTACIÓN",
+      "lines": [
+        {
+          "speaker": "ARCHIVO LOCAL DE MARA",
+          "text": "La copia permanece a salvo, pero el lector está desconectado. En el tablero de entrada alimenta transporte B y seguridad C, apaga la prensa A y confirma la distribución. No hace falta conectar el Núcleo."
+        }
+      ]
+    },
+    {
+      "id": "assembly_power",
+      "title": "ENSAMBLAJE / TRES UNIDADES",
+      "lines": [
+        {
+          "speaker": "CONTROL DE DISTRIBUCIÓN",
+          "text": "Transporte B: dos unidades. Seguridad C: una unidad. Prensa A: desconectada. Enlace local estable. Los portones vuelven a responder. El Núcleo continúa aislado."
+        },
+        {
+          "speaker": "BRIDA · Enlace de mantenimiento",
+          "text": "Te recibo otra vez. Por un momento pensé que la fábrica te había borrado también. El diagnóstico está junto a la línea de montaje, en T-04. Abre solo la copia local."
+        },
+        {
+          "speaker": "SEÑAL RESIDUAL · Identificación dañada",
+          "text": "«Si has vuelto a llegar hasta aquí… no dejes que te cambien la orden».\n[La señal se interrumpe antes de identificar al emisor.]"
+        }
+      ]
+    },
+    {
+      "id": "brida_assembly",
+      "title": "BRIDA / UNA SEÑAL CON TU NOMBRE",
+      "lines": [
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "He leído tu diagnóstico. La advertencia salió de una unidad llamada SCRAP, antes de tu último reinicio. No sé si eras tú. No voy a fingir que lo recuerdo."
+        },
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "Mara dejó otra copia en Reciclaje, fuera de la red central. Si alguien intentó borrar el informe, quizá allí siga entero. Tu estación estará libre cuando regreses."
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "workshop_01",
+      "code": "T-01 / SEÑAL INTERRUMPIDA",
+      "title": "Una advertencia sin remitente",
+      "author": "Terminal de diagnóstico · Fragmento recuperado",
+      "body": "«Unidad de mantenimiento… si puedes oírme… no restablezcas la conexión…»\n\nLa transmisión termina aquí. La identificación del emisor y el resto del mensaje no se han podido recuperar.\n\nÚltimo informe de la red:\nPROTOCOLO DE AISLAMIENTO ACTIVO.\nCredenciales de mantenimiento no verificadas.\nAccesos externos bajo custodia de seguridad.\n\nNota local de BRIDA: «No entiendo la advertencia. Sin recuperar energía, los nuestros no podrán seguir trabajando»."
+    },
+    {
+      "id": "workshop_02",
+      "code": "T-02 / NOTA DE MARA",
+      "title": "Todavía puedes reparar algo",
+      "author": "Mara · Último turno de mantenimiento · Fecha dañada",
+      "body": "Si esta unidad ha conseguido reiniciarse, la reparación funcionó.\n\nSCRAP lleva piezas de distintos modelos. Su identificación puede fallar en los controles de seguridad; el sistema intentará tratarlo como una unidad no autorizada.\n\nNo lo conectes directamente al Núcleo. El aislamiento necesita una revisión antes de restablecer la red. Dejé el diagnóstico en Ensamblaje.\n\nBRIDA, si sigues ahí: conserva libre su estación. No importa cuántas piezas haya perdido. Todavía puede reparar algo.\n\n[ARCHIVO RECUPERADO · SIGUIENTE DESTINO: ENSAMBLAJE]"
+    },
+    {
+      "id": "assembly_01",
+      "code": "T-03 / TURNO DETENIDO",
+      "title": "La línea siguió esperando",
+      "author": "Ensamblaje · Informe del último turno",
+      "body": "El último lote nunca salió de esta nave. Las órdenes de montaje siguieron llegando cuando ya no quedaba nadie para recogerlo.\n\nAVISO DE AISLAMIENTO\nLa seguridad puede cerrar los portones al detectar una identificación no verificada. La salida se recupera desde el tablero local; no es necesario restablecer el enlace con el Núcleo.\n\nRESERVA AUXILIAR: 3 UNIDADES\nA · PRENSA: 3 U\nB · TRANSPORTE: 2 U\nC · SEGURIDAD Y ACCESOS: 1 U\n\nNota de Mara: «Necesitamos mover el diagnóstico y liberar la salida, no poner otra vez las prensas en marcha. Alimenta B y C. Deja A apagado y confirma en el tablero».\n\nEn un registro anterior aparece una unidad SCRAP solicitando acceso. La hora está dañada. La solicitud es anterior a tu reinicio."
+    },
+    {
+      "id": "assembly_02",
+      "code": "T-04 / TU PROPIA SEÑAL",
+      "title": "Esta advertencia lleva tu nombre",
+      "author": "Mara · Copia de diagnóstico aislada",
+      "body": "SCRAP no está fallando por estar hecho de piezas distintas. Su memoria fue interrumpida durante una transferencia. El cuerpo reinicia, pero algunas instrucciones vuelven incompletas.\n\nEl aislamiento fue activado manualmente. Si conectamos todas las líneas a la vez, la red intentará reclamar unidades que todavía están atrapadas o dañadas. Antes debemos saber cuáles siguen respondiendo.\n\nEMISOR DEL AVISO RECUPERADO: SCRAP\nMOMENTO DE ENVÍO: ANTERIOR AL REINICIO ACTUAL\nDESTINATARIO: UNIDAD DE MANTENIMIENTO / SCRAP\n\n«No restablezcas la conexión… todavía quedan unidades dentro».\n\nNo puedo confirmar si este mensaje procede del mismo cuerpo. Dejé la copia de contingencia en Reciclaje, separada de la red central. Allí debe quedar el tramo que falta.\n\nNota al margen: «BRIDA, si vuelve sin recordar nada, no le digas que es su primera vez».\n\n[DIAGNÓSTICO RECUPERADO · SIGUIENTE DESTINO: RECICLAJE]"
+    }
+  ]
+}

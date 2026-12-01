@@ -19,4 +19,4 @@ MonoBehaviour:
   rarity: 2
   ability: 8
   bonus: 0
-  inventoryModel: {fileID: 1559148927280829357, guid: cb6182fc3177c934280a72196a642777, type: 3}
+  inventoryModel: {fileID: 790584352484076292, guid: 7bbcaba0f91cdf04998e17b9720e1038, type: 3}

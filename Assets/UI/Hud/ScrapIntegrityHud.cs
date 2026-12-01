@@ -12,8 +12,9 @@ public sealed class ScrapIntegrityHud : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Image damageTint;
     [SerializeField] private TextMeshProUGUI rebootText;
     private ScrapRobotModules modules;
+    private ScrapImpactDirector feedback;
 
-    private void Start() { if (integrity) modules = integrity.GetComponent<ScrapRobotModules>(); }
+    private void Start() { if (integrity) { modules = integrity.GetComponent<ScrapRobotModules>(); feedback = integrity.GetComponent<ScrapImpactDirector>(); } }
 
     private void Update()
     {
@@ -32,8 +33,12 @@ public sealed class ScrapIntegrityHud : MonoBehaviour
                 integrity.RecentlyDamaged ? "DAÑO ESTRUCTURAL" : integrity.Fraction <= .25f ? "ESTRUCTURA CRÍTICA" : "ESTRUCTURA OPERATIVA";
             status.color = tint;
         }
-        if (damageTint) damageTint.color = integrity.IsDead ? Color.clear :
-            new Color(.8f, .05f, .015f, !hidden && integrity.RecentlyDamaged ? .09f : 0f);
+        if (damageTint)
+        {
+            var color = feedback ? feedback.DamageTint : new Color(.8f, .05f, .015f);
+            color.a = hidden || integrity.IsDead ? 0 : feedback ? feedback.DamageFlash * .045f : integrity.RecentlyDamaged ? .06f : 0;
+            damageTint.color = color;
+        }
         if (rebootText)
         {
             rebootText.gameObject.SetActive(false);

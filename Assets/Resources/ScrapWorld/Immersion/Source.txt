@@ -1,0 +1,11 @@
+Selected textures from Cartoon FX Remaster FREE by Jean Moreno, from the user's downloaded Unity Asset Store package.
+Original package: Cartoon FX Remaster Free.unitypackage
+
+ElectricSpark.png: CFXR Assets/Graphics/cfxr electric spark.png
+ElectricArcSheet.png: CFXR Assets/Graphics/cfxr electric small anim 4x2.png
+Leaf.png: CFXR Assets/Graphics/cfxr leave b.png
+
+These textures retain their original Asset Store license. They are not CC0.
+Project-specific URP materials and bounded ParticleSystem prefabs were authored for SCRAP; vendor scripts, demo scenes and post-processing components were not imported.
+
+Existing SCRAP impact, dust and steam prefabs continue using the previously imported Particle Pack Starter Assets and Free Stylized Impacts and Explosions URP resources.

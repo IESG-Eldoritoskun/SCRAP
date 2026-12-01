@@ -16,6 +16,7 @@ public sealed class ScrapPickupIndicator : MonoBehaviour
     private LineRenderer marker;
     private LineRenderer orbit;
     private const int RingSegments = 48;
+    public void SetTint(Color value) => tint = value;
 
     private void Awake()
     {

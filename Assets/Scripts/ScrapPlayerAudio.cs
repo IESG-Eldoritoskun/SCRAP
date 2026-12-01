@@ -25,6 +25,7 @@ public sealed class ScrapPlayerAudio : MonoBehaviour
     private float environmentTimer;
     private float detailTimer;
     private bool sheltered;
+    public bool IsSheltered => sheltered;
     private bool groundedLastFrame;
     private bool sourcesPaused;
     private float airborneSeconds;

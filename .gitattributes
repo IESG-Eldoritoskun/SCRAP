@@ -154,3 +154,7 @@ Assets/ExteriorUpgrade/Terrain/AbandonedGround.asset filter=lfs diff=lfs merge=l
 Assets/World/ImportedModels/DroneNavigation*.asset binary !eol
 Assets/ExteriorUpgrade/Terrain/ReciclajeGround.asset filter=lfs diff=lfs merge=lfs -text
 Assets/ExteriorUpgrade/Terrain/NucleoGround.asset filter=lfs diff=lfs merge=lfs -text
+
+# Binary terrain and navigation data for the expanded exterior.
+"Assets/World/MapExpansion/Terreno ampliado 900x850.asset" filter=lfs diff=lfs merge=lfs -text !eol
+Assets/World/MapExpansion/Population/Navegacion_*.asset binary !eol

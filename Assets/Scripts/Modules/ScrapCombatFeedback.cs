@@ -14,6 +14,7 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
     private Color tint;
     private float age,duration,radius,width;
     private bool ring,counted;
+    private bool audioPaused;
     private Vector3 origin,direction;
     private Vector3[] points;
     public static void Prepare(UnityEngine.SceneManagement.Scene scene)
@@ -32,7 +33,7 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
     {
         if(!poolRoot)Prepare(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
         if(available.Count==0)return null;var effect=available.Pop();
-        effect.audioSource.Stop();effect.line.enabled=false;effect.line.positionCount=0;effect.age=0;effect.duration=seconds;effect.ring=false;effect.points=null;effect.direction=Vector3.zero;effect.origin=position;
+        effect.audioSource.Stop();effect.audioPaused=false;effect.line.enabled=false;effect.line.positionCount=0;effect.age=0;effect.duration=seconds;effect.ring=false;effect.points=null;effect.direction=Vector3.zero;effect.origin=position;
         effect.transform.position=position;effect.counted=true;live++;effect.gameObject.SetActive(true);return effect;
     }
     private void Release(){if(!counted)return;counted=false;live--;audioSource.Stop();gameObject.SetActive(false);available.Push(this);}
@@ -42,7 +43,10 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
         if(!clips.TryGetValue(kind,out var imported)||!imported)
         {
             string path=kind=="moduleon"?"Interactions/switch_on":kind=="moduleoff"||kind=="cloakoff"?"Interactions/switch_off":kind=="cloak"?"Interactions/spark_01":kind=="boost"?"Combat/jump":kind=="laser"||kind=="arc"?"Combat/rifle":kind=="energy"?"Combat/cannon":"Combat/"+kind;
-            if(kind=="shield")path="Combat/FieldDeploy";
+            if(kind=="laser")path="Immersion/LaserShot";
+            else if(kind=="arc")path="Immersion/ArcShot";
+            else if(kind=="energy")path="Immersion/EnergyShot";
+            else if(kind=="shield")path="Combat/FieldDeploy";
             else if(kind=="shieldhit")path="Combat/FieldImpact";
             else if(kind=="shieldbreak")path="Combat/FieldBreak";
             imported=Resources.Load<AudioClip>("ScrapAudio/"+path);
@@ -84,8 +88,14 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
         // One-shots are scene-owned, capped and paused by the shared listener.
         if(live>=48)return;
         float pitch=kind=="laser"?1.4f:kind=="arc"?.82f:kind=="energy"?.78f:kind=="boost"?.85f:1;
-        var effect=Acquire(position,clip.length/(pitch*.96f)+.1f);if(!effect)return;
-        var source=effect.audioSource;source.spatialBlend=local?0:1;source.minDistance=2;source.maxDistance=28;source.rolloffMode=AudioRolloffMode.Linear;source.dopplerLevel=0;source.volume=volume;source.pitch=pitch*Random.Range(.96f,1.04f);source.clip=clip;source.Play();
+        ImportedSound(clip,position,local,volume,pitch);
+    }
+    public static void ImportedSound(AudioClip clip,Vector3 position,bool local,float volume,float pitch=1)
+    {
+        if(!clip||Time.timeScale<=0||AudioListener.pause||live>=48)return;
+        pitch=Mathf.Clamp(pitch,.25f,2)*Random.Range(.96f,1.04f);
+        var effect=Acquire(position,clip.length/pitch+.1f);if(!effect)return;
+        var source=effect.audioSource;source.spatialBlend=local?0:1;source.minDistance=2;source.maxDistance=28;source.rolloffMode=AudioRolloffMode.Linear;source.dopplerLevel=0;source.volume=Mathf.Clamp01(volume);source.pitch=pitch;source.clip=clip;source.priority=local?70:110;source.Play();
     }
     private static ScrapCombatFeedback Create(Material material,Vector3 center,Color color,float seconds,float thickness)
     {
@@ -121,6 +131,8 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
     }
     private void Update()
     {
+        if(Time.deltaTime<=0){if(!audioPaused){audioSource.Pause();audioPaused=true;}return;}
+        if(audioPaused){audioSource.UnPause();audioPaused=false;}
         age+=Time.deltaTime;if(age>=duration){Release();return;}
         if(line&&line.enabled)Draw(age/duration);
     }

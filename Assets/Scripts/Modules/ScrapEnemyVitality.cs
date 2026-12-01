@@ -28,13 +28,27 @@ public sealed class ScrapEnemyVitality : MonoBehaviour
     private void DropRewards()
     {
         var player=FindAnyObjectByType<ScrapRobotProgression>();if(!player)return;var health=player.GetComponent<ScrapRobotIntegrity>();if(!health||!health.LootPrefab)return;
-        var loot=new System.Collections.Generic.List<ScrapRobotProgression.Stack>();int rolls=Heavy?3:1;
+        var loot=new System.Collections.Generic.List<ScrapRobotProgression.Stack>();int rolls=Heavy?4:2;
         for(int i=0;i<rolls;i++)
         {
             float roll=Random.value;var rarity=Heavy?(roll<.75f?ScrapRarity.Rare:ScrapRarity.Epic):roll<.6f?ScrapRarity.Common:roll<.85f?ScrapRarity.Uncommon:roll<.96f?ScrapRarity.Rare:roll<.995f?ScrapRarity.Epic:ScrapRarity.Legendary;
             var kind=Heavy&&i==0?ScrapItemKind.AbilityCore:(ScrapItemKind)Random.Range(0,4);var item=player.Find(kind,rarity);if(item)loot.Add(new ScrapRobotProgression.Stack{item=item,count=1});
         }
-        if(loot.Count==0)return;var cache=Instantiate(health.LootPrefab,transform.position+Vector3.up*.12f,Quaternion.identity);cache.IsReward=true;cache.Initialize(loot);UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cache.gameObject,gameObject.scene);
-        player.GetComponent<ScrapRobotModules>()?.ShowWorldNotice(Heavy?"PESADO NEUTRALIZADO · Recupera sus piezas y núcleo":"DRON NEUTRALIZADO · Recupera sus componentes");
+        for (int i = 0; i < loot.Count; i++)
+        {
+            float angle = (i * 360f / loot.Count + Random.Range(-20f, 20f)) * Mathf.Deg2Rad;
+            Vector3 offset = new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)) * Random.Range(.4f, .7f);
+            // Keep drops on this side of walls, then settle them onto the floor.
+            if (Physics.Raycast(transform.position + Vector3.up * .25f, offset.normalized, out var wall,
+                offset.magnitude, ~0, QueryTriggerInteraction.Ignore) && !wall.transform.IsChildOf(transform)) offset = Vector3.zero;
+            Vector3 position = ScrapLootGlow.GroundPosition(transform.position + offset, transform, out var normal) + normal * .025f;
+            var cache = Instantiate(health.LootPrefab, position, Quaternion.identity);
+            cache.IsReward = true;
+            var source = GetComponent<ScrapPersistentId>();
+            cache.SourceId = source ? source.id : "";
+            cache.Initialize(new System.Collections.Generic.List<ScrapRobotProgression.Stack> { loot[i] });
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cache.gameObject, gameObject.scene);
+        }
+        if (loot.Count > 0) player.GetComponent<ScrapRobotModules>()?.ShowWorldNotice(Heavy?"PESADO NEUTRALIZADO · E para recoger sus piezas y núcleo":"ROBOT NEUTRALIZADO · E para recoger sus componentes");
     }
 }

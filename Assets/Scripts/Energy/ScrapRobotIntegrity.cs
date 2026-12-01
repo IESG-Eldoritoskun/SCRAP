@@ -15,6 +15,7 @@ public sealed class ScrapRobotIntegrity : MonoBehaviour
     private float current, lastHit = float.NegativeInfinity, protectedUntil;
     public enum Failure { Integrity, Battery }
     public event System.Action Died;
+    public event System.Action<float, Vector3> Damaged;
 
     public float Current => current;
     public float Maximum => maximum;
@@ -39,13 +40,15 @@ public sealed class ScrapRobotIntegrity : MonoBehaviour
         spawnRotation = transform.rotation;
     }
 
-    public bool TakeDamage(float amount)
+    public bool TakeDamage(float amount) => TakeDamage(amount, transform.position + transform.forward);
+    public bool TakeDamage(float amount, Vector3 source)
     {
         if (amount <= 0 || !player.enabled || IsDead || IsProtected || (modules && modules.BlocksGameplayInput)) return false;
         var combat=GetComponent<ScrapCombatAbilities>();if(combat)amount=combat.FilterDamage(amount);if(amount<=0)return false;
         LastDamageAmount = Mathf.Min(current, amount);
         current = Mathf.Max(0, current - amount);
         lastHit = Time.unscaledTime;
+        Damaged?.Invoke(LastDamageAmount, source);
         if (current <= 0) EnterDeath(Failure.Integrity);
         return true;
     }

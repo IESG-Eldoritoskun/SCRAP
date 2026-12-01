@@ -72,7 +72,7 @@ public static class ScrapUiTheme
             text.color = TextColor(text.color);
             if (text.name == "Logo" && text.text == "S C R A P")
             {
-                text.fontSize = 30;
+                text.fontSize = inGame ? 22 : 30;
                 text.characterSpacing = 2;
                 text.overflowMode = TextOverflowModes.Overflow;
             }
