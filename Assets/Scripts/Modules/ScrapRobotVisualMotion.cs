@@ -14,6 +14,11 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
     public Transform[] hips = System.Array.Empty<Transform>();
     public Transform[] knees = System.Array.Empty<Transform>();
     public Transform[] feet = System.Array.Empty<Transform>();
+    [Tooltip("Standing height in metres, used to match the in-place humanoid stride to movement.")]
+    public float stature = 1.7f;
+    public float walkBlendSpeed = 1.15f, runBlendSpeed = 3.1f;
+    public float walkClipRate = 1f, runClipRate = 1f;
+    public float quadrupedStride = .44f, quadrupedStepHeight = .12f;
     private Transform owner, upperArm, forearm, hand, leftArm, leftForearm, leftHand;
     private NavMeshAgent agent;
     private ScrapHeavyRobotEnemy heavy;
@@ -28,8 +33,11 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
     private Vector3[] legPoles;
     private Transform leftFoot, rightFoot;
     private float groundOffset;
+    private Quaternion terrainTilt = Quaternion.identity;
     private float clock, gait, yaw, turn, leftSole, rightSole, stateAge, rotorSpeed, aimWeight;
     private string previousState;
+    private bool hasLocomotionRate;
+    private static readonly int LocomotionRate = Animator.StringToHash("LocomotionRate");
     private bool Flight => kind == Kind.Scout || kind == Kind.RepairDrone;
     private readonly RaycastHit[] groundHits = new RaycastHit[24];
 
@@ -41,6 +49,9 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
         melee = owner.GetComponent<ScrapMeleeStrike>();
         vitality = owner.GetComponent<ScrapEnemyVitality>();
         rest = transform.localPosition; rotation = transform.localRotation; yaw = owner.eulerAngles.y;
+        gait = Mathf.Repeat(owner.position.x * .13f + owner.position.z * .07f, 1f);
+        if(animator)foreach(var parameter in animator.parameters)
+            if(parameter.nameHash==LocomotionRate&&parameter.type==AnimatorControllerParameterType.Float)hasLocomotionRate=true;
         if (sensorHead) headRest = sensorHead.localRotation;
         if (tool) toolRest = tool.localRotation;
         footRest = new Vector3[feet.Length];
@@ -79,7 +90,22 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
         Vector3 desired = agent && agent.enabled && agent.isOnNavMesh ? agent.velocity : Vector3.zero;
         desired.y = 0;
         velocity = Vector3.Lerp(velocity, desired, 1f - Mathf.Exp(-8f * Time.deltaTime));
-        if (animator && !melee) animator.SetFloat("Speed", velocity.magnitude, .14f, Time.deltaTime);
+        bool stationaryAction = (melee && melee.IsBusy) || (heavy && heavy.IsAttacking) || (vitality && vitality.IsStunned);
+        if (animator && !melee) animator.SetFloat("Speed", stationaryAction?0:velocity.magnitude, .14f, Time.deltaTime);
+        if(animator&&hasLocomotionRate)
+        {
+            float speed=stationaryAction?0:velocity.magnitude, rate=1;
+            if(speed>.04f)
+            {
+                float scale=Mathf.Max(.4f,stature/1.7f);
+                float reference=speed<=walkBlendSpeed
+                    ?1.15f*scale*walkClipRate*speed/Mathf.Max(.1f,walkBlendSpeed)
+                    :Mathf.Lerp(1.15f*scale*walkClipRate,3.1f*scale*runClipRate,Mathf.InverseLerp(walkBlendSpeed,runBlendSpeed,speed));
+                rate=Mathf.Clamp(speed/Mathf.Max(.04f,reference),.35f,1.7f);
+            }
+            // Only the Locomotion state reads this parameter. Attack timers and upper-body poses stay independent.
+            animator.SetFloat(LocomotionRate,rate,.2f,Time.deltaTime);
+        }
         float angle = owner.eulerAngles.y;
         turn = Mathf.Lerp(turn, Mathf.Clamp(Mathf.DeltaAngle(yaw, angle) / Mathf.Max(.001f, Time.deltaTime), -90, 90), 1f - Mathf.Exp(-6f * Time.deltaTime));
         yaw = angle;
@@ -154,20 +180,34 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
 
     private void AnimateTransporter(float speed)
     {
-        transform.localPosition = rest + Vector3.down * .06f;
-        gait += speed * Time.deltaTime / .65f;
+        const float stance=.62f;
+        float strideLength=Mathf.Max(.15f,quadrupedStride);
+        gait += speed * Time.deltaTime / (strideLength/stance);
+        if(Ground(owner.position+Vector3.up*1.2f,out var centerGround,2.7f))
+        {
+            float correction=Mathf.Clamp(centerGround.point.y-owner.position.y,-.6f,.6f);
+            groundOffset=Mathf.Lerp(groundOffset,correction,1-Mathf.Exp(-12*Time.deltaTime));
+            var targetTilt=Quaternion.FromToRotation(Vector3.up,owner.InverseTransformDirection(centerGround.normal));
+            float angle=Quaternion.Angle(Quaternion.identity,targetTilt);
+            if(angle>25)targetTilt=Quaternion.Slerp(Quaternion.identity,targetTilt,25/angle);
+            terrainTilt=Quaternion.Slerp(terrainTilt,targetTilt,1-Mathf.Exp(-8*Time.deltaTime));
+        }
+        transform.localPosition = rest + Vector3.up * (groundOffset-.04f + Mathf.Sin(gait*Mathf.PI*4)*.012f*Mathf.Clamp01(speed));
+        transform.localRotation = terrainTilt*Quaternion.Euler(Mathf.Min(speed,2)*.7f,0,Mathf.Clamp(-turn*.01f,-2,2))*rotation;
+        Vector3 direction=velocity.sqrMagnitude>.0025f?velocity.normalized:owner.forward;
         for (int i = 0; i < feet.Length && i < hips.Length && i < knees.Length; i++)
         {
             if (!hips[i] || !knees[i] || !feet[i]) continue;
             float phase = Mathf.Repeat(gait + (i == 0 || i == 3 ? 0 : .5f), 1);
-            float stride = Mathf.Min(speed / .25f, 1f) * .36f;
-            float forward = phase < .6f ? Mathf.Lerp(.5f, -.5f, phase / .6f) : Mathf.Lerp(-.5f, .5f, Mathf.SmoothStep(0, 1, (phase - .6f) / .4f));
-            float lift = phase < .6f ? 0 : Mathf.Sin((phase - .6f) / .4f * Mathf.PI) * .10f * Mathf.Min(speed, 1);
-            Vector3 point = transform.TransformPoint(footRest[i]) + owner.forward * (forward * stride);
-            if (Ground(point + Vector3.up * .3f, out var ground)) point.y = ground.point.y + footSoles[i];
+            float stride = Mathf.Min(speed / .25f, 1f) * strideLength;
+            float forward = phase < stance ? Mathf.Lerp(.5f, -.5f, phase / stance) : Mathf.Lerp(-.5f, .5f, Mathf.SmoothStep(0, 1, (phase - stance) / (1-stance)));
+            float lift = phase < stance ? 0 : Mathf.Sin((phase - stance) / (1-stance) * Mathf.PI) * quadrupedStepHeight * Mathf.Min(speed, 1);
+            Vector3 point = transform.TransformPoint(footRest[i]) + direction * (forward * stride);
+            bool grounded=Ground(point + Vector3.up * .8f, out var ground, 1.8f);
+            if (grounded) point.y = ground.point.y + footSoles[i];
             point.y += lift;
             Solve(hips[i], knees[i], feet[i], point, owner.TransformDirection(legPoles[i]));
-            feet[i].rotation = owner.rotation * footRotations[i];
+            feet[i].rotation = (grounded?Quaternion.FromToRotation(owner.up,ground.normal):Quaternion.identity)*owner.rotation*footRotations[i];
         }
     }
 
@@ -180,7 +220,7 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
         {
             var hit = groundHits[i];
             if (hit.transform.IsChildOf(owner) || hit.collider.GetComponentInParent<ScrapFirstPersonPlayer>()) continue;
-            if (hit.normal.y < .55f || hit.point.y > owner.position.y + .45f ||
+            if (hit.normal.y < .55f || hit.point.y > owner.position.y + (kind==Kind.Transporter?.9f:.45f) ||
                 hit.collider.GetComponentInParent<NavMeshAgent>()) continue;
             if (hit.distance >= nearest) continue;
             nearest = hit.distance; result = hit;

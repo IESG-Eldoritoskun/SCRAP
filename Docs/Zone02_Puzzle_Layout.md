@@ -1,5 +1,7 @@
 # Zona 2: puzzle de distribucion de energia
 
+**Actualización:** la distribución B+C ya está implementada. Este documento conserva la preparación original del escenario; el estado jugable y sus comprobaciones están en [Assembly_Story.md](Assembly_Story.md). El sensor mencionado abajo sigue siendo una idea opcional y no es un requisito actual.
+
 Preparacion del escenario, sin mecanicas jugables implementadas.
 
 ## Objetivo propuesto

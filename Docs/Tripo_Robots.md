@@ -42,3 +42,11 @@ Se conservaron rutas, grupos, posiciones, los 15 identificadores persistentes de
 - Pruebas bajo `Temp/QA_RobotFleet_20261129`, separadas de la partida del usuario.
 
 Las fuentes tienen aproximadamente entre 10.000 y 49.000 triángulos por diseño. El estilo visual es low-poly, pero la geometría generada aún admite una optimización posterior para equipos modestos. No se ejecutó la optimización opcional que reescribía mallas; la revisión automática la rechazó por riesgo de pérdida de geometría o referencias.
+
+## Revisión de proporciones y locomoción (2026-12-01)
+
+Se normalizaron los 62 robots presentes en las escenas y los once prefabs. Alturas de referencia: atacante 1,70 m; tirador 1,85 m; recolector 1,55 m; mantenimiento y recarga 1,70 m; guardián pesado 2,80 m; artillero pesado 3,00 m; centinela 1,80 m; transportista 1,35 m. Los dos drones conservan cuerpos compactos con una envergadura de 1,20 m. Estas medidas corresponden a la geometría en reposo, no a la altura instantánea de una pose.
+
+El frente real del transportista era -X: se corrigió su orientación visual 90 grados para que avance hacia +Z del agente. La marcha diagonal usa distancia recorrida, apoyo de suelas e inclinación sobre el terreno. Los humanoides ajustan la velocidad de su estado Locomotion al desplazamiento y a su estatura mediante LocomotionRate; los estados de ataque conservan su temporización. Colisiones y rótulos acompañan las nuevas dimensiones.
+
+La primera prueba aislada recorrió seis sectores: los 28 actores móviles avanzaron sobre NavMesh y se verificó la orientación de los cuerpos. El centinela sigue siendo fijo por diseño. Después se añadió una corrección adicional de altura e inclinación del transportista sobre pendientes; compila correctamente, pero su segunda comprobación en Play quedó limitada por respuestas intermitentes del editor. Revisar visualmente ese último ajuste en pendientes durante la siguiente sesión. Informes y respaldos: Library/SCRAP_QA/RobotMotionAudit. Se restauró el arranque MainMenu y se comprobó que el archivo de partida del usuario conserva su hash.

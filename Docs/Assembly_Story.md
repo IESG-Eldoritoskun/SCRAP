@@ -9,7 +9,7 @@ Continuación jugable del Taller, integrada el 30 de noviembre de 2026. El capí
 3. Dejar A apagado, activar B y C y confirmar con el botón inferior. Tener tres unidades asignadas a la prensa no basta: se necesitan transporte y accesos. Una sobrecarga muestra un aviso y puede corregirse sin castigo ni consumo de la batería del jugador.
 4. La distribución válida queda fijada y abre los portones existentes de Ensamblaje. BRIDA responde por el enlace local y vuelve a aparecer la transmisión incompleta. El Núcleo sigue aislado.
 5. Leer T-04, junto a la línea de montaje. Mara explica que el aislamiento fue manual y que una reconexión global podría reclamar unidades atrapadas. El aviso figura como enviado por SCRAP antes de su reinicio; no se confirma si procede del mismo cuerpo.
-6. El siguiente destino es Reciclaje, donde Mara dejó una copia fuera de la red central. La misión y las interacciones de Reciclaje quedan para el siguiente capítulo.
+6. El siguiente destino es Reciclaje, donde Mara dejó una copia fuera de la red central. La continuación está integrada en [Recycling_Story.md](Recycling_Story.md).
 
 BRIDA tiene una respuesta adicional si el jugador vuelve al Taller después del diagnóstico. No hay doblaje: los diálogos usan la presentación de texto y los sonidos de interfaz existentes.
 

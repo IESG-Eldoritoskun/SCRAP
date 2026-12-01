@@ -22,6 +22,62 @@ public sealed class ScrapStoryView : MonoBehaviour
     private float characters, previousScale;
     private CursorLockMode previousLock;
     private bool previousCursor;
+    private AudioSource speech;
+    private AudioClip[] speechClips;
+    private int voiceProfile, speechLetters, speechNote;
+    private float nextSpeech;
+
+    private void PrepareVoice(string name)
+    {
+        if (!speech)
+        {
+            var host = transform.Find("SCRAP · Voz de diálogo");
+            if (!host) { host = new GameObject("SCRAP · Voz de diálogo").transform; host.SetParent(transform, false); }
+            speech = host.GetComponent<AudioSource>();
+            if (!speech) speech = host.gameObject.AddComponent<AudioSource>();
+            speech.playOnAwake = false; speech.spatialBlend = 0; speech.ignoreListenerPause = true;
+            speech.dopplerLevel = 0; speech.priority = 48;
+        }
+        if (speechClips == null || !speechClips[0])
+        {
+            speechClips = new AudioClip[3];
+            for (int profile = 0; profile < speechClips.Length; profile++)
+            {
+                const int sampleRate = 22050;
+                var samples = new float[1103]; // 50 ms, with soft edges to avoid clicks.
+                float frequency = profile == 0 ? 245 : profile == 1 ? 390 : 175;
+                for (int i = 0; i < samples.Length; i++)
+                {
+                    float t = i / (float)sampleRate;
+                    float envelope = Mathf.Clamp01(t / .005f) * Mathf.Clamp01((.05f - t) / .008f) * Mathf.Exp(-t * 24);
+                    float phase = 2 * Mathf.PI * frequency * t + .18f * Mathf.Sin(2 * Mathf.PI * 37 * t);
+                    float tone = Mathf.Sin(phase) + .22f * Mathf.Sin(phase * 2) + (profile == 2 ? .12f * Mathf.Sin(phase * 5) : 0);
+                    samples[i] = tone * envelope * .45f;
+                }
+                var clip = AudioClip.Create("SCRAP · Voz " + profile, samples.Length, 1, sampleRate, false);
+                clip.SetData(samples, 0); speechClips[profile] = clip;
+            }
+        }
+        name = name ?? "";
+        voiceProfile = name.IndexOf("BRIDA", StringComparison.OrdinalIgnoreCase) >= 0 ? 0 :
+            name.IndexOf("SEÑAL", StringComparison.OrdinalIgnoreCase) >= 0 || name.IndexOf("TRANSMISIÓN", StringComparison.OrdinalIgnoreCase) >= 0 ? 2 : 1;
+        speech.Stop(); speechLetters = speechNote = 0; nextSpeech = 0;
+    }
+
+    private void SpeakCharacters(int from, int to)
+    {
+        if (!speech || from >= to) return;
+        bool letter = false;
+        for (int i = from; i < to; i++)
+            if (char.IsLetterOrDigit(dialogue.textInfo.characterInfo[i].character)) { speechLetters++; letter = true; }
+        if (!Application.isFocused || ScrapInterfaceAudio.InterfaceGain <= 0) { speech.Stop(); return; }
+        // Never queue a burst after a slow frame, nor sound spaces, punctuation or markup.
+        if (!letter || speechLetters < 2 || Time.unscaledTime < nextSpeech) return;
+        speechLetters = 0; nextSpeech = Time.unscaledTime + .065f;
+        speech.volume = .085f * Mathf.Clamp01(ScrapInterfaceAudio.InterfaceGain);
+        speech.pitch = 1 + Mathf.Sin(++speechNote * 2.17f) * .045f;
+        speech.clip = speechClips[voiceProfile]; speech.Play();
+    }
 
     private RectTransform Rect(string name, Transform parent, float x, float y, float w, float h)
     {
@@ -130,6 +186,7 @@ public sealed class ScrapStoryView : MonoBehaviour
     private void DisplayLine()
     {
         var entry = conversation.lines[line]; speaker.text = entry.speaker;
+        PrepareVoice(entry.speaker);
         dialogue.text = entry.text; dialogue.ForceMeshUpdate(); dialogue.maxVisibleCharacters = 0; characters = 0;
         counter.text = conversation.title + "  /  " + (line + 1) + " de " + conversation.lines.Length;
         next.GetComponentInChildren<TextMeshProUGUI>().text = line + 1 == conversation.lines.Length ? "FINALIZAR" : "CONTINUAR";
@@ -138,7 +195,7 @@ public sealed class ScrapStoryView : MonoBehaviour
     {
         if (!IsOpen || conversation == null || Time.frameCount == openedFrame || Time.frameCount == advancedFrame) return;
         advancedFrame = Time.frameCount;
-        if (dialogue.maxVisibleCharacters < dialogue.textInfo.characterCount) { dialogue.maxVisibleCharacters = int.MaxValue; return; }
+        if (dialogue.maxVisibleCharacters < dialogue.textInfo.characterCount) { dialogue.maxVisibleCharacters = int.MaxValue; if (speech) speech.Stop(); return; }
         if (++line < conversation.lines.Length) { DisplayLine(); ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Focus); }
         else { var callback = finished; Close(); callback?.Invoke(); }
     }
@@ -183,7 +240,10 @@ public sealed class ScrapStoryView : MonoBehaviour
         if (!IsOpen) return;
         if (conversation != null)
         {
-            characters += Time.unscaledDeltaTime * 42; dialogue.maxVisibleCharacters = Mathf.Max(dialogue.maxVisibleCharacters, Mathf.FloorToInt(characters));
+            int before = Mathf.Min(dialogue.maxVisibleCharacters, dialogue.textInfo.characterCount);
+            characters += Time.unscaledDeltaTime * 42;
+            dialogue.maxVisibleCharacters = Mathf.Max(dialogue.maxVisibleCharacters, Mathf.Min(dialogue.textInfo.characterCount, Mathf.FloorToInt(characters)));
+            SpeakCharacters(before, Mathf.Min(dialogue.maxVisibleCharacters, dialogue.textInfo.characterCount));
         }
         if (Time.frameCount == openedFrame || !Application.isFocused || Keyboard.current == null) return;
         if (Keyboard.current.escapeKey.wasPressedThisFrame || (conversation == null && Keyboard.current.jKey.wasPressedThisFrame)) Close();
@@ -191,6 +251,7 @@ public sealed class ScrapStoryView : MonoBehaviour
     }
     public void Close()
     {
+        if (speech) speech.Stop();
         if (!IsOpen) return;
         window.SetActive(false); Time.timeScale = previousScale; Cursor.lockState = previousLock; Cursor.visible = previousCursor;
         if (hud) hud.enabled = hudWasEnabled;
@@ -200,4 +261,8 @@ public sealed class ScrapStoryView : MonoBehaviour
         conversation = null; finished = null; ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Back);
     }
     private void OnDisable() => Close();
+    private void OnDestroy()
+    {
+        if (speechClips != null) foreach (var clip in speechClips) if (clip) Destroy(clip);
+    }
 }

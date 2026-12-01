@@ -1,5 +1,7 @@
 # Zona 3: espacio preparado para un puzzle
 
+**Actualización, 1 de diciembre de 2026:** se integraron T-05, dos relés, bombeo y T-06. Véase [Recycling_Story.md](Recycling_Story.md). El texto siguiente describe la reserva original del escenario; el sensor no se exige en la implementación actual. La ruta completa con saltos todavía necesita validación manual.
+
 La sala conserva las ocho plataformas principales y la salida elevada. La nueva vegetacion se concentra en bancos de sedimento que llegan al suelo del deposito y en decals adheridos a las paredes. Los centros de las plataformas quedan despejados.
 
 ## Propuesta para implementar despues

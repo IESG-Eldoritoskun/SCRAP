@@ -10799,6 +10799,7 @@ MonoBehaviour:
   metalImpact: {fileID: 2092900067068574298, guid: efcc889698edb23449d6c771331db347, type: 3}
   solidImpact: {fileID: 7533038597382446359, guid: ddd08f5ccbd7f6143a2e5c589566a04f, type: 3}
   shutdownImpact: {fileID: 7012627897247014996, guid: ff6573859c2f6374e86a84ad64bda109, type: 3}
+  damageCameraStrength: 0.75
 --- !u!1 &114064575
 GameObject:
   m_ObjectHideFlags: 0
@@ -119642,6 +119643,10 @@ MonoBehaviour:
   displayName: archivo de Mara T-02
   range: 2.8
   focusOffset: {x: 0, y: 1.1, z: 0}
+  circuitIndex: 0
+  selector: {fileID: 0}
+  statusIndicator: {fileID: 0}
+  statusText: {fileID: 0}
 --- !u!65 &1265736837
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -147717,6 +147722,10 @@ MonoBehaviour:
   displayName: BRIDA
   range: 2.8
   focusOffset: {x: 0, y: 1.1, z: 0}
+  circuitIndex: 0
+  selector: {fileID: 0}
+  statusIndicator: {fileID: 0}
+  statusText: {fileID: 0}
 --- !u!114 &1566817603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147783,9 +147792,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.4000001
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.70000005, z: 0}
+  m_Center: {x: 0, y: 0.87000006, z: 0}
 --- !u!195 &1566817606
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -147799,12 +147808,12 @@ NavMeshAgent:
   m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.25
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.4000001
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -168287,8 +168296,8 @@ Transform:
   m_GameObject: {fileID: 1782901197}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0024713576, y: 0, z: 0.030587256}
-  m_LocalScale: {x: 1.2200693, y: 1.2200693, z: 1.2200693}
+  m_LocalPosition: {x: 0.0024713203, y: 1.0216514, z: 0.030587317}
+  m_LocalScale: {x: 1.4815125, y: 1.4815125, z: 1.4815125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1007802373}
@@ -168316,6 +168325,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1782901200
 Animator:
   serializedVersion: 7
@@ -178306,6 +178322,10 @@ MonoBehaviour:
   displayName: "terminal de diagn\xF3stico T-01"
   range: 2.8
   focusOffset: {x: 0, y: 1.1, z: 0}
+  circuitIndex: 0
+  selector: {fileID: 0}
+  statusIndicator: {fileID: 0}
+  statusText: {fileID: 0}
 --- !u!65 &1873128209
 BoxCollider:
   m_ObjectHideFlags: 0

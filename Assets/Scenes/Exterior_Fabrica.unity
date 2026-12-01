@@ -12152,9 +12152,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.55
+  m_Height: 1.8500004
   m_Direction: 1
-  m_Center: {x: 0, y: 0.775, z: 0}
+  m_Center: {x: 0, y: 0.94500023, z: 0}
 --- !u!195 &22207349
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -12168,12 +12168,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 55
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.55
+  m_Height: 1.8700004
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -16342,10 +16342,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 29380102}
-  - component: {fileID: 29380105}
   - component: {fileID: 29380104}
   - component: {fileID: 29380103}
   - component: {fileID: 29380106}
+  - component: {fileID: 29380107}
   m_Layer: 0
   m_Name: "RepairDrone \xB7 Asistente explorador - 06 \xB7 Collector"
   m_TagString: Untagged
@@ -16383,12 +16383,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 50
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.1988411
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -16414,29 +16414,6 @@ MonoBehaviour:
   - {x: 130, y: 0.6584869, z: 93}
   patrolSpeed: 0.65
   group: {fileID: 0}
---- !u!136 &29380105
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 29380101}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!54 &29380106
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -16464,6 +16441,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &29380107
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29380101}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.35884148, z: 1.1067455}
+  m_Center: {x: 0.000051558018, y: 1.0494204, z: 0.00009304285}
 --- !u!1 &29474067
 GameObject:
   m_ObjectHideFlags: 0
@@ -19019,8 +19017,8 @@ Transform:
   m_GameObject: {fileID: 34756470}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00992012, y: 0, z: -0.00046932697}
-  m_LocalScale: {x: 1.1512071, y: 1.1512071, z: 1.1512071}
+  m_LocalPosition: {x: 0.009918213, y: 1.1228809, z: -0.00046920776}
+  m_LocalScale: {x: 1.449668, y: 1.449668, z: 1.449668}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 642914935}
@@ -19048,6 +19046,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &34756473
 Animator:
   serializedVersion: 7
@@ -30244,8 +30249,8 @@ Transform:
   m_GameObject: {fileID: 54708943}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.00015109777, y: 1.2, z: -0.00026094913}
-  m_LocalScale: {x: 0.89999986, y: 0.89999986, z: 0.89999986}
+  m_LocalPosition: {x: -0.00015258793, y: 0.89999974, z: -0.0002593994}
+  m_LocalScale: {x: 1.1999996, y: 1.1999996, z: 1.1999996}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1511141971}
@@ -30281,6 +30286,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.298841
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &54716490
 GameObject:
   m_ObjectHideFlags: 0
@@ -35137,11 +35149,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 64155451}
-  - component: {fileID: 64155456}
   - component: {fileID: 64155455}
   - component: {fileID: 64155454}
   - component: {fileID: 64155453}
   - component: {fileID: 64155452}
+  - component: {fileID: 64155456}
   m_Layer: 0
   m_Name: "RepairDrone \xB7 Sector 05 \xB7 2"
   m_TagString: Untagged
@@ -35219,12 +35231,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 46
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.1988409
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -35251,8 +35263,8 @@ MonoBehaviour:
   - {x: 445, y: 7.4181294, z: -270}
   patrolSpeed: 0.65
   group: {fileID: 181881345}
---- !u!136 &64155456
-CapsuleCollider:
+--- !u!65 &64155456
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -35269,11 +35281,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.35884148, z: 1.1067607}
+  m_Center: {x: 0.000048935413, y: 1.0494201, z: 0.00011187792}
 --- !u!1 &64168385
 GameObject:
   m_ObjectHideFlags: 0
@@ -49373,8 +49383,8 @@ Transform:
   m_GameObject: {fileID: 89758541}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.00065916777, y: 0, z: 0.0000243783}
-  m_LocalScale: {x: 1.6000003, y: 1.6000003, z: 1.6000003}
+  m_LocalPosition: {x: -0.000675301, y: 0.01999998, z: 0.000023441156}
+  m_LocalScale: {x: 1.8000003, y: 1.8000003, z: 1.8000003}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 915058301}
@@ -49402,6 +49412,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.8
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &89804542
 GameObject:
   m_ObjectHideFlags: 0
@@ -57968,8 +57985,8 @@ Transform:
   m_GameObject: {fileID: 104224157}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00083971024, y: 0, z: -0.03145227}
-  m_LocalScale: {x: 1.3655603, y: 1.3655603, z: 1.3655603}
+  m_LocalPosition: {x: 0.0008544922, y: 0.93456364, z: -0.031463623}
+  m_LocalScale: {x: 1.7638487, y: 1.7638487, z: 1.7638487}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1565933494}
@@ -57997,6 +58014,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.55
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &104224160
 Animator:
   serializedVersion: 7
@@ -71415,8 +71439,8 @@ Transform:
   m_GameObject: {fileID: 126275755}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00992012, y: 0, z: -0.00046932697}
-  m_LocalScale: {x: 1.1512071, y: 1.1512071, z: 1.1512071}
+  m_LocalPosition: {x: 0.009918213, y: 1.1228812, z: -0.00047302246}
+  m_LocalScale: {x: 1.449668, y: 1.449668, z: 1.449668}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1295460860}
@@ -71444,6 +71468,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &126275758
 Animator:
   serializedVersion: 7
@@ -90583,12 +90614,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.1999999
+  m_Height: 1.5699999
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -90675,9 +90706,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.1999999
+  m_Height: 1.55
   m_Direction: 1
-  m_Center: {x: 0, y: 0.59999996, z: 0}
+  m_Center: {x: 0, y: 0.7949999, z: 0}
 --- !u!4 &162440308
 Transform:
   m_ObjectHideFlags: 0
@@ -94650,8 +94681,8 @@ Transform:
   m_GameObject: {fileID: 167966146}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.00015109777, y: 1.2, z: -0.00026094913}
-  m_LocalScale: {x: 0.89999986, y: 0.89999986, z: 0.89999986}
+  m_LocalPosition: {x: -0.00015258793, y: 0.9, z: -0.0002593994}
+  m_LocalScale: {x: 1.1999996, y: 1.1999996, z: 1.1999996}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 262866965}
@@ -94687,6 +94718,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.29884124
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1001 &168027865
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -100036,7 +100074,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 175309938}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 130, y: -0.011458856, z: -145}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -100099,9 +100137,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.6
-  m_Height: 2.4
+  m_Height: 2.8
   m_Direction: 1
-  m_Center: {x: 0, y: 1.2, z: 0}
+  m_Center: {x: 0, y: 1.42, z: 0}
 --- !u!195 &175309942
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -100115,12 +100153,12 @@ NavMeshAgent:
   m_Speed: 0.65
   m_Acceleration: 4
   avoidancePriority: 25
-  m_AngularSpeed: 100
+  m_AngularSpeed: 140
   m_StoppingDistance: 0.6
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2.4
+  m_Height: 2.82
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -105711,9 +105749,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.35
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.675, z: 0}
+  m_Center: {x: 0, y: 0.87, z: 0}
 --- !u!195 &182902586
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -105727,12 +105765,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.35
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -106909,9 +106947,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.55
+  m_Height: 1.8500003
   m_Direction: 1
-  m_Center: {x: 0, y: 0.775, z: 0}
+  m_Center: {x: 0, y: 0.945, z: 0}
 --- !u!195 &183364500
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -106925,12 +106963,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 55
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.55
+  m_Height: 1.8700001
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -115641,9 +115679,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.35
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.675, z: 0}
+  m_Center: {x: 0, y: 0.87, z: 0}
 --- !u!195 &199014673
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -115657,12 +115695,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 48
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.15
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.35
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -124441,6 +124479,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!4 &216114716
 Transform:
   m_ObjectHideFlags: 0
@@ -124450,8 +124495,8 @@ Transform:
   m_GameObject: {fileID: 216114713}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00992012, y: 0, z: -0.00046932697}
-  m_LocalScale: {x: 1.1512071, y: 1.1512071, z: 1.1512071}
+  m_LocalPosition: {x: 0.009918213, y: 1.122881, z: -0.00046932697}
+  m_LocalScale: {x: 1.449668, y: 1.449668, z: 1.449668}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 605689388}
@@ -138893,11 +138938,11 @@ GameObject:
   m_Component:
   - component: {fileID: 242242223}
   - component: {fileID: 242242226}
-  - component: {fileID: 242242225}
   - component: {fileID: 242242224}
   - component: {fileID: 242242228}
   - component: {fileID: 242242227}
   - component: {fileID: 242242229}
+  - component: {fileID: 242242230}
   m_Layer: 0
   m_Name: "Scout \xB7 Dron hostil - Ruta exterior"
   m_TagString: Untagged
@@ -138949,29 +138994,6 @@ MonoBehaviour:
   melee: {fileID: 0}
   statusLight: {fileID: 1204389643}
   group: {fileID: 1766245724}
---- !u!136 &242242225
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 242242222}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!195 &242242226
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -138985,12 +139007,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 35
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.4203633
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -139047,6 +139069,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &242242230
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 242242222}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.83036333, z: 0.95205927}
+  m_Center: {x: -0.000050365925, y: 1.0351816, z: 0.000021368265}
 --- !u!1 &242508021
 GameObject:
   m_ObjectHideFlags: 0
@@ -172406,8 +172449,8 @@ Transform:
   m_GameObject: {fileID: 296164754}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0024713576, y: 0, z: 0.030587256}
-  m_LocalScale: {x: 1.2200693, y: 1.2200693, z: 1.2200693}
+  m_LocalPosition: {x: 0.0024719238, y: 1.0216514, z: 0.030593872}
+  m_LocalScale: {x: 1.4815125, y: 1.4815125, z: 1.4815125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 497045905}
@@ -172435,6 +172478,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &296164757
 Animator:
   serializedVersion: 7
@@ -193203,9 +193253,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.4000001
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.70000005, z: 0}
+  m_Center: {x: 0, y: 0.87000006, z: 0}
 --- !u!195 &334762106
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -193219,12 +193269,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 50
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.4000001
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -200636,12 +200686,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.35
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -200692,9 +200742,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.35
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.675, z: 0}
+  m_Center: {x: 0, y: 0.87, z: 0}
 --- !u!4 &348797085
 Transform:
   m_ObjectHideFlags: 0
@@ -217253,8 +217303,8 @@ Transform:
   m_GameObject: {fileID: 376977854}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.030418992, y: 0, z: -0.009598762}
-  m_LocalScale: {x: 1.3311319, y: 1.3311319, z: 1.3311319}
+  m_LocalPosition: {x: 0.030395508, y: 0.86976886, z: -0.009597778}
+  m_LocalScale: {x: 1.8682028, y: 1.8682028, z: 1.8682028}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1097320157}
@@ -217282,6 +217332,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.85
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &376977857
 Animator:
   serializedVersion: 7
@@ -224551,8 +224608,8 @@ Transform:
   m_GameObject: {fileID: 392447661}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.00065916777, y: 0, z: 0.0000243783}
-  m_LocalScale: {x: 1.6000003, y: 1.6000003, z: 1.6000003}
+  m_LocalPosition: {x: -0.00065612793, y: 0.019999996, z: 0.000030517578}
+  m_LocalScale: {x: 1.8000001, y: 1.8000001, z: 1.8000001}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 460750173}
@@ -224580,6 +224637,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.8
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &392497428
 GameObject:
   m_ObjectHideFlags: 0
@@ -237098,12 +237162,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.35
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -237154,9 +237218,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.35
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.675, z: 0}
+  m_Center: {x: 0, y: 0.87, z: 0}
 --- !u!4 &414958884
 Transform:
   m_ObjectHideFlags: 0
@@ -237766,12 +237830,12 @@ NavMeshAgent:
   m_Speed: 0.65
   m_Acceleration: 4
   avoidancePriority: 25
-  m_AngularSpeed: 100
+  m_AngularSpeed: 140
   m_StoppingDistance: 0.6
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2.7000003
+  m_Height: 3.0200005
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -237881,9 +237945,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.6
-  m_Height: 2.7000003
+  m_Height: 3.0000005
   m_Direction: 1
-  m_Center: {x: 0, y: 1.3500001, z: 0}
+  m_Center: {x: 0, y: 1.5200002, z: 0}
 --- !u!4 &415927354
 Transform:
   m_ObjectHideFlags: 0
@@ -241596,11 +241660,11 @@ GameObject:
   m_Component:
   - component: {fileID: 420786807}
   - component: {fileID: 420786801}
-  - component: {fileID: 420786806}
   - component: {fileID: 420786805}
   - component: {fileID: 420786804}
   - component: {fileID: 420786803}
   - component: {fileID: 420786802}
+  - component: {fileID: 420786808}
   m_Layer: 0
   m_Name: "Scout \xB7 Sector 01 \xB7 1"
   m_TagString: Untagged
@@ -241621,12 +241685,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 55
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.4203634
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -241711,29 +241775,6 @@ MonoBehaviour:
   melee: {fileID: 0}
   statusLight: {fileID: 681978482}
   group: {fileID: 1296466803}
---- !u!136 &420786806
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 420786800}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!4 &420786807
 Transform:
   m_ObjectHideFlags: 0
@@ -241751,6 +241792,27 @@ Transform:
   - {fileID: 1225604936}
   m_Father: {fileID: 1296466802}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &420786808
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420786800}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.83036333, z: 0.95205927}
+  m_Center: {x: -0.000050365925, y: 1.0351818, z: 0.000019848347}
 --- !u!1 &420953903
 GameObject:
   m_ObjectHideFlags: 0
@@ -248146,9 +248208,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.35
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.675, z: 0}
+  m_Center: {x: 0, y: 0.8700005, z: 0}
 --- !u!195 &433024770
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -248162,12 +248224,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.35
+  m_Height: 1.7200005
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -256039,12 +256101,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 49
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.4000001
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -256131,9 +256193,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.4000001
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.70000005, z: 0}
+  m_Center: {x: 0, y: 0.86999995, z: 0}
 --- !u!4 &446457097
 Transform:
   m_ObjectHideFlags: 0
@@ -256715,8 +256777,8 @@ Transform:
   m_GameObject: {fileID: 447684630}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0001167357, y: 0.95, z: -0.000051885843}
-  m_LocalScale: {x: 0.8499999, y: 0.8499999, z: 0.8499999}
+  m_LocalPosition: {x: 0.00012207031, y: 0.64999986, z: -0.00005340576}
+  m_LocalScale: {x: 1.1999999, y: 1.1999999, z: 1.1999999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1043429117}
@@ -256747,6 +256809,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.77036333
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &447861113
 GameObject:
   m_ObjectHideFlags: 0
@@ -263308,12 +263377,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 47
-  m_AngularSpeed: 200
+  m_AngularSpeed: 300
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.1001029
+  m_Height: 1.3700001
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -263360,9 +263429,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.65
-  m_Height: 1.1001029
+  m_Height: 1.3500001
   m_Direction: 1
-  m_Center: {x: 0, y: 0.55005145, z: 0}
+  m_Center: {x: 0, y: 0.69500005, z: 0}
 --- !u!1 &460161328
 GameObject:
   m_ObjectHideFlags: 0
@@ -283608,11 +283677,11 @@ GameObject:
   m_Component:
   - component: {fileID: 496722061}
   - component: {fileID: 496722064}
-  - component: {fileID: 496722063}
   - component: {fileID: 496722062}
   - component: {fileID: 496722066}
   - component: {fileID: 496722065}
   - component: {fileID: 496722067}
+  - component: {fileID: 496722068}
   m_Layer: 0
   m_Name: "Scout \xB7 Dron hostil - Ruta Ensamblaje"
   m_TagString: Untagged
@@ -283664,29 +283733,6 @@ MonoBehaviour:
   melee: {fileID: 0}
   statusLight: {fileID: 638401653}
   group: {fileID: 1913668075}
---- !u!136 &496722063
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 496722060}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!195 &496722064
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -283700,12 +283746,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 35
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.4203633
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -283762,6 +283808,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &496722068
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496722060}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.83036333, z: 0.95205927}
+  m_Center: {x: -0.00004273653, y: 1.0351816, z: 0.000019848347}
 --- !u!1 &496932031
 GameObject:
   m_ObjectHideFlags: 0
@@ -284536,12 +284603,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 49
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.4000001
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -284587,9 +284654,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.4000001
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.70000005, z: 0}
+  m_Center: {x: 0, y: 0.87000006, z: 0}
 --- !u!54 &498055676
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -299135,8 +299202,8 @@ Transform:
   m_GameObject: {fileID: 521128518}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.030418992, y: 0, z: -0.009598762}
-  m_LocalScale: {x: 1.3311319, y: 1.3311319, z: 1.3311319}
+  m_LocalPosition: {x: 0.030426025, y: 0.86976886, z: -0.009597778}
+  m_LocalScale: {x: 1.868203, y: 1.868203, z: 1.868203}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 454089032}
@@ -299164,6 +299231,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.85
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &521128521
 Animator:
   serializedVersion: 7
@@ -306893,12 +306967,12 @@ NavMeshAgent:
   m_Speed: 0.55
   m_Acceleration: 8
   avoidancePriority: 35
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.4999998
+  m_Height: 1.7199999
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -306956,9 +307030,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.4999998
+  m_Height: 1.6999999
   m_Direction: 1
-  m_Center: {x: 0, y: 0.7499999, z: 0}
+  m_Center: {x: 0, y: 0.86999995, z: 0}
 --- !u!54 &533476720
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -333712,12 +333786,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 55
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.1999999
+  m_Height: 1.5699999
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -333762,9 +333836,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.1999999
+  m_Height: 1.55
   m_Direction: 1
-  m_Center: {x: 0, y: 0.59999996, z: 0}
+  m_Center: {x: 0, y: 0.795, z: 0}
 --- !u!54 &577044982
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -334682,12 +334756,12 @@ NavMeshAgent:
   m_Speed: 0.65
   m_Acceleration: 4
   avoidancePriority: 25
-  m_AngularSpeed: 100
+  m_AngularSpeed: 140
   m_StoppingDistance: 0.6
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2.4
+  m_Height: 2.82
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -334797,9 +334871,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.6
-  m_Height: 2.4
+  m_Height: 2.8
   m_Direction: 1
-  m_Center: {x: 0, y: 1.2, z: 0}
+  m_Center: {x: 0, y: 1.42, z: 0}
 --- !u!4 &577981620
 Transform:
   m_ObjectHideFlags: 0
@@ -345888,6 +345962,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!4 &596960715
 Transform:
   m_ObjectHideFlags: 0
@@ -345897,8 +345978,8 @@ Transform:
   m_GameObject: {fileID: 596960712}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00992012, y: 0, z: -0.00046932697}
-  m_LocalScale: {x: 1.1512071, y: 1.1512071, z: 1.1512071}
+  m_LocalPosition: {x: 0.009918213, y: 1.1228809, z: -0.00047302246}
+  m_LocalScale: {x: 1.449668, y: 1.449668, z: 1.449668}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 780479164}
@@ -355506,12 +355587,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 47
-  m_AngularSpeed: 200
+  m_AngularSpeed: 300
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.1001029
+  m_Height: 1.37
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -355558,9 +355639,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.65
-  m_Height: 1.1001029
+  m_Height: 1.35
   m_Direction: 1
-  m_Center: {x: 0, y: 0.55005145, z: 0}
+  m_Center: {x: 0, y: 0.695, z: 0}
 --- !u!1 &613339969
 GameObject:
   m_ObjectHideFlags: 0
@@ -381154,12 +381235,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.1999999
+  m_Height: 1.5699999
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -381204,9 +381285,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.1999999
+  m_Height: 1.55
   m_Direction: 1
-  m_Center: {x: 0, y: 0.59999996, z: 0}
+  m_Center: {x: 0, y: 0.795, z: 0}
 --- !u!4 &654567919
 Transform:
   m_ObjectHideFlags: 0
@@ -384920,8 +385001,8 @@ Transform:
   m_GameObject: {fileID: 661445558}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00083971024, y: 0, z: -0.03145227}
-  m_LocalScale: {x: 1.3655603, y: 1.3655603, z: 1.3655603}
+  m_LocalPosition: {x: 0.0008392298, y: 0.93456346, z: -0.031448368}
+  m_LocalScale: {x: 1.7638487, y: 1.7638487, z: 1.7638487}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2044928223}
@@ -384949,6 +385030,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.55
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &661445561
 Animator:
   serializedVersion: 7
@@ -428222,12 +428310,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 49
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.4000001
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -428314,9 +428402,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.4000001
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.70000005, z: 0}
+  m_Center: {x: 0, y: 0.87000006, z: 0}
 --- !u!4 &746500331
 Transform:
   m_ObjectHideFlags: 0
@@ -430451,9 +430539,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.6
+  m_Height: 1.7999998
   m_Direction: 1
-  m_Center: {x: 0, y: 0.8, z: 0}
+  m_Center: {x: 0, y: 0.9199999, z: 0}
 --- !u!195 &750443725
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -430467,12 +430555,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 56
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.6
+  m_Height: 1.8199998
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -445153,8 +445241,8 @@ Transform:
   m_GameObject: {fileID: 775083551}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00992012, y: 0, z: -0.00046932697}
-  m_LocalScale: {x: 1.1512071, y: 1.1512071, z: 1.1512071}
+  m_LocalPosition: {x: 0.009887695, y: 1.1228809, z: -0.00046539307}
+  m_LocalScale: {x: 1.449668, y: 1.449668, z: 1.449668}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1006502264}
@@ -445182,6 +445270,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &775083554
 Animator:
   serializedVersion: 7
@@ -445894,8 +445989,8 @@ Transform:
   m_GameObject: {fileID: 776487335}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0001167357, y: 0.95, z: -0.000051885843}
-  m_LocalScale: {x: 0.8499999, y: 0.8499999, z: 0.8499999}
+  m_LocalPosition: {x: 0.00012207031, y: 0.6500001, z: -0.000061035156}
+  m_LocalScale: {x: 1.1999999, y: 1.1999999, z: 1.1999999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 506240988}
@@ -445926,6 +446021,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.77036333
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1001 &776585265
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -446749,8 +446851,8 @@ Transform:
   m_GameObject: {fileID: 778122493}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.00065916777, y: 0, z: 0.0000243783}
-  m_LocalScale: {x: 1.6000003, y: 1.6000003, z: 1.6000003}
+  m_LocalPosition: {x: -0.0006596467, y: 0.01999998, z: 0.00002496643}
+  m_LocalScale: {x: 1.8000004, y: 1.8000004, z: 1.8000004}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2146250600}
@@ -446778,6 +446880,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.8
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &778127048
 GameObject:
   m_ObjectHideFlags: 0
@@ -455256,12 +455365,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.1999999
+  m_Height: 1.5699999
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -455306,9 +455415,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.1999999
+  m_Height: 1.55
   m_Direction: 1
-  m_Center: {x: 0, y: 0.59999996, z: 0}
+  m_Center: {x: 0, y: 0.795, z: 0}
 --- !u!4 &792497641
 Transform:
   m_ObjectHideFlags: 0
@@ -472305,11 +472414,11 @@ GameObject:
   m_Component:
   - component: {fileID: 822369193}
   - component: {fileID: 822369199}
-  - component: {fileID: 822369198}
   - component: {fileID: 822369197}
   - component: {fileID: 822369196}
   - component: {fileID: 822369195}
   - component: {fileID: 822369194}
+  - component: {fileID: 822369200}
   m_Layer: 0
   m_Name: "Scout \xB7 Sector 03 \xB7 3"
   m_TagString: Untagged
@@ -472415,8 +472524,30 @@ MonoBehaviour:
   melee: {fileID: 0}
   statusLight: {fileID: 1861397455}
   group: {fileID: 940727214}
---- !u!136 &822369198
-CapsuleCollider:
+--- !u!195 &822369199
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 822369192}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.32
+  m_Speed: 1.2
+  m_Acceleration: 8
+  avoidancePriority: 55
+  m_AngularSpeed: 360
+  m_StoppingDistance: 1.1
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1.4203633
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!65 &822369200
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -472433,33 +472564,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
---- !u!195 &822369199
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 822369192}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.32
-  m_Speed: 1.2
-  m_Acceleration: 8
-  avoidancePriority: 55
-  m_AngularSpeed: 200
-  m_StoppingDistance: 1.1
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 0.6
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.83036333, z: 0.95205927}
+  m_Center: {x: -0.00004273653, y: 1.0351816, z: 0.000012218952}
 --- !u!1 &822817699
 GameObject:
   m_ObjectHideFlags: 0
@@ -476387,8 +476494,8 @@ Transform:
   m_GameObject: {fileID: 828925814}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0001167357, y: 0.95, z: -0.000051885843}
-  m_LocalScale: {x: 0.8499999, y: 0.8499999, z: 0.8499999}
+  m_LocalPosition: {x: 0.00012207031, y: 0.65, z: -0.000061035156}
+  m_LocalScale: {x: 1.1999999, y: 1.1999999, z: 1.1999999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 65828769}
@@ -476419,6 +476526,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.77036333
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &828967334
 GameObject:
   m_ObjectHideFlags: 0
@@ -486978,11 +487092,11 @@ GameObject:
   m_Component:
   - component: {fileID: 847177767}
   - component: {fileID: 847177761}
-  - component: {fileID: 847177766}
   - component: {fileID: 847177765}
   - component: {fileID: 847177764}
   - component: {fileID: 847177763}
   - component: {fileID: 847177762}
+  - component: {fileID: 847177768}
   m_Layer: 0
   m_Name: "Scout \xB7 Sector 04 \xB7 2"
   m_TagString: Untagged
@@ -487003,12 +487117,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 55
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.4203632
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -487093,29 +487207,6 @@ MonoBehaviour:
   melee: {fileID: 0}
   statusLight: {fileID: 180634207}
   group: {fileID: 823830326}
---- !u!136 &847177766
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 847177760}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!4 &847177767
 Transform:
   m_ObjectHideFlags: 0
@@ -487133,6 +487224,27 @@ Transform:
   - {fileID: 447684631}
   m_Father: {fileID: 823830325}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &847177768
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 847177760}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.83036333, z: 0.95205927}
+  m_Center: {x: -0.00004273653, y: 1.0351815, z: 0.000019848347}
 --- !u!1 &847694566
 GameObject:
   m_ObjectHideFlags: 0
@@ -496746,10 +496858,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 863996258}
-  - component: {fileID: 863996261}
   - component: {fileID: 863996260}
   - component: {fileID: 863996259}
   - component: {fileID: 863996262}
+  - component: {fileID: 863996263}
   m_Layer: 0
   m_Name: "RepairDrone \xB7 Asistente explorador - 10 \xB7 Collector"
   m_TagString: Untagged
@@ -496787,12 +496899,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 54
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.1988413
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -496818,29 +496930,6 @@ MonoBehaviour:
   - {x: 156, y: 0.6504742, z: -129}
   patrolSpeed: 0.65
   group: {fileID: 0}
---- !u!136 &863996261
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 863996257}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!54 &863996262
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -496868,6 +496957,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &863996263
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863996257}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.35884148, z: 1.1067455}
+  m_Center: {x: 0.000044882298, y: 1.0494206, z: 0.00008589029}
 --- !u!1 &864036058
 GameObject:
   m_ObjectHideFlags: 0
@@ -522786,8 +522896,8 @@ Transform:
   m_GameObject: {fileID: 906868288}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.044748783, y: 0, z: 0.09160495}
-  m_LocalScale: {x: 2.0557122, y: 2.0557122, z: 2.0557122}
+  m_LocalPosition: {x: 0.04475403, y: 1.8547287, z: 0.09160614}
+  m_LocalScale: {x: 2.2841246, y: 2.2841246, z: 2.2841246}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1276917266}
@@ -522815,6 +522925,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 3
+  walkBlendSpeed: 0.65
+  runBlendSpeed: 1.65
+  walkClipRate: 0.55
+  runClipRate: 0.65
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &906868291
 Animator:
   serializedVersion: 7
@@ -548265,8 +548382,8 @@ Transform:
   m_GameObject: {fileID: 951056011}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0001167357, y: 0.95, z: -0.000051885843}
-  m_LocalScale: {x: 0.8499999, y: 0.8499999, z: 0.8499999}
+  m_LocalPosition: {x: 0.00012207031, y: 0.65, z: -0.00005340576}
+  m_LocalScale: {x: 1.1999999, y: 1.1999999, z: 1.1999999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1344322092}
@@ -548297,6 +548414,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.77036333
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &951151800
 GameObject:
   m_ObjectHideFlags: 0
@@ -593582,11 +593706,11 @@ GameObject:
   m_Component:
   - component: {fileID: 1023633622}
   - component: {fileID: 1023633616}
-  - component: {fileID: 1023633621}
   - component: {fileID: 1023633620}
   - component: {fileID: 1023633619}
   - component: {fileID: 1023633618}
   - component: {fileID: 1023633617}
+  - component: {fileID: 1023633623}
   m_Layer: 0
   m_Name: "Scout \xB7 Sector 06 \xB7 1"
   m_TagString: Untagged
@@ -593607,12 +593731,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 55
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.4203634
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -593697,29 +593821,6 @@ MonoBehaviour:
   melee: {fileID: 0}
   statusLight: {fileID: 2090437041}
   group: {fileID: 1319838440}
---- !u!136 &1023633621
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1023633615}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!4 &1023633622
 Transform:
   m_ObjectHideFlags: 0
@@ -593737,6 +593838,27 @@ Transform:
   - {fileID: 776487336}
   m_Father: {fileID: 1319838439}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1023633623
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023633615}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.83036333, z: 0.95205927}
+  m_Center: {x: -0.00004273653, y: 1.0351818, z: 0.000012218952}
 --- !u!1 &1023875347
 GameObject:
   m_ObjectHideFlags: 0
@@ -594690,8 +594812,8 @@ Transform:
   m_GameObject: {fileID: 1025471951}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.016380072, y: 0, z: 0.0026456714}
-  m_LocalScale: {x: 1.3031495, y: 1.3031495, z: 1.3031495}
+  m_LocalPosition: {x: -0.01638794, y: 0.8843546, z: 0.0026474}
+  m_LocalScale: {x: 1.4769027, y: 1.4769027, z: 1.4769027}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1361587825}
@@ -594719,6 +594841,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1025471954
 Animator:
   serializedVersion: 7
@@ -595329,8 +595458,8 @@ Transform:
   m_GameObject: {fileID: 1026146747}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00083971024, y: 0, z: -0.03145227}
-  m_LocalScale: {x: 1.3655603, y: 1.3655603, z: 1.3655603}
+  m_LocalPosition: {x: 0.0008397066, y: 0.9345635, z: -0.031452183}
+  m_LocalScale: {x: 1.7638487, y: 1.7638487, z: 1.7638487}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1329722254}
@@ -595358,6 +595487,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.55
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1026146750
 Animator:
   serializedVersion: 7
@@ -608477,8 +608613,8 @@ Transform:
   m_GameObject: {fileID: 1047892172}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.030418992, y: 0, z: -0.009598762}
-  m_LocalScale: {x: 1.3311319, y: 1.3311319, z: 1.3311319}
+  m_LocalPosition: {x: 0.030426025, y: 0.86976874, z: -0.009597778}
+  m_LocalScale: {x: 1.868203, y: 1.868203, z: 1.868203}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 91861278}
@@ -608506,6 +608642,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.85
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1047892175
 Animator:
   serializedVersion: 7
@@ -613341,12 +613484,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 55
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.1999999
+  m_Height: 1.5699999
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -613391,9 +613534,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.1999999
+  m_Height: 1.55
   m_Direction: 1
-  m_Center: {x: 0, y: 0.59999996, z: 0}
+  m_Center: {x: 0, y: 0.795, z: 0}
 --- !u!54 &1058325235
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -617584,8 +617727,8 @@ Transform:
   m_GameObject: {fileID: 1065741005}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.00015109777, y: 1.2, z: -0.00026094913}
-  m_LocalScale: {x: 0.89999986, y: 0.89999986, z: 0.89999986}
+  m_LocalPosition: {x: -0.00015258789, y: 0.8999996, z: -0.00024414062}
+  m_LocalScale: {x: 1.1999998, y: 1.1999998, z: 1.1999998}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1414553071}
@@ -617621,6 +617764,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.298841
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &1065749201
 GameObject:
   m_ObjectHideFlags: 0
@@ -626873,12 +627023,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 50
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.4000001
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -626923,9 +627073,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.4000001
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.70000005, z: 0}
+  m_Center: {x: 0, y: 0.87000006, z: 0}
 --- !u!54 &1081440171
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -628976,8 +629126,8 @@ Transform:
   m_GameObject: {fileID: 1083886775}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.016380072, y: 0, z: 0.0026456714}
-  m_LocalScale: {x: 1.3031495, y: 1.3031495, z: 1.3031495}
+  m_LocalPosition: {x: -0.016380312, y: 0.88435435, z: 0.0026474018}
+  m_LocalScale: {x: 1.4769027, y: 1.4769027, z: 1.4769027}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 568584540}
@@ -629005,6 +629155,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1083886778
 Animator:
   serializedVersion: 7
@@ -629732,8 +629889,8 @@ Transform:
   m_GameObject: {fileID: 1085291890}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00992012, y: 0, z: -0.00046932697}
-  m_LocalScale: {x: 1.1512071, y: 1.1512071, z: 1.1512071}
+  m_LocalPosition: {x: 0.009918213, y: 1.1228809, z: -0.00045776367}
+  m_LocalScale: {x: 1.449668, y: 1.449668, z: 1.449668}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 825281606}
@@ -629761,6 +629918,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1085291893
 Animator:
   serializedVersion: 7
@@ -635635,12 +635799,12 @@ NavMeshAgent:
   m_Speed: 0.55
   m_Acceleration: 8
   avoidancePriority: 35
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.4999998
+  m_Height: 1.7200001
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -635740,9 +635904,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.4999998
+  m_Height: 1.6999999
   m_Direction: 1
-  m_Center: {x: 0, y: 0.7499999, z: 0}
+  m_Center: {x: 0, y: 0.8700002, z: 0}
 --- !u!4 &1094937172
 Transform:
   m_ObjectHideFlags: 0
@@ -640957,12 +641121,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 53
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.1999999
+  m_Height: 1.57
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -641008,9 +641172,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.1999999
+  m_Height: 1.5500001
   m_Direction: 1
-  m_Center: {x: 0, y: 0.59999996, z: 0}
+  m_Center: {x: 0, y: 0.795, z: 0}
 --- !u!54 &1102412308
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -652805,12 +652969,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.35
+  m_Height: 1.7200001
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -652931,9 +653095,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.35
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.675, z: 0}
+  m_Center: {x: 0, y: 0.8700001, z: 0}
 --- !u!4 &1121211036
 Transform:
   m_ObjectHideFlags: 0
@@ -657397,7 +657561,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1126704202}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.03020859, y: -0.7565896, z: 0.03504095, w: 0.65225136}
+  m_LocalRotation: {x: -0, y: 0.7574005, z: -0, w: -0.6529506}
   m_LocalPosition: {x: 17, y: 2.3640904, z: -4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -657494,9 +657658,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.6
+  m_Height: 1.7999998
   m_Direction: 1
-  m_Center: {x: 0, y: 0.8, z: 0}
+  m_Center: {x: 0, y: 0.9199999, z: 0}
 --- !u!195 &1126704209
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -657510,12 +657674,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 56
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.6
+  m_Height: 1.8199998
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -701556,8 +701720,8 @@ Transform:
   m_GameObject: {fileID: 1204200154}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0001167357, y: 0.95, z: -0.000051885843}
-  m_LocalScale: {x: 0.8499999, y: 0.8499999, z: 0.8499999}
+  m_LocalPosition: {x: 0.00011444092, y: 0.64999986, z: -0.00005185604}
+  m_LocalScale: {x: 1.1999999, y: 1.1999999, z: 1.1999999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2067687089}
@@ -701588,6 +701752,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.77036333
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &1204202916
 GameObject:
   m_ObjectHideFlags: 0
@@ -706894,8 +707065,8 @@ Transform:
   m_GameObject: {fileID: 1212814339}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00083971024, y: 0, z: -0.03145227}
-  m_LocalScale: {x: 1.3655603, y: 1.3655603, z: 1.3655603}
+  m_LocalPosition: {x: 0.0008392298, y: 0.9345635, z: -0.031448368}
+  m_LocalScale: {x: 1.7638487, y: 1.7638487, z: 1.7638487}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 446631060}
@@ -706923,6 +707094,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.55
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1212814342
 Animator:
   serializedVersion: 7
@@ -713656,8 +713834,8 @@ Transform:
   m_GameObject: {fileID: 1225604935}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0001167357, y: 0.95, z: -0.000051885843}
-  m_LocalScale: {x: 0.8499999, y: 0.8499999, z: 0.8499999}
+  m_LocalPosition: {x: 0.00011444092, y: 0.6500001, z: -0.00005340576}
+  m_LocalScale: {x: 1.1999999, y: 1.1999999, z: 1.1999999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1356948105}
@@ -713688,6 +713866,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.77036333
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &1225785468
 GameObject:
   m_ObjectHideFlags: 0
@@ -718683,8 +718868,8 @@ Transform:
   m_GameObject: {fileID: 1233006758}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0001167357, y: 0.95, z: -0.000051885843}
-  m_LocalScale: {x: 0.8499999, y: 0.8499999, z: 0.8499999}
+  m_LocalPosition: {x: 0.00012207031, y: 0.6499999, z: -0.000045776367}
+  m_LocalScale: {x: 1.1999999, y: 1.1999999, z: 1.1999999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1603772568}
@@ -718715,6 +718900,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.77036333
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &1233065884
 GameObject:
   m_ObjectHideFlags: 0
@@ -724357,12 +724549,12 @@ NavMeshAgent:
   m_Speed: 0.55
   m_Acceleration: 8
   avoidancePriority: 35
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.4999998
+  m_Height: 1.7199997
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -724422,9 +724614,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.4999998
+  m_Height: 1.6999999
   m_Direction: 1
-  m_Center: {x: 0, y: 0.7499999, z: 0}
+  m_Center: {x: 0, y: 0.8699997, z: 0}
 --- !u!1 &1242559477
 GameObject:
   m_ObjectHideFlags: 0
@@ -747083,8 +747275,8 @@ Transform:
   m_GameObject: {fileID: 1285155733}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.00015109777, y: 1.2, z: -0.00026094913}
-  m_LocalScale: {x: 0.89999986, y: 0.89999986, z: 0.89999986}
+  m_LocalPosition: {x: -0.00015258789, y: 0.9, z: -0.0002593994}
+  m_LocalScale: {x: 1.1999998, y: 1.1999998, z: 1.1999998}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1271612400}
@@ -747120,6 +747312,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.29884124
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &1285162612
 GameObject:
   m_ObjectHideFlags: 0
@@ -747219,11 +747418,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1285254614}
-  - component: {fileID: 1285254619}
   - component: {fileID: 1285254618}
   - component: {fileID: 1285254617}
   - component: {fileID: 1285254616}
   - component: {fileID: 1285254615}
+  - component: {fileID: 1285254619}
   m_Layer: 0
   m_Name: "RepairDrone \xB7 Sector 03 \xB7 2"
   m_TagString: Untagged
@@ -747301,12 +747500,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 46
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.1988413
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -747333,8 +747532,8 @@ MonoBehaviour:
   - {x: 315, y: 3.3896067, z: 210}
   patrolSpeed: 0.65
   group: {fileID: 616750751}
---- !u!136 &1285254619
-CapsuleCollider:
+--- !u!65 &1285254619
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -747351,11 +747550,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.35884124, z: 1.1067455}
+  m_Center: {x: 0.000048935413, y: 1.0494207, z: 0.000088989735}
 --- !u!1 &1285306358
 GameObject:
   m_ObjectHideFlags: 0
@@ -756990,8 +757187,8 @@ Transform:
   m_GameObject: {fileID: 1300305965}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.00015109777, y: 1.2, z: -0.00026094913}
-  m_LocalScale: {x: 0.89999986, y: 0.89999986, z: 0.89999986}
+  m_LocalPosition: {x: -0.00015068059, y: 0.9, z: -0.0002593994}
+  m_LocalScale: {x: 1.1999996, y: 1.1999996, z: 1.1999996}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1334729401}
@@ -757027,6 +757224,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.29884124
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &1300432231
 GameObject:
   m_ObjectHideFlags: 0
@@ -785371,12 +785575,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.1999999
+  m_Height: 1.5700002
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -785423,9 +785627,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.1999999
+  m_Height: 1.55
   m_Direction: 1
-  m_Center: {x: 0, y: 0.59999996, z: 0}
+  m_Center: {x: 0, y: 0.79500014, z: 0}
 --- !u!1 &1350438959
 GameObject:
   m_ObjectHideFlags: 0
@@ -788400,6 +788604,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!4 &1354062325
 Transform:
   m_ObjectHideFlags: 0
@@ -788409,8 +788620,8 @@ Transform:
   m_GameObject: {fileID: 1354062322}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00992012, y: 0, z: -0.00046932697}
-  m_LocalScale: {x: 1.1512071, y: 1.1512071, z: 1.1512071}
+  m_LocalPosition: {x: 0.009918213, y: 1.122881, z: -0.00047302246}
+  m_LocalScale: {x: 1.449668, y: 1.449668, z: 1.449668}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1691193407}
@@ -795113,6 +795324,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!4 &1365852488
 Transform:
   m_ObjectHideFlags: 0
@@ -795122,8 +795340,8 @@ Transform:
   m_GameObject: {fileID: 1365852485}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00992012, y: 0, z: -0.00046932697}
-  m_LocalScale: {x: 1.1512071, y: 1.1512071, z: 1.1512071}
+  m_LocalPosition: {x: 0.009918213, y: 1.1228809, z: -0.00047302246}
+  m_LocalScale: {x: 1.449668, y: 1.449668, z: 1.449668}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 883661206}
@@ -798385,12 +798603,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.35
+  m_Height: 1.7199999
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -798511,9 +798729,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.35
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.675, z: 0}
+  m_Center: {x: 0, y: 0.8699999, z: 0}
 --- !u!4 &1370844007
 Transform:
   m_ObjectHideFlags: 0
@@ -827826,10 +828044,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1419729736}
-  - component: {fileID: 1419729739}
   - component: {fileID: 1419729738}
   - component: {fileID: 1419729737}
   - component: {fileID: 1419729740}
+  - component: {fileID: 1419729741}
   m_Layer: 0
   m_Name: "RepairDrone \xB7 Asistente explorador - 02"
   m_TagString: Untagged
@@ -827867,12 +828085,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 46
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.1988413
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -827898,29 +828116,6 @@ MonoBehaviour:
   - {x: 73, y: 0.12500003, z: 15}
   patrolSpeed: 0.65
   group: {fileID: 0}
---- !u!136 &1419729739
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419729735}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!54 &1419729740
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -827948,6 +828143,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &1419729741
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1419729735}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.35884148, z: 1.1067455}
+  m_Center: {x: 0.000050008297, y: 1.0494206, z: 0.00008624792}
 --- !u!1 &1419766457
 GameObject:
   m_ObjectHideFlags: 0
@@ -830891,9 +831107,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.4999998
+  m_Height: 1.6999999
   m_Direction: 1
-  m_Center: {x: 0, y: 0.7499999, z: 0}
+  m_Center: {x: 0, y: 0.86999995, z: 0}
 --- !u!195 &1425834698
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -830907,12 +831123,12 @@ NavMeshAgent:
   m_Speed: 0.55
   m_Acceleration: 8
   avoidancePriority: 35
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.4999998
+  m_Height: 1.7199999
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -832852,12 +833068,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.1999999
+  m_Height: 1.5700002
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -832944,9 +833160,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.1999999
+  m_Height: 1.55
   m_Direction: 1
-  m_Center: {x: 0, y: 0.59999996, z: 0}
+  m_Center: {x: 0, y: 0.79500014, z: 0}
 --- !u!4 &1429962121
 Transform:
   m_ObjectHideFlags: 0
@@ -844787,8 +845003,8 @@ Transform:
   m_GameObject: {fileID: 1450536450}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0072574615, y: 0, z: 0.04046899}
-  m_LocalScale: {x: 2.3943925, y: 2.3943925, z: 2.3943925}
+  m_LocalPosition: {x: 0.0072631836, y: 1.4808714, z: 0.04046631}
+  m_LocalScale: {x: 2.7934573, y: 2.7934573, z: 2.7934573}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 291806110}
@@ -844817,6 +845033,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 2.8
+  walkBlendSpeed: 0.65
+  runBlendSpeed: 1.65
+  walkClipRate: 0.55
+  runClipRate: 0.65
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1450536453
 Animator:
   serializedVersion: 7
@@ -850965,12 +851188,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 47
-  m_AngularSpeed: 200
+  m_AngularSpeed: 300
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.1001029
+  m_Height: 1.3700001
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -851016,9 +851239,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.65
-  m_Height: 1.1001029
+  m_Height: 1.3500001
   m_Direction: 1
-  m_Center: {x: 0, y: 0.55005145, z: 0}
+  m_Center: {x: 0, y: 0.69500005, z: 0}
 --- !u!54 &1462224663
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -856218,8 +856441,8 @@ Transform:
   m_GameObject: {fileID: 1472489374}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0001167357, y: 0.95, z: -0.000051885843}
-  m_LocalScale: {x: 0.8499999, y: 0.8499999, z: 0.8499999}
+  m_LocalPosition: {x: 0.00011444092, y: 0.6499999, z: -0.000051885843}
+  m_LocalScale: {x: 1.1999999, y: 1.1999999, z: 1.1999999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 589006489}
@@ -856250,6 +856473,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.77036333
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &1472548513
 GameObject:
   m_ObjectHideFlags: 0
@@ -866678,8 +866908,8 @@ Transform:
   m_GameObject: {fileID: 1488752402}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0001167357, y: 0.95, z: -0.000051885843}
-  m_LocalScale: {x: 0.8499999, y: 0.8499999, z: 0.8499999}
+  m_LocalPosition: {x: 0.00012207031, y: 0.6499999, z: -0.000045776367}
+  m_LocalScale: {x: 1.1999999, y: 1.1999999, z: 1.1999999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 534588256}
@@ -866710,6 +866940,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.77036333
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &1488876861
 GameObject:
   m_ObjectHideFlags: 0
@@ -875778,12 +876015,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 55
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.55
+  m_Height: 1.8700001
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -875893,9 +876130,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.55
+  m_Height: 1.8500001
   m_Direction: 1
-  m_Center: {x: 0, y: 0.775, z: 0}
+  m_Center: {x: 0, y: 0.9450001, z: 0}
 --- !u!4 &1503389752
 Transform:
   m_ObjectHideFlags: 0
@@ -882863,9 +883100,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1517264249}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0001372695, y: 0, z: -0.00021982193}
-  m_LocalScale: {x: 1.8, y: 1.8, z: 1.8}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -0.0001373291, y: 0.01999998, z: -0.00021362305}
+  m_LocalScale: {x: 2.2088842, y: 2.2088842, z: 2.2088842}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1395643426}
@@ -882908,6 +883145,13 @@ MonoBehaviour:
   - {fileID: 153406516}
   - {fileID: 1763690050}
   - {fileID: 502377131}
+  stature: 1.35
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &1517483622
 GameObject:
   m_ObjectHideFlags: 0
@@ -897277,8 +897521,8 @@ Transform:
   m_GameObject: {fileID: 1541400824}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0072574615, y: 0, z: 0.04046899}
-  m_LocalScale: {x: 2.3943925, y: 2.3943925, z: 2.3943925}
+  m_LocalPosition: {x: 0.0072631836, y: 1.4808714, z: 0.04046631}
+  m_LocalScale: {x: 2.7934573, y: 2.7934573, z: 2.7934573}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1475051178}
@@ -897307,6 +897551,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 2.8
+  walkBlendSpeed: 0.65
+  runBlendSpeed: 1.65
+  walkClipRate: 0.55
+  runClipRate: 0.65
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1541400827
 Animator:
   serializedVersion: 7
@@ -900108,9 +900359,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1545996120}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0001372695, y: 0, z: -0.00021982193}
-  m_LocalScale: {x: 1.8, y: 1.8, z: 1.8}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -0.0001373291, y: 0.020000055, z: -0.00021362305}
+  m_LocalScale: {x: 2.2088842, y: 2.2088842, z: 2.2088842}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 624050712}
@@ -900153,6 +900404,13 @@ MonoBehaviour:
   - {fileID: 729000232}
   - {fileID: 485171369}
   - {fileID: 2120147268}
+  stature: 1.35
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &1546176171
 GameObject:
   m_ObjectHideFlags: 0
@@ -912232,9 +912490,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1565596861}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0001372695, y: 0, z: -0.00021982193}
-  m_LocalScale: {x: 1.8, y: 1.8, z: 1.8}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -0.00013732915, y: 0.02, z: -0.00021362306}
+  m_LocalScale: {x: 2.2088842, y: 2.2088842, z: 2.2088842}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 790925057}
@@ -912277,6 +912535,13 @@ MonoBehaviour:
   - {fileID: 1799578507}
   - {fileID: 203775859}
   - {fileID: 1505788986}
+  stature: 1.35
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &1565747270
 GameObject:
   m_ObjectHideFlags: 0
@@ -915451,8 +915716,8 @@ Transform:
   m_GameObject: {fileID: 1569996892}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00083971024, y: 0, z: -0.03145227}
-  m_LocalScale: {x: 1.3655603, y: 1.3655603, z: 1.3655603}
+  m_LocalPosition: {x: 0.00084018346, y: 0.93456346, z: -0.031452183}
+  m_LocalScale: {x: 1.7638487, y: 1.7638487, z: 1.7638487}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1453761069}
@@ -915480,6 +915745,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.55
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1569996895
 Animator:
   serializedVersion: 7
@@ -917736,12 +918008,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 49
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.4000001
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -917828,9 +918100,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.4000001
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.70000005, z: 0}
+  m_Center: {x: 0, y: 0.87000006, z: 0}
 --- !u!4 &1574865816
 Transform:
   m_ObjectHideFlags: 0
@@ -933610,8 +933882,8 @@ Transform:
   m_GameObject: {fileID: 1603887549}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00992012, y: 0, z: -0.00046932697}
-  m_LocalScale: {x: 1.1512071, y: 1.1512071, z: 1.1512071}
+  m_LocalPosition: {x: 0.009918213, y: 1.1228809, z: -0.00047302246}
+  m_LocalScale: {x: 1.449668, y: 1.449668, z: 1.449668}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 502772708}
@@ -933639,6 +933911,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1603887552
 Animator:
   serializedVersion: 7
@@ -933722,7 +934001,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1604050121}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 183, y: -0.09473179, z: 104}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -933785,9 +934064,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.6
-  m_Height: 2.7000003
+  m_Height: 3.0000005
   m_Direction: 1
-  m_Center: {x: 0, y: 1.3500001, z: 0}
+  m_Center: {x: 0, y: 1.5200002, z: 0}
 --- !u!195 &1604050125
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -933801,12 +934080,12 @@ NavMeshAgent:
   m_Speed: 0.65
   m_Acceleration: 4
   avoidancePriority: 25
-  m_AngularSpeed: 100
+  m_AngularSpeed: 140
   m_StoppingDistance: 0.6
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2.7000003
+  m_Height: 3.0200005
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -947793,11 +948072,11 @@ GameObject:
   m_Component:
   - component: {fileID: 1628171836}
   - component: {fileID: 1628171839}
-  - component: {fileID: 1628171838}
   - component: {fileID: 1628171837}
   - component: {fileID: 1628171841}
   - component: {fileID: 1628171840}
   - component: {fileID: 1628171842}
+  - component: {fileID: 1628171843}
   m_Layer: 0
   m_Name: "Scout \xB7 Dron hostil - Ruta Reciclaje \xB7 Scout"
   m_TagString: Untagged
@@ -947849,29 +948128,6 @@ MonoBehaviour:
   melee: {fileID: 0}
   statusLight: {fileID: 886965779}
   group: {fileID: 323216879}
---- !u!136 &1628171838
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1628171835}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!195 &1628171839
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -947885,12 +948141,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 35
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.4203633
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -947947,6 +948203,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &1628171843
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1628171835}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.83036333, z: 0.95205927}
+  m_Center: {x: -0.00004273653, y: 1.0351816, z: 0.000027477741}
 --- !u!1 &1628283756
 GameObject:
   m_ObjectHideFlags: 0
@@ -1033049,8 +1033326,8 @@ Transform:
   m_GameObject: {fileID: 1768302319}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0024713576, y: 0, z: 0.030587256}
-  m_LocalScale: {x: 1.2200693, y: 1.2200693, z: 1.2200693}
+  m_LocalPosition: {x: 0.002470974, y: 1.0216514, z: 0.030586246}
+  m_LocalScale: {x: 1.4815125, y: 1.4815125, z: 1.4815125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1698889304}
@@ -1033078,6 +1033355,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1768302322
 Animator:
   serializedVersion: 7
@@ -1037227,8 +1037511,8 @@ Transform:
   m_GameObject: {fileID: 1775751689}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.016380072, y: 0, z: 0.0026456714}
-  m_LocalScale: {x: 1.3031495, y: 1.3031495, z: 1.3031495}
+  m_LocalPosition: {x: -0.016380312, y: 0.88435435, z: 0.0026474018}
+  m_LocalScale: {x: 1.4769027, y: 1.4769027, z: 1.4769027}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1666700194}
@@ -1037256,6 +1037540,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1775751692
 Animator:
   serializedVersion: 7
@@ -1045493,8 +1045784,8 @@ Transform:
   m_GameObject: {fileID: 1790514003}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00992012, y: 0, z: -0.00046932697}
-  m_LocalScale: {x: 1.1512071, y: 1.1512071, z: 1.1512071}
+  m_LocalPosition: {x: 0.009918213, y: 1.1228814, z: -0.00045776367}
+  m_LocalScale: {x: 1.449668, y: 1.449668, z: 1.449668}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1489501163}
@@ -1045522,6 +1045813,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1790514006
 Animator:
   serializedVersion: 7
@@ -1064329,12 +1064627,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.1999999
+  m_Height: 1.57
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1064380,9 +1064678,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.1999999
+  m_Height: 1.5500001
   m_Direction: 1
-  m_Center: {x: 0, y: 0.59999996, z: 0}
+  m_Center: {x: 0, y: 0.795, z: 0}
 --- !u!54 &1828297440
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1067255,8 +1067553,8 @@ Transform:
   m_GameObject: {fileID: 1834169740}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00083971024, y: 0, z: -0.03145227}
-  m_LocalScale: {x: 1.3655603, y: 1.3655603, z: 1.3655603}
+  m_LocalPosition: {x: 0.0008392334, y: 0.9345634, z: -0.031448364}
+  m_LocalScale: {x: 1.7638487, y: 1.7638487, z: 1.7638487}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1092604372}
@@ -1067284,6 +1067582,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.55
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1834169743
 Animator:
   serializedVersion: 7
@@ -1069825,9 +1070130,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.35
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.675, z: 0}
+  m_Center: {x: 0, y: 0.87000024, z: 0}
 --- !u!195 &1838692049
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1069841,12 +1070146,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.35
+  m_Height: 1.7200003
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1079659,7 +1079964,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1853709943}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.023955522, y: -0.75689065, z: 0.0277876, w: 0.65251094}
+  m_LocalRotation: {x: -0, y: 0.7574005, z: -0, w: -0.6529506}
   m_LocalPosition: {x: 17, y: 1.295069, z: -4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1079756,9 +1080061,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.6
+  m_Height: 1.8000001
   m_Direction: 1
-  m_Center: {x: 0, y: 0.8, z: 0}
+  m_Center: {x: 0, y: 0.92, z: 0}
 --- !u!195 &1853709950
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1079772,12 +1080077,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 56
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.6
+  m_Height: 1.82
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1082669,8 +1082974,8 @@ Transform:
   m_GameObject: {fileID: 1860618080}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0001167357, y: 0.95, z: -0.000051885843}
-  m_LocalScale: {x: 0.8499999, y: 0.8499999, z: 0.8499999}
+  m_LocalPosition: {x: 0.00012207031, y: 0.6500001, z: -0.000061035156}
+  m_LocalScale: {x: 1.1999999, y: 1.1999999, z: 1.1999999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1615902088}
@@ -1082701,6 +1083006,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.77036333
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1001 &1860778732
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1101906,8 +1102218,8 @@ Transform:
   m_GameObject: {fileID: 1899253235}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.044748783, y: 0, z: 0.09160495}
-  m_LocalScale: {x: 2.0557122, y: 2.0557122, z: 2.0557122}
+  m_LocalPosition: {x: 0.04473877, y: 1.8547287, z: 0.09161377}
+  m_LocalScale: {x: 2.2841246, y: 2.2841246, z: 2.2841246}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1107579401}
@@ -1101935,6 +1102247,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 3
+  walkBlendSpeed: 0.65
+  runBlendSpeed: 1.65
+  walkClipRate: 0.55
+  runClipRate: 0.65
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1899253238
 Animator:
   serializedVersion: 7
@@ -1114489,8 +1114808,8 @@ Transform:
   m_GameObject: {fileID: 1919458992}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00083971024, y: 0, z: -0.03145227}
-  m_LocalScale: {x: 1.3655603, y: 1.3655603, z: 1.3655603}
+  m_LocalPosition: {x: 0.0008544922, y: 0.93456364, z: -0.031448364}
+  m_LocalScale: {x: 1.7638487, y: 1.7638487, z: 1.7638487}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 758617047}
@@ -1114518,6 +1114837,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.55
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1919458995
 Animator:
   serializedVersion: 7
@@ -1117787,9 +1118113,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.35
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.675, z: 0}
+  m_Center: {x: 0, y: 0.87, z: 0}
 --- !u!195 &1925865650
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1117803,12 +1118129,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 52
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.15
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.35
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1123646,9 +1123972,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1938242835}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0001372695, y: 0, z: -0.00021982193}
-  m_LocalScale: {x: 1.8, y: 1.8, z: 1.8}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -0.00013732915, y: 0.02000001, z: -0.00022125246}
+  m_LocalScale: {x: 2.2088842, y: 2.2088842, z: 2.2088842}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 788861687}
@@ -1123691,6 +1124017,13 @@ MonoBehaviour:
   - {fileID: 1703455616}
   - {fileID: 443211520}
   - {fileID: 2027321079}
+  stature: 1.35
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &1938411657
 GameObject:
   m_ObjectHideFlags: 0
@@ -1129730,8 +1130063,8 @@ Transform:
   m_GameObject: {fileID: 1947511102}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0024713576, y: 0, z: 0.030587256}
-  m_LocalScale: {x: 1.2200693, y: 1.2200693, z: 1.2200693}
+  m_LocalPosition: {x: 0.0024719238, y: 1.0216513, z: 0.030586243}
+  m_LocalScale: {x: 1.4815125, y: 1.4815125, z: 1.4815125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1467412870}
@@ -1129759,6 +1130092,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &1947511105
 Animator:
   serializedVersion: 7
@@ -1146259,12 +1146599,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.35
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1146315,9 +1146655,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.35
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.675, z: 0}
+  m_Center: {x: 0, y: 0.87, z: 0}
 --- !u!4 &1976454025
 Transform:
   m_ObjectHideFlags: 0
@@ -1150885,6 +1151225,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!4 &1982548898
 Transform:
   m_ObjectHideFlags: 0
@@ -1150894,8 +1151241,8 @@ Transform:
   m_GameObject: {fileID: 1982548895}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00992012, y: 0, z: -0.00046932697}
-  m_LocalScale: {x: 1.1512071, y: 1.1512071, z: 1.1512071}
+  m_LocalPosition: {x: 0.009918213, y: 1.122881, z: -0.00047302246}
+  m_LocalScale: {x: 1.449668, y: 1.449668, z: 1.449668}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 980396328}
@@ -1154696,9 +1155043,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.55
+  m_Height: 1.8500003
   m_Direction: 1
-  m_Center: {x: 0, y: 0.775, z: 0}
+  m_Center: {x: 0, y: 0.94500023, z: 0}
 --- !u!195 &1988188527
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1154712,12 +1155059,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 55
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.55
+  m_Height: 1.8700004
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1164936,8 +1165283,8 @@ Transform:
   m_GameObject: {fileID: 2006986146}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0024713576, y: 0, z: 0.030587256}
-  m_LocalScale: {x: 1.2200693, y: 1.2200693, z: 1.2200693}
+  m_LocalPosition: {x: 0.002471451, y: 1.0216514, z: 0.030588154}
+  m_LocalScale: {x: 1.4815125, y: 1.4815125, z: 1.4815125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 759519077}
@@ -1164965,6 +1165312,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &2006986149
 Animator:
   serializedVersion: 7
@@ -1167639,11 +1167993,11 @@ GameObject:
   m_Component:
   - component: {fileID: 2011774314}
   - component: {fileID: 2011774317}
-  - component: {fileID: 2011774316}
   - component: {fileID: 2011774315}
   - component: {fileID: 2011774319}
   - component: {fileID: 2011774318}
   - component: {fileID: 2011774320}
+  - component: {fileID: 2011774321}
   m_Layer: 0
   m_Name: "Scout \xB7 Dron escolta 2"
   m_TagString: Untagged
@@ -1167695,29 +1168049,6 @@ MonoBehaviour:
   melee: {fileID: 0}
   statusLight: {fileID: 2070960738}
   group: {fileID: 323216879}
---- !u!136 &2011774316
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2011774313}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!195 &2011774317
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1167731,12 +1168062,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 55
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.4203633
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1167793,6 +1168124,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &2011774321
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011774313}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.83036333, z: 0.95205927}
+  m_Center: {x: -0.00004273653, y: 1.0351816, z: 0.000027477741}
 --- !u!1 &2011779624
 GameObject:
   m_ObjectHideFlags: 0
@@ -1177328,11 +1177680,11 @@ GameObject:
   m_Component:
   - component: {fileID: 2028765438}
   - component: {fileID: 2028765441}
-  - component: {fileID: 2028765440}
   - component: {fileID: 2028765439}
   - component: {fileID: 2028765443}
   - component: {fileID: 2028765442}
   - component: {fileID: 2028765444}
+  - component: {fileID: 2028765445}
   m_Layer: 0
   m_Name: "Scout \xB7 Dron escolta 2 \xB7 Scout"
   m_TagString: Untagged
@@ -1177384,29 +1177736,6 @@ MonoBehaviour:
   melee: {fileID: 0}
   statusLight: {fileID: 1350820401}
   group: {fileID: 1766245724}
---- !u!136 &2028765440
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2028765437}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!195 &2028765441
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1177420,12 +1177749,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 55
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.4203633
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1177482,6 +1177811,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &2028765445
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2028765437}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.83036333, z: 0.95205927}
+  m_Center: {x: -0.000050365925, y: 1.0351816, z: 0.000021398067}
 --- !u!1 &2028796430
 GameObject:
   m_ObjectHideFlags: 0
@@ -1185041,9 +1185391,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.32
-  m_Height: 1.35
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 0.675, z: 0}
+  m_Center: {x: 0, y: 0.87, z: 0}
 --- !u!195 &2042670046
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1185057,12 +1185407,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 45
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.35
+  m_Height: 1.72
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1191379,8 +1191729,8 @@ Transform:
   m_GameObject: {fileID: 2053519041}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0024713576, y: 0, z: 0.030587256}
-  m_LocalScale: {x: 1.2200693, y: 1.2200693, z: 1.2200693}
+  m_LocalPosition: {x: 0.0024719278, y: 1.0216514, z: 0.030586246}
+  m_LocalScale: {x: 1.4815125, y: 1.4815125, z: 1.4815125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1054886231}
@@ -1191408,6 +1191758,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &2053519044
 Animator:
   serializedVersion: 7
@@ -1201708,8 +1202065,8 @@ Transform:
   m_GameObject: {fileID: 2072456420}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00083971024, y: 0, z: -0.03145227}
-  m_LocalScale: {x: 1.3655603, y: 1.3655603, z: 1.3655603}
+  m_LocalPosition: {x: 0.0008392298, y: 0.9345635, z: -0.031452183}
+  m_LocalScale: {x: 1.7638487, y: 1.7638487, z: 1.7638487}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1406666503}
@@ -1201737,6 +1202094,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.55
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &2072456423
 Animator:
   serializedVersion: 7
@@ -1202700,12 +1203064,12 @@ NavMeshAgent:
   m_Speed: 0.7
   m_Acceleration: 8
   avoidancePriority: 51
-  m_AngularSpeed: 200
+  m_AngularSpeed: 300
   m_StoppingDistance: 0.3
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 1.1001029
+  m_Height: 1.3700001
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1202751,9 +1203115,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.65
-  m_Height: 1.1001029
+  m_Height: 1.3500001
   m_Direction: 1
-  m_Center: {x: 0, y: 0.55005145, z: 0}
+  m_Center: {x: 0, y: 0.69500005, z: 0}
 --- !u!54 &2074398456
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1214130,8 +1214494,8 @@ Transform:
   m_GameObject: {fileID: 2096555064}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.030418992, y: 0, z: -0.009598762}
-  m_LocalScale: {x: 1.3311319, y: 1.3311319, z: 1.3311319}
+  m_LocalPosition: {x: 0.030426025, y: 0.8697688, z: -0.009597778}
+  m_LocalScale: {x: 1.868203, y: 1.868203, z: 1.868203}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2144327593}
@@ -1214159,6 +1214523,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.85
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &2096555067
 Animator:
   serializedVersion: 7
@@ -1216175,8 +1216546,8 @@ Transform:
   m_GameObject: {fileID: 2100943651}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0024713576, y: 0, z: 0.030587256}
-  m_LocalScale: {x: 1.2200693, y: 1.2200693, z: 1.2200693}
+  m_LocalPosition: {x: 0.0024719238, y: 1.0216514, z: 0.030578613}
+  m_LocalScale: {x: 1.4815125, y: 1.4815125, z: 1.4815125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 551736691}
@@ -1216204,6 +1216575,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &2100943654
 Animator:
   serializedVersion: 7
@@ -1222137,11 +1222515,11 @@ GameObject:
   m_Component:
   - component: {fileID: 2113358656}
   - component: {fileID: 2113358650}
-  - component: {fileID: 2113358655}
   - component: {fileID: 2113358654}
   - component: {fileID: 2113358653}
   - component: {fileID: 2113358652}
   - component: {fileID: 2113358651}
+  - component: {fileID: 2113358657}
   m_Layer: 0
   m_Name: "Scout \xB7 Sector 02 \xB7 1"
   m_TagString: Untagged
@@ -1222162,12 +1222540,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 55
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.4203633
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1222252,29 +1222630,6 @@ MonoBehaviour:
   melee: {fileID: 0}
   statusLight: {fileID: 874178916}
   group: {fileID: 874098995}
---- !u!136 &2113358655
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2113358649}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!4 &2113358656
 Transform:
   m_ObjectHideFlags: 0
@@ -1222292,6 +1222647,27 @@ Transform:
   - {fileID: 2123423343}
   m_Father: {fileID: 874098994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &2113358657
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113358649}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.83036333, z: 0.95205927}
+  m_Center: {x: -0.00004273653, y: 1.0351816, z: 0.000027477741}
 --- !u!1 &2113421458
 GameObject:
   m_ObjectHideFlags: 0
@@ -1222948,8 +1223324,8 @@ Transform:
   m_GameObject: {fileID: 2114617551}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00083971024, y: 0, z: -0.03145227}
-  m_LocalScale: {x: 1.3655603, y: 1.3655603, z: 1.3655603}
+  m_LocalPosition: {x: 0.0008392298, y: 0.9345635, z: -0.031455997}
+  m_LocalScale: {x: 1.7638487, y: 1.7638487, z: 1.7638487}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1228583266}
@@ -1222977,6 +1223353,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.55
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &2114617554
 Animator:
   serializedVersion: 7
@@ -1228809,8 +1229192,8 @@ Transform:
   m_GameObject: {fileID: 2123423342}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0001167357, y: 0.95, z: -0.000051885843}
-  m_LocalScale: {x: 0.8499999, y: 0.8499999, z: 0.8499999}
+  m_LocalPosition: {x: 0.00012207031, y: 0.6499999, z: -0.000045776367}
+  m_LocalScale: {x: 1.1999999, y: 1.1999999, z: 1.1999999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 488799577}
@@ -1228841,6 +1229224,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 0.77036333
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!1 &2123506589
 GameObject:
   m_ObjectHideFlags: 0
@@ -1229962,11 +1230352,11 @@ GameObject:
   m_Component:
   - component: {fileID: 2125520521}
   - component: {fileID: 2125520515}
-  - component: {fileID: 2125520520}
   - component: {fileID: 2125520519}
   - component: {fileID: 2125520518}
   - component: {fileID: 2125520517}
   - component: {fileID: 2125520516}
+  - component: {fileID: 2125520522}
   m_Layer: 0
   m_Name: "Scout \xB7 Sector 05 \xB7 2"
   m_TagString: Untagged
@@ -1229987,12 +1230377,12 @@ NavMeshAgent:
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 55
-  m_AngularSpeed: 200
+  m_AngularSpeed: 360
   m_StoppingDistance: 1.1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.6
+  m_Height: 1.4203634
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1230077,29 +1230467,6 @@ MonoBehaviour:
   melee: {fileID: 0}
   statusLight: {fileID: 1555134861}
   group: {fileID: 716895423}
---- !u!136 &2125520520
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2125520514}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.32
-  m_Height: 0.6
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.15, z: 0}
 --- !u!4 &2125520521
 Transform:
   m_ObjectHideFlags: 0
@@ -1230117,6 +1230484,27 @@ Transform:
   - {fileID: 1860618081}
   m_Father: {fileID: 716895422}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &2125520522
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125520514}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.23, y: 0.83036333, z: 0.95205927}
+  m_Center: {x: -0.00004273653, y: 1.0351818, z: 0.000012218952}
 --- !u!1 &2125648524
 GameObject:
   m_ObjectHideFlags: 0
@@ -1237375,8 +1237763,8 @@ Transform:
   m_GameObject: {fileID: 2138448566}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.016380072, y: 0, z: 0.0026456714}
-  m_LocalScale: {x: 1.3031495, y: 1.3031495, z: 1.3031495}
+  m_LocalPosition: {x: -0.01638794, y: 0.8843541, z: 0.0026474}
+  m_LocalScale: {x: 1.4769027, y: 1.4769027, z: 1.4769027}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2049268914}
@@ -1237404,6 +1237792,13 @@ MonoBehaviour:
   hips: []
   knees: []
   feet: []
+  stature: 1.7
+  walkBlendSpeed: 1.15
+  runBlendSpeed: 3.1
+  walkClipRate: 1
+  runClipRate: 1
+  quadrupedStride: 0.44
+  quadrupedStepHeight: 0.12
 --- !u!95 &2138448569
 Animator:
   serializedVersion: 7

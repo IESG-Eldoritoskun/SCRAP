@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 public sealed class ScrapWorkshopStory : MonoBehaviour
 {
     // Keep the original values: existing chapter-one saves use stages 0–12.
-    public enum Step { Contact, Recharge, Light, Plate, Door, Warning, Weapon, Threat, Loot, Install, Return, FinalRecord, Complete, AssemblyArrival, AssemblyPower, AssemblyDiagnostic, AssemblyComplete }
+    public enum Step { Contact, Recharge, Light, Plate, Door, Warning, Weapon, Threat, Loot, Install, Return, FinalRecord, Complete, AssemblyArrival, AssemblyPower, AssemblyDiagnostic, AssemblyComplete, RecyclingRelays, RecyclingPump, RecyclingRecord, RecyclingComplete }
     public static ScrapWorkshopStory Active { get; private set; }
     public static bool BlocksInput => Active && (Active.ModalOpen || Active.changedFrame == Time.frameCount);
     public bool ModalOpen => view && view.IsOpen;
@@ -29,6 +29,10 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
     private float readyTime;
     private readonly System.Collections.Generic.Dictionary<string, ScrapStoryInteractable> assemblyPoints = new System.Collections.Generic.Dictionary<string, ScrapStoryInteractable>();
     public bool AssemblyPowerConfirmed => state.assemblyPowerConfirmed;
+    public bool RecyclingPumped => state.recyclingPumped;
+    public bool RelayActive(int index) => index >= 0 && index < 2 && (state.recyclingRelays & (1 << index)) != 0;
+    public string RecyclingStatus => state.recyclingPumped ? "BOMBEO ESTABLE\nCOPIA LOCAL DISPONIBLE" : "RELÉS: " + (RelayActive(0) ? "A LISTO" : "A PENDIENTE") + " / " + (RelayActive(1) ? "B LISTO" : "B PENDIENTE") + "\n" + (state.recyclingRelays == 3 ? "INICIA EL BOMBEO EN T-06" : "PROTEGE LA COPIA ANTES DEL BOMBEO");
+    public static ScrapAssemblyLockdown RecyclingLockdown => FindObjectsByType<ScrapAssemblyLockdown>(FindObjectsInactive.Include).FirstOrDefault(x => x.gameObject.scene.name == "Zone03_Reciclaje");
     public bool CircuitActive(int index) => index >= 0 && index < 3 && (state.assemblyCircuits & (1 << index)) != 0;
     public int CircuitLoad => (CircuitActive(0) ? 3 : 0) + (CircuitActive(1) ? 2 : 0) + (CircuitActive(2) ? 1 : 0);
     public string DistributionStatus => state.assemblyPowerConfirmed ? "ENLACE LOCAL ESTABLE\nSALIDAS AUTORIZADAS" : "RESERVA: 3 U / CARGA: " + CircuitLoad + " U\n" + (CircuitLoad > 3 ? "SOBRECARGA · REVISA LOS CIRCUITOS" : state.assemblyCircuits == 6 ? "B + C LISTOS · CONFIRMA AQUÍ" : "TRANSPORTE B + SEGURIDAD C");
@@ -39,9 +43,11 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
     {
         legacy = value == null;
         state = value ?? new ScrapSaveData.Story();
-        state.stage = Mathf.Clamp(state.stage, 0, (int)Step.AssemblyComplete);
+        state.stage = Mathf.Clamp(state.stage, 0, (int)Step.RecyclingComplete);
         state.assemblyCircuits &= 7;
         if (state.assemblyPowerConfirmed) state.assemblyCircuits = 6;
+        state.recyclingRelays &= 3;
+        if (state.recyclingPumped) state.recyclingRelays = 3;
         if (state.records == null) state.records = new System.Collections.Generic.List<string>();
         readyTime = 0;
     }
@@ -67,6 +73,7 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
         if (!save || !save.IsReady || !player.enabled || FindAnyObjectByType<ScrapMainMenu>()) return false;
         if (!subscribed) { robot.InstallAttempted += Installed; ScrapLostLoot.Recovered += Recovered; subscribed = true; }
         if (state.assemblyPowerConfirmed) { var lockdown = AssemblyLockdown; if (lockdown && !lockdown.Resolved) lockdown.ResolvePuzzle(); }
+        if (state.recyclingPumped) { var lockdown = RecyclingLockdown; if (lockdown && !lockdown.Resolved) lockdown.ResolvePuzzle(); }
         return true;
     }
     private void Update()
@@ -104,9 +111,38 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
         {
             if (!state.contactDone) view.ShowConversation(ScrapStoryContent.Dialogue("brida_welcome"), () => { state.contactDone = true; Advance(); Save(); });
             else if (CurrentStep == Step.Return) view.ShowConversation(ScrapStoryContent.Dialogue("brida_return"), () => { state.returnDone = true; Advance(); Save(); });
-            else if (CurrentStep == Step.AssemblyComplete) view.ShowConversation(ScrapStoryContent.Dialogue("brida_assembly"));
+            else if (CurrentStep >= Step.RecyclingComplete) view.ShowConversation(ScrapStoryContent.Dialogue("brida_recycling"));
+            else if (CurrentStep >= Step.AssemblyComplete) view.ShowConversation(ScrapStoryContent.Dialogue("brida_assembly"));
             else if (CurrentStep >= Step.Complete) view.ShowConversation(ScrapStoryContent.Dialogue("brida_after"));
             else view.ShowConversation(new ScrapStoryContent.Conversation { title = "BRIDA / ENLACE LOCAL", lines = new[] { new ScrapStoryContent.Line { speaker = "BRIDA · Mantenimiento", text = Hint } } });
+        }
+        else if (point.kind == ScrapStoryInteractable.Kind.RecyclingRelay || point.kind == ScrapStoryInteractable.Kind.RecyclingPump)
+        {
+            if (!HasRecord("assembly_02")) view.ShowConversation(ScrapStoryContent.Dialogue("recycling_previous"));
+            else if (!HasRecord("recycling_01")) view.ShowConversation(ScrapStoryContent.Dialogue("recycling_instructions"));
+            else if (point.kind == ScrapStoryInteractable.Kind.RecyclingRelay)
+            {
+                if (point.circuitIndex < 0 || point.circuitIndex > 1) return false;
+                // Connections latch: revisiting a relay never erases progress.
+                state.recyclingRelays |= 1 << point.circuitIndex;
+                modules.ShowWorldNotice(RecyclingStatus.Replace('\n', ' '));
+                ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Confirm); Advance(); Save();
+            }
+            else if (!state.recyclingPumped)
+            {
+                if (state.recyclingRelays != 3)
+                {
+                    modules.ShowWorldNotice("BOMBEO BLOQUEADO · Reconecta los relés A y B en las plataformas marcadas");
+                    ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Denied);
+                }
+                else
+                {
+                    state.recyclingPumped = true;
+                    var lockdown = RecyclingLockdown; if (lockdown) lockdown.ResolvePuzzle();
+                    Advance(); Save(); view.ShowConversation(ScrapStoryContent.Dialogue("recycling_power"));
+                }
+            }
+            else ReadRecord("recycling_02");
         }
         else if (point.kind == ScrapStoryInteractable.Kind.CircuitSelector || point.kind == ScrapStoryInteractable.Kind.DistributionConfirm)
         {
@@ -133,6 +169,10 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
         }
         else
         {
+            if (point.recordId == "recycling_01" && !HasRecord("assembly_02"))
+            {
+                view.ShowConversation(ScrapStoryContent.Dialogue("recycling_previous")); return true;
+            }
             if (point.recordId == "workshop_02" && !state.returnDone)
             {
                 view.ShowConversation(ScrapStoryContent.Dialogue("terminal_locked")); return true;
@@ -141,10 +181,16 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
             {
                 view.ShowConversation(ScrapStoryContent.Dialogue("assembly_unpowered")); return true;
             }
-            if (ScrapStoryContent.Terminal(point.recordId) == null) return false;
-            if (!state.records.Contains(point.recordId)) { state.records.Add(point.recordId); Advance(); Save(); }
-            view.ShowArchive(ScrapStoryContent.Terminal(point.recordId));
+            if (!ReadRecord(point.recordId)) return false;
         }
+        return true;
+    }
+    private bool ReadRecord(string id)
+    {
+        var record = ScrapStoryContent.Terminal(id);
+        if (record == null) return false;
+        if (!state.records.Contains(id)) { state.records.Add(id); Advance(); Save(); }
+        view.ShowArchive(record);
         return true;
     }
     private void Recovered(ScrapLostLoot cache)
@@ -176,20 +222,24 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
             case Step.AssemblyArrival: return HasRecord("assembly_01");
             case Step.AssemblyPower: return state.assemblyPowerConfirmed;
             case Step.AssemblyDiagnostic: return HasRecord("assembly_02");
+            case Step.AssemblyComplete: return HasRecord("recycling_01");
+            case Step.RecyclingRelays: return state.recyclingRelays == 3;
+            case Step.RecyclingPump: return state.recyclingPumped;
+            case Step.RecyclingRecord: return HasRecord("recycling_02");
             default: return false;
         }
     }
     private void Advance()
     {
         int before = state.stage;
-        while (CurrentStep != Step.AssemblyComplete && Satisfied(CurrentStep)) state.stage++;
+        while (CurrentStep != Step.RecyclingComplete && Satisfied(CurrentStep)) state.stage++;
         if (state.stage != before)
         {
-            modules.ShowWorldNotice(CurrentStep == Step.AssemblyComplete ? "CAPÍTULO 02 COMPLETADO · Diagnóstico recuperado" : before <= (int)Step.Complete && CurrentStep >= Step.AssemblyArrival ? "CAPÍTULO 01 COMPLETADO · Siguiente destino: Ensamblaje" : "MISIÓN ACTUALIZADA · " + Title);
+            modules.ShowWorldNotice(CurrentStep == Step.RecyclingComplete ? "CAPÍTULO 03 COMPLETADO · Copia de contingencia recuperada" : CurrentStep == Step.AssemblyComplete ? "CAPÍTULO 02 COMPLETADO · Diagnóstico recuperado" : before <= (int)Step.Complete && CurrentStep >= Step.AssemblyArrival ? "CAPÍTULO 01 COMPLETADO · Siguiente destino: Ensamblaje" : "MISIÓN ACTUALIZADA · " + Title);
             ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Success); Save();
         }
     }
-    private string Title => new[] { "HABLA CON BRIDA", "REVISA TU BATERÍA", "RECUPERA LA LUZ", "DESBLOQUEA LA SALIDA", "ABRE LA PUERTA", "LEE LA ADVERTENCIA", "PREPARA TU DEFENSA", "RECUPERA EL ACCESO", "RECOGE LOS COMPONENTES", "PRUEBA UNA INSTALACIÓN", "REGRESA CON BRIDA", "RECUPERA EL REGISTRO", "ENLACE RECUPERADO", "ECOS EN ENSAMBLAJE", "RESTAURA EL ENLACE LOCAL", "RECUPERA EL DIAGNÓSTICO", "UNA SEÑAL CON TU NOMBRE" }[state.stage];
+    private string Title => new[] { "HABLA CON BRIDA", "REVISA TU BATERÍA", "RECUPERA LA LUZ", "DESBLOQUEA LA SALIDA", "ABRE LA PUERTA", "LEE LA ADVERTENCIA", "PREPARA TU DEFENSA", "RECUPERA EL ACCESO", "RECOGE LOS COMPONENTES", "PRUEBA UNA INSTALACIÓN", "REGRESA CON BRIDA", "RECUPERA EL REGISTRO", "ENLACE RECUPERADO", "ECOS EN ENSAMBLAJE", "RESTAURA EL ENLACE LOCAL", "RECUPERA EL DIAGNÓSTICO", "UNA SEÑAL CON TU NOMBRE", "PROTEGE LA COPIA LOCAL", "ACTIVA EL BOMBEO", "RECUPERA TU ADVERTENCIA", "LOS NOMBRES QUE QUEDAN" }[state.stage];
     private string Hint
     {
         get
@@ -211,6 +261,10 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
                 case Step.AssemblyPower: return "La reserva es de 3 unidades. En el tablero activa B, transporte (2 U), y C, seguridad (1 U). Deja A, prensa (3 U), apagado y confirma la distribución debajo de los selectores.";
                 case Step.AssemblyDiagnostic: return "El enlace local está aislado del Núcleo y las salidas vuelven a responder. Recupera el diagnóstico de Mara en la terminal T-04, junto a la línea de montaje.";
                 case Step.AssemblyComplete: return "El emisor de la advertencia figura como SCRAP. Busca la copia de contingencia en Reciclaje. J abre los registros; BRIDA sigue disponible en el Taller.";
+                case Step.RecyclingRelays: return "Reconecta los relés A y B en las plataformas tercera y sexta. Puedes hacerlo en cualquier orden. Se conservan conectados si caes o vuelves al Taller.";
+                case Step.RecyclingPump: return "Los dos relés protegen la copia. Sigue las plataformas hasta T-06, en la salida elevada, y pulsa E para iniciar el bombeo local.";
+                case Step.RecyclingRecord: return "El bombeo está activo. Vuelve a pulsar E en T-06 para recuperar el tramo que faltaba de tu advertencia.";
+                case Step.RecyclingComplete: return "La advertencia pedía comprobar las unidades antes de reconectar. Lleva la copia al Núcleo cuando su protocolo de reinicio esté preparado. Puedes hablar con BRIDA y releer todo con J.";
                 default: return "Sigue la ruta hasta Ensamblaje y consulta la terminal T-03. El diagnóstico de Mara continúa allí.";
             }
         }
@@ -236,7 +290,11 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
                 "Viaja a Ensamblaje y consulta T-03.\nE · Leer el informe local",
                 "Reserva: 3 U · Activa B (2) y C (1).\nApaga A y confirma en el tablero",
                 "Terminal T-04, línea de montaje.\nE · Recuperar el archivo de Mara",
-                "Próximo destino: Reciclaje.\nJ · Releer el diagnóstico"
+                "Reciclaje · Consulta T-05 en la entrada.\nJ · Releer el diagnóstico",
+                "Reconecta los relés A y B.\nE · Conectar / Plataformas marcadas",
+                "T-06 · Salida elevada.\nE · Iniciar bombeo local",
+                "Vuelve a consultar T-06.\nE · Recuperar copia de contingencia",
+                "Copia recuperada · Próximo: Núcleo.\nJ · Archivo / BRIDA · Conversar"
             };
             return "<size=22><b>" + Title + "</b></size>\n<size=18>" + hints[state.stage] + "</size>";
         }
@@ -259,7 +317,10 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
                 case Step.AssemblyArrival: return AssemblyPosition("assembly_01", new Vector3(204, 0, 102));
                 case Step.AssemblyPower: return AssemblyPosition("assembly_confirm", new Vector3(209.7f, 1.1f, 103.4f));
                 case Step.AssemblyDiagnostic: return AssemblyPosition("assembly_02", new Vector3(199.5f, 0, 73));
-                case Step.AssemblyComplete: return new Vector3(170, 0, -150);
+                case Step.AssemblyComplete: return AssemblyPosition("recycling_01", new Vector3(180, .3f, -164.4f));
+                case Step.RecyclingRelays: return AssemblyPosition(RelayActive(0) ? "recycling_relay_B" : "recycling_relay_A", new Vector3(190.5f, 2.25f, -153));
+                case Step.RecyclingPump: case Step.RecyclingRecord: return AssemblyPosition("recycling_02", new Vector3(196.2f, 3.5f, -134.7f));
+                case Step.RecyclingComplete: return new Vector3(400, 0, -110);
                 default: return brida.transform.position;
             }
         }

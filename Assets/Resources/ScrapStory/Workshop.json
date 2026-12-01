@@ -125,6 +125,62 @@
           "text": "Mara dejó otra copia en Reciclaje, fuera de la red central. Si alguien intentó borrar el informe, quizá allí siga entero. Tu estación estará libre cuando regreses."
         }
       ]
+    },
+    {
+      "id": "recycling_previous",
+      "title": "RECICLAJE / CREDENCIAL INCOMPLETA",
+      "lines": [
+        {
+          "speaker": "LECTOR DE CONTINGENCIA",
+          "text": "La copia está aislada. Recupera primero el diagnóstico de Mara en T-04, Ensamblaje. Su firma permite verificar este archivo sin conectarlo al Núcleo."
+        }
+      ]
+    },
+    {
+      "id": "recycling_instructions",
+      "title": "BOMBEO / RESERVA LOCAL",
+      "lines": [
+        {
+          "speaker": "CONTROL DE RECICLAJE",
+          "text": "Consulta T-05 en la entrada. Antes de arrancar las bombas debes conectar A, protección del archivo, y B, reserva de bombeo. Sus relés están en las plataformas marcadas. No se consume la batería de tu cuerpo."
+        }
+      ]
+    },
+    {
+      "id": "recycling_power",
+      "title": "RECICLAJE / ALGUIEN SIGUE RESPONDIENDO",
+      "lines": [
+        {
+          "speaker": "CONTROL DE RECICLAJE",
+          "text": "Protección del archivo: conectada. Reserva de bombeo: conectada. Descenso de nivel iniciado. Salida autorizada. Copia de contingencia disponible en esta terminal; vuelve a consultarla con E."
+        },
+        {
+          "speaker": "BRIDA · Enlace de mantenimiento",
+          "text": "Esa señal... era tu confirmación. La escuché mientras esperaba en el Taller. Pensé que era un fallo de mi memoria."
+        },
+        {
+          "speaker": "SEÑAL RESIDUAL · SCRAP",
+          "text": "«No restablezcas la conexión... hasta comprobar quién sigue respondiendo. No son piezas de repuesto. Todavía recuerdan sus nombres»."
+        }
+      ]
+    },
+    {
+      "id": "brida_recycling",
+      "title": "BRIDA / LOS NOMBRES QUE QUEDAN",
+      "lines": [
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "Ahora entiendo por qué mantuve tu estación libre. No esperaba una reparación. Te esperaba a ti."
+        },
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "El archivo no dice que debamos dejar apagada la fábrica para siempre. Dice que la red debe volver sin borrar a quienes siguen aquí. Cuando llegues al Núcleo, conserva la línea de mantenimiento fuera del reinicio global."
+        },
+        {
+          "speaker": "BRIDA · Mantenimiento",
+          "text": "No puedo devolverte lo que olvidaste. Pero, si vuelves a perder la señal, recordaré por qué saliste."
+        }
+      ]
     }
   ],
   "records": [
@@ -155,6 +211,20 @@
       "title": "Esta advertencia lleva tu nombre",
       "author": "Mara · Copia de diagnóstico aislada",
       "body": "SCRAP no está fallando por estar hecho de piezas distintas. Su memoria fue interrumpida durante una transferencia. El cuerpo reinicia, pero algunas instrucciones vuelven incompletas.\n\nEl aislamiento fue activado manualmente. Si conectamos todas las líneas a la vez, la red intentará reclamar unidades que todavía están atrapadas o dañadas. Antes debemos saber cuáles siguen respondiendo.\n\nEMISOR DEL AVISO RECUPERADO: SCRAP\nMOMENTO DE ENVÍO: ANTERIOR AL REINICIO ACTUAL\nDESTINATARIO: UNIDAD DE MANTENIMIENTO / SCRAP\n\n«No restablezcas la conexión… todavía quedan unidades dentro».\n\nNo puedo confirmar si este mensaje procede del mismo cuerpo. Dejé la copia de contingencia en Reciclaje, separada de la red central. Allí debe quedar el tramo que falta.\n\nNota al margen: «BRIDA, si vuelve sin recordar nada, no le digas que es su primera vez».\n\n[DIAGNÓSTICO RECUPERADO · SIGUIENTE DESTINO: RECICLAJE]"
+    },
+    {
+      "id": "recycling_01",
+      "code": "T-05 / COPIA FUERA DE RED",
+      "title": "Lo que no entró en el inventario",
+      "author": "Mara · Registro de contingencia / Reciclaje",
+      "body": "La lista de recuperación fue sustituida por una lista de componentes. Unidades que todavía respondían pasaron a figurar como material reutilizable. El sistema sigue ejecutando la orden del último turno: no sabe que nadie vendrá a corregirla.\n\nGuardé la copia en la salida elevada, fuera del enlace central. La humedad ha descargado sus dos reservas locales.\n\nRECONEXIÓN SEGURA\nA · PROTECCIÓN DEL ARCHIVO: tercera plataforma.\nB · RESERVA DE BOMBEO: sexta plataforma.\nConecta ambos relés, en cualquier orden, y arranca las bombas desde T-06, junto a la salida elevada. Los relés quedan fijados y no consumen la batería de SCRAP.\n\nPuedes volver a intentarlo sin perder conexiones. No necesitas una habilidad adicional.\n\nNota sin firma: «Si no recuerdo por qué vine, que al menos la copia recuerde por quién»."
+    },
+    {
+      "id": "recycling_02",
+      "code": "T-06 / LOS NOMBRES QUE QUEDAN",
+      "title": "La advertencia completa",
+      "author": "SCRAP / Mara · Memoria local verificada",
+      "body": "EMISOR: SCRAP\nDESTINATARIO: SCRAP / SIGUIENTE REINICIO\n\n«No restablezcas la conexión hasta comprobar quién sigue respondiendo. La orden central reclamará sus memorias como datos defectuosos. No son piezas de repuesto. Todavía recuerdan sus nombres».\n\nNota de Mara:\nEl aislamiento lo activamos nosotros. SCRAP transportó la lista de unidades recuperables, pero el enlace de emergencia intentó sobrescribir su memoria durante la transferencia. Interrumpí el proceso. Su cuerpo sobrevivió; parte del trayecto se perdió.\n\nBRIDA mantuvo una estación libre sin conservar el motivo. Otras unidades siguieron cuidando pasillos, cargadores y herramientas para compañeros que ya no regresaban. No están vacías. Están esperando.\n\nHay una salida: aislar la línea de memorias de mantenimiento, recuperar refrigeración y sincronizar los relés del Núcleo antes de reiniciar la distribución. Así volverá la energía sin ejecutar otra vez la orden de recuperación global.\n\nEn el Núcleo dejé el procedimiento. Si el panel propone restaurar valores de fábrica, no lo autorices.\n\nANEXO DE UNIDADES: BRIDA / SCRAP / [LISTA CONSERVADA EN LA COPIA]\nUn espacio de la lista permanece abierto. La última señal humana no llegó a confirmarse.\n\n[COPIA RECUPERADA · SIGUIENTE DESTINO: NÚCLEO ENERGÉTICO]"
     }
   ]
 }

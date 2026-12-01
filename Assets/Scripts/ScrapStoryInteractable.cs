@@ -3,7 +3,7 @@ using UnityEngine;
 
 public sealed class ScrapStoryInteractable : MonoBehaviour
 {
-    public enum Kind { MaintenanceRobot, Terminal, CircuitSelector, DistributionConfirm }
+    public enum Kind { MaintenanceRobot, Terminal, CircuitSelector, DistributionConfirm, RecyclingRelay, RecyclingPump }
     public Kind kind;
     public string recordId;
     public string displayName;
@@ -19,12 +19,13 @@ public sealed class ScrapStoryInteractable : MonoBehaviour
     private static readonly List<ScrapStoryInteractable> active = new List<ScrapStoryInteractable>();
     private void OnEnable() => active.Add(this);
     private void OnDisable() => active.Remove(this);
-    public string Prompt => "E · " + (kind == Kind.MaintenanceRobot ? "Hablar con " : kind == Kind.CircuitSelector ? (ScrapWorkshopStory.Active && ScrapWorkshopStory.Active.CircuitActive(circuitIndex) ? "Desactivar " : "Activar ") : kind == Kind.DistributionConfirm ? "Confirmar " : "Consultar ") + displayName;
+    public string Prompt => "E · " + (kind == Kind.MaintenanceRobot ? "Hablar con " : kind == Kind.CircuitSelector ? (ScrapWorkshopStory.Active && ScrapWorkshopStory.Active.CircuitActive(circuitIndex) ? "Desactivar " : "Activar ") : kind == Kind.DistributionConfirm ? "Confirmar " : kind == Kind.RecyclingRelay ? (ScrapWorkshopStory.Active && ScrapWorkshopStory.Active.RelayActive(circuitIndex) ? "Comprobar " : "Conectar ") : kind == Kind.RecyclingPump && !(ScrapWorkshopStory.Active && ScrapWorkshopStory.Active.RecyclingPumped) ? "Iniciar bombeo · " : "Consultar ") + displayName;
     private void Update()
     {
-        if (kind != Kind.CircuitSelector && kind != Kind.DistributionConfirm) return;
+        bool recycling = kind == Kind.RecyclingRelay || kind == Kind.RecyclingPump;
+        if (kind != Kind.CircuitSelector && kind != Kind.DistributionConfirm && !recycling) return;
         var story = ScrapWorkshopStory.Active;
-        bool on = story && (kind == Kind.CircuitSelector ? story.CircuitActive(circuitIndex) : story.AssemblyPowerConfirmed);
+        bool on = story && (recycling ? kind == Kind.RecyclingRelay ? story.RelayActive(circuitIndex) : story.RecyclingPumped : kind == Kind.CircuitSelector ? story.CircuitActive(circuitIndex) : story.AssemblyPowerConfirmed);
         if (selector) selector.localRotation = Quaternion.Slerp(selector.localRotation, selectorRest * Quaternion.Euler(0, 0, on ? -30 : 30), 1 - Mathf.Exp(-12 * Time.deltaTime));
         if (statusIndicator)
         {
@@ -37,7 +38,7 @@ public sealed class ScrapStoryInteractable : MonoBehaviour
         }
         if (statusText && story)
         {
-            string text = story.DistributionStatus;
+            string text = recycling ? story.RecyclingStatus : story.DistributionStatus;
             if (statusText.text != text) statusText.text = text;
         }
     }

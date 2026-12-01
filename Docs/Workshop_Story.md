@@ -40,6 +40,8 @@ Las acciones previas siguen siendo válidas: leer T-01 pronto, haber desbloquead
 
 El mundo se pausa durante la lectura, se bloquean movimiento, combate e inventario y se oculta temporalmente el HUD. Al cerrar se restaura la escala de tiempo, cursor y HUD anteriores. Paneles translúcidos, fuentes Barlow, marco y sonidos compartidos con la interfaz existente. Los diálogos son de texto; no hay doblaje de voces integrado.
 
+Las conversaciones incorporan una voz sintética breve sincronizada con la aparición del texto: BRIDA usa un tono suave, las terminales uno electrónico más agudo y las transmisiones uno más grave. Son clips originales generados en memoria, no muestras de Undertale. Se omiten espacios y puntuación, se limita la cadencia y se sigue el volumen de interfaz. Completar el texto de golpe o cerrar corta el sonido; el archivo J permanece sin esta voz. Funciona con el mundo pausado, usando tiempo sin escala y una fuente 2D que ignora la pausa del listener.
+
 T-01 conserva la advertencia sin remitente y el informe de aislamiento. T-02 contiene la nota de Mara sobre la reparación de SCRAP y el diagnóstico pendiente en Ensamblaje. El contenido editable está en `Assets/Resources/ScrapStory/Workshop.json`.
 
 ## Integración y guardado

@@ -1,5 +1,7 @@
 # Zona 4: núcleo energético ampliado y puzzle final
 
+**Diseño actualizado:** [Puzzles_y_Arco_Narrativo.md](Puzzles_y_Arco_Narrativo.md) detalla aislamiento de memorias, caja para refrigeración y secuencia A-C-B con pistas. El sensor pasa a ser opcional. La lógica de este puzzle final sigue pendiente.
+
 Escena: Assets/Scenes/Zone04_NucleoEnergetico.unity.
 
 La sala octagonal pasó de 24 x 24 m a 36 x 36 m, con una segunda ampliación del 50% sobre la versión de 29,394 m. El aumento total de superficie respecto al original es 125% y se conserva el octágono; no aumenta la escala del reactor, servidores ni consolas. Los cuatro bancos de servidores se desplazaron completos hacia el perímetro.

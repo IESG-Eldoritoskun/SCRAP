@@ -23,6 +23,8 @@ public sealed class ScrapSaveData
         public bool introSeen, contactDone, recharged, gateOpened, enemyDefeated, lootRecovered, installAttempted, returnDone;
         public int assemblyCircuits;
         public bool assemblyPowerConfirmed;
+        public int recyclingRelays;
+        public bool recyclingPumped;
         public List<string> records = new List<string>();
     }
     [Serializable] public sealed class Item { public string id; public int count; }
