@@ -152,6 +152,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         }
         var origin=muzzle?muzzle.position:start+aim.transform.forward*.85f+aim.transform.right*.25f-aim.transform.up*.15f;
         // The camera chooses the aim point, but cover between the physical muzzle and target stops the shot.
+        System.Action impact = null;
         var barrelHits=Physics.RaycastAll(origin,(end-origin).normalized,Vector3.Distance(origin,end)+.03f,~0,QueryTriggerInteraction.Ignore);System.Array.Sort(barrelHits,(a,b)=>a.distance.CompareTo(b.distance));
         foreach(var hit in barrelHits)
         {
@@ -159,16 +160,16 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
             var panel=hit.collider.GetComponent<ScrapBarrierPanel>();if(panel&&panel.AllowsPlayerShot(origin))continue;
             if(panel)panel.Absorb((energy?42:laser?7:cannon?28:10)*(1+(robot.Level(ability)-1)*.15f),hit.point);
             end=hit.point;var enemy=hit.transform.GetComponentInParent<ScrapEnemyVitality>();if(enemy)enemy.TakeDamage((energy?42:laser?7:cannon?28:10)*(1+(robot.Level(ability)-1)*.15f),hit.point);
-            if(effects)effects.Impact(hit.point,hit.normal,enemy!=null,false);
-            else if(!enemy)ScrapCombatFeedback.Burst(effectMaterial,hit.point+hit.normal*.02f,new Color(1,.65f,.2f));
-            if(!enemy)ScrapCombatFeedback.Sound("impact",hit.point,false,.16f);
+            bool struckRobot = enemy != null, struckBarrier = panel != null;
+            impact = () =>
+            {
+                if (effects) effects.Impact(hit.point, hit.normal, struckRobot, false);
+                else if (!struckRobot) ScrapCombatFeedback.Burst(effectMaterial, hit.point + hit.normal * .02f, new Color(1, .65f, .2f));
+                if (!struckRobot && !struckBarrier) ScrapCombatFeedback.Sound("shotSurface", hit.point, false, .20f);
+            };
             break;
         }
-        var tint=energy?new Color(.35f,1,.55f):laser?new Color(1,.3f,.15f):cannon?new Color(1,.62f,.12f):new Color(.2f,.8f,1);
-        ScrapCombatFeedback.Beam(effectMaterial,origin,end,tint,energy?.07f:cannon?.05f:.025f);
-        ScrapCombatFeedback.Flash(effectMaterial,origin,(end-origin).normalized,tint,energy||cannon);
-        presentation.Muzzle(origin,(end-origin).normalized,tint,energy||cannon);
-        ScrapCombatFeedback.Sound(energy?"energy":laser?"laser":cannon?"cannon":"arc",transform.position,true,cannon||energy?.32f:.2f);
+        ScrapCombatFeedback.WeaponShot(effectMaterial,ability,origin,end,direction,impact);
         if(effects)effects.Punch(energy||cannon?.75f:.35f);
         recoil=Mathf.Min(1.4f,recoil+(energy?1.2f:cannon?1:laser?.3f:.45f));recoilVelocity=0;return true;
     }

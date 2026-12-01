@@ -9,6 +9,8 @@ using UnityEngine.InputSystem.UI;
 public sealed class ScrapStoryView : MonoBehaviour
 {
     private const float CaptionHeight = 224f;
+    private const float DialogueBodyTop = 62f;
+    private const float DialogueFooterHeight = 73f;
     public bool IsOpen => window && window.activeSelf;
     private GameObject window, dialoguePanel, archivePanel, createdInput, previousSelection;
     private TextMeshProUGUI speaker, dialogue, counter, recordTitle, recordAuthor, recordBody, archiveStatus;
@@ -128,11 +130,7 @@ public sealed class ScrapStoryView : MonoBehaviour
         var scaler = window.GetComponent<UnityEngine.UI.CanvasScaler>(); scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = .5f;
         window.AddComponent<UnityEngine.UI.Image>().color = new Color(.04f, .07f, .1f, .14f);
-        dialoguePanel = Panel("Conversación", -220, 1280, 420);
-        speaker = Text("Interlocutor", dialoguePanel.transform, 0, 145, 1150, 42, 28); speaker.color = ScrapUiTheme.Teal;
-        dialogue = Text("Diálogo", dialoguePanel.transform, 0, 6, 1150, 210, 28);
-        counter = Text("Secuencia", dialoguePanel.transform, -340, -155, 470, 38, 18);
-        next = Button("CONTINUAR", dialoguePanel.transform, 420, -145, 300, Advance);
+        BuildGameplayDialogue();
         archivePanel = Panel("Archivo del Taller", 0, 1360, 820);
         var heading = Text("Archivo", archivePanel.transform, 0, 335, 1230, 48, 30); heading.text = "ARCHIVO / MEMORIA RECUPERADA"; heading.color = ScrapUiTheme.Teal;
         archiveStatus = Text("Estado archivo", archivePanel.transform, -450, 250, 290, 62, 18);
@@ -171,6 +169,65 @@ public sealed class ScrapStoryView : MonoBehaviour
         recordBody.font = ScrapUiTheme.Body; recordBody.fontSharedMaterial = ScrapUiTheme.Body.material; recordBody.fontSize = 24;
         BuildIllustration();
         window.SetActive(false);
+    }
+
+    private void BuildGameplayDialogue()
+    {
+        dialoguePanel = Panel("Conversación", 42f, 1280f, DialogueBodyTop + 36f + DialogueFooterHeight);
+        var panel = (RectTransform)dialoguePanel.transform;
+        panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0f);
+        panel.anchoredPosition = new Vector2(0f, 42f);
+
+        speaker = Text("Interlocutor", panel, 0, 0, 0, 34, 28);
+        speaker.color = ScrapUiTheme.Teal;
+        dialogue = Text("Diálogo", panel, 0, 0, 0, 36, 28);
+        foreach (var label in new[] { speaker, dialogue })
+        {
+            var rect = label.rectTransform;
+            rect.anchorMin = Vector2.up;
+            rect.anchorMax = Vector2.one;
+            rect.pivot = new Vector2(.5f, 1f);
+            rect.sizeDelta = new Vector2(-88f, rect.sizeDelta.y);
+            rect.anchoredPosition = new Vector2(0f, label == speaker ? -22f : -DialogueBodyTop);
+        }
+
+        counter = Text("Secuencia", panel, 0, 0, 0, 40, 18);
+        counter.alignment = TextAlignmentOptions.MidlineLeft;
+        counter.rectTransform.anchorMin = Vector2.zero;
+        counter.rectTransform.anchorMax = Vector2.right;
+        counter.rectTransform.offsetMin = new Vector2(44f, 19f);
+        counter.rectTransform.offsetMax = new Vector2(-278f, 59f);
+        next = Button("CONTINUAR", panel, -152f, 39f, 216f, Advance);
+        var button = (RectTransform)next.transform;
+        button.anchorMin = button.anchorMax = Vector2.right;
+        button.anchoredPosition = new Vector2(-152f, 39f);
+    }
+
+    private bool FitDialogueWidth()
+    {
+        var panel = (RectTransform)dialoguePanel.transform;
+        float canvasWidth = ((RectTransform)window.transform).rect.width;
+        if (canvasWidth <= 0f) return false;
+        float width = Mathf.Min(1280f, canvasWidth * .92f);
+        if (Mathf.Approximately(panel.rect.width, width)) return false;
+        panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+        return true;
+    }
+
+    private void FitDialogueHeight()
+    {
+        int visible = Mathf.Min(dialogue.maxVisibleCharacters, dialogue.textInfo.characterCount);
+        float bodyHeight = 36f;
+        if (visible > 0)
+        {
+            var textInfo = dialogue.textInfo;
+            int lastLine = textInfo.characterInfo[visible - 1].lineNumber;
+            bodyHeight = Mathf.Max(bodyHeight, Mathf.Ceil(textInfo.lineInfo[0].ascender - textInfo.lineInfo[lastLine].descender));
+        }
+        if (Mathf.Approximately(dialogue.rectTransform.rect.height, bodyHeight)) return;
+        dialogue.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, bodyHeight);
+        ((RectTransform)dialoguePanel.transform).SetSizeWithCurrentAnchors(
+            RectTransform.Axis.Vertical, DialogueBodyTop + bodyHeight + DialogueFooterHeight);
     }
 
     private void BuildIllustration()
@@ -278,7 +335,12 @@ public sealed class ScrapStoryView : MonoBehaviour
             return;
         }
         speaker.text = entry.speaker;
-        dialogue.text = entry.text; dialogue.ForceMeshUpdate(); dialogue.maxVisibleCharacters = 0; characters = 0;
+        dialogue.text = entry.text;
+        dialogue.maxVisibleCharacters = 0;
+        characters = 0;
+        FitDialogueWidth();
+        dialogue.ForceMeshUpdate();
+        FitDialogueHeight();
         counter.text = conversation.title + "  /  " + (line + 1) + " de " + conversation.lines.Length;
         next.GetComponentInChildren<TextMeshProUGUI>().text = action;
         next.Select();
@@ -291,7 +353,8 @@ public sealed class ScrapStoryView : MonoBehaviour
         var visibleText = illustrated ? captionText : dialogue;
         if (visibleText.maxVisibleCharacters < visibleText.textInfo.characterCount)
         {
-            visibleText.maxVisibleCharacters = int.MaxValue;
+            visibleText.maxVisibleCharacters = visibleText.textInfo.characterCount;
+            if (!illustrated) FitDialogueHeight();
             speech.Stop();
             return;
         }
@@ -367,10 +430,14 @@ public sealed class ScrapStoryView : MonoBehaviour
         if (illustrationBackground.activeSelf) RevealCaption();
         else if (conversation != null)
         {
+            bool widthChanged = FitDialogueWidth();
+            if (widthChanged) dialogue.ForceMeshUpdate();
             int before = Mathf.Min(dialogue.maxVisibleCharacters, dialogue.textInfo.characterCount);
             characters += Time.unscaledDeltaTime * 42;
-            dialogue.maxVisibleCharacters = Mathf.Max(dialogue.maxVisibleCharacters, Mathf.Min(dialogue.textInfo.characterCount, Mathf.FloorToInt(characters)));
-            SpeakCharacters(dialogue, before, Mathf.Min(dialogue.maxVisibleCharacters, dialogue.textInfo.characterCount));
+            int visible = Mathf.Max(before, Mathf.Min(dialogue.textInfo.characterCount, Mathf.FloorToInt(characters)));
+            if (visible != before) dialogue.maxVisibleCharacters = visible;
+            if (widthChanged || visible != before) FitDialogueHeight();
+            SpeakCharacters(dialogue, before, visible);
         }
         if (Time.frameCount == openedFrame || !Application.isFocused || Keyboard.current == null) return;
         if (Keyboard.current.escapeKey.wasPressedThisFrame || (conversation == null && Keyboard.current.jKey.wasPressedThisFrame)) Close();

@@ -11,12 +11,18 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
     private static readonly List<ScrapCombatFeedback> all=new List<ScrapCombatFeedback>();
     private AudioSource audioSource;
     private LineRenderer line;
+    private static Material shotMaterial;
+    private static MaterialPropertyBlock shotProperties;
+    private static readonly int FlareShape = Shader.PropertyToID("_FlareShape");
     private Color tint;
     private float age,duration,radius,width;
     private bool ring,counted;
     private bool audioPaused;
     private Vector3 origin,direction;
-    private Vector3[] points;
+    private Vector3 segmentEnd;
+    private bool segment;
+    private float tracerLength, travelTime;
+    private System.Action onArrival;
     public static void Prepare(UnityEngine.SceneManagement.Scene scene)
     {
         if(poolRoot&&poolRoot.scene==scene)return;Shutdown();poolRoot=new GameObject("SCRAP · Banco respuesta corta");
@@ -33,7 +39,8 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
     {
         if(!poolRoot)Prepare(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
         if(available.Count==0)return null;var effect=available.Pop();
-        effect.audioSource.Stop();effect.audioPaused=false;effect.line.enabled=false;effect.line.positionCount=0;effect.age=0;effect.duration=seconds;effect.ring=false;effect.points=null;effect.direction=Vector3.zero;effect.origin=position;
+        effect.line.SetPropertyBlock(null);
+        effect.audioSource.Stop();effect.audioPaused=false;effect.line.enabled=false;effect.line.positionCount=0;effect.age=0;effect.duration=seconds;effect.ring=false;effect.segment=false;effect.tracerLength=0f;effect.travelTime=0f;effect.onArrival=null;effect.direction=Vector3.zero;effect.origin=position;
         effect.transform.position=position;effect.counted=true;live++;effect.gameObject.SetActive(true);return effect;
     }
     private void Release(){if(!counted)return;counted=false;live--;audioSource.Stop();gameObject.SetActive(false);available.Push(this);}
@@ -43,16 +50,18 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
         if(!clips.TryGetValue(kind,out var imported)||!imported)
         {
             string path=kind=="moduleon"?"Interactions/switch_on":kind=="moduleoff"||kind=="cloakoff"?"Interactions/switch_off":kind=="cloak"?"Interactions/spark_01":kind=="boost"?"Combat/jump":kind=="laser"||kind=="arc"?"Combat/rifle":kind=="energy"?"Combat/cannon":"Combat/"+kind;
-            if(kind=="laser")path="Immersion/LaserShot";
-            else if(kind=="arc")path="Immersion/ArcShot";
-            else if(kind=="energy")path="Immersion/EnergyShot";
+            if(kind=="laser")path="Combat/ShotLaser";
+            else if(kind=="arc"||kind=="rifle")path="Combat/ShotArc";
+            else if(kind=="energy")path="Combat/ShotEnergy";
+            else if(kind=="cannon")path="Combat/ShotCannon";
+            else if(kind=="shotSurface")path="Combat/ShotSurface";
             else if(kind=="shield")path="Combat/FieldDeploy";
             else if(kind=="shieldhit")path="Combat/FieldImpact";
             else if(kind=="shieldbreak")path="Combat/FieldBreak";
             imported=Resources.Load<AudioClip>("ScrapAudio/"+path);
-            if(imported&&(kind=="dash"||kind=="jump"||kind=="boost"||kind=="laser"||kind=="shieldhit"||kind=="impact"||kind=="landing"))
+            if(imported&&(kind=="dash"||kind=="jump"||kind=="boost"||kind=="shieldhit"||kind=="impact"||kind=="landing"))
             {
-                float limit=kind=="dash"?.36f:kind=="boost"?.4f:kind=="jump"?.2f:kind=="laser"?.12f:.3f;
+                float limit=kind=="dash"?.36f:kind=="boost"?.4f:kind=="jump"?.2f:.3f;
                 int frames=Mathf.Min(imported.samples,Mathf.RoundToInt(imported.frequency*limit));
                 var samples=new float[frames*imported.channels];
                 if(imported.GetData(samples,0))
@@ -87,7 +96,7 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
         }
         // One-shots are scene-owned, capped and paused by the shared listener.
         if(live>=48)return;
-        float pitch=kind=="laser"?1.4f:kind=="arc"?.82f:kind=="energy"?.78f:kind=="boost"?.85f:1;
+        float pitch=kind=="rifle"?.9f:kind=="boost"?.85f:1;
         ImportedSound(clip,position,local,volume,pitch);
     }
     public static void ImportedSound(AudioClip clip,Vector3 position,bool local,float volume,float pitch=1)
@@ -119,33 +128,111 @@ public sealed class ScrapCombatFeedback : MonoBehaviour
             effect.line.positionCount=2;effect.Draw(0);
         }
     }
-    public static void Beam(Material material,Vector3 from,Vector3 to,Color color,float width)
+    private static Material ShotMaterial(Material fallback)
     {
-        var effect=Create(material,from,color,.13f,width);if(!effect)return;
-        effect.points=new[]{from,to};effect.line.positionCount=2;effect.line.SetPositions(effect.points);
+        if (shotMaterial) return shotMaterial;
+        var shader = Resources.Load<Shader>("ScrapAbilityFX/ShotGlow");
+        if (!shader || !shader.isSupported) return fallback;
+        shotMaterial = new Material(shader) { name = "SCRAP · Resplandor de disparo", hideFlags = HideFlags.HideAndDontSave };
+        return shotMaterial;
     }
-    public static void Flash(Material material,Vector3 origin,Vector3 direction,Color color,bool heavy)
+
+    public static void WeaponShot(Material fallback, ScrapAbility ability, Vector3 from, Vector3 to, Vector3 forward,
+        System.Action impact = null)
     {
-        var effect=Create(material,origin,color,.055f,heavy?.055f:.025f);if(!effect)return;
-        effect.points=new[]{origin,origin+direction*(heavy?.18f:.1f)};effect.line.positionCount=2;effect.line.SetPositions(effect.points);
+        bool cannon = ability == ScrapAbility.ScrapCannon;
+        bool energy = ability == ScrapAbility.EnergyGun;
+        bool laser = ability == ScrapAbility.LaserCarbine;
+        Color color = cannon ? new Color(1f, .54f, .16f) : energy ? new Color(.26f, 1f, .59f) :
+            laser ? new Color(1f, .24f, .14f) : new Color(.18f, .72f, 1f);
+        string sound = cannon ? "cannon" : energy ? "energy" : laser ? "laser" : "arc";
+        Sound(sound, from, true, cannon ? .48f : energy ? .42f : laser ? .31f : .36f);
+
+        var material = ShotMaterial(fallback);
+        Vector3 delta = to - from;
+        float distance = delta.magnitude;
+        if (distance > .01f)
+        {
+            float speed = cannon ? 155f : energy ? 125f : laser ? 205f : 170f;
+            float travel = Mathf.Clamp(distance / speed, .046f, .26f);
+            float tail = cannon ? 3.5f : energy ? 8f : laser ? 12f : 9f;
+            var beam = Segment(material, from, to, color, travel + .083f,
+                cannon ? .115f : energy ? .14f : laser ? .066f : .091f);
+            if (beam)
+            {
+                beam.tracerLength = Mathf.Min(distance, tail);
+                beam.travelTime = travel;
+                beam.onArrival = impact;
+                beam.Draw(0f);
+            }
+            else impact?.Invoke();
+        }
+        else impact?.Invoke();
+
+        Flash(material, from, distance > .01f ? delta / distance : forward, color, cannon || energy);
+    }
+
+    private static ScrapCombatFeedback Segment(Material material, Vector3 from, Vector3 to, Color color, float duration, float width, bool flare = false)
+    {
+        var effect = Create(material, from, color, duration, width);
+        if (!effect) return null;
+        effect.segment = true;
+        effect.segmentEnd = to;
+        effect.line.textureMode = LineTextureMode.Stretch;
+        effect.line.numCapVertices = 0;
+        if (flare)
+        {
+            if (shotProperties == null) shotProperties = new MaterialPropertyBlock();
+            shotProperties.SetFloat(FlareShape, 1f);
+            effect.line.SetPropertyBlock(shotProperties);
+        }
+        effect.line.positionCount = 2;
+        effect.line.SetPosition(0, from);
+        effect.line.SetPosition(1, to);
+        return effect;
+    }
+
+    public static void Flash(Material fallback, Vector3 origin, Vector3 direction, Color color, bool heavy)
+    {
+        float length = heavy ? .37f : .22f;
+        Segment(ShotMaterial(fallback), origin - direction * .025f, origin + direction * length, color,
+            heavy ? .082f : .058f, heavy ? .22f : .135f, flare: true);
     }
     private void Update()
     {
         if(Time.deltaTime<=0){if(!audioPaused){audioSource.Pause();audioPaused=true;}return;}
         if(audioPaused){audioSource.UnPause();audioPaused=false;}
-        age+=Time.deltaTime;if(age>=duration){Release();return;}
+        float previousAge = age;
+        age += Time.deltaTime;
+        if (travelTime > 0f && previousAge < travelTime && age >= travelTime)
+        {
+            age = travelTime;
+            var impact = onArrival;
+            onArrival = null;
+            impact?.Invoke();
+        }
+        if(age>=duration){Release();return;}
         if(line&&line.enabled)Draw(age/duration);
     }
     private void Draw(float u)
     {
-        var color=tint;color.a*=1-u;line.startColor=line.endColor=color;
-        line.startWidth=line.endWidth=width*(1-u*.75f);
+        float fade = travelTime > 0f ? Mathf.InverseLerp(travelTime, duration, age) : u;
+        var color=tint;color.a*=1-fade;line.startColor=line.endColor=color;
+        line.startWidth=line.endWidth=width*(1-fade*.75f);
         if(ring)
         {
             float r=radius*Mathf.Lerp(.08f,1,1-Mathf.Pow(1-u,2));
             for(int i=0;i<49;i++){float a=i*Mathf.PI/24;line.SetPosition(i,origin+new Vector3(Mathf.Cos(a),0,Mathf.Sin(a))*r);}
         }
-        else if(points==null)
+        else if (segment)
+        {
+            if (travelTime <= 0f) return;
+            Vector3 head = Vector3.Lerp(Vector3.MoveTowards(origin, segmentEnd, .24f), segmentEnd,
+                Mathf.Clamp01(age / travelTime));
+            line.SetPosition(0, Vector3.MoveTowards(head, origin, tracerLength));
+            line.SetPosition(1, head);
+        }
+        else
         {
             Vector3 p=origin+direction*age+Vector3.down*age*age;
             line.SetPosition(0,p);line.SetPosition(1,p-direction*.055f);
