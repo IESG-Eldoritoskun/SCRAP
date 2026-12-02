@@ -4,7 +4,7 @@ Pasada de escenario sobre `Exterior_Fabrica`, sin regenerar edificios, descubrim
 
 ## Vegetación
 
-- 3.271 árboles adicionales en la ampliación: pinos, copas anchas, abedules claros, sauces y troncos secos.
+- 3.271 árboles adicionales en la ampliación, con pinos, variantes del árbol joven y de copa ancha del exterior y troncos secos.
 - 5.745 arbustos; 41.085 matas de pasto y helechos adicionales.
 - 956 árboles de fondo sobre una prolongación del suelo al nivel del borde del Terrain. Sus bases están ajustadas por raycast contra el suelo real; la antigua franja elevada se ha eliminado.
 - Se respetan la zona principal, carreteras, solares de estructuras, seis puntos de descubrimiento y estaciones de recarga. El nuevo bosque ocupa los claros exteriores de la ampliación.
@@ -23,6 +23,8 @@ Agacharse dentro de un arbusto denso oculta al jugador frente a la visión terre
 ## Autoría
 
 `ScrapDenseForestBuilder.Build` es una pasada explícita y rechaza duplicar un bosque existente. Los datos quedan guardados en la escena; no se genera el bosque al iniciar una partida. `RefreshPrototypes` conserva referencias de mallas y `RefitHorizon` reconstruye únicamente la franja de fondo. `Bake` actualiza las seis navegaciones locales conservando sus GUID.
+
+**SCRAP → Mapa → Actualizar modelos del bosque** reconstruye las mallas compartidas desde los prefabs de `VegetacionLowPoly` y genera la malla facetada del pino. Hornea la paleta de cada superficie en los vértices para el shader de instancias. Los árboles distantes usan versiones simplificadas de esos mismos modelos. Las posiciones, colisiones y huellas de cobertura siguen guardadas en la escena.
 
 ## Verificación
 
