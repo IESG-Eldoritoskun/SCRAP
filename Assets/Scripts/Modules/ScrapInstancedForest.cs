@@ -22,6 +22,11 @@ public sealed class ScrapInstancedForest : MonoBehaviour
     private sealed class Batch { public Mesh mesh;public Matrix4x4[] matrices;public int count;public bool shadows; }
     private Batch[] batches;
     private ScrapFirstPersonPlayer player;
+    private Camera playerView;
+    private static readonly Plane[] horizonPlanes=new Plane[6];
+    private static Camera planesCamera;
+    private static int planesFrame=-1;
+    private static Matrix4x4 planesMatrix;
     private float nextUpdate;
     private Vector3 lastPosition=Vector3.one*99999;
     private void Initialize()
@@ -40,13 +45,20 @@ public sealed class ScrapInstancedForest : MonoBehaviour
     {
         if(!material||meshes==null||meshes.Length==0)return;
         if(batches==null)Initialize();
-        Vector3 position;
+        Vector3 position;Camera view;
 #if UNITY_EDITOR
         if(!Application.isPlaying)
-        {var view=UnityEditor.SceneView.lastActiveSceneView;if(!view)return;position=view.camera.transform.position;}
+        {var sceneView=UnityEditor.SceneView.lastActiveSceneView;if(!sceneView)return;view=sceneView.camera;position=view.transform.position;}
         else
 #endif
-        {if(!player)player=FindAnyObjectByType<ScrapFirstPersonPlayer>();if(!player)return;position=player.transform.position;}
+        {if(!player)player=FindAnyObjectByType<ScrapFirstPersonPlayer>();if(!player)return;position=player.transform.position;if(!playerView)playerView=player.GetComponentInChildren<Camera>();view=playerView;}
+        if(horizon&&view)
+        {
+            var matrix=view.projectionMatrix*view.worldToCameraMatrix;
+            if(planesCamera!=view||planesFrame!=Time.frameCount||planesMatrix!=matrix)
+            {GeometryUtility.CalculateFrustumPlanes(view,horizonPlanes);planesCamera=view;planesFrame=Time.frameCount;planesMatrix=matrix;}
+            if(!GeometryUtility.TestPlanesAABB(horizonPlanes,bounds))return;
+        }
         if(Time.unscaledTime>=nextUpdate && ((position-lastPosition).sqrMagnitude>4 || nextUpdate==0))
         {
             nextUpdate=Time.unscaledTime+.35f;lastPosition=position;
