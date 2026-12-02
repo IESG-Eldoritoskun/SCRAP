@@ -9,6 +9,7 @@ public sealed class ScrapWorldMapView : MonoBehaviour
     private GameObject createdEventSystem;
     private ScrapRobotModules modules;
     private TextMeshProUGUI energy;
+    private TextMeshProUGUI objective;
     private readonly Color ivory = ScrapUiTheme.Text;
     private readonly Color teal = ScrapUiTheme.Leaf;
     private TMP_FontAsset font;
@@ -31,6 +32,11 @@ public sealed class ScrapWorldMapView : MonoBehaviour
         if (window && window.activeSelf && modules)
         {
             energy.text = "ENERGÍA DISPONIBLE\n<size=38>" + (modules.GetComponent<ScrapBattery>().Fraction*100).ToString("0") + "%</size>";
+            if(objective&&ScrapWorkshopStory.Active)
+            {
+                var goal=ScrapWorkshopStory.Active.Guidance;
+                objective.text="<color=#EBC784>OBJETIVO ACTUAL</color>\n<b>"+goal.Title+"</b>\n"+goal.Destination+"\n\n"+goal.Instructions+(goal.Track?"\n<size=14>La distancia es directa; sigue los caminos.</size>":"");
+            }
             var world=ScrapHybridWorld.Active;
             if(world)for(int i=0;i<sectorLabels.Count&&i<world.sites.Length;i++)sectorLabels[i].text=world.IsDiscovered(world.sites[i].id)?world.sites[i].label:"SECTOR "+(i+1).ToString("00");
         }
@@ -77,7 +83,7 @@ public sealed class ScrapWorldMapView : MonoBehaviour
         Label("Leyenda",frame.transform,"LECTURA DEL MAPA",355,280,510,46,23).color=teal;
         Label("Símbolos",frame.transform,"<color=#33DEBF>▲  TU POSICIÓN Y ORIENTACIÓN</color>\n\n<color=#33DEBF>□  ESTACIÓN DE RECARGA</color>\n\n<color=#FFAA20><>  OBJETIVO ACTUAL</color>\n\n<>  SECTOR EXPLORABLE",355,145,510,235,20);
         energy=Label("Batería",frame.transform,"",355,-30,510,105,20);energy.color=teal;
-        Label("Consejo",frame.transform,"PLANIFICA TU RECORRIDO\n\nComprueba la batería antes de viajar.\nBusca una recarga cerca de tu ruta.",355,-180,510,150,21);
+        objective=Label("Objetivo",frame.transform,"PLANIFICA TU RECORRIDO\n\nComprueba la batería antes de viajar.\nBusca una recarga cerca de tu ruta.",355,-207,510,220,19);
         Label("Pie",frame.transform,"M / ESC · Cerrar mapa     |     I · Inventario     |     TAB · Módulos",-50,-400,1250,34,18);
         var close=Rect("Cerrar",frame.transform,610,382,100,44);var graphic=close.gameObject.AddComponent<ScrapHudGraphic>();graphic.shape=ScrapHudGraphic.Shape.Key;graphic.color=new Color(.03f,.10f,.09f);graphic.outline=teal;graphic.accent=teal;
         var button=close.gameObject.AddComponent<UnityEngine.UI.Button>();button.targetGraphic=graphic;button.onClick.AddListener(()=>modules.SetMapOpen(false));

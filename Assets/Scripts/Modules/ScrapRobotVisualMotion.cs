@@ -49,6 +49,7 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
     {
         agent = GetComponentInParent<NavMeshAgent>();
         owner = agent ? agent.transform : transform.parent ? transform.parent : transform;
+        if (!owner.GetComponent<ScrapRobotCombatReadout>()) owner.gameObject.AddComponent<ScrapRobotCombatReadout>();
         heavy = owner.GetComponent<ScrapHeavyRobotEnemy>();
         melee = owner.GetComponent<ScrapMeleeStrike>();
         vitality = owner.GetComponent<ScrapEnemyVitality>();

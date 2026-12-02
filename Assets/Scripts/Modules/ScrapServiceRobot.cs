@@ -27,7 +27,8 @@ public sealed class ScrapServiceRobot : MonoBehaviour
     {
         UpdatePatrol();
         if(visual&&!animatedVisual){visual.localPosition=rest+Vector3.up*(hover?Mathf.Sin(Time.time*1.2f)*.045f:0);visual.localRotation=rotation*Quaternion.Euler(0,Mathf.Sin(Time.time*.35f)*8,0);}
-        if(label&&Camera.main)
+        if(label && GetComponent<ScrapRobotCombatReadout>()) label.gameObject.SetActive(false);
+        else if(label&&Camera.main)
         {
             label.rotation=Quaternion.LookRotation(label.position-Camera.main.transform.position);
             label.gameObject.SetActive(!player||Vector3.Distance(player.transform.position,transform.position)<10);

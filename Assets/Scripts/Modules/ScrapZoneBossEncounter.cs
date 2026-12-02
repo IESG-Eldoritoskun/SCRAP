@@ -31,12 +31,18 @@ public sealed class ScrapZoneBossEncounter : MonoBehaviour
         agent = brain.GetComponent<NavMeshAgent>();
         originalWindup = brain.windup; originalRecovery = brain.recovery; originalBurst = brain.burstShots;
         brain.enabled = false;
+        if (nameplate) nameplate.transform.parent.gameObject.SetActive(false);
         gate.combatEncounter = this;
     }
     public Vector3 Constrain(Vector3 point)
     {
-        point.x = Mathf.Clamp(point.x, arenaBounds.min.x + 1, arenaBounds.max.x - 1);
-        point.z = Mathf.Clamp(point.z, arenaBounds.min.z + 1, arenaBounds.max.z - 1);
+        // The entry volume is inset from the walls; navigation is baked two metres beyond it.
+        // Using the entry volume as a pursuit boundary leaves an untouchable strip along the room.
+        var pursuit = arenaBounds;
+        pursuit.Expand(new Vector3(4, 0, 4));
+        float margin = agent ? Mathf.Max(.6f, agent.radius) : .6f;
+        point.x = Mathf.Clamp(point.x, pursuit.min.x + margin, pursuit.max.x - margin);
+        point.z = Mathf.Clamp(point.z, pursuit.min.z + margin, pursuit.max.z - margin);
         return point;
     }
     private void Update()
@@ -90,24 +96,7 @@ public sealed class ScrapZoneBossEncounter : MonoBehaviour
                 ScrapCombatFeedback.Sound("impact", boss.transform.position, false, .18f);
             }
         }
-        UpdateLabel(Engaged || inside || Vector3.Distance(player.transform.position, boss.transform.position) < 22);
-    }
-    private void UpdateLabel(bool visible)
-    {
-        if (!nameplate) return;
-        nameplate.transform.parent.gameObject.SetActive(visible && boss.gameObject.activeInHierarchy);
-        if (!visible) return;
-        var root = nameplate.transform.parent;
-        root.position = boss.transform.position + Vector3.up * labelHeight;
-        var camera = player.GetComponentInChildren<Camera>();
-        if (camera) root.rotation = Quaternion.LookRotation(root.position - camera.transform.position);
-        float fraction = Mathf.Clamp01(boss.Current / Mathf.Max(1, boss.maximum));
-        nameplate.text = title + "\n" + Mathf.CeilToInt(boss.Current) + " / " + boss.maximum.ToString("0") + (phaseTwo ? " · EMERGENCIA" : Engaged ? " · COMBATE" : " · EN ESPERA");
-        if (healthFill)
-        {
-            healthFill.localScale = new Vector3(2.4f * fraction, .07f, .035f);
-            healthFill.localPosition = new Vector3(-1.2f + 1.2f * fraction, -.4f, 0);
-        }
+        // The shared robot readout owns proximity visibility, including during arena combat.
     }
     private void OnDisable()
     {

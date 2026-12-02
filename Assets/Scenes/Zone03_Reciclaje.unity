@@ -16585,7 +16585,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -43613,7 +43613,7 @@ Transform:
   m_GameObject: {fileID: 542732403}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 208, y: -0.15, z: -150}
+  m_LocalPosition: {x: 208, y: 3, z: -150}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -43707,6 +43707,7 @@ MonoBehaviour:
   attackDistance: 1.8
   batteryDamage: 5
   attackInterval: 1.5
+  windup: 0.85
   patrolSpeed: 1.2
   chaseSpeed: 2.8
   melee: {fileID: 0}
@@ -43720,8 +43721,8 @@ NavMeshAgent:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 542732403}
   m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.55
+  m_AgentTypeID: -1372625422
+  m_Radius: 1.2
   m_Speed: 1.2
   m_Acceleration: 8
   avoidancePriority: 55
@@ -43751,8 +43752,11 @@ MonoBehaviour:
   group: {fileID: 0}
   shotMaterial: {fileID: 2100000, guid: 2a46a37907e53f3449134e2e35340a61, type: 2}
   patrolPoints:
-  - {x: 208, y: -0.15, z: -156}
-  - {x: 208, y: -0.15, z: -144}
+  - {x: 208, y: 3, z: -150}
+  - {x: 207.34177, y: 3, z: -145.88033}
+  - {x: 208.24, y: 3, z: -153.48}
+  - {x: 204, y: 3, z: -149.64}
+  - {x: 211.72, y: 3, z: -150}
   animator: {fileID: 0}
   muzzle: {fileID: 1397471277}
   warning: {fileID: 1896375650}
@@ -136195,10 +136199,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
   m_SerializedVersion: 0
-  m_AgentTypeID: 0
+  m_AgentTypeID: -1372625422
   m_CollectObjects: 1
-  m_Size: {x: 36, y: 16, z: 34}
-  m_Center: {x: 0, y: 4, z: 0}
+  m_Size: {x: 36, y: 7, z: 34}
+  m_Center: {x: 0, y: 3.5, z: 0}
   m_LayerMask:
     serializedVersion: 2
     m_Bits: 4294967295

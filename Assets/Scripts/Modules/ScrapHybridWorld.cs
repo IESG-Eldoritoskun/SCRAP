@@ -60,7 +60,7 @@ public sealed class ScrapHybridWorld : MonoBehaviour
     {
         if (Time.unscaledTime < nextUpdate) return;
         nextUpdate = Time.unscaledTime + .5f;
-        if (!player) { var p = FindAnyObjectByType<ScrapFirstPersonPlayer>(); if (p) player = p.transform; }
+        if (!player) { var p = FindAnyObjectByType<ScrapFirstPersonPlayer>(); if (p) { player = p.transform; if(!p.GetComponent<ScrapFoliageStealth>())p.gameObject.AddComponent<ScrapFoliageStealth>(); } }
         if (!player) return;
         foreach (var cell in vegetation)
         {

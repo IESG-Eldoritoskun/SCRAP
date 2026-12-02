@@ -21,6 +21,8 @@ public sealed class ScrapMeleeStrike : MonoBehaviour
     private static readonly int Speed = Animator.StringToHash("Speed");
 
     public bool IsBusy => busy;
+    public bool IsPreparing => busy && !resolved;
+    public float ChargeProgress => IsPreparing ? Mathf.Clamp01(elapsed / Mathf.Max(.01f, windup)) : 0f;
     public int Hits { get; private set; }
     public string State => elapsed < windup ? "PREPARA GOLPE" :
         elapsed < windup + SwingSeconds ? "GOLPE" : "RECUPERANDO";
@@ -41,10 +43,10 @@ public sealed class ScrapMeleeStrike : MonoBehaviour
     {
         if (busy || !player || !playerBattery) return;
         target = player; battery = playerBattery; modules = playerModules; damage = amount;
+        windup = Mathf.Max(.75f, windup);
         elapsed = 0f; resolved = false; busy = true;
         Vector3 facing = target.transform.position - transform.position; facing.y = 0f;
         if (facing.sqrMagnitude > .001f) transform.rotation = Quaternion.LookRotation(facing);
-        ScrapCombatFeedback.Sound("moduleon", transform.position + Vector3.up, false, .12f);
     }
 
     private void Update()

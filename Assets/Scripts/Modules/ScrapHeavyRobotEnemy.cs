@@ -41,6 +41,7 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
     public bool IsAttacking => charging || shots > 0 || Time.time < recoverUntil;
     public float ChargeProgress => charging ? Mathf.Clamp01(1f-(attackAt-Time.time)/Mathf.Max(.01f,windup)) : shots > 0 || Time.time < beamUntil ? 1f : 0f;
     public Vector3 AimPoint => aim;
+    public bool IsPreparing => charging;
     public void Alert(Vector3 position){lastKnown=position;lastSeen=Time.time;if(group)group.ReportContact(position);}
     public void SuspendCombat()
     {
@@ -60,7 +61,8 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
     private bool RecoverNavigation()
     {
         if (agent.isOnNavMesh) return true;
-        if (NavMesh.SamplePosition(transform.position, out var hit, 3f, agent.areaMask)) agent.Warp(hit.position);
+        var filter = new NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask };
+        if (NavMesh.SamplePosition(transform.position, out var hit, 3f, filter)) agent.Warp(hit.position);
         return agent.isOnNavMesh;
     }
 
@@ -69,6 +71,7 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
 
     private bool ClearLine(Vector3 end)
     {
+        if(ScrapFoliageStealth.HiddenFrom(Muzzle,player))return false;
         Vector3 delta = end - Muzzle;
         foreach (var hit in Physics.RaycastAll(Muzzle, delta.normalized, delta.magnitude, ~0, QueryTriggerInteraction.Ignore))
             if (!hit.transform.IsChildOf(transform) && !hit.transform.IsChildOf(player.transform) && !hit.collider.GetComponent<ScrapBarrierPanel>()) return false;
@@ -79,7 +82,9 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
     {
         var arena = GetComponentInParent<ScrapZoneBossEncounter>();
         if (arena) destination = arena.Constrain(destination);
-        if (!NavMesh.SamplePosition(destination, out var hit, 2f, agent.areaMask)) return false;
+        if (lightVariant && agent.agentTypeID != 0) destination.y = transform.position.y;
+        var filter = new NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask };
+        if (!NavMesh.SamplePosition(destination, out var hit, 2f, filter)) return false;
         var path = new NavMeshPath();
         if (!agent.CalculatePath(hit.position, path) || path.status != NavMeshPathStatus.PathComplete) return false;
         agent.speed = speed;
@@ -104,6 +109,7 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
     private void DrawWarning()
     {
         if (!warning) return;
+        if (GetComponent<ScrapRobotCombatReadout>()) { warning.enabled = false; return; }
         warning.enabled = charging || Time.time < beamUntil;
         if (!warning.enabled) return;
         if (role == Role.Gunner)
@@ -225,6 +231,7 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
                 Vector3 direction = player.transform.position - transform.position; direction.y = 0;
                 if (direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
                 aim = PlayerCenter;
+                windup = Mathf.Max(.9f, windup);
                 charging = true; attackAt = Time.time + windup; State = "CARGANDO";
                 if (modules) modules.ShowWorldNotice(role == Role.Guardian ? "GUARDIÁN · Sal del círculo de impacto" : "ARTILLERO · Apártate de la línea de tiro");
             }
@@ -238,5 +245,5 @@ public sealed class ScrapHeavyRobotEnemy : MonoBehaviour
         }
     }
 
-    private void OnDisable() { if (warning) warning.enabled = false; }
+    private void OnDisable() { CancelAttack(); }
 }

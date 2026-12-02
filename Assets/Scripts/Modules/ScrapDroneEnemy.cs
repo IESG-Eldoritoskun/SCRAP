@@ -11,6 +11,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     public float attackDistance=1.8f;
     public float batteryDamage=5f;
     public float attackInterval=1.5f;
+    [Min(.5f)] public float windup=.85f;
     public float patrolSpeed=1.2f;
     public float chaseSpeed=2.8f;
     public ScrapMeleeStrike melee;
@@ -24,6 +25,10 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     private Vector3 home,lastKnown;
     private int point;
     private float nextThink,lastSeen=-100,nextAttack;
+    private bool preparing;
+    private float attackAt;
+    public bool IsPreparing => preparing;
+    public float ChargeProgress => preparing ? Mathf.Clamp01(1-(attackAt-Time.time)/Mathf.Max(.5f,windup)) : 0;
     public string State {get;private set;}="PATRULLA";
     private int directHits;
     public int Hits=>directHits+(melee?melee.Hits:0);
@@ -38,6 +43,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     private bool ClearSight()
     {
         Vector3 start=transform.position+Vector3.up*.65f;
+        if(ScrapFoliageStealth.HiddenFrom(start,player))return false;
         Vector3 end=playerCollider?playerCollider.bounds.center:player.transform.position+Vector3.up*.85f;
         var hits=Physics.RaycastAll(start,(end-start).normalized,(end-start).magnitude,~0,QueryTriggerInteraction.Ignore);
         foreach(var hit in hits)
@@ -58,7 +64,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     private void Update()
     {
         if(!agent||!agent.enabled)return;
-        var vitality=GetComponent<ScrapEnemyVitality>();if(vitality&&vitality.IsStunned){if(melee)melee.CancelStrike();if(agent.isOnNavMesh)agent.isStopped=true;State="ATURDIDO";return;}
+        var vitality=GetComponent<ScrapEnemyVitality>();if(vitality&&vitality.IsStunned){preparing=false;if(melee)melee.CancelStrike();if(agent.isOnNavMesh)agent.isStopped=true;State="ATURDIDO";return;}
         if(!agent.isOnNavMesh)
         {
             if(Time.time<nextThink)return;
@@ -72,7 +78,24 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
             modules=player.GetComponent<ScrapRobotModules>();battery=player.GetComponent<ScrapBattery>();
             playerCollider=player.GetComponent<CharacterController>();
         }
-        if(!player.enabled||(modules&&modules.BlocksGameplayInput)){agent.isStopped=true;return;}
+        if(!player.enabled||(modules&&modules.BlocksGameplayInput)){preparing=false;agent.isStopped=true;return;}
+        if(preparing)
+        {
+            agent.isStopped=true;State="PREPARA DESCARGA";
+            var abilities=player.GetComponent<ScrapCombatAbilities>();
+            Vector3 gap=player.transform.position-transform.position;
+            float vertical=Mathf.Abs(gap.y);gap.y=0;
+            if(!battery||battery.Energy<=0 || vertical>1.4f || gap.magnitude>attackDistance ||
+                (abilities&&abilities.IsCloaked)||!ClearSight())
+            {preparing=false;nextAttack=Time.time+.5f;return;}
+            if(Time.time<attackAt)return;
+            preparing=false;nextAttack=Time.time+attackInterval;
+            ScrapCombatFeedback.Sound("impact",transform.position+Vector3.up*.65f,false,.14f);
+            if(ScrapDeployableBarrier.AbsorbBetween(transform.position+Vector3.up*.65f,playerCollider.bounds.center,batteryDamage))return;
+            battery.TakeDamage(batteryDamage,transform.position);
+            if(battery.LastDamageAmount>0){directHits++;modules?.ShowWorldNotice("DRON HOSTIL · −"+batteryDamage.ToString("0")+" de batería · Sal del alcance de descarga");}
+            return;
+        }
         if(melee&&melee.IsBusy){agent.isStopped=true;State=melee.State;return;}
         if(Time.time<nextThink)return;nextThink=Time.time+.2f;
         float distance=Vector3.Distance(transform.position,player.transform.position);
@@ -92,9 +115,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
             {
                 nextAttack=Time.time+attackInterval;
                 if(melee){melee.BeginStrike(player,battery,modules,batteryDamage);return;}
-                if(ScrapDeployableBarrier.AbsorbBetween(transform.position+Vector3.up*.65f,playerCollider.bounds.center,batteryDamage))return;
-                battery.TakeDamage(batteryDamage,transform.position);if(battery.LastDamageAmount<=0)return;directHits++;
-                if(modules)modules.ShowWorldNotice("DRON HOSTIL · −"+batteryDamage.ToString("0")+" de batería · Aléjate o rompe su visión");
+                preparing=true;attackAt=Time.time+Mathf.Max(.5f,windup);State="PREPARA DESCARGA";
             }
         }
         else if(pursue)
@@ -114,4 +135,5 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
         }
         if(statusLight)statusLight.color=State=="PATRULLA"?new Color(1,.45f,.05f):new Color(1,.06f,.02f);
     }
+    private void OnDisable(){preparing=false;if(melee)melee.CancelStrike();}
 }

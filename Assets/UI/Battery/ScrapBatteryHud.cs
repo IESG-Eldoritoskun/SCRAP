@@ -69,6 +69,12 @@ public sealed class ScrapBatteryHud : MonoBehaviour
         if (systemText) systemText.text = battery.IsCharging ? "RECARGANDO" : battery.Fraction <= .1f ? "ENERGÍA CRÍTICA" : battery.Fraction <= .25f ? "RESERVA BAJA" : "SISTEMA ESTABLE";
         if (systemText) systemText.color = fill.color;
         if(systemText&&battery.RecentlyDamaged)systemText.text="BATERÍA DAÑADA";
+        var foliage=battery.GetComponent<ScrapFoliageStealth>();
+        if(systemText&&foliage&&foliage.HasCover&&!battery.IsCharging&&battery.Fraction>.25f&&!battery.RecentlyDamaged&&!(integrity&&integrity.RecentlyDamaged))
+        {
+            systemText.text=foliage.IsConcealed?"OCULTO EN VEGETACIÓN":foliage.IsRevealed?"POSICIÓN REVELADA":"COBERTURA · CTRL";
+            systemText.color=foliage.IsConcealed?ScrapUiTheme.Teal:ScrapUiTheme.Amber;
+        }
         var position = battery.transform.position;
         string location = "EXTERIOR / BOSQUE";
         if (position.x > -2f && position.x < 29f && position.z > -13f && position.z < 25f) location = "01 / EL TALLER";

@@ -1821,6 +1821,8 @@ Thumbs.db
 !/Assets/Scripts/ScrapRecyclingPumpPresentation.cs.meta
 !/Assets/Scripts/ScrapCorePuzzle.cs
 !/Assets/Scripts/ScrapCorePuzzle.cs.meta
+!/Assets/Scripts/ScrapObjectiveGuidance.cs
+!/Assets/Scripts/ScrapObjectiveGuidance.cs.meta
 !/Assets/World/BossEncounters.meta
 !/Assets/World/BossEncounters/
 !/Assets/World/BossEncounters/**

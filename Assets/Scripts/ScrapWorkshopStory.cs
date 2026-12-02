@@ -27,6 +27,8 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
     private bool subscribed, legacy;
     private int changedFrame = -1;
     private float readyTime;
+    private float nextGuidance;
+    private ScrapObjectiveGuidance cachedGuidance;
     private readonly System.Collections.Generic.Dictionary<string, ScrapStoryInteractable> assemblyPoints = new System.Collections.Generic.Dictionary<string, ScrapStoryInteractable>();
     public bool AssemblyPowerConfirmed => state.assemblyPowerConfirmed;
     public bool RecyclingPumped => state.recyclingPumped;
@@ -61,6 +63,7 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
         else if (!state.coreCoolingLatched) state.coreSequenceProgress = 0;
         if (state.records == null) state.records = new System.Collections.Generic.List<string>();
         readyTime = 0;
+        nextGuidance = 0;
     }
     private void Awake()
     {
@@ -332,6 +335,7 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
         while (CurrentStep != Step.StoryComplete && Satisfied(CurrentStep)) state.stage++;
         if (state.stage != before)
         {
+            nextGuidance = 0;
             modules.ShowWorldNotice(CurrentStep == Step.StoryComplete ? "HISTORIA COMPLETADA · La red recuerda sus nombres. Puedes seguir explorando" : CurrentStep == Step.RecyclingComplete ? "CAPÍTULO 03 COMPLETADO · Copia de contingencia recuperada" : CurrentStep == Step.AssemblyComplete ? "CAPÍTULO 02 COMPLETADO · Diagnóstico recuperado" : before <= (int)Step.Complete && CurrentStep >= Step.AssemblyArrival ? "CAPÍTULO 01 COMPLETADO · Siguiente destino: Ensamblaje" : "MISIÓN ACTUALIZADA · " + Title);
             ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Success); Save();
         }
@@ -372,7 +376,22 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
             }
         }
     }
-    public string Objective
+    public ScrapObjectiveGuidance Guidance
+    {
+        get
+        {
+            if (Time.unscaledTime >= nextGuidance)
+            {
+                nextGuidance = Time.unscaledTime + .1f;
+                cachedGuidance = ScrapObjectiveGuidance.Resolve(this, Title, StoryObjectiveInstructions, StoryObjectivePosition);
+            }
+            return cachedGuidance;
+        }
+    }
+    public string Objective => Guidance.HudText;
+    public Vector3 ObjectivePosition => Guidance.Position;
+    public bool HasObjectiveDestination => Guidance.Track;
+    private string StoryObjectiveInstructions
     {
         get
         {
@@ -405,23 +424,23 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
                 "Vuelve a consultar T-08.\nE · Leer el último mensaje",
                 "Historia completada · Exploración libre.\nBRIDA te espera / J · Archivo"
             };
-            return "<size=22><b>" + Title + "</b></size>\n<size=18>" + hints[state.stage] + "</size>";
+            return hints[state.stage];
         }
     }
-    public Vector3 ObjectivePosition
+    private Vector3 StoryObjectivePosition
     {
         get
         {
             switch (CurrentStep)
             {
-                case Step.Recharge: return charger.transform.position;
-                case Step.Light: return modules.PickupPosition;
-                case Step.Plate: return crate.position;
-                case Step.Door: return exitControl.position;
-                case Step.Warning: return warningTerminal.transform.position;
-                case Step.Weapon: return firstWeapon.transform.position;
+                case Step.Recharge: return charger ? charger.transform.position : transform.position;
+                case Step.Light: return modules ? modules.PickupPosition : transform.position;
+                case Step.Plate: return crate ? crate.position : transform.position;
+                case Step.Door: return exitControl ? exitControl.position : transform.position;
+                case Step.Warning: return warningTerminal ? warningTerminal.transform.position : transform.position;
+                case Step.Weapon: return firstWeapon ? firstWeapon.transform.position : transform.position;
                 case Step.Threat: case Step.Loot: return missionEnemy ? missionEnemy.transform.position : new Vector3(43, 0, 6);
-                case Step.FinalRecord: return finalTerminal.transform.position;
+                case Step.FinalRecord: return finalTerminal ? finalTerminal.transform.position : transform.position;
                 case Step.Complete: return new Vector3(181, 0, 90);
                 case Step.AssemblyArrival: return AssemblyPosition("assembly_01", new Vector3(204, 0, 102));
                 case Step.AssemblyPower: return AssemblyPosition("assembly_confirm", new Vector3(209.7f, 1.1f, 103.4f));
@@ -435,11 +454,11 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
                 case Step.CoreSequence: return AssemblyPosition(CoreSequenceProgress == 0 ? "core_relay_A" : CoreSequenceProgress == 1 ? "core_relay_C" : "core_relay_B", new Vector3(407, 0, 1.4f));
                 case Step.CoreRestart: case Step.CoreEpilogue: return AssemblyPosition("core_02", new Vector3(420, 0, -3.5f));
                 case Step.StoryComplete: return brida ? brida.transform.position : new Vector3(5.8f, 0, -2.4f);
-                default: return brida.transform.position;
+                default: return brida ? brida.transform.position : transform.position;
             }
         }
     }
-    private Vector3 AssemblyPosition(string id, Vector3 fallback)
+    public Vector3 AssemblyPosition(string id, Vector3 fallback)
     {
         if (!assemblyPoints.TryGetValue(id, out var point) || !point)
         {

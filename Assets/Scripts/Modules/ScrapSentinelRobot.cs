@@ -22,6 +22,7 @@ public sealed class ScrapSentinelRobot : MonoBehaviour
         Vector3 direction=player.transform.position+Vector3.up-start;
         var combat=player.GetComponent<ScrapCombatAbilities>();
         bool visible=direction.magnitude<detectionDistance&&(!combat||!combat.IsCloaked)&&Vector3.Angle(sensor?sensor.forward:transform.forward,direction)<65f;
+        visible &= !ScrapFoliageStealth.HiddenFrom(start,player);
         if(visible)foreach(var hit in Physics.RaycastAll(start,direction.normalized,direction.magnitude,~0,QueryTriggerInteraction.Ignore))
             if(!hit.transform.IsChildOf(transform)&&!hit.transform.IsChildOf(player.transform)){visible=false;break;}
         Tracking=visible;awareness=Mathf.Clamp(awareness+Time.deltaTime*(visible?1:-2),0,1);

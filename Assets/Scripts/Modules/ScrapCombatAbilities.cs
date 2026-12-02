@@ -95,6 +95,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     public bool Pulse()
     {
         if(!Pay(ScrapAbility.ElectricPulse,8,7))return false;
+        GetComponent<ScrapFoliageStealth>()?.Reveal();
         float range=5+(robot.Level(ScrapAbility.ElectricPulse)-1)*.4f;
         foreach(var enemy in FindObjectsByType<ScrapEnemyVitality>())
         {
@@ -139,6 +140,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         bool cannon=ability==ScrapAbility.ScrapCannon;
         bool energy=ability==ScrapAbility.EnergyGun,laser=ability==ScrapAbility.LaserCarbine;
         if(!IsWeapon(ability)||!Pay(ability,energy?6:laser?1:cannon?4:1.5f,energy?.9f:laser?.15f:cannon?.65f:.22f))return false;
+        GetComponent<ScrapFoliageStealth>()?.Reveal();
         if(cloak)cloak.Break();
         activeWeapon=ability;UpdateWeapon();
         if(TryGetWeaponPose(out var weaponPosition,out var weaponRotation,out var weaponScale)){weapon.transform.SetPositionAndRotation(weaponPosition,weaponRotation);weapon.transform.localScale=Vector3.one*weaponScale;}

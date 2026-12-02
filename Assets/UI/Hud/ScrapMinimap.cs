@@ -74,7 +74,21 @@ public sealed class ScrapMinimap : MaskableGraphic
         foreach(var cache in ScrapLostLoot.Active)if(cache&&cache.Quantity>0)Marker(cache.transform.position,cache.IsReward?new Color(.4f,.7f,1):new Color(1f,.45f,.16f),cache.IsReward?5:7,!cache.IsReward);
         var tutorial=ScrapWorkshopTutorial.Active;
         var modules=player.GetComponent<ScrapRobotModules>();
-        if(ScrapWorkshopStory.Active)Marker(ScrapWorkshopStory.Active.ObjectivePosition,ScrapUiTheme.Amber,7,true);
+        if(ScrapWorkshopStory.Active)
+        {
+            var goal=ScrapWorkshopStory.Active.Guidance;
+            if(goal.Track)
+            {
+                var target=Map(goal.Position);
+                if(r.Contains(target))Marker(goal.Position,ScrapUiTheme.Amber,7,true);
+                else
+                {
+                    Vector2 tip=ObjectiveEdge(r,Map(player.position),target,11,out var direction);
+                    var arrowSide=new Vector2(-direction.y,direction.x);
+                    ScrapHudGraphic.Polygon(vh,new[]{tip+direction*6,tip-direction*5+arrowSide*5,tip-direction*5-arrowSide*5},ScrapUiTheme.Amber);
+                }
+            }
+        }
         else if(modules&&!modules.Owned)Marker(modules.PickupPosition,new Color(1,.64f,.08f),7,true);
         else if(tutorial&&!tutorial.Unlocked)Marker(new Vector3(22.1f,.1f,0),new Color(1,.64f,.08f),7,true);
         else Marker(new Vector3(26.5f,2.2f,0),new Color(1,.64f,.08f),6,true);
@@ -86,5 +100,15 @@ public sealed class ScrapMinimap : MaskableGraphic
         Vector2 Clip(Vector2 p)=>Vector2.Min(Vector2.Max(p,r.min),r.max);
         ScrapHudGraphic.Polygon(vh,new[]{pp,Clip(pp+forward*58+side*28),Clip(pp+forward*58-side*28)},new Color(.08f,.8f,.7f,.12f));
         ScrapHudGraphic.Polygon(vh,new[]{pp+forward*9,pp-forward*6+side*6,pp-forward*3,pp-forward*6-side*6},new Color(.1f,1,.82f));
+    }
+    public static Vector2 ObjectiveEdge(Rect rect,Vector2 origin,Vector2 target,float inset,out Vector2 direction)
+    {
+        var lo=rect.min+Vector2.one*inset;var hi=rect.max-Vector2.one*inset;
+        origin=Vector2.Min(Vector2.Max(origin,lo),hi);
+        direction=(target-origin).normalized;
+        if(direction.sqrMagnitude<.001f)direction=Vector2.up;
+        float tx=Mathf.Abs(direction.x)>.0001f?((direction.x>0?hi.x:lo.x)-origin.x)/direction.x:float.PositiveInfinity;
+        float ty=Mathf.Abs(direction.y)>.0001f?((direction.y>0?hi.y:lo.y)-origin.y)/direction.y:float.PositiveInfinity;
+        return origin+direction*Mathf.Max(0,Mathf.Min(tx,ty));
     }
 }

@@ -26,6 +26,8 @@ Los portones mantienen la protección del umbral. La salida de mantenimiento del
 
 ## Navegación y trabajo en equipo
 
+El recorrido de integración detectó y corrigió el margen de persecución del Prensador y los solapamientos del dron de Reciclaje. El dron utiliza ahora el tipo de agente `SCRAP Custodio volador` y una superficie de vuelo solo para navegación a 3 m, sin geometría ni colisión visible. Su bake usa altura 3,5 m y radio 1,2 m; sus consultas no mezclan la navegación terrestre de los demás robots. Véase `Full_Playthrough_QA.md` para las pruebas y sus límites.
+
 Los encuentros se añaden bajo `SCRAP · Custodio de zona` en cada una de las tres escenas. Utilizan los modelos Tripo existentes sin modificar sus mallas ni rigs. La navegación de las arenas se guarda en `Assets/World/BossEncounters`; se construye con colisiones físicas y HeightMesh. Los pesados usan una altura de bake de 3,4 m y margen de radio, para no dirigirse bajo maquinaria baja.
 
 Si se cambia el escenario, abrir las escenas afectadas y usar **SCRAP > Combate > Reconstruir navegación de custodios** fuera de Play. Este comando conserva los assets y sus GUID. El código de autoría utiliza el colector interno de la versión instalada de AI Navigation para respetar sus modificadores y la exclusión de agentes; revisar ese adaptador si se actualiza el paquete.

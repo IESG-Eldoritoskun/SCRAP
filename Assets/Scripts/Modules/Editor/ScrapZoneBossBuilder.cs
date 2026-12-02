@@ -24,6 +24,48 @@ public static class ScrapZoneBossBuilder
     static AsyncOperation rebuildOperation;
     static int rebuildIndex;
 
+    public static int FlyingAgentType()
+    {
+        const string name = "SCRAP Custodio volador";
+        for (int i = 0; i < NavMesh.GetSettingsCount(); i++)
+        {
+            int id = NavMesh.GetSettingsByIndex(i).agentTypeID;
+            if (NavMesh.GetSettingsNameFromID(id) == name) return id;
+        }
+        int created = NavMesh.CreateSettings().agentTypeID;
+        // Same serialized project settings interface used by the installed AI Navigation editor.
+        var project = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/NavMeshAreas.asset")[0]);
+        var settings = project.FindProperty("m_Settings");
+        for (int i = 0; i < settings.arraySize; i++)
+        {
+            var entry = settings.GetArrayElementAtIndex(i);
+            if (entry.FindPropertyRelative("agentTypeID").intValue != created) continue;
+            entry.FindPropertyRelative("agentHeight").floatValue = 3.5f;
+            entry.FindPropertyRelative("agentRadius").floatValue = 1.2f;
+            project.FindProperty("m_SettingNames").GetArrayElementAtIndex(i).stringValue = name;
+        }
+        project.ApplyModifiedPropertiesWithoutUndo(); AssetDatabase.SaveAssets(); return created;
+    }
+
+    public static List<NavMeshBuildSource> NavigationSources(NavMeshSurface nav, bool flying)
+    {
+        var method = typeof(NavMeshSurface).GetMethod("CollectSources", BindingFlags.NonPublic | BindingFlags.Instance);
+        var sources = (List<NavMeshBuildSource>)method.Invoke(nav, null);
+        if (flying)
+        {
+            // Navigation-only flight plane. It creates no renderer or player collision.
+            // The real geometry still carves pillars, walls and low overhead structures out of the flight route.
+            sources.Add(new NavMeshBuildSource
+            {
+                shape = NavMeshBuildSourceShape.Box,
+                size = new Vector3(nav.size.x - 2, .1f, nav.size.z - 2),
+                transform = Matrix4x4.TRS(nav.transform.TransformPoint(new Vector3(nav.center.x, 2.95f, nav.center.z)), nav.transform.rotation, Vector3.one),
+                area = 0
+            });
+        }
+        return sources;
+    }
+
     [MenuItem("SCRAP/Combate/Reconstruir navegación de custodios")]
     public static void RebuildNavigation()
     {
@@ -47,9 +89,23 @@ public static class ScrapZoneBossBuilder
             }
             var nav = rebuildSurfaces[rebuildIndex++];
             bool flying = nav.GetComponentInParent<ScrapZoneBossEncounter>().brain.lightVariant;
-            var settings = nav.GetBuildSettings(); settings.agentHeight = flying ? 2 : 3.4f; settings.agentRadius = .6f;
-            var method = typeof(NavMeshSurface).GetMethod("CollectSources", BindingFlags.NonPublic | BindingFlags.Instance);
-            var sources = (List<NavMeshBuildSource>)method.Invoke(nav, null);
+            if (flying) nav.agentTypeID = FlyingAgentType();
+            var settings = nav.GetBuildSettings(); settings.agentHeight = flying ? 3.5f : 3.4f; settings.agentRadius = flying ? 1.2f : .6f;
+            var sources = NavigationSources(nav, flying);
+            if (flying && nav.GetComponentInParent<ScrapZoneBossEncounter>().brain.GetComponent<NavMeshAgent>().agentTypeID != settings.agentTypeID)
+            {
+                nav.RemoveData();
+                var replacement = NavMeshBuilder.BuildNavMeshData(settings, sources, new Bounds(nav.center, nav.size), nav.transform.position, nav.transform.rotation);
+                if (!replacement) throw new InvalidOperationException("No se pudo migrar la navegación del custodio.");
+                string dataName = nav.navMeshData.name;
+                EditorUtility.CopySerialized(replacement, nav.navMeshData); nav.navMeshData.name = dataName; Object.DestroyImmediate(replacement);
+                EditorUtility.SetDirty(nav.navMeshData); nav.AddData();
+                var actor = nav.GetComponentInParent<ScrapZoneBossEncounter>().brain.GetComponent<NavMeshAgent>();
+                actor.agentTypeID = settings.agentTypeID;
+                actor.radius = 1.2f;
+                EditorSceneManager.MarkSceneDirty(nav.gameObject.scene);
+                return;
+            }
             rebuildOperation = NavMeshBuilder.UpdateNavMeshDataAsync(nav.navMeshData, settings, sources, new Bounds(nav.center, nav.size));
         }
         catch (Exception e) { EditorApplication.update -= RebuildTick; rebuildSurfaces = null; Debug.LogException(e); }
@@ -116,9 +172,10 @@ public static class ScrapZoneBossBuilder
         nav.useGeometry = NavMeshCollectGeometry.PhysicsColliders; nav.ignoreNavMeshAgent = true; nav.ignoreNavMeshObstacle = true;
         nav.overrideVoxelSize = true; nav.voxelSize = .12f; nav.overrideTileSize = true; nav.tileSize = 128; nav.buildHeightMesh = true;
         // CollectSources is internal in the installed AI Navigation 2.x package. Preserve its modifier and agent filtering.
-        var method = typeof(NavMeshSurface).GetMethod("CollectSources", BindingFlags.NonPublic | BindingFlags.Instance);
-        var sources = (List<NavMeshBuildSource>)method.Invoke(nav, null);
-        var settings = nav.GetBuildSettings(); settings.agentHeight = index == 1 ? 2 : 3.4f; settings.agentRadius = .6f;
+        if (index == 1) nav.agentTypeID = FlyingAgentType();
+        if (index == 1) { nav.center = new Vector3(nav.center.x, 3.5f, nav.center.z); nav.size = new Vector3(nav.size.x, 7, nav.size.z); }
+        var sources = NavigationSources(nav, index == 1);
+        var settings = nav.GetBuildSettings(); settings.agentHeight = index == 1 ? 3.5f : 3.4f; settings.agentRadius = index == 1 ? 1.2f : .6f;
         var data = NavMeshBuilder.BuildNavMeshData(settings, sources, new Bounds(nav.center, nav.size), node.transform.position, Quaternion.identity);
         if (!data) throw new InvalidOperationException("No se pudo construir la navegación de " + scene.name);
         data.name = "NavMesh_" + Scenes[index]; AssetDatabase.CreateAsset(data, Folder + "/" + data.name + ".asset");
@@ -127,8 +184,10 @@ public static class ScrapZoneBossBuilder
         var kind = flying ? ScrapRobotVisualMotion.Kind.Scout : index == 0 ? ScrapRobotVisualMotion.Kind.HeavyGuardian : ScrapRobotVisualMotion.Kind.HeavyGunner;
         var actor = Object.Instantiate(templates[kind], root.transform); actor.name = Titles[index]; actor.transform.localScale = Vector3.one;
         var agent = actor.GetComponent<NavMeshAgent>(); agent.enabled = false;
-        var wanted = index == 0 ? new Vector3(202, 0, 88) : flying ? new Vector3(208, 0, -150) : new Vector3(428, 0, 6);
-        if (!NavMesh.SamplePosition(wanted, out var spawn, 4, NavMesh.AllAreas)) throw new InvalidOperationException("Sin suelo navegable para " + actor.name);
+        var wanted = index == 0 ? new Vector3(202, 0, 88) : flying ? new Vector3(208, 3, -150) : new Vector3(428, 0, 6);
+        var filter = new NavMeshQueryFilter { agentTypeID = nav.agentTypeID, areaMask = NavMesh.AllAreas };
+        if (!NavMesh.SamplePosition(wanted, out var spawn, 8, filter)) throw new InvalidOperationException("Sin suelo navegable para " + actor.name);
+        agent.agentTypeID = nav.agentTypeID;
         actor.transform.SetPositionAndRotation(spawn.position, Quaternion.identity);
         var oldDrone = actor.GetComponent<ScrapDroneEnemy>(); if (oldDrone) oldDrone.enabled = false;
         var brain = actor.GetComponent<ScrapHeavyRobotEnemy>(); if (!brain) brain = actor.AddComponent<ScrapHeavyRobotEnemy>();
@@ -157,7 +216,7 @@ public static class ScrapZoneBossBuilder
             brain.patrolPoints = new[] { spawn.position, encounter.Constrain(spawn.position + Vector3.right * 3) };
             var capsule = actor.GetComponent<CapsuleCollider>(); capsule.height = target; capsule.center = Vector3.up * (target * .5f + .02f);
         }
-        agent.height = flying ? 3.5f : 3.3f; agent.radius = .55f; agent.baseOffset = 0; agent.enabled = true;
+        agent.height = flying ? 3.5f : 3.3f; agent.radius = flying ? 1.2f : .55f; agent.baseOffset = 0; agent.enabled = true;
         var vitality = actor.GetComponent<ScrapEnemyVitality>(); vitality.maximum = index == 0 ? 260 : flying ? 190 : 420;
         var id = actor.GetComponent<ScrapPersistentId>(); id.id = "arena.boss." + Scenes[index];
         encounter.boss = vitality; encounter.brain = brain; encounter.labelHeight = flying ? VisualBounds(motion).max.y - actor.transform.position.y + .6f : motion.stature + .65f;
