@@ -57,6 +57,7 @@ public static class ScrapDenseForestBuilder
     }
     static Mesh Prototype(int kind, bool distant)
     {
+        if (kind >= 5 && distant) return ScrapVegetationLodBuilder.Generate(kind);
         if (kind == PinePrototype) return Pine(distant);
 
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{NatureFolder}/{ModelNames[kind]}.prefab");
@@ -218,7 +219,7 @@ public static class ScrapDenseForestBuilder
       if(world.GetComponentsInChildren<ScrapInstancedForest>(true).Length>0)throw new InvalidOperationException("Bosque ya generado; no se duplicará.");
       terrain=world.gameObject.scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Terrain>()).Single();System.IO.Directory.CreateDirectory(Folder);
       material=new Material(Shader.Find("SCRAP/LowPolyForest")){name="Bosque vivo low-poly",enableInstancing=true};AssetDatabase.CreateAsset(material,Folder+"/Forest.mat");
-      high=Enumerable.Range(0,8).Select(i=>Prototype(i,false)).ToArray();low=Enumerable.Range(0,8).Select(i=>i<5?Prototype(i,true):high[i]).ToArray();
+      high=Enumerable.Range(0,8).Select(i=>Prototype(i,false)).ToArray();low=Enumerable.Range(0,8).Select(i=>Prototype(i,true)).ToArray();
       protectedPads=world.GetComponentsInChildren<Renderer>(true).Where(r=>r.name=="Solar de concreto erosionado").Select(r=>r.bounds).ToArray();stations=Object.FindObjectsByType<ScrapChargingStation>(FindObjectsInactive.Include,FindObjectsSortMode.None).Select(s=>s.transform.position).ToArray();
       trunks.Clear();foreach(var c in world.vegetation)foreach(var col in c.root.GetComponentsInChildren<Collider>(true))if(!col.isTrigger)trunks.Add(col.bounds.center);
       int trees=0,bushes=0,grass=0;
@@ -239,7 +240,7 @@ public static class ScrapDenseForestBuilder
         for (int i = 0; i < ModelNames.Length; i++)
         {
             Prototype(i, false);
-            if (i < 5) Prototype(i, true);
+            Prototype(i, true);
         }
         AssetDatabase.SaveAssets();
     }
@@ -248,7 +249,7 @@ public static class ScrapDenseForestBuilder
       if(EditorApplication.isPlaying)throw new InvalidOperationException("Salir de Play.");
       world=Object.FindAnyObjectByType<ScrapHybridWorld>();terrain=world.gameObject.scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Terrain>()).Single();
       var previous=world.transform.Find("09 · Laderas y bosque del horizonte");if(previous)Object.DestroyImmediate(previous.gameObject);
-      material=AssetDatabase.LoadAssetAtPath<Material>(Folder+"/Forest.mat");high=Enumerable.Range(0,8).Select(i=>AssetDatabase.LoadAssetAtPath<Mesh>(Folder+"/Forest_"+i+"_Near.asset")).ToArray();low=Enumerable.Range(0,8).Select(i=>i<5?AssetDatabase.LoadAssetAtPath<Mesh>(Folder+"/Forest_"+i+"_Far.asset"):high[i]).ToArray();
+      material=AssetDatabase.LoadAssetAtPath<Material>(Folder+"/Forest.mat");high=Enumerable.Range(0,8).Select(i=>AssetDatabase.LoadAssetAtPath<Mesh>(Folder+"/Forest_"+i+"_Near.asset")).ToArray();low=Enumerable.Range(0,8).Select(i=>AssetDatabase.LoadAssetAtPath<Mesh>(Folder+"/Forest_"+i+"_Far.asset")??high[i]).ToArray();
       Horizon();ConfigureBoundary();AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(world.gameObject.scene);EditorSceneManager.SaveScene(world.gameObject.scene);
     }
     static void ConfigureBoundary()
