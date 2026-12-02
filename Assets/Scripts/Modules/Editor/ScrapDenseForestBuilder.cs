@@ -13,6 +13,15 @@ using Object=UnityEngine.Object;
 public static class ScrapDenseForestBuilder
 {
     const string Folder="Assets/World/MapExpansion/Forest";
+    const string NatureFolder="Assets/ExteriorUpgrade/VegetacionLowPoly";
+    const int PinePrototype = 0;
+    static readonly string[] ModelNames =
+    {
+        "Pino", "Árbol de copa ancha", "Árbol joven", "Árbol de copa ancha",
+        "Árbol joven", "Arbusto silvestre", "Pasto verde", "Helecho"
+    };
+    static readonly float[] PlantHeights = { 10.3f, 8.54f, 8.54f, 9.09f, 8f, 1.58f, .69f, .42f };
+    static readonly float[] TreeWidths = { 1f, 1f, .76f, 1.08f, 1f };
     static readonly System.Random rng=new System.Random(620311);
     static readonly List<Vector3> vertices=new List<Vector3>();
     static readonly List<int> triangles=new List<int>();
@@ -29,25 +38,170 @@ public static class ScrapDenseForestBuilder
     {for(int i=0;i<sides;i++){float a=i*Mathf.PI*2/sides,b=(i+1)*Mathf.PI*2/sides;var x=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));var y=new Vector3(Mathf.Cos(b),0,Mathf.Sin(b));
       Triangle(p+x*radius,p+Vector3.up*height+y*top,p+y*radius,color);if(top>0)Triangle(p+x*radius,p+Vector3.up*height+x*top,p+Vector3.up*height+y*top,color);
       Triangle(p,p+y*radius,p+x*radius,color);}}
-    static void Crown(Vector3 p,Vector3 size,Color color,int sides=7)
-    {for(int i=0;i<sides;i++){float a=i*Mathf.PI*2/sides,b=(i+1)*Mathf.PI*2/sides;var x=Vector3.Scale(new Vector3(Mathf.Cos(a),0,Mathf.Sin(a)),size);var y=Vector3.Scale(new Vector3(Mathf.Cos(b),0,Mathf.Sin(b)),size);
-      var upperX=p+x*.65f+Vector3.up*size.y*.65f;var upperY=p+y*.65f+Vector3.up*size.y*.65f;
-      Triangle(p+x,upperX,upperY,color);Triangle(p+x,upperY,p+y,color);
-      Triangle(upperX,p+Vector3.up*size.y*.92f,upperY,color);Triangle(p+y,p-Vector3.up*size.y*.65f,p+x,color);}}
     static Mesh SaveMesh(string name)
-    {var m=new Mesh{name=name,indexFormat=IndexFormat.UInt32};m.SetVertices(vertices);m.SetTriangles(triangles,0);m.SetColors(colors);m.RecalculateNormals();m.RecalculateBounds();var path=Folder+"/"+name+".asset";var previous=AssetDatabase.LoadAssetAtPath<Mesh>(path);if(previous){EditorUtility.CopySerialized(m,previous);Object.DestroyImmediate(m);EditorUtility.SetDirty(previous);return previous;}AssetDatabase.CreateAsset(m,path);return m;}
-    static Mesh Prototype(int kind,bool simple)
-    {Clear();Color bark=C(kind==2?"BAB7A1":"665C48");bark.a=0;Color green=C(kind==0?"416447":kind==1?"70A84F":kind==2?"96BD62":"639957");green.a=1;
-      if(kind<5){Cone(Vector3.zero,.21f,kind==4?8:7,bark,simple?5:7,.1f);
-        if(kind==0){for(int j=0;j<(simple?2:4);j++)Cone(Vector3.up*(2+j*1.5f),2.25f-j*.35f,3.8f,green,simple?5:7);}
-        else if(kind==4){Cone(new Vector3(0,4,0),.12f,2.5f,bark,5,0);Cone(new Vector3(.6f,5,0),.09f,1,bark,5,0);}
-        else {Crown(Vector3.up*6.7f,new Vector3(kind==2?1.8f:2.9f,kind==3?2.6f:2,kind==2?1.7f:2.7f),green,simple?6:8);
-          if(!simple){var pale=Color.Lerp(green,C("96BD62"),.25f);pale.a=1;float narrow=kind==2?.6f:1;Crown(new Vector3(1.6f*narrow,5.8f,.3f),new Vector3(1.9f*narrow,1.4f,1.9f*narrow),pale);Crown(new Vector3(-1.4f*narrow,6,.4f),new Vector3(2*narrow,1.6f,2*narrow),green);
-            if(kind==3)for(int j=0;j<5;j++){float angle=j*Mathf.PI*2/5;Crown(new Vector3(Mathf.Sin(angle)*2.1f,4.9f,Mathf.Cos(angle)*2.1f),new Vector3(.65f,2.1f,.65f),green,6);}}}}
-      else if(kind==5){Crown(Vector3.up*.75f,new Vector3(1.25f,.9f,1.1f),green);Crown(new Vector3(.65f,.7f,.2f),new Vector3(.8f,.7f,.85f),C("70A84F"));}
-      else if(kind==6){for(int j=0;j<6;j++){float a=j*2.4f;var p=new Vector3(Mathf.Sin(a)*.23f,0,Mathf.Cos(a)*.23f);var side=new Vector3(Mathf.Cos(a)*.08f,0,-Mathf.Sin(a)*.08f);Triangle(p-side,p+Vector3.up*(.42f+j*.055f)+new Vector3(Mathf.Sin(a)*.15f,0,Mathf.Cos(a)*.15f),p+side,green);}}
-      else {for(int j=0;j<7;j++){float a=j*Mathf.PI*2/7;var d=new Vector3(Mathf.Sin(a),0,Mathf.Cos(a));var side=Vector3.Cross(d,Vector3.up)*.19f;Triangle(Vector3.up*.1f,d*.65f+Vector3.up*.42f+side,d*1.1f+Vector3.up*.1f,green);Triangle(Vector3.up*.1f,d*1.1f+Vector3.up*.1f,d*.65f+Vector3.up*.42f-side,green);}}
-      return SaveMesh("Forest_"+kind+(simple?"_Far":"_Near"));}
+    {
+        string path = $"{Folder}/{name}.asset";
+        var previous = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+        var mesh = previous ? previous : new Mesh { name = name };
+        mesh.Clear();
+        mesh.indexFormat = IndexFormat.UInt32;
+        mesh.SetVertices(vertices);
+        mesh.SetTriangles(triangles, 0);
+        mesh.SetColors(colors);
+        mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
+        if (previous) EditorUtility.SetDirty(mesh);
+        else AssetDatabase.CreateAsset(mesh, path);
+        return mesh;
+    }
+    static Mesh Prototype(int kind, bool distant)
+    {
+        if (kind == PinePrototype) return Pine(distant);
+
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{NatureFolder}/{ModelNames[kind]}.prefab");
+        if (!prefab) throw new InvalidOperationException($"No existe el prefab {ModelNames[kind]}.");
+
+        // The dry tree uses the same trunk as the living young tree.
+        var parts = prefab.GetComponentsInChildren<MeshFilter>(true)
+            .Where(part => part.sharedMesh && (kind != 4 || part.name == "Tronco")).ToArray();
+        if (parts.Length == 0) throw new InvalidOperationException($"El prefab {prefab.name} no tiene mallas.");
+        var positions = parts.Select(part =>
+        {
+            var matrix = prefab.transform.worldToLocalMatrix * part.transform.localToWorldMatrix;
+            return part.sharedMesh.vertices.Select(matrix.MultiplyPoint3x4).ToArray();
+        }).ToArray();
+        var bounds = new Bounds(positions[0][0], Vector3.zero);
+        foreach (var point in positions.SelectMany(points => points)) bounds.Encapsulate(point);
+        float scale = PlantHeights[kind] / bounds.size.y;
+        float width = kind < 5 ? TreeWidths[kind] : kind == 5 ? 3f / (Mathf.Max(bounds.size.x, bounds.size.z) * scale) : 1f;
+        var pivot = kind < 5 ? new Vector3(0, bounds.min.y, 0) : new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+
+        Clear();
+        for (int i = 0; i < parts.Length; i++)
+        {
+            var part = parts[i];
+            var mesh = part.sharedMesh;
+            var materials = part.GetComponent<MeshRenderer>().sharedMaterials;
+            var points = positions[i];
+            for (int j = 0; j < points.Length; j++)
+            {
+                var position = (points[j] - pivot) * scale;
+                points[j] = new Vector3(position.x * width, position.y, position.z * width);
+            }
+            bool trunk = part.name == "Tronco";
+            var weld = distant ? ClusterVertices(points, trunk ? new Vector3(.34f, .75f, .34f) : Vector3.one * 1.12f) : null;
+            var uvs = mesh.uv;
+            for (int sub = 0; sub < mesh.subMeshCount; sub++)
+            {
+                var surface = materials[Mathf.Min(sub, materials.Length - 1)];
+                var albedo = surface.GetColor("_BaseColor");
+                var palette = surface.GetTexture("_BaseMap") as Texture2D;
+                if (palette && (!palette.isReadable || uvs.Length != points.Length))
+                    throw new InvalidOperationException($"No se puede leer la paleta de {surface.name}.");
+                bool bark = trunk || surface.name == "Corteza de arbusto";
+                var indices = mesh.GetTriangles(sub);
+                var faces = distant ? new HashSet<(int, int, int)>() : null;
+                for (int j = 0; j < indices.Length; j += 3)
+                {
+                    int a = indices[j], b = indices[j+1], c = indices[j+2];
+                    var color = albedo;
+                    if (palette)
+                    {
+                        var uv = (uvs[a] + uvs[b] + uvs[c]) / 3f;
+                        color *= palette.GetPixel(Mathf.Clamp((int)(uv.x * palette.width), 0, palette.width-1),
+                            Mathf.Clamp((int)(uv.y * palette.height), 0, palette.height-1));
+                    }
+                    color.a = bark ? 0f : 1f;
+                    if (distant)
+                    {
+                        a = weld[a]; b = weld[b]; c = weld[c];
+                        if (a == b || b == c || a == c) continue;
+                        int min = Mathf.Min(a, Mathf.Min(b, c)), max = Mathf.Max(a, Mathf.Max(b, c));
+                        if (!faces.Add((min, a + b + c - min - max, max))) continue;
+                    }
+                    if (Vector3.Cross(points[b] - points[a], points[c] - points[a]).sqrMagnitude < 1e-10f) continue;
+                    Triangle(points[a], points[b], points[c], color);
+                }
+            }
+        }
+        if (triangles.Count == 0) throw new InvalidOperationException($"Malla vacía: {prefab.name}.");
+        return SaveMesh($"Forest_{kind}_{(distant ? "Far" : "Near")}");
+    }
+
+    static Mesh Pine(bool distant)
+    {
+        Clear();
+        var bark = C("624732");
+        bark.a = 0f;
+        Cone(Vector3.zero, .29f, 7.4f, bark, distant ? 5 : 7, .09f);
+        if (!distant)
+            for (int root = 0; root < 5; root++)
+            {
+                float angle = root * 2f * Mathf.PI / 5f;
+                var length = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * .52f;
+                var side = Vector3.Cross(Vector3.up, length).normalized * .11f;
+                Triangle(-side, Vector3.up * .37f, length, bark);
+                Triangle(length, Vector3.up * .37f, side, bark);
+            }
+
+        var shadow = C("305436");
+        var tipColor = C("749950");
+        const int tiers = 5;
+        int sides = distant ? 6 : 10;
+        for (int tier = 0; tier < tiers; tier++)
+        {
+            float y = 1.9f + tier * 1.53f;
+            float radius = 2.40f - tier * .37f;
+            float height = tier == tiers - 1 ? PlantHeights[PinePrototype] - y : 3.35f - tier * .23f;
+            var center = new Vector3(Mathf.Sin(tier * 1.5f) * .13f, y, Mathf.Cos(tier * 1.8f) * .10f);
+            var point = center + new Vector3(.09f, height, -.08f);
+            var ring = new Vector3[sides];
+            var shoulder = new Vector3[sides];
+            for (int side = 0; side < sides; side++)
+            {
+                float angle = side * 2f * Mathf.PI / sides + tier * .39f;
+                float skirt = distant ? 1f : side % 2 == 0 ? 1f : .83f;
+                skirt *= 1f + .07f * Mathf.Sin(side * 2.3f + tier);
+                var reach = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * (radius * skirt);
+                ring[side] = center + reach + Vector3.up * (.13f * Mathf.Sin(side * 3f + tier));
+                shoulder[side] = center + reach * .68f + Vector3.up * (height * .34f);
+            }
+            for (int side = 0; side < sides; side++)
+            {
+                int next = (side + 1) % sides;
+                var foliage = Color.Lerp(shadow, tipColor, .29f + tier * .075f + .12f * Mathf.Sin(side * 2.17f + tier));
+                Triangle(center + Vector3.down * .24f, ring[side], ring[next], shadow);
+                if (distant) Triangle(ring[side], point, ring[next], foliage);
+                else
+                {
+                    Triangle(ring[side], shoulder[next], ring[next], foliage);
+                    Triangle(ring[side], shoulder[side], shoulder[next], foliage);
+                    Triangle(shoulder[side], point, shoulder[next], Color.Lerp(foliage, tipColor, .20f));
+                }
+            }
+        }
+        return SaveMesh($"Forest_{PinePrototype}_{(distant ? "Far" : "Near")}");
+    }
+
+    static int[] ClusterVertices(Vector3[] points, Vector3 size)
+    {
+        // Pick a source vertex in each cell so distant meshes share the original forms and base.
+        var clusters = new Dictionary<Vector3Int, int>();
+        var indices = new int[points.Length];
+        for (int i = 0; i < points.Length; i++)
+        {
+            var p = points[i];
+            var key = new Vector3Int(Mathf.RoundToInt(p.x / size.x), Mathf.FloorToInt(p.y / size.y), Mathf.RoundToInt(p.z / size.z));
+            if (!clusters.TryGetValue(key, out int index)) clusters.Add(key, index = i);
+            else if (points[i].y < points[index].y) clusters[key] = i;
+        }
+        for (int i = 0; i < points.Length; i++)
+        {
+            var p = points[i];
+            indices[i] = clusters[new Vector3Int(Mathf.RoundToInt(p.x / size.x), Mathf.FloorToInt(p.y / size.y), Mathf.RoundToInt(p.z / size.z))];
+        }
+        return indices;
+    }
     static float Ground(Vector3 p)=>terrain.SampleHeight(p)+terrain.transform.position.y;
     static bool Free(Vector3 p,float road)
     {if(p.x< -228||p.x>648||p.z< -448||p.z>378)return false;
@@ -77,8 +231,17 @@ public static class ScrapDenseForestBuilder
       Horizon();AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(world.gameObject.scene);EditorSceneManager.SaveScene(world.gameObject.scene);
       System.IO.File.WriteAllText("Library/SCRAP_QA/DenseForest/build.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{trees,bushes,grass,cells=world.vegetation.Length}));
     }
+    [MenuItem("SCRAP/Mapa/Actualizar modelos del bosque")]
     public static void RefreshPrototypes()
-    {for(int i=0;i<8;i++){Prototype(i,false);if(i<5)Prototype(i,true);}AssetDatabase.SaveAssets();}
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Salir de Play.");
+        for (int i = 0; i < ModelNames.Length; i++)
+        {
+            Prototype(i, false);
+            if (i < 5) Prototype(i, true);
+        }
+        AssetDatabase.SaveAssets();
+    }
     public static void RefitHorizon()
     {
       if(EditorApplication.isPlaying)throw new InvalidOperationException("Salir de Play.");
