@@ -8,9 +8,9 @@ using UnityEngine.InputSystem.UI;
 
 public sealed class ScrapStoryView : MonoBehaviour
 {
-    private const float CaptionHeight = 224f;
-    private const float DialogueBodyTop = 62f;
-    private const float DialogueFooterHeight = 73f;
+    private const float CaptionHeight = 260f;
+    private const float DialogueBodyTop = 75f;
+    private const float DialogueFooterHeight = 84f;
     public bool IsOpen => window && window.activeSelf;
     private GameObject window, dialoguePanel, archivePanel, createdInput, previousSelection;
     private TextMeshProUGUI speaker, dialogue, counter, recordTitle, recordAuthor, recordBody, archiveStatus;
@@ -105,21 +105,21 @@ public sealed class ScrapStoryView : MonoBehaviour
         text.raycastTarget = false; text.alignment = TextAlignmentOptions.TopLeft; text.lineSpacing = 6;
         return text;
     }
-    private UnityEngine.UI.Button Button(string title, Transform parent, float x, float y, float w, UnityEngine.Events.UnityAction callback)
+    private UnityEngine.UI.Button Button(string title, Transform parent, float x, float y, float w, UnityEngine.Events.UnityAction callback, float height = 58)
     {
-        var rect = Rect(title, parent, x, y, w, 52);
+        var rect = Rect(title, parent, x, y, w, height);
         var graphic = rect.gameObject.AddComponent<ScrapHudGraphic>(); graphic.shape = ScrapHudGraphic.Shape.Key;
         graphic.color = ScrapUiTheme.Surface; graphic.outline = ScrapUiTheme.Border; graphic.accent = ScrapUiTheme.Leaf;
         var button = rect.gameObject.AddComponent<UnityEngine.UI.Button>(); button.targetGraphic = graphic;
         button.onClick.AddListener(callback);
-        var label = Text("Texto", rect, 0, 0, w - 24, 42, 20); label.alignment = TextAlignmentOptions.Center; label.text = title;
+        var label = Text("Texto", rect, 0, 0, w - 24, height - 6, 26); label.alignment = TextAlignmentOptions.Center; label.text = title;
         return button;
     }
     private GameObject Panel(string name, float y, float w, float h)
     {
         var rect = Rect(name, window.transform, 0, y, w, h);
         var frame = rect.gameObject.AddComponent<ScrapHudGraphic>(); frame.shape = ScrapHudGraphic.Shape.Frame;
-        frame.color = ScrapUiTheme.Alpha(ScrapUiTheme.Panel, .88f); frame.outline = ScrapUiTheme.Border; frame.accent = ScrapUiTheme.Teal;
+        frame.color = ScrapUiTheme.Alpha(ScrapUiTheme.Panel, .96f); frame.outline = ScrapUiTheme.Border; frame.accent = ScrapUiTheme.Amber;
         return rect.gameObject;
     }
     private void Build()
@@ -127,15 +127,14 @@ public sealed class ScrapStoryView : MonoBehaviour
         window = new GameObject("SCRAP · Conversaciones y registros", typeof(RectTransform), typeof(Canvas), typeof(UnityEngine.UI.CanvasScaler), typeof(UnityEngine.UI.GraphicRaycaster));
         window.transform.SetParent(transform, false);
         var canvas = window.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 120;
-        var scaler = window.GetComponent<UnityEngine.UI.CanvasScaler>(); scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = .5f;
-        window.AddComponent<UnityEngine.UI.Image>().color = new Color(.04f, .07f, .1f, .14f);
+        ScrapUiTheme.ConfigureScale(window.GetComponent<UnityEngine.UI.CanvasScaler>());
+        window.AddComponent<UnityEngine.UI.Image>().color = ScrapUiTheme.Alpha(ScrapUiTheme.Backdrop, .18f);
         BuildGameplayDialogue();
         archivePanel = Panel("Archivo del Taller", 0, 1360, 820);
-        var heading = Text("Archivo", archivePanel.transform, 0, 335, 1230, 48, 30); heading.text = "ARCHIVO / MEMORIA RECUPERADA"; heading.color = ScrapUiTheme.Teal;
-        archiveStatus = Text("Estado archivo", archivePanel.transform, -450, 250, 290, 62, 18);
-        recordTitle = Text("Título registro", archivePanel.transform, 185, 245, 850, 85, 30);
-        recordAuthor = Text("Origen registro", archivePanel.transform, 185, 160, 850, 42, 19); recordAuthor.color = ScrapUiTheme.Teal;
+        var heading = Text("Archivo", archivePanel.transform, 0, 331, 1230, 64, 47); heading.text = "Archivo del taller";
+        archiveStatus = Text("Estado archivo", archivePanel.transform, -450, 233, 290, 75, 24);
+        recordTitle = Text("Título registro", archivePanel.transform, 185, 245, 850, 85, 37);
+        recordAuthor = Text("Origen registro", archivePanel.transform, 185, 152, 850, 54, 24); recordAuthor.color = ScrapUiTheme.Teal;
         var viewport = Rect("Lector desplazable", archivePanel.transform, 185, -80, 850, 400);
         viewport.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
         viewport.gameObject.AddComponent<UnityEngine.UI.Image>().color = new Color(0, 0, 0, .001f);
@@ -158,17 +157,17 @@ public sealed class ScrapStoryView : MonoBehaviour
         for (int i = 0; i < ScrapStoryContent.Data.records.Length; i++)
         {
             int index = i;
-            float spacing = Mathf.Min(76, 380f / Mathf.Max(1, ScrapStoryContent.Data.records.Length - 1));
-            recordButtons.Add(Button("REGISTRO " + (i + 1).ToString("00"), archivePanel.transform, -450, 145 - i * spacing, 285,
-                () => DisplayRecord(ScrapStoryContent.Data.records[index])));
+            float spacing = Mathf.Min(76, 390f / Mathf.Max(1, ScrapStoryContent.Data.records.Length - 1));
+            recordButtons.Add(Button("Registro " + (i + 1).ToString("00"), archivePanel.transform, -450, 135 - i * spacing, 285,
+                () => DisplayRecord(ScrapStoryContent.Data.records[index]), 46));
         }
-        dismiss = Button("VOLVER / ESC", archivePanel.transform, 440, -335, 340, Close);
-        var hint = Text("Ayuda archivo", archivePanel.transform, -245, -335, 680, 50, 18); hint.text = "Rueda del ratón · Desplazar registro\nJ · Volver a consultar el archivo";
-        ScrapUiTheme.Apply(window);
-        dialoguePanel.GetComponent<ScrapHudGraphic>().color = ScrapUiTheme.Alpha(ScrapUiTheme.Panel, .86f);
-        archivePanel.GetComponent<ScrapHudGraphic>().color = ScrapUiTheme.Alpha(ScrapUiTheme.Panel, .90f);
-        recordBody.font = ScrapUiTheme.Body; recordBody.fontSharedMaterial = ScrapUiTheme.Body.material; recordBody.fontSize = 24;
+        dismiss = Button("Volver", archivePanel.transform, 440, -335, 340, Close);
+        var hint = Text("Ayuda archivo", archivePanel.transform, -245, -335, 680, 65, 23); hint.text = "Rueda del ratón  Desplazar texto\nJ  Abrir el archivo";
         BuildIllustration();
+        ScrapUiTheme.Apply(window);
+        ScrapUiTheme.UseBodyText(recordBody);
+        ScrapUiTheme.UseBodyText(dialogue);
+        ScrapUiTheme.UseBodyText(captionText);
         window.SetActive(false);
     }
 
@@ -179,9 +178,10 @@ public sealed class ScrapStoryView : MonoBehaviour
         panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, 0f);
         panel.anchoredPosition = new Vector2(0f, 42f);
 
-        speaker = Text("Interlocutor", panel, 0, 0, 0, 34, 28);
+        speaker = Text("Interlocutor", panel, 0, 0, 0, 46, 35);
         speaker.color = ScrapUiTheme.Teal;
-        dialogue = Text("Diálogo", panel, 0, 0, 0, 36, 28);
+        dialogue = Text("Diálogo", panel, 0, 0, 0, 42, 34);
+        dialogue.lineSpacing = 10;
         foreach (var label in new[] { speaker, dialogue })
         {
             var rect = label.rectTransform;
@@ -192,13 +192,13 @@ public sealed class ScrapStoryView : MonoBehaviour
             rect.anchoredPosition = new Vector2(0f, label == speaker ? -22f : -DialogueBodyTop);
         }
 
-        counter = Text("Secuencia", panel, 0, 0, 0, 40, 18);
+        counter = Text("Secuencia", panel, 0, 0, 0, 40, 23);
         counter.alignment = TextAlignmentOptions.MidlineLeft;
         counter.rectTransform.anchorMin = Vector2.zero;
         counter.rectTransform.anchorMax = Vector2.right;
         counter.rectTransform.offsetMin = new Vector2(44f, 19f);
         counter.rectTransform.offsetMax = new Vector2(-278f, 59f);
-        next = Button("CONTINUAR", panel, -152f, 39f, 216f, Advance);
+        next = Button("Continuar", panel, -152f, 39f, 216f, Advance);
         var button = (RectTransform)next.transform;
         button.anchorMin = button.anchorMax = Vector2.right;
         button.anchoredPosition = new Vector2(-152f, 39f);
@@ -218,7 +218,7 @@ public sealed class ScrapStoryView : MonoBehaviour
     private void FitDialogueHeight()
     {
         int visible = Mathf.Min(dialogue.maxVisibleCharacters, dialogue.textInfo.characterCount);
-        float bodyHeight = 36f;
+        float bodyHeight = 42f;
         if (visible > 0)
         {
             var textInfo = dialogue.textInfo;
@@ -256,13 +256,16 @@ public sealed class ScrapStoryView : MonoBehaviour
         var band = Rect("Subtítulos", background, 0, CaptionHeight / 2, 0, CaptionHeight);
         band.anchorMin = Vector2.zero;
         band.anchorMax = Vector2.right;
-        var bandFill = band.gameObject.AddComponent<UnityEngine.UI.Image>();
-        bandFill.color = ScrapUiTheme.Hex(0x101922);
+        var bandFill = band.gameObject.AddComponent<ScrapHudGraphic>();
+        bandFill.shape = ScrapHudGraphic.Shape.MaintenancePlate;
+        bandFill.color = ScrapUiTheme.Panel;
+        bandFill.outline = ScrapUiTheme.Border;
+        bandFill.accent = ScrapUiTheme.Amber;
         bandFill.raycastTarget = false;
 
-        captionSpeaker = Text("Interlocutor", band, 0, 72, 0, 34, 24);
+        captionSpeaker = Text("Interlocutor", band, 0, 93, 0, 42, 29);
         captionSpeaker.color = ScrapUiTheme.Teal;
-        captionText = Text("Subtítulo", band, 0, 9, 0, 88, 34);
+        captionText = Text("Subtítulo", band, 0, 20, 0, 108, 38);
         foreach (var label in new[] { captionSpeaker, captionText })
         {
             var rect = label.rectTransform;
@@ -271,9 +274,9 @@ public sealed class ScrapStoryView : MonoBehaviour
             label.alignment = TextAlignmentOptions.Top;
         }
         captionText.enableAutoSizing = true;
-        captionText.fontSizeMin = 22;
-        captionText.fontSizeMax = 34;
-        captionNext = Button("CONTINUAR", band, -146, -69, 212, Advance);
+        captionText.fontSizeMin = 27;
+        captionText.fontSizeMax = 38;
+        captionNext = Button("Continuar", band, -146, -80, 212, Advance);
         var buttonRect = (RectTransform)captionNext.transform;
         buttonRect.anchorMin = buttonRect.anchorMax = new Vector2(1f, .5f);
 
@@ -323,7 +326,7 @@ public sealed class ScrapStoryView : MonoBehaviour
         bool illustrated = ShowIllustration(entry.illustration);
         PrepareVoice(entry, illustrated);
         dialoguePanel.SetActive(!illustrated);
-        string action = line + 1 == conversation.lines.Length ? "FINALIZAR" : "CONTINUAR";
+        string action = line + 1 == conversation.lines.Length ? "Terminar" : "Continuar";
         if (illustrated)
         {
             captionSpeaker.text = entry.speaker;
@@ -376,9 +379,9 @@ public sealed class ScrapStoryView : MonoBehaviour
         {
             bool unlocked = story && story.HasRecord(ScrapStoryContent.Data.records[i].id);
             recordButtons[i].interactable = unlocked; if (unlocked) found++;
-            recordButtons[i].GetComponentInChildren<TextMeshProUGUI>().text = unlocked ? ScrapStoryContent.Data.records[i].code : "REGISTRO BLOQUEADO";
+            recordButtons[i].GetComponentInChildren<TextMeshProUGUI>().text = unlocked ? ScrapStoryContent.Data.records[i].code : "Sin recuperar";
         }
-        archiveStatus.text = found + " / " + recordButtons.Count + " REGISTROS\nRED DE MANTENIMIENTO";
+        archiveStatus.text = found + " de " + recordButtons.Count + " registros\nrecuperados";
         if (selected != null) DisplayRecord(selected);
         else
         {

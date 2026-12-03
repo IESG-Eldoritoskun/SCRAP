@@ -13,6 +13,7 @@ public sealed class ScrapIntegrityHud : MonoBehaviour
     [SerializeField] private TextMeshProUGUI rebootText;
     private ScrapRobotModules modules;
     private ScrapImpactDirector feedback;
+    public bool MaintenanceLayout { get; set; }
 
     private void Start() { if (integrity) { modules = integrity.GetComponent<ScrapRobotModules>(); feedback = integrity.GetComponent<ScrapImpactDirector>(); } }
 
@@ -20,7 +21,7 @@ public sealed class ScrapIntegrityHud : MonoBehaviour
     {
         if (!integrity) return;
         bool hidden = modules && (modules.PanelOpen || modules.HelpOpen);
-        if (panel) panel.SetActive(!hidden);
+        if (panel) panel.SetActive(!hidden && !MaintenanceLayout);
         var tint = integrity.RecentlyDamaged || integrity.Fraction <= .25f ? ScrapUiTheme.Danger : ScrapUiTheme.Teal;
         if (value) value.text = Mathf.CeilToInt(integrity.Fraction * 100f) + "%";
         if (icon) { icon.accent = tint; icon.SetVerticesDirty(); }
