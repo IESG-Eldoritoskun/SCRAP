@@ -53,7 +53,7 @@ public sealed class ScrapInterfaceAudio : MonoBehaviour
         if(Time.unscaledTime>=scanAt){scanAt=Time.unscaledTime+.35f;WireControls();if(!menu)menu=FindAnyObjectByType<ScrapMainMenu>();}
         if(!Application.isFocused){if(!musicPaused){music.Pause();musicPaused=true;}return;}
         if(musicPaused){music.UnPause();musicPaused=false;}
-        float target=menu&&menu.isActiveAndEnabled&&!menu.IsLoading?.075f*Mathf.Clamp01(MusicGain):0;
+        float target=menu&&menu.isActiveAndEnabled&&!menu.IsLoading&&!menu.IsPresentingStudio?.075f*Mathf.Clamp01(MusicGain):0;
         if(target>0&&!music.isPlaying&&music.clip)music.Play();
         music.volume=Mathf.MoveTowards(music.volume,target,Time.unscaledDeltaTime*.06f);
         if(target==0&&music.volume<=0&&music.isPlaying)music.Stop();

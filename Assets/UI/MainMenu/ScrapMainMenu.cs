@@ -8,6 +8,8 @@ using UnityEngine.SceneManagement;
 
 public sealed class ScrapMainMenu : MonoBehaviour
 {
+    [SerializeField] private ScrapStudioSplash studioSplash;
+    public bool IsPresentingStudio=>studioSplash&&studioSplash.IsPlaying;
     [SerializeField] private GameObject mainPanel;
     [SerializeField] private GameObject optionsPanel;
     [SerializeField] private GameObject creditsPanel;
@@ -162,6 +164,7 @@ public sealed class ScrapMainMenu : MonoBehaviour
 
     private IEnumerator Start()
     {
+        if (studioSplash) yield return studioSplash.Present();
         float elapsed = 0f;
         introFade.blocksRaycasts = true;
         while (elapsed < .6f)
@@ -177,6 +180,7 @@ public sealed class ScrapMainMenu : MonoBehaviour
 
     private void Update()
     {
+        if (IsPresentingStudio) return;
         if (loading || Keyboard.current == null) return;
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -238,6 +242,7 @@ public sealed class ScrapMainMenu : MonoBehaviour
 
     private void Play()
     {
+        if (IsPresentingStudio) return;
         if (loading) return;
         foreach (string scene in gameScenes)
         {
