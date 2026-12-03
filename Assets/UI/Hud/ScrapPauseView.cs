@@ -14,13 +14,13 @@ public sealed class ScrapPauseView : MonoBehaviour
     private ScrapRobotModules modules;
     private ScrapRobotIntegrity health;
     private TMP_FontAsset font;
-    private TextMeshProUGUI status, volume, sensitivity, fullscreen;
+    private TextMeshProUGUI title, status, volume, sensitivity, fullscreen;
     private UnityEngine.UI.Button resume, optionsBack, cancel;
     private float previousScale;
     private bool previousAudio, previousCursor, leaving;
     private CursorLockMode previousLock;
     private int changedFrame = -1;
-    private readonly Color ivory = ScrapUiTheme.Text, teal = ScrapUiTheme.Leaf;
+    private readonly Color ivory = ScrapUiTheme.Text;
 
     private void Awake() { Active=this; modules=GetComponent<ScrapRobotModules>(); health=GetComponent<ScrapRobotIntegrity>(); }
     private void Update()
@@ -42,7 +42,7 @@ public sealed class ScrapPauseView : MonoBehaviour
             createdInput=new GameObject("SCRAP · Entrada pausa",typeof(EventSystem),typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule));
             createdInput.GetComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>().AssignDefaultActions();
         }
-        window.SetActive(true); status.text="El mundo está en pausa. Tu batería está a salvo."; ShowMain();
+        window.SetActive(true); status.text=""; ShowMain();
         ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Open);
     }
     public void Resume()
@@ -59,13 +59,14 @@ public sealed class ScrapPauseView : MonoBehaviour
         Cursor.lockState=previousLock; Cursor.visible=previousCursor;
     }
     private void Select(UnityEngine.UI.Button button) { if(EventSystem.current)EventSystem.current.SetSelectedGameObject(button.gameObject); }
-    private void ShowMain() { main.SetActive(true); options.SetActive(false); confirmation.SetActive(false); Select(resume); }
-    public void ShowOptions() { main.SetActive(false); options.SetActive(true); confirmation.SetActive(false); UpdateOptions(); Select(optionsBack); }
-    public void ConfirmMenu() { main.SetActive(false); options.SetActive(false); confirmation.SetActive(true); Select(cancel); }
+    private void ShowMain() { title.text="Pausa"; main.SetActive(true); options.SetActive(false); confirmation.SetActive(false); Select(resume); }
+    public void ShowOptions() { title.text="Opciones"; status.text=""; main.SetActive(false); options.SetActive(true); confirmation.SetActive(false); UpdateOptions(); Select(optionsBack); }
+    public void ConfirmMenu() { title.text="¿Volver al menú?"; status.text=""; main.SetActive(false); options.SetActive(false); confirmation.SetActive(true); Select(cancel); }
     public void Save()
     {
         if(!ScrapSaveSystem.Active){status.text="El guardado todavía no está disponible.";return;}
-        ScrapSaveSystem.Active.SaveNow(); status.text=ScrapSaveSystem.Active.Status;
+        ScrapSaveSystem.Active.SaveNow();
+        status.text=ScrapSaveSystem.Active.Status=="PARTIDA GUARDADA"?"Partida guardada.":"No se pudo guardar la partida.";
     }
     public void ReturnToMenu()
     {
@@ -93,9 +94,9 @@ public sealed class ScrapPauseView : MonoBehaviour
     }
     private void UpdateOptions()
     {
-        volume.text="VOLUMEN GENERAL     "+Mathf.RoundToInt(AudioListener.volume*100)+" %";
-        sensitivity.text="SENSIBILIDAD     "+(PlayerPrefs.GetFloat("SCRAP.MouseSensitivity",.12f)/.12f).ToString("0.0")+"×";
-        fullscreen.text="PANTALLA COMPLETA     "+(PlayerPrefs.GetInt("SCRAP.Fullscreen",Screen.fullScreen?1:0)!=0?"SÍ":"NO");
+        volume.text="Volumen general  ·  "+Mathf.RoundToInt(AudioListener.volume*100)+" %";
+        sensitivity.text="Sensibilidad de cámara  ·  "+(PlayerPrefs.GetFloat("SCRAP.MouseSensitivity",.12f)/.12f).ToString("0.0")+"×";
+        fullscreen.text="Pantalla completa  ·  "+(PlayerPrefs.GetInt("SCRAP.Fullscreen",Screen.fullScreen?1:0)!=0?"Sí":"No");
     }
     private RectTransform Rect(string name,Transform parent,float x,float y,float w,float h)
     {
@@ -108,37 +109,36 @@ public sealed class ScrapPauseView : MonoBehaviour
     }
     private UnityEngine.UI.Button Button(string label,Transform parent,float x,float y,float w,UnityEngine.Events.UnityAction action)
     {
-        var r=Rect(label,parent,x,y,w,62);var g=r.gameObject.AddComponent<ScrapHudGraphic>();g.shape=ScrapHudGraphic.Shape.Key;g.color=ScrapUiTheme.Surface;g.outline=ivory;g.accent=teal;g.details=false;
+        var r=Rect(label,parent,x,y,w,74);var g=r.gameObject.AddComponent<ScrapHudGraphic>();g.shape=ScrapHudGraphic.Shape.Key;g.color=ScrapUiTheme.Surface;g.outline=ScrapUiTheme.Border;g.accent=ScrapUiTheme.Amber;g.details=false;
         var b=r.gameObject.AddComponent<UnityEngine.UI.Button>();b.targetGraphic=g;b.onClick.AddListener(action);
-        var colors=b.colors;colors.highlightedColor=new Color(.4f,1, .9f);colors.selectedColor=colors.highlightedColor;b.colors=colors;
-        Text("Texto",r,label,0,0,w-32,62,23).alignment=TextAlignmentOptions.Center;return b;
+        bool wide=w>=550;
+        Text("Texto",r,label,wide?8:0,0,w-48,74,wide?34:w<100?32:24).alignment=wide?TextAlignmentOptions.MidlineLeft:TextAlignmentOptions.Center;return b;
     }
     private void Build()
     {
         var hud=FindAnyObjectByType<ScrapBatteryHud>();font=hud.GetComponentInChildren<TextMeshProUGUI>(true).font;
         window=new GameObject("SCRAP · Pausa",typeof(RectTransform),typeof(Canvas),typeof(UnityEngine.UI.CanvasScaler),typeof(UnityEngine.UI.GraphicRaycaster));window.transform.SetParent(transform,false);
         var canvas=window.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=200;
-        var scaler=window.GetComponent<UnityEngine.UI.CanvasScaler>();scaler.uiScaleMode=UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1920,1080);scaler.matchWidthOrHeight=.5f;
-        window.AddComponent<UnityEngine.UI.Image>().color=new Color(.003f,.012f,.01f,.88f);
-        var frame=Rect("Panel",window.transform,0,0,850,790).gameObject.AddComponent<ScrapHudGraphic>();frame.shape=ScrapHudGraphic.Shape.Frame;frame.cut=26;frame.color=ScrapUiTheme.Alpha(ScrapUiTheme.Panel, 1);frame.outline=ivory;frame.accent=teal;frame.raycastTarget=false;
-        Text("Marca",frame.transform,"S C R A P  /  SISTEMA DEL ROBOT",0,322,710,36,19).color=teal;
-        Text("Título",frame.transform,"Un momento de calma",0,250,710,70,42);
-        status=Text("Estado",frame.transform,"",0,-270,710,60,19);
-        Text("Ayuda",frame.transform,"ESC · Volver     /     Flechas · Navegar     /     Enter · Seleccionar",0,-335,710,35,17).color=teal;
+        ScrapUiTheme.ConfigureScale(window.GetComponent<UnityEngine.UI.CanvasScaler>());
+        window.AddComponent<UnityEngine.UI.Image>().color=ScrapUiTheme.Alpha(ScrapUiTheme.Backdrop, .72f);
+        var frame=Rect("Panel",window.transform,0,0,850,790).gameObject.AddComponent<ScrapHudGraphic>();frame.shape=ScrapHudGraphic.Shape.Frame;frame.cut=26;frame.color=ScrapUiTheme.Panel;frame.outline=ScrapUiTheme.Border;frame.accent=ScrapUiTheme.Amber;frame.raycastTarget=false;
+        title=Text("Título",frame.transform,"Pausa",0,278,710,84,60);
+        status=Text("Estado",frame.transform,"",0,-254,710,48,27);
+        Text("Ayuda",frame.transform,"↑ ↓  Navegar     ·     Enter  Seleccionar     ·     Esc  Volver",0,-332,710,42,23).color=ScrapUiTheme.Muted;
         main=Rect("Principal",frame.transform,0,0,720,420).gameObject;
-        resume=Button("CONTINUAR",main.transform,0,132,710,Resume);
-        Button("GUARDAR PARTIDA",main.transform,0,48,710,Save);
-        Button("OPCIONES",main.transform,0,-36,710,ShowOptions);
-        Button("VOLVER AL MENÚ PRINCIPAL",main.transform,0,-120,710,ConfirmMenu);
+        resume=Button("Continuar",main.transform,0,144,710,Resume);
+        Button("Guardar partida",main.transform,0,44,710,Save);
+        Button("Opciones",main.transform,0,-56,710,ShowOptions);
+        Button("Volver al menú principal",main.transform,0,-156,710,ConfirmMenu);
         options=Rect("Opciones",frame.transform,0,0,720,420).gameObject;
-        volume=Text("Volumen",options.transform,"",-75,135,550,45,22);Button("−",options.transform,230,135,65,()=>AdjustVolume(-.1f));Button("+",options.transform,315,135,65,()=>AdjustVolume(.1f));
-        sensitivity=Text("Sensibilidad",options.transform,"",-75,50,550,45,22);Button("−",options.transform,230,50,65,()=>AdjustSensitivity(-.012f));Button("+",options.transform,315,50,65,()=>AdjustSensitivity(.012f));
-        fullscreen=Text("Pantalla",options.transform,"",-75,-35,550,45,22);Button("CAMBIAR",options.transform,270,-35,155,ToggleFullscreen);
-        optionsBack=Button("VOLVER",options.transform,0,-140,710,ShowMain);
+        volume=Text("Volumen",options.transform,"",-75,144,550,50,28);Button("−",options.transform,230,144,65,()=>AdjustVolume(-.1f));Button("+",options.transform,315,144,65,()=>AdjustVolume(.1f));
+        sensitivity=Text("Sensibilidad",options.transform,"",-75,44,550,50,28);Button("−",options.transform,230,44,65,()=>AdjustSensitivity(-.012f));Button("+",options.transform,315,44,65,()=>AdjustSensitivity(.012f));
+        fullscreen=Text("Pantalla",options.transform,"",-75,-56,550,50,28);Button("Cambiar",options.transform,270,-56,155,ToggleFullscreen);
+        optionsBack=Button("Volver",options.transform,0,-170,710,ShowMain);
         confirmation=Rect("Confirmación",frame.transform,0,0,720,420).gameObject;
-        Text("Mensaje",confirmation.transform,"¿VOLVER AL MENÚ PRINCIPAL?\n\nSe guardará tu progreso antes de salir.\nPodrás retomarlo con Continuar.",0,65,710,170,25);
-        Button("GUARDAR Y VOLVER",confirmation.transform,0,-75,710,ReturnToMenu);
-        cancel=Button("CANCELAR",confirmation.transform,0,-160,710,ShowMain);
+        Text("Mensaje",confirmation.transform,"Tu partida se guardará. Podrás retomarla desde el menú principal con Continuar.",0,125,710,116,30);
+        Button("Guardar y volver",confirmation.transform,0,-52,710,ReturnToMenu);
+        cancel=Button("Seguir jugando",confirmation.transform,0,-156,710,ShowMain);
         ScrapUiTheme.Apply(window);
         window.SetActive(false);
     }

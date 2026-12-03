@@ -38,6 +38,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     private float aimWeight;
     public bool HasEquippedWeapon { get { if(!robot)return false;foreach(var a in robot.Equipped)if(IsWeapon(a))return true;return false; } }
     public bool WeaponPresented=>weapon&&weapon.activeSelf&&!health.IsDead&&!modules.PanelOpen;
+    public ScrapAbility? EquippedWeapon => robot && IsWeapon(activeWeapon) && robot.IsEquipped(activeWeapon) ? activeWeapon : null;
     public float AimWeight=>aimWeight;
     public float RecoilAmount=>recoil;
     public bool ConfirmedHit=>Time.time<hitUntil;
@@ -70,12 +71,16 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         return key+" / "+ScrapRobotProgression.AbilityName(a).ToUpperInvariant()+(a==ScrapAbility.Shield&&ShieldPoints>0?" · "+ShieldPoints.ToString("0"):Cooldown(a)>.1f?" · "+Cooldown(a).ToString("0.0")+" s":"");
     }
     private bool CanAct=>player.enabled&&!health.IsDead&&!modules.BlocksGameplayInput&&Time.timeScale>0;
+    internal static float DelayAtLevel(float delay, int level) =>
+        Mathf.Max(.1f, delay - (level - 1) * delay * .08f);
+
     private bool Pay(ScrapAbility ability,float cost,float cooldown)
     {
         if(!CanAct||!robot.IsEquipped(ability)||Cooldown(ability)>0)return false;
         if(!battery.TrySpend(cost*robot.EnergyMultiplier)){modules.ShowWorldNotice("ENERGÍA INSUFICIENTE · Recarga antes de usar el módulo");return false;}
         if(health.IsDead)return false;
-        readyAt[(int)ability]=Time.time+Mathf.Max(.1f,cooldown-(robot.Level(ability)-1)*cooldown*.08f);return true;
+        readyAt[(int)ability] = Time.time + DelayAtLevel(cooldown, robot.Level(ability));
+        return true;
     }
     public bool UseSlot(int index)
     {
@@ -137,14 +142,14 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     }
     public bool Fire(ScrapAbility ability)
     {
+        if (!TryGetWeaponStats(ability, out var stats) || !Pay(ability, stats.Energy, stats.Delay)) return false;
         bool cannon=ability==ScrapAbility.ScrapCannon;
         bool energy=ability==ScrapAbility.EnergyGun,laser=ability==ScrapAbility.LaserCarbine;
-        if(!IsWeapon(ability)||!Pay(ability,energy?6:laser?1:cannon?4:1.5f,energy?.9f:laser?.15f:cannon?.65f:.22f))return false;
         GetComponent<ScrapFoliageStealth>()?.Reveal();
         if(cloak)cloak.Break();
         activeWeapon=ability;UpdateWeapon();
         if(TryGetWeaponPose(out var weaponPosition,out var weaponRotation,out var weaponScale)){weapon.transform.SetPositionAndRotation(weaponPosition,weaponRotation);weapon.transform.localScale=Vector3.one*weaponScale;}
-        var start=aim.transform.position;var direction=aim.transform.forward;float range=energy?35:laser?22:cannon?30:24;var end=start+direction*range;
+        var start=aim.transform.position;var direction=aim.transform.forward;float range=stats.Range;var end=start+direction*range;
         var hits=Physics.RaycastAll(start,direction,range,~0,QueryTriggerInteraction.Ignore);System.Array.Sort(hits,(a,b)=>a.distance.CompareTo(b.distance));
         foreach(var hit in hits)
         {
@@ -160,8 +165,9 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         {
             if(hit.transform.IsChildOf(transform)||weapon&&hit.transform.IsChildOf(weapon.transform))continue;
             var panel=hit.collider.GetComponent<ScrapBarrierPanel>();if(panel&&panel.AllowsPlayerShot(origin))continue;
-            if(panel)panel.Absorb((energy?42:laser?7:cannon?28:10)*(1+(robot.Level(ability)-1)*.15f),hit.point);
-            end=hit.point;var enemy=hit.transform.GetComponentInParent<ScrapEnemyVitality>();if(enemy)enemy.TakeDamage((energy?42:laser?7:cannon?28:10)*(1+(robot.Level(ability)-1)*.15f),hit.point);
+            float damage = stats.DamageAtLevel(robot.Level(ability));
+            if(panel)panel.Absorb(damage,hit.point);
+            end=hit.point;var enemy=hit.transform.GetComponentInParent<ScrapEnemyVitality>();if(enemy)enemy.TakeDamage(damage,hit.point);
             bool struckRobot = enemy != null, struckBarrier = panel != null;
             impact = () =>
             {
@@ -186,7 +192,34 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         barrier=ScrapDeployableBarrier.Create(position,rotation,robot.Level(ScrapAbility.DeployableBarrier),gameObject);
         presentation.Activate(ScrapAbility.DeployableBarrier);modules.ShowWorldNotice("BARRERA DESPLEGADA · Dispara desde detrás; los paneles pueden romperse");return true;
     }
-    private static bool IsWeapon(ScrapAbility ability)=>(int)ability>=5&&(int)ability<=8;
+    private static bool IsWeapon(ScrapAbility ability) => TryGetWeaponStats(ability, out _);
+
+    internal readonly struct WeaponStats
+    {
+        internal readonly float Damage, Range, Energy, Delay;
+
+        internal WeaponStats(float damage, float range, float energy, float delay)
+        {
+            Damage = damage;
+            Range = range;
+            Energy = energy;
+            Delay = delay;
+        }
+
+        internal float DamageAtLevel(int level) => Damage * (1 + (level - 1) * .15f);
+    }
+
+    internal static bool TryGetWeaponStats(ScrapAbility ability, out WeaponStats stats)
+    {
+        switch (ability)
+        {
+            case ScrapAbility.ScrapCannon: stats = new WeaponStats(28, 30, 4, .65f); return true;
+            case ScrapAbility.ArcRifle: stats = new WeaponStats(10, 24, 1.5f, .22f); return true;
+            case ScrapAbility.EnergyGun: stats = new WeaponStats(42, 35, 6, .9f); return true;
+            case ScrapAbility.LaserCarbine: stats = new WeaponStats(7, 22, 1, .15f); return true;
+            default: stats = default; return false;
+        }
+    }
     private void LateUpdate()
     {
         if(Time.timeScale<=0)return;
