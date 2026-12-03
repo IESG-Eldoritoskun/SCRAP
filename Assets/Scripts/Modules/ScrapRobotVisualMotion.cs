@@ -104,20 +104,24 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
         desired.y = 0;
         velocity = Vector3.Lerp(velocity, desired, 1f - Mathf.Exp(-8f * Time.deltaTime));
         bool stationaryAction = (melee && melee.IsBusy) || (heavy && heavy.IsAttacking) || (vitality && vitality.IsStunned);
-        if (animator && !melee) animator.SetFloat("Speed", stationaryAction?0:velocity.magnitude, .14f, Time.deltaTime);
+        float locomotionSpeed = stationaryAction ? 0f : velocity.magnitude;
+        // Blending a slow walk with the long idle clip stretches the foot cycle.
+        // Select a full gait and match its playback to the already smoothed velocity.
+        if (animator) animator.SetFloat("Speed", hasLocomotionRate && locomotionSpeed > .04f
+            ? Mathf.Max(walkBlendSpeed, locomotionSpeed) : locomotionSpeed);
         if(animator&&hasLocomotionRate)
         {
-            float speed=stationaryAction?0:velocity.magnitude, rate=1;
+            float speed=locomotionSpeed, rate=1;
             if(speed>.04f)
             {
                 float scale=Mathf.Max(.4f,stature/1.7f);
                 float reference=speed<=walkBlendSpeed
-                    ?1.15f*scale*walkClipRate*speed/Mathf.Max(.1f,walkBlendSpeed)
+                    ?1.15f*scale*walkClipRate
                     :Mathf.Lerp(1.15f*scale*walkClipRate,3.1f*scale*runClipRate,Mathf.InverseLerp(walkBlendSpeed,runBlendSpeed,speed));
-                rate=Mathf.Clamp(speed/Mathf.Max(.04f,reference),.35f,1.7f);
+                rate=Mathf.Clamp(speed/Mathf.Max(.04f,reference),.08f,3f);
             }
             // Only the Locomotion state reads this parameter. Attack timers and upper-body poses stay independent.
-            animator.SetFloat(LocomotionRate,rate,.2f,Time.deltaTime);
+            animator.SetFloat(LocomotionRate,rate);
         }
         float angle = owner.eulerAngles.y;
         turn = Mathf.Lerp(turn, Mathf.Clamp(Mathf.DeltaAngle(yaw, angle) / Mathf.Max(.001f, Time.deltaTime), -90, 90), 1f - Mathf.Exp(-6f * Time.deltaTime));

@@ -41,7 +41,7 @@ public sealed class ScrapRobotCombatReadout : MonoBehaviour
         sentinel = GetComponent<ScrapSentinelRobot>(); encounter = GetComponentInParent<ScrapZoneBossEncounter>();
         motion = GetComponentInChildren<ScrapRobotVisualMotion>();
         if (motion && motion.animator && motion.animator.isHuman) head = motion.animator.GetBoneTransform(HumanBodyBones.Head);
-        robotName = encounter ? encounter.title : name.StartsWith("BRIDA") ? "BRIDA" : motion ? NameFor(motion.kind) : "ROBOT";
+        robotName = encounter ? encounter.title : name.StartsWith("LUMA") ? "LUMA" : motion ? NameFor(motion.kind) : "ROBOT";
         foreach (var oldText in GetComponentsInChildren<TextMeshPro>(true)) oldText.gameObject.SetActive(false);
         // Existing service and arena plates are replaced, not layered over the new one.
         if (service && service.label) service.label.gameObject.SetActive(false);

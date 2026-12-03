@@ -69,7 +69,7 @@ public sealed class ScrapStoryView : MonoBehaviour
             }
         }
         string name = entry.speaker ?? "";
-        voiceProfile = illustrated ? 1 : name.IndexOf("BRIDA", StringComparison.OrdinalIgnoreCase) >= 0 ? 0 :
+        voiceProfile = illustrated ? 1 : name.IndexOf("LUMA", StringComparison.OrdinalIgnoreCase) >= 0 ? 0 :
             name.IndexOf("SEÑAL", StringComparison.OrdinalIgnoreCase) >= 0 || name.IndexOf("TRANSMISIÓN", StringComparison.OrdinalIgnoreCase) >= 0 ? 2 : 1;
         speech.Stop(); speechLetters = speechNote = 0; nextSpeech = 0;
     }

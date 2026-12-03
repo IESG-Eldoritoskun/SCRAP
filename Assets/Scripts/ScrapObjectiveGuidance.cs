@@ -132,7 +132,7 @@ public readonly struct ScrapObjectiveGuidance
                 break;
             case ScrapWorkshopStory.Step.StoryComplete:
                 track=false;area="EXPLORACIÓN LIBRE";
-                instructions="M · Mapa / J · Registros de la historia.\nBRIDA sigue disponible en el Taller.";
+                instructions="M · Mapa / J · Registros de la historia.\nLUMA sigue disponible en el Taller.";
                 break;
         }
         return new ScrapObjectiveGuidance(title,instructions,area,destination,track,origin);

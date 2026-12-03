@@ -147714,7 +147714,7 @@ GameObject:
   - component: {fileID: 1566817603}
   - component: {fileID: 1566817602}
   m_Layer: 0
-  m_Name: "BRIDA \xB7 Unidad de mantenimiento del Taller"
+  m_Name: "LUMA \xB7 Unidad de mantenimiento del Taller"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -147734,7 +147734,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScrapStoryInteractable
   kind: 0
   recordId: 
-  displayName: BRIDA
+  displayName: LUMA
   range: 2.8
   focusOffset: {x: 0, y: 1.1, z: 0}
   circuitIndex: 0
@@ -147841,7 +147841,7 @@ Transform:
   m_GameObject: {fileID: 1566817601}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.38268346, z: -0, w: 0.9238795}
-  m_LocalPosition: {x: 5.8, y: 0.1, z: -2.4}
+  m_LocalPosition: {x: 5.8, y: 0.1, z: -3.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

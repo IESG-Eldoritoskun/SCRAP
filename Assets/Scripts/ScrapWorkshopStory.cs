@@ -130,7 +130,7 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
             else if (CurrentStep >= Step.RecyclingComplete) view.ShowConversation(ScrapStoryContent.Dialogue("brida_recycling"));
             else if (CurrentStep >= Step.AssemblyComplete) view.ShowConversation(ScrapStoryContent.Dialogue("brida_assembly"));
             else if (CurrentStep >= Step.Complete) view.ShowConversation(ScrapStoryContent.Dialogue("brida_after"));
-            else view.ShowConversation(new ScrapStoryContent.Conversation { title = "BRIDA / ENLACE LOCAL", lines = new[] { new ScrapStoryContent.Line { speaker = "BRIDA · Mantenimiento", text = Hint } } });
+            else view.ShowConversation(new ScrapStoryContent.Conversation { title = "LUMA / ENLACE LOCAL", lines = new[] { new ScrapStoryContent.Line { speaker = "LUMA · Mantenimiento", text = Hint } } });
         }
         else if (point.IsCoreControl) return InteractCore(point);
         else if (point.kind == ScrapStoryInteractable.Kind.RecyclingRelay || point.kind == ScrapStoryInteractable.Kind.RecyclingPump)
@@ -340,14 +340,14 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
             ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Success); Save();
         }
     }
-    private string Title => new[] { "HABLA CON BRIDA", "REVISA TU BATERÍA", "RECUPERA LA LUZ", "DESBLOQUEA LA SALIDA", "ABRE LA PUERTA", "LEE LA ADVERTENCIA", "PREPARA TU DEFENSA", "RECUPERA EL ACCESO", "RECOGE LOS COMPONENTES", "PRUEBA UNA INSTALACIÓN", "REGRESA CON BRIDA", "RECUPERA EL REGISTRO", "ENLACE RECUPERADO", "ECOS EN ENSAMBLAJE", "RESTAURA EL ENLACE LOCAL", "RECUPERA EL DIAGNÓSTICO", "UNA SEÑAL CON TU NOMBRE", "PROTEGE LA COPIA LOCAL", "ACTIVA EL BOMBEO", "RECUPERA TU ADVERTENCIA", "LOS NOMBRES QUE QUEDAN", "PROTEGE SUS MEMORIAS", "ALIMENTA LA REFRIGERACIÓN", "SINCRONIZA EL NÚCLEO", "RESTAURA LA RED LOCAL", "LEE EL ÚLTIMO MENSAJE", "PEQUEÑAS PIEZAS, GRANDES RESPUESTAS" }[state.stage];
+    private string Title => new[] { "HABLA CON LUMA", "REVISA TU BATERÍA", "RECUPERA LA LUZ", "DESBLOQUEA LA SALIDA", "ABRE LA PUERTA", "LEE LA ADVERTENCIA", "PREPARA TU DEFENSA", "RECUPERA EL ACCESO", "RECOGE LOS COMPONENTES", "PRUEBA UNA INSTALACIÓN", "REGRESA CON LUMA", "RECUPERA EL REGISTRO", "ENLACE RECUPERADO", "ECOS EN ENSAMBLAJE", "RESTAURA EL ENLACE LOCAL", "RECUPERA EL DIAGNÓSTICO", "UNA SEÑAL CON TU NOMBRE", "PROTEGE LA COPIA LOCAL", "ACTIVA EL BOMBEO", "RECUPERA TU ADVERTENCIA", "LOS NOMBRES QUE QUEDAN", "PROTEGE SUS MEMORIAS", "ALIMENTA LA REFRIGERACIÓN", "SINCRONIZA EL NÚCLEO", "RESTAURA LA RED LOCAL", "LEE EL ÚLTIMO MENSAJE", "PEQUEÑAS PIEZAS, GRANDES RESPUESTAS" }[state.stage];
     private string Hint
     {
         get
         {
             switch (CurrentStep)
             {
-                case Step.Contact: return "Una unidad de mantenimiento sigue operativa. Acércate a BRIDA y pulsa E.";
+                case Step.Contact: return "Una unidad de mantenimiento sigue operativa. Acércate a LUMA y pulsa E.";
                 case Step.Recharge: return "Acércate a la estación del Taller. Pulsa E si necesitas recargar; si está llena, basta con comprobarla.";
                 case Step.Light: return !modules.Owned ? "Busca la linterna en el banco de herramientas y recógela con E." : !modules.Equipped ? "Pulsa Tab o I y equipa la linterna en uno de tus dos espacios." : "Cierra el panel y pulsa F para probar la linterna.";
                 case Step.Plate: return "Empuja la caja hasta la placa de carga pesada. Mantén R cerca de la caja si necesitas recolocarla.";
@@ -357,11 +357,11 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
                 case Step.Threat: return "Una unidad de seguridad bloquea la ruta exterior. Sigue el marcador ámbar, vigila tu batería y mantén la distancia.";
                 case Step.Loot: return "Acércate a las piezas luminosas de la unidad derrotada y pulsa E para recoger sus componentes.";
                 case Step.Install: return "Pulsa I, elige una pieza o núcleo y confirma un intento de instalación. El intento cuenta aunque falle.";
-                case Step.Return: return "Lleva el diagnóstico a BRIDA en el Taller. Pulsa E para hablar con ella.";
-                case Step.FinalRecord: return "BRIDA ha recuperado una clave local. Lee el registro de Mara en la terminal de la plataforma de salida.";
+                case Step.Return: return "Lleva el diagnóstico a LUMA en el Taller. Pulsa E para hablar con ella.";
+                case Step.FinalRecord: return "LUMA ha recuperado una clave local. Lee el registro de Mara en la terminal de la plataforma de salida.";
                 case Step.AssemblyPower: return "La reserva es de 3 unidades. En el tablero activa B, transporte (2 U), y C, seguridad (1 U). Deja A, prensa (3 U), apagado y confirma la distribución debajo de los selectores.";
                 case Step.AssemblyDiagnostic: return "El enlace local está aislado del Núcleo y las salidas vuelven a responder. Recupera el diagnóstico de Mara en la terminal T-04, junto a la línea de montaje.";
-                case Step.AssemblyComplete: return "El emisor de la advertencia figura como SCRAP. Busca la copia de contingencia en Reciclaje. J abre los registros; BRIDA sigue disponible en el Taller.";
+                case Step.AssemblyComplete: return "El emisor de la advertencia figura como SCRAP. Busca la copia de contingencia en Reciclaje. J abre los registros; LUMA sigue disponible en el Taller.";
                 case Step.RecyclingRelays: return "Reconecta los relés A y B en las plataformas tercera y sexta. Puedes hacerlo en cualquier orden. Se conservan conectados si caes o vuelves al Taller.";
                 case Step.RecyclingPump: return "Los dos relés protegen la copia. Sigue las plataformas hasta T-06, en la salida elevada, y pulsa E para iniciar el bombeo local.";
                 case Step.RecyclingRecord: return "El bombeo está activo. Vuelve a pulsar E en T-06 para recuperar el tramo que faltaba de tu advertencia.";
@@ -371,7 +371,7 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
                 case Step.CoreSequence: return "Activa A, refrigeración; C, estabilización; B, distribución. El panel norte y T-07 conservan el procedimiento. Un error solo reinicia la secuencia.";
                 case Step.CoreRestart: return "Las tres condiciones están listas. Confirma el reinicio seguro de la distribución local en T-08, al sur del reactor.";
                 case Step.CoreEpilogue: return "La energía vuelve sin borrar las memorias. Consulta otra vez T-08 para leer el último mensaje de Mara.";
-                case Step.StoryComplete: return "La red está a salvo. Puedes regresar con BRIDA, recuperar botín, buscar módulos y seguir explorando. J conserva los ocho registros.";
+                case Step.StoryComplete: return "La red está a salvo. Puedes regresar con LUMA, recuperar botín, buscar módulos y seguir explorando. J conserva los ocho registros.";
                 default: return "Sigue la ruta hasta Ensamblaje y consulta la terminal T-03. El diagnóstico de Mara continúa allí.";
             }
         }
@@ -396,7 +396,7 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
         get
         {
             string[] hints = {
-                "Busca a BRIDA junto al área de reparación.\nE · Hablar",
+                "Busca a LUMA junto al área de reparación.\nE · Hablar",
                 "Visita la estación del Taller.\nE · Recargar si lo necesitas",
                 !modules || !modules.Owned ? "Recoge la linterna del banco.\nE · Recoger" : !modules.Equipped ? "I o Tab · Equipa la linterna\nen uno de tus dos espacios" : "Cierra el panel y pulsa F\npara probar la linterna",
                 "Empuja la caja hasta la placa marcada.\nMantén R cerca para recolocarla",
@@ -406,7 +406,7 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
                 "Sigue el marcador del exterior.\nDerrota a la unidad de seguridad",
                 "Recoge una pieza de la unidad vencida.\nE · Recuperar componentes",
                 "I · Elige una pieza y confirma.\nEl intento cuenta aunque falle",
-                "Vuelve al Taller y habla con BRIDA.\nE · Hablar",
+                "Vuelve al Taller y habla con LUMA.\nE · Hablar",
                 "Terminal T-02, plataforma de salida.\nE · Leer la nota de Mara",
                 "Próximo destino: Ensamblaje.\nJ · Registros recuperados",
                 "Viaja a Ensamblaje y consulta T-03.\nE · Leer el informe local",
@@ -422,7 +422,7 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
                 "Orden: A > C > B · Avance: " + CoreSequenceProgress + "/3\nE · Activar relé / J · Procedimiento",
                 "T-08 · Sur del reactor.\nE · Confirmar reinicio seguro",
                 "Vuelve a consultar T-08.\nE · Leer el último mensaje",
-                "Historia completada · Exploración libre.\nBRIDA te espera / J · Archivo"
+                "Historia completada · Exploración libre.\nLUMA te espera / J · Archivo"
             };
             return hints[state.stage];
         }
