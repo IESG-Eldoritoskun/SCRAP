@@ -27,7 +27,9 @@ public sealed class ScrapRobotHealthGraphic : MonoBehaviour
         var contour = new[] { new Vector2(-1.28f,-.29f),new Vector2(-1.17f,-.40f),new Vector2(1.17f,-.40f),
             new Vector2(1.28f,-.29f),new Vector2(1.28f,.29f),new Vector2(1.17f,.40f),new Vector2(-1.17f,.40f),new Vector2(-1.28f,.29f) };
         Polygon(contour, ScrapUiTheme.Alpha(ScrapUiTheme.Panel,.96f));
-        for(int i=0;i<contour.Length;i++) Line(contour[i],contour[(i+1)%contour.Length],boss?ScrapUiTheme.Amber:ScrapUiTheme.Border,.009f);
+        Color metal = boss ? ScrapUiTheme.Amber : ScrapUiTheme.Border;
+        for(int i=0;i<contour.Length;i++) Line(contour[i],contour[(i+1)%contour.Length],metal,.017f);
+        Line(contour[5],contour[4],ScrapUiTheme.Alpha(ScrapUiTheme.Text,.35f),.007f);
         Rect(-1.17f,.19f,1.17f,.205f,ScrapUiTheme.Alpha(ScrapUiTheme.Border,.45f));
         Rect(-1.17f,.355f,-.78f,.37f,accent);
         Line(new Vector2(-1.28f,.13f),new Vector2(-1.28f,-.18f),accent,.028f);
