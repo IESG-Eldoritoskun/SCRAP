@@ -17,15 +17,20 @@ public sealed class ScrapServiceRobot : MonoBehaviour
     private Quaternion rotation;
     private ScrapFirstPersonPlayer player;
     private bool animatedVisual;
+    private ScrapCivilianRobot civilian;
     private void Start()
     {
+        ScrapRobotWorld.Active?.RegisterService(this);
+        civilian=GetComponent<ScrapCivilianRobot>();
         if(visual){rest=visual.localPosition;rotation=visual.localRotation;animatedVisual=visual.GetComponent<ScrapRobotVisualMotion>();}
         player=FindAnyObjectByType<ScrapFirstPersonPlayer>();
         agent=GetComponent<NavMeshAgent>();
     }
     private void Update()
     {
-        UpdatePatrol();
+        if(!player)player=FindAnyObjectByType<ScrapFirstPersonPlayer>();
+        if(!civilian)civilian=GetComponent<ScrapCivilianRobot>();
+        if(!civilian||!civilian.Respond(player))UpdatePatrol();
         if(visual&&!animatedVisual){visual.localPosition=rest+Vector3.up*(hover?Mathf.Sin(Time.time*1.2f)*.045f:0);visual.localRotation=rotation*Quaternion.Euler(0,Mathf.Sin(Time.time*.35f)*8,0);}
         if(label && GetComponent<ScrapRobotCombatReadout>()) label.gameObject.SetActive(false);
         else if(label&&Camera.main)

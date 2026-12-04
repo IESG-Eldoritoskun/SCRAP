@@ -80,6 +80,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         if(!battery.TrySpend(cost*robot.EnergyMultiplier)){modules.ShowWorldNotice("ENERGÍA INSUFICIENTE · Recarga antes de usar el módulo");return false;}
         if(health.IsDead)return false;
         readyAt[(int)ability] = Time.time + DelayAtLevel(cooldown, robot.Level(ability));
+        ScrapRobotWorld.Active?.NoteCombat();
         return true;
     }
     public bool UseSlot(int index)
@@ -287,7 +288,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
         {
             if(hit.transform.IsChildOf(transform))continue;
             var panel=hit.collider.GetComponent<ScrapBarrierPanel>();if(panel&&panel.AllowsPlayerShot(aim.transform.position))continue;
-            var enemy=hit.transform.GetComponentInParent<ScrapEnemyVitality>();if(enemy)TargetInfo=(enemy.Heavy?"PESADO":"DRON")+" · "+Mathf.CeilToInt(enemy.Current)+" / "+enemy.maximum+(enemy.Heavy?" · Núcleo vulnerable tras atacar":"");
+            var enemy=hit.transform.GetComponentInParent<ScrapEnemyVitality>();if(enemy){var civilian=enemy.GetComponent<ScrapCivilianRobot>();TargetInfo=(civilian?civilian.Essential?"MISIÓN / PROTEGIDA":"NO HOSTIL / SERVICIO":enemy.Heavy?"PESADO":"DRON")+" · "+Mathf.CeilToInt(enemy.Current)+" / "+enemy.maximum+(enemy.Heavy?" · Núcleo vulnerable tras atacar":"");}
             break;
         }
     }

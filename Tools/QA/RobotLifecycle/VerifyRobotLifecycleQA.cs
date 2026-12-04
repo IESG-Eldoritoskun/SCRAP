@@ -1,0 +1,44 @@
+if(!Application.isPlaying||!ScrapSaveSystem.Active||!ScrapSaveSystem.Active.IsReady||!System.IO.Path.GetFullPath(ScrapSaveSystem.SavePath).StartsWith(System.IO.Path.GetFullPath("Library/SCRAP_QA/RobotLifecycle/Save")+System.IO.Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new System.Exception("Only run against the isolated RobotLifecycle QA save");
+if(!Application.isPlaying)throw new System.Exception("Play required");
+var checks=new System.Collections.Generic.List<string>();
+void Check(bool ok,string name){if(!ok)throw new System.Exception("FAIL: "+name);checks.Add(name);System.IO.File.WriteAllText("Library/SCRAP_QA/RobotLifecycle/checks.json",Newtonsoft.Json.JsonConvert.SerializeObject(checks));}
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var player=UnityEngine.Object.FindAnyObjectByType<ScrapFirstPersonPlayer>();var world=player.GetComponent<ScrapRobotWorld>();world.enabled=false;Time.timeScale=0;
+var view=player.GetComponentInChildren<Camera>();view.enabled=false;
+var tick=typeof(ScrapRobotLifecycle).GetMethod("Tick",flags);var read=typeof(ScrapRobotLifecycle).GetMethod("Read",flags);
+bool Tick(ScrapRobotLifecycle life,float seconds,Vector3 position,bool clear)=>(bool)tick.Invoke(life,new object[]{seconds,position,clear});
+var all=world.Units.Where(l=>l).ToArray();
+var enemy=all.First(l=>l.CanRespawn&&l.gameObject.activeInHierarchy&&l.name.Contains("Scout")&&l.gameObject.scene.name=="Exterior_Fabrica");var vitality=enemy.GetComponent<ScrapEnemyVitality>();var id=enemy.GetComponent<ScrapPersistentId>().id;
+try{
+Check(all.Select(l=>l.GetComponent<ScrapPersistentId>().id).Distinct().Count()==all.Length,"Unique persistent robot IDs");
+Check(UnityEngine.Object.FindObjectsByType<ScrapServiceRobot>(FindObjectsInactive.Include).All(s=>s.GetComponent<ScrapCivilianRobot>()&&s.GetComponent<ScrapEnemyVitality>()),"All service units are damageable");
+vitality.TakeDamage(10000,enemy.transform.position);Check(vitality.IsDefeated&&!enemy.gameObject.activeSelf&&enemy.Pending&&Mathf.Abs(enemy.Remaining-600)<.1f,"Common enemy death starts 600-second timer");
+int loot=ScrapLostLoot.Active.Count(c=>c.SourceId==id);
+var far=enemy.Home+Vector3.forward*150;
+Check(!Tick(enemy,599,far,true)&&enemy.Remaining>0,"No early respawn at 599 seconds");
+Check(!Tick(enemy,1,enemy.Home+Vector3.right*10,true)&&enemy.Remaining==0,"Player proximity blocks respawn");
+Check(!Tick(enemy,0,far,false),"Combat blocks ready respawn");
+var agent=enemy.GetComponent<UnityEngine.AI.NavMeshAgent>();var focus=enemy.Home+Vector3.up*Mathf.Max(.5f,agent.height*.5f);view.transform.SetPositionAndRotation(focus+new Vector3(0,80,-120),Quaternion.LookRotation(new Vector3(0,-80,120)));view.enabled=true;
+Check(!Physics.Linecast(view.transform.position,focus,~0,QueryTriggerInteraction.Ignore),"Visibility test has a clear line of sight");
+Check(!Tick(enemy,0,far,true),"Visible spawn point blocks respawn");view.enabled=false;
+Check(Tick(enemy,0,far,true)&&enemy.gameObject.activeSelf&&!enemy.Pending&&Mathf.Abs(vitality.Current-vitality.maximum)<.01f,"Distant hidden enemy respawns at full health");
+Check((enemy.transform.position-enemy.Home).sqrMagnitude<10&&agent.isOnNavMesh,"Respawn returns to valid home navigation");
+Check(ScrapLostLoot.Active.Count(c=>c.SourceId==id)==loot,"Respawn creates no extra reward drops");
+vitality.TakeDamage(10000,enemy.transform.position);Tick(enemy,123,far,true);
+var station=ScrapChargingStation.ActiveStations.First(s=>{var c=s.GetComponentInParent<ScrapCivilianRobot>();return c&&!c.Essential;});var civilian=station.GetComponentInParent<ScrapCivilianRobot>();var cv=civilian.GetComponent<ScrapEnemyVitality>();
+float hp=cv.Current;cv.TakeDamage(10,cv.transform.position);Check(cv.Current<hp&&civilian.Distrust&&!station.Available,"Attacked charger loses health, trust and service");
+var grouped=UnityEngine.Object.FindObjectsByType<ScrapCivilianRobot>().First(c=>!c.Essential&&c.GetComponent<ScrapServiceRobot>().group!=null);grouped.GetComponent<ScrapEnemyVitality>().TakeDamage(1,grouped.transform.position);
+var group=grouped.GetComponent<ScrapServiceRobot>().group;Check(group.members.Where(m=>m&&m.GetComponent<ScrapCivilianRobot>()).All(m=>m.GetComponent<ScrapCivilianRobot>().Distrust),"Friendly group shares permanent loss of trust");
+cv.TakeDamage(10000,cv.transform.position);var civilLife=civilian.GetComponent<ScrapRobotLifecycle>();Check(cv.IsDefeated&&!civilLife.Pending&&!Tick(civilLife,100000,far,true),"Destroyed civilians never respawn");
+var drops=ScrapLostLoot.Active.Where(c=>c.SourceId==civilian.GetComponent<ScrapPersistentId>().id).ToArray();Check(drops.Length==1&&drops[0].Contents.All(s=>s.item.rarity==ScrapRarity.Common||s.item.rarity==ScrapRarity.Uncommon),"Civilian drops one basic component");
+var luma=UnityEngine.Object.FindObjectsByType<ScrapCivilianRobot>().First(c=>c.Essential);var lv=luma.GetComponent<ScrapEnemyVitality>();lv.TakeDamage(100000,lv.transform.position);Check(lv.Current>=1&&!lv.IsDefeated&&luma.gameObject.activeSelf&&luma.ServiceAvailable,"LUMA mission protection prevents story lockout");
+Check(all.Where(l=>l.GetComponentInParent<ScrapZoneBossEncounter>(true)).All(l=>!l.CanRespawn),"Bosses excluded from respawn");
+var mission=all.First(l=>l.GetComponent<ScrapPersistentId>().id==ScrapWorkshopStory.Active.missionEnemyId);Check(!mission.CanRespawn,"Story target excluded from respawn");
+ScrapSaveSystem.Active.SaveNow();var saved=ScrapSaveSystem.ReadFile();var record=saved.world.Single(e=>e.id==id);Check(record.robotStateKnown&&record.respawnPending&&Mathf.Abs(record.respawnRemaining-477)<.1f,"Remaining respawn time persisted in save");
+Check(saved.world.Single(e=>e.id==civilian.GetComponent<ScrapPersistentId>().id).civilianDistrust,"Civilian distrust persisted in save");
+int caches=saved.caches.Count;read.Invoke(enemy,new object[]{new ScrapSaveData.Entity{active=true,hp=vitality.maximum,robotStateKnown=true}});Check(!enemy.Pending,"Restore setup clears pending state");
+typeof(ScrapSaveSystem).GetMethod("Restore",flags).Invoke(ScrapSaveSystem.Active,new object[]{saved});Check(enemy.Pending&&Mathf.Abs(enemy.Remaining-477)<.1f&&vitality.IsDefeated,"Loading restores pending timer and defeated enemy");Check(!station.gameObject.activeInHierarchy&&civilian.Distrust,"Loading preserves destroyed civilian and consequences");Check(ScrapLostLoot.Active.Count(c=>c&&c.gameObject.activeInHierarchy)==caches,"Loading does not duplicate loot");
+read.Invoke(enemy,new object[]{new ScrapSaveData.Entity{active=false,hp=0}});Check(enemy.Pending&&enemy.Remaining==600,"Legacy defeated enemies migrate with full grace timer");
+read.Invoke(civilLife,new object[]{new ScrapSaveData.Entity{active=true,hp=0}});Check(cv.Current==cv.maximum&&civilian.gameObject.activeSelf&&!civilLife.Pending,"Legacy service saves do not kill newly damageable units");
+System.IO.File.WriteAllText("Library/SCRAP_QA/RobotLifecycle/result.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{passed=checks.Count,checks,units=all.Length,civilianCount=all.Count(l=>l.GetComponent<ScrapCivilianRobot>())}));return "PASS "+checks.Count;
+}catch(System.Exception e){System.IO.File.WriteAllText("Library/SCRAP_QA/RobotLifecycle/failure.txt",e.ToString());return e.ToString();}

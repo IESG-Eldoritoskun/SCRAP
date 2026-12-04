@@ -50,6 +50,7 @@ public static class ScrapRobotProportionPass
             case ScrapRobotVisualMotion.Kind.Charger:return 1.7f;
             case ScrapRobotVisualMotion.Kind.Transporter:return 1.35f;
             case ScrapRobotVisualMotion.Kind.Sentinel:return 1.8f;
+            case ScrapRobotVisualMotion.Kind.Tuerca:return .45f;
             default:return 1.2f;
         }
     }
@@ -74,7 +75,8 @@ public static class ScrapRobotProportionPass
         var before=Geometry(m.transform,space);float measure=Flying(m.kind)?Mathf.Max(before.size.x,before.size.z):before.size.y;
         m.transform.localScale*=Target(m.kind)/Mathf.Max(.01f,measure);
         m.stature=Flying(m.kind)?Geometry(m.transform,space).size.y:Target(m.kind);
-        m.quadrupedStride=.44f;m.quadrupedStepHeight=.12f;
+        m.quadrupedStride=m.kind==ScrapRobotVisualMotion.Kind.Tuerca?.12f:.44f;
+        m.quadrupedStepHeight=m.kind==ScrapRobotVisualMotion.Kind.Tuerca?.025f:.12f;
         Controller(m);EditorUtility.SetDirty(m);
     }
     static void Controller(ScrapRobotVisualMotion m)

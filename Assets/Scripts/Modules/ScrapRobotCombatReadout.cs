@@ -13,6 +13,7 @@ public sealed class ScrapRobotCombatReadout : MonoBehaviour
     private ScrapDroneEnemy drone;
     private ScrapMeleeStrike melee;
     private ScrapServiceRobot service;
+    private ScrapCivilianRobot civilian;
     private ScrapSentinelRobot sentinel;
     private ScrapZoneBossEncounter encounter;
     private ScrapRobotVisualMotion motion;
@@ -38,6 +39,7 @@ public sealed class ScrapRobotCombatReadout : MonoBehaviour
         vitality = GetComponent<ScrapEnemyVitality>();
         heavy = GetComponent<ScrapHeavyRobotEnemy>(); drone = GetComponent<ScrapDroneEnemy>();
         melee = GetComponent<ScrapMeleeStrike>(); service = GetComponent<ScrapServiceRobot>();
+        civilian = GetComponent<ScrapCivilianRobot>();
         sentinel = GetComponent<ScrapSentinelRobot>(); encounter = GetComponentInParent<ScrapZoneBossEncounter>();
         motion = GetComponentInChildren<ScrapRobotVisualMotion>();
         if (motion && motion.animator && motion.animator.isHuman) head = motion.animator.GetBoneTransform(HumanBodyBones.Head);
@@ -62,6 +64,7 @@ public sealed class ScrapRobotCombatReadout : MonoBehaviour
             case ScrapRobotVisualMotion.Kind.Charger: return "ESTACIÓN MÓVIL";
             case ScrapRobotVisualMotion.Kind.Transporter: return "TRANSPORTADOR";
             case ScrapRobotVisualMotion.Kind.Sentinel: return "CENTINELA";
+            case ScrapRobotVisualMotion.Kind.Tuerca: return "TUERCA / RECOLECTOR";
             default: return "DRON REPARADOR";
         }
     }
@@ -71,6 +74,8 @@ public sealed class ScrapRobotCombatReadout : MonoBehaviour
 
     private void LateUpdate()
     {
+        if(!vitality)vitality=GetComponent<ScrapEnemyVitality>();
+        if(service&&!civilian)civilian=GetComponent<ScrapCivilianRobot>();
         if (!player)
         {
             player = FindAnyObjectByType<ScrapFirstPersonPlayer>();
@@ -168,6 +173,7 @@ public sealed class ScrapRobotCombatReadout : MonoBehaviour
         value.text = vitality ? Mathf.CeilToInt(vitality.Current) + " / " + vitality.maximum.ToString("0") : "EN LÍNEA";
         string state = vitality && vitality.IsStunned ? "ATURDIDO" : heavy ? heavy.State : drone ? drone.State : sentinel ? "ALARMA DE PATRULLA" : "SERVICIO";
         if (service) state = motion && motion.kind == ScrapRobotVisualMotion.Kind.Charger ? "RECARGA DISPONIBLE" : "SISTEMAS OPERATIVOS";
+        if(civilian&&civilian.Distrust)state=civilian.Essential?"PROTECCIÓN DE MISIÓN / AUTORREPARACIÓN":"CONFIANZA PERDIDA / SERVICIO RETIRADO";
         bool preparing = (heavy && heavy.IsPreparing) || (melee && melee.IsPreparing) || (drone && drone.IsPreparing);
         detail.color = preparing ? ScrapUiTheme.Amber : vitality && fraction <= .25f ? ScrapUiTheme.Danger : ScrapUiTheme.Muted;
         detail.text = state + "  /  " + Vector3.Distance(player.transform.position, transform.position).ToString("0") + " m";
