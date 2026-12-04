@@ -111,21 +111,21 @@ public sealed class ScrapWorldBoundary : MonoBehaviour
     {
         var root=new GameObject("SCRAP · Aviso de límite",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler));root.transform.SetParent(transform,false);
         var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=35;
-        var scaler=root.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1920,1080);scaler.matchWidthOrHeight=.5f;
-        var rect=Rect("Advertencia de exploración",root.transform,new Vector2(510,116),new Vector2(0,-145));rect.anchorMin=rect.anchorMax=new Vector2(.5f,1);panel=rect.gameObject;
-        frame=panel.AddComponent<ScrapHudGraphic>();frame.shape=ScrapHudGraphic.Shape.Frame;frame.color=ScrapUiTheme.Alpha(ScrapUiTheme.Panel,.9f);frame.cut=10;frame.raycastTarget=false;
-        title=Text("Título",new Vector2(480,30),new Vector2(0,31),23,ScrapUiTheme.Heading);
-        description=Text("Indicaciones",new Vector2(480,48),new Vector2(0,-8),17,ScrapUiTheme.Body);
-        progress=Rect("Tiempo restante",panel.transform,new Vector2(462,4),new Vector2(0,-45)).gameObject.AddComponent<Image>();
+        ScrapUiTheme.ConfigureScale(root.GetComponent<CanvasScaler>());
+        var rect=Rect("Advertencia de exploración",root.transform,new Vector2(560,146),new Vector2(0,-148));rect.anchorMin=rect.anchorMax=new Vector2(.5f,1);panel=rect.gameObject;
+        frame=panel.AddComponent<ScrapHudGraphic>();frame.shape=ScrapHudGraphic.Shape.MaintenancePlate;frame.color=ScrapUiTheme.Alpha(ScrapUiTheme.Panel,.96f);frame.raycastTarget=false;
+        title=Text("Título",new Vector2(520,41),new Vector2(0,42),30,ScrapUiTheme.Heading);
+        description=Text("Indicaciones",new Vector2(520,60),new Vector2(0,-14),24,ScrapUiTheme.Body);
+        progress=Rect("Tiempo restante",panel.transform,new Vector2(510,4),new Vector2(0,-58)).gameObject.AddComponent<Image>();
         progress.raycastTarget=false;
     }
     private void Show(bool returned)
     {
         if(!panel)BuildView();panel.SetActive(true);
         var color=returned?ScrapUiTheme.Teal:ScrapUiTheme.Amber;title.color=frame.accent=frame.outline=color;frame.SetVerticesDirty();
-        title.text=returned?"REGRESO A ZONA SEGURA":"LÍMITE DEL SECTOR";
-        description.text=returned?"Has vuelto al área explorable.\nTu equipo y botín se conservan.":"Regresa a la zona explorada.\nRetorno automático en "+Mathf.CeilToInt(Remaining)+" s";
-        progress.color=color;progress.rectTransform.sizeDelta=new Vector2(462*(returned?1:Remaining/returnDelay),4);
+        title.text=returned?"De vuelta en zona segura":"Límite del mapa";
+        description.text=returned?"Tu equipo y tu botín están a salvo.":"Date la vuelta. Volverás a la zona segura en "+Mathf.CeilToInt(Remaining)+" s.";
+        progress.color=color;progress.rectTransform.sizeDelta=new Vector2(510*(returned?1:Remaining/returnDelay),4);
     }
     private void OnDisable(){if(panel)panel.SetActive(false);IsWarning=false;Remaining=returnDelay;}
 }
