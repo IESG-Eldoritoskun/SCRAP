@@ -18,6 +18,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     public Light statusLight;
     public ScrapRobotGroup group;
     private NavMeshAgent agent;
+    private NavMeshPath path;
     private CharacterController playerCollider;
     private ScrapFirstPersonPlayer player;
     private ScrapRobotModules modules;
@@ -35,9 +36,18 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     public void Alert(Vector3 position){lastKnown=position;lastSeen=Time.time;if(group)group.ReportContact(position);}
     private void Start()
     {
+        path = new NavMeshPath();
         agent=GetComponent<NavMeshAgent>();home=transform.position;
+        chaseSpeed = Mathf.Clamp(chaseSpeed * 1.36f, 4.15f, 5.2f);
+        patrolSpeed *= 1.18f;
+        detectionDistance += 3f;
+        loseDistance = Mathf.Max(loseDistance + 6f, detectionDistance + 3f);
+        attackInterval = Mathf.Max(.65f, attackInterval * .70f);
+        batteryDamage *= 1.45f;
+        windup = Mathf.Max(.6f, windup * .85f);
+        if (melee) melee.recovery = Mathf.Max(.4f, melee.recovery * .75f);
         agent.stoppingDistance=Mathf.Min(agent.stoppingDistance,Mathf.Max(.1f,attackDistance-.4f));
-        if(NavMesh.SamplePosition(home,out var hit,3,agent.areaMask))agent.Warp(hit.position);
+        if (!agent.isOnNavMesh && NavMesh.SamplePosition(home, out var hit, 3f, NavigationFilter)) agent.Warp(hit.position);
         if(patrolPoints==null||patrolPoints.Length==0)patrolPoints=new[]{home};
     }
     private bool ClearSight()
@@ -54,10 +64,11 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
         }
         return true;
     }
+    private NavMeshQueryFilter NavigationFilter => new() { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask };
+
     private bool Go(Vector3 destination)
     {
-        if(!NavMesh.SamplePosition(destination,out var hit,2,agent.areaMask))return false;
-        var path=new NavMeshPath();
+        if(!NavMesh.SamplePosition(destination,out var hit,2f,NavigationFilter))return false;
         if(!agent.CalculatePath(hit.position,path)||path.status!=NavMeshPathStatus.PathComplete)return false;
         agent.isStopped=false;agent.SetPath(path);return true;
     }
@@ -69,7 +80,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
         {
             if(Time.time<nextThink)return;
             nextThink=Time.time+1f;
-            if(NavMesh.SamplePosition(transform.position,out var recovery,3f,agent.areaMask))agent.Warp(recovery.position);
+            if(NavMesh.SamplePosition(transform.position,out var recovery,3f,NavigationFilter))agent.Warp(recovery.position);
             if(!agent.isOnNavMesh){State="SIN RUTA";return;}
         }
         if(!player)
@@ -105,7 +116,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
         float detect=player.IsCrouched?detectionDistance*.6f:detectionDistance;
         if(sight&&(distance<detect||State=="PERSECUCIÓN"||State=="ATAQUE")){lastSeen=Time.time;lastKnown=player.transform.position;if(group)group.ReportContact(lastKnown);}
         if(group&&group.GetContact(out var shared)){lastKnown=shared;lastSeen=group.ContactTime;}
-        bool pursue=inTerritory&&distance<loseDistance&&Time.time-lastSeen<3f;
+        bool pursue=inTerritory&&distance<loseDistance&&Time.time-lastSeen<ScrapRobotGroup.ContactMemorySeconds;
         var horizontal=player.transform.position-transform.position;horizontal.y=0;
         bool inAttackRange=horizontal.magnitude<=attackDistance&&Mathf.Abs(player.transform.position.y-transform.position.y)<=1.4f;
         if(pursue&&sight&&inAttackRange)
@@ -121,7 +132,11 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
         else if(pursue)
         {
             State="PERSECUCIÓN";agent.speed=chaseSpeed;
-            if(!Go(group?group.PursuitDestination(agent,lastKnown):lastKnown))lastSeen=-100;
+            if (group)
+            {
+                if (!Go(group.PursuitDestination(agent, lastKnown))) Go(lastKnown);
+            }
+            else Go(lastKnown);
         }
         else
         {

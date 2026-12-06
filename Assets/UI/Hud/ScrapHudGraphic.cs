@@ -6,7 +6,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(CanvasRenderer))]
 public sealed class ScrapHudGraphic : MaskableGraphic
 {
-    public enum Shape { Frame, Segment, Battery, Gear, Reticle, Diamond, Key, Flashlight, Shield }
+    public enum Shape { Frame, Segment, Battery, Gear, Reticle, Diamond, Key, Flashlight, Shield, MaintenancePlate, Meter, AimDot, WaypointArrow }
     public Shape shape;
     public Color outline = new Color(.82f,.77f,.57f,1);
     public Color accent = new Color(.1f,.85f,.72f,1);
@@ -19,6 +19,32 @@ public sealed class ScrapHudGraphic : MaskableGraphic
         vh.Clear(); var r=rectTransform.rect;
         int iconIndex = ScrapIconAtlas.Hud(shape);
         if (iconIndex >= 0 && ScrapIconAtlas.Texture) { ScrapIconAtlas.Draw(vh, r, iconIndex, color.a); return; }
+        if (shape == Shape.Meter)
+        {
+            if (r.width > 0 && r.height > 0)
+            {
+                float slope = Mathf.Min(r.width * .25f, 6);
+                Polygon(vh, new[] { new Vector2(r.xMin, r.yMin), new Vector2(r.xMax - slope, r.yMin),
+                    new Vector2(r.xMax, r.yMax), new Vector2(r.xMin + slope, r.yMax) }, color);
+            }
+            return;
+        }
+        if (shape == Shape.WaypointArrow)
+        {
+            Vector2 Point(float x, float y) => r.center + new Vector2(x * r.width, y * r.height);
+            var tip = Point(0, .46f);
+            var left = Point(-.4f, -.32f);
+            var right = Point(.4f, -.32f);
+            var notch = Point(0, -.15f);
+            Polygon(vh, new[] { left, notch, tip }, color);
+            Polygon(vh, new[] { notch, right, tip }, Color.Lerp(color, Color.black, .18f));
+            return;
+        }
+        if (shape == Shape.AimDot)
+        {
+            DrawAimReticle(vh, r.center, Mathf.Min(r.width, r.height) / 34f);
+            return;
+        }
         if(shape==Shape.Shield)
         {
             var c=r.center;float s=Mathf.Min(r.width,r.height)/100f;
@@ -43,20 +69,76 @@ public sealed class ScrapHudGraphic : MaskableGraphic
         if(shape==Shape.Diamond){var c=r.center;float s=r.width*.45f;var p=new[]{c+Vector2.up*s,c+Vector2.right*s,c+Vector2.down*s,c+Vector2.left*s};for(int i=0;i<4;i++)Line(vh,p[i],p[(i+1)%4],outline,2.5f);return;}
         if(shape==Shape.Gear){var c=r.center;float radius=r.width*.46f;for(int i=0;i<48;i++){float a=i*Mathf.PI/24,b=(i+1)*Mathf.PI/24;float ra=radius*(i%4<2?1:.8f),rb=radius*((i+1)%4<2?1:.8f);Line(vh,c+new Vector2(Mathf.Sin(a),Mathf.Cos(a))*ra,c+new Vector2(Mathf.Sin(b),Mathf.Cos(b))*rb,outline,2);}return;}
         if(shape==Shape.Battery){float x=r.xMin+r.width*.18f,w=r.width*.64f;var box=new Rect(x,r.yMin+2,w,r.height-8);Stroke(vh,box,outline,1.6f);Line(vh,new Vector2(x+w*.3f,r.yMax-2),new Vector2(x+w*.7f,r.yMax-2),outline,3);var c=r.center;Polygon(vh,new[]{c+new Vector2(4,15),c+new Vector2(-9,-3),c+new Vector2(0,-3),c+new Vector2(-4,-17),c+new Vector2(10,4),c+new Vector2(1,4)},accent);return;}
-        float k=Mathf.Min(cut,Mathf.Min(r.width,r.height)*.25f);
-        var points=new[]{new Vector2(r.xMin+k,r.yMin),new Vector2(r.xMax-k,r.yMin),new Vector2(r.xMax,r.yMin+k),new Vector2(r.xMax,r.yMax-k),new Vector2(r.xMax-k,r.yMax),new Vector2(r.xMin+k,r.yMax),new Vector2(r.xMin,r.yMax-k),new Vector2(r.xMin,r.yMin+k)};
-        var fill=Color.Lerp(ScrapUiTheme.PanelColor(color),ScrapUiTheme.Alpha(ScrapUiTheme.Raised,color.a),interaction*.6f);
-        var edge=Color.Lerp(ScrapUiTheme.StrokeColor(outline),ScrapUiTheme.Leaf,interaction*.8f);
-        Polygon(vh,points,fill);
-        for(int i=0;i<points.Length;i++)Line(vh,points[i],points[(i+1)%points.Length],edge,shape==Shape.Key?1.8f:1.4f);
-        if(fill.a>.05f)
-        {
-            Line(vh,new Vector2(r.xMin+k+2,r.yMax-2),new Vector2(r.xMax-k-2,r.yMax-2),new Color(.8f,.87f,1f,.12f*fill.a),1.5f);
-            Line(vh,new Vector2(r.xMin+k+2,r.yMin+2),new Vector2(r.xMax-k-2,r.yMin+2),new Color(0,0,0,.24f*fill.a),3);
-        }
-        if(details&&shape==Shape.Frame)
-            Line(vh,new Vector2(r.xMin+k+7,r.yMax-5),new Vector2(r.xMin+k+40,r.yMax-5),ScrapUiTheme.TextColor(accent),3);
+        DrawPlate(vh, r);
     }
+
+    private void DrawAimReticle(VertexHelper vh, Vector2 center, float scale)
+    {
+        var shadow = new Color(.025f, .03f, .035f, .92f);
+        for (int i = 0; i < 4; i++)
+        {
+            // Four short sight marks leave the center clear around the diamond.
+            float angle = i * Mathf.PI * .5f;
+            var axis = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+            var inner = center + axis * (8f * scale);
+            var outer = center + axis * (14f * scale);
+            Line(vh, inner - axis * scale, outer + axis * scale, shadow, 4.6f * scale);
+            Line(vh, inner, outer, outline, 2.1f * scale);
+        }
+
+        void Diamond(float radius, Color tint)
+        {
+            float size = radius * scale;
+            Polygon(vh, new[] { center + Vector2.up * size, center + Vector2.right * size,
+                center + Vector2.down * size, center + Vector2.left * size }, tint);
+        }
+
+        Diamond(4.8f, shadow);
+        Diamond(3.1f, accent);
+    }
+
+    private void DrawPlate(VertexHelper vh, Rect bounds)
+    {
+        float smallSide = Mathf.Min(bounds.width, bounds.height);
+        if (smallSide <= 0) return;
+        bool key = shape == Shape.Key;
+        float bevel = Mathf.Clamp(shape == Shape.MaintenancePlate ? 15 : cut, 0, smallSide * .25f);
+        float rim = Mathf.Min(key ? 2 : 4, smallSide * .13f);
+        var fill = Color.Lerp(ScrapUiTheme.PanelColor(color), ScrapUiTheme.Alpha(ScrapUiTheme.Raised, color.a), interaction * .65f);
+        var edge = Color.Lerp(ScrapUiTheme.StrokeColor(outline), ScrapUiTheme.Amber, interaction * .92f);
+        var outer = BeveledCorners(bounds, bevel);
+        if (fill.a <= .025f)
+        {
+            for (int i = 0; i < outer.Length; i++) Line(vh, outer[i], outer[(i + 1) % outer.Length], edge, rim);
+            return;
+        }
+
+        var inner = Rect.MinMaxRect(bounds.xMin + rim, bounds.yMin + rim, bounds.xMax - rim, bounds.yMax - rim);
+        var face = BeveledCorners(inner, Mathf.Max(0, bevel - rim * .75f));
+        Polygon(vh, face, fill);
+        for (int i = 0; i < outer.Length; i++)
+        {
+            int next = (i + 1) % outer.Length;
+            Polygon(vh, new[] { outer[i], outer[next], face[next], face[i] }, edge);
+        }
+        Line(vh, outer[5], outer[4], new Color(.86f, .82f, .71f, .46f * edge.a), Mathf.Min(1.5f, rim * .55f));
+        Line(vh, outer[0], outer[1], new Color(0, 0, 0, .45f * edge.a), Mathf.Min(2f, rim * .75f));
+        if ((!key && details) || interaction > .05f)
+        {
+            var start = face[6] + Vector2.right * 2;
+            float height = Mathf.Min(18, Mathf.Max(0, face[6].y - face[7].y - 2));
+            Color mark = Color.Lerp(ScrapUiTheme.TextColor(accent), ScrapUiTheme.Amber, interaction);
+            Line(vh, start, start + Vector2.down * height, mark, Mathf.Min(3, rim * 1.5f));
+        }
+    }
+    private static Vector2[] BeveledCorners(Rect r, float bevel)
+    {
+        return new[] { new Vector2(r.xMin + bevel, r.yMin), new Vector2(r.xMax - bevel, r.yMin),
+            new Vector2(r.xMax, r.yMin + bevel), new Vector2(r.xMax, r.yMax - bevel),
+            new Vector2(r.xMax - bevel, r.yMax), new Vector2(r.xMin + bevel, r.yMax),
+            new Vector2(r.xMin, r.yMax - bevel), new Vector2(r.xMin, r.yMin + bevel) };
+    }
+
     public static void Polygon(VertexHelper vh, Vector2[] points, Color tint)
     {int start=vh.currentVertCount;foreach(var p in points)vh.AddVert(p,tint,Vector2.zero);for(int i=1;i<points.Length-1;i++)vh.AddTriangle(start,start+i,start+i+1);}
     public static void Line(VertexHelper vh,Vector2 a,Vector2 b,Color tint,float width)

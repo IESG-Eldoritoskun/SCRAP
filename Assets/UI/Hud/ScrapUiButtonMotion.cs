@@ -14,7 +14,10 @@ public sealed class ScrapUiButtonMotion : MonoBehaviour, IPointerEnterHandler, I
     private float emphasis;
     private void Awake()
     {
-        button = GetComponent<Button>(); frame = GetComponent<ScrapHudGraphic>(); rest = transform.localScale;
+        button = GetComponent<Button>();
+        frame = button ? button.targetGraphic as ScrapHudGraphic : null;
+        if (!frame) frame = GetComponent<ScrapHudGraphic>();
+        rest = transform.localScale;
         group = GetComponent<CanvasGroup>(); if (!group) group = gameObject.AddComponent<CanvasGroup>();
         initialized = true;
     }
@@ -28,7 +31,7 @@ public sealed class ScrapUiButtonMotion : MonoBehaviour, IPointerEnterHandler, I
         emphasis = next;
         var scale = rest * (enabled && pressed ? .985f : 1 + emphasis * .008f);
         transform.localScale = Vector3.Lerp(transform.localScale, scale, 1 - Mathf.Exp(-18 * Time.unscaledDeltaTime));
-        if (group) group.alpha = enabled ? 1 : .52f;
+        if (group) group.alpha = enabled ? 1 : .68f;
     }
     private void OnDisable() { if(!initialized)return; transform.localScale = rest; pressed = hovered = false; emphasis = 0; if (frame) { frame.interaction = 0; frame.SetVerticesDirty(); } }
     public void OnPointerEnter(PointerEventData e) => hovered = true;

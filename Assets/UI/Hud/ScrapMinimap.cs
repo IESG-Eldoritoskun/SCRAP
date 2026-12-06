@@ -76,7 +76,7 @@ public sealed class ScrapMinimap : MaskableGraphic
         var modules=player.GetComponent<ScrapRobotModules>();
         if(ScrapWorkshopStory.Active)
         {
-            var goal=ScrapWorkshopStory.Active.Guidance;
+            var goal = ScrapMissionJournal.Guidance(ScrapWorkshopStory.Active, player.position);
             if(goal.Track)
             {
                 var target=Map(goal.Position);

@@ -66,6 +66,7 @@ public sealed class ScrapRobotIntegrity : MonoBehaviour
         if (IsDead || !player.enabled) return;
         Cause = cause;
         IsDead = true;
+        ScrapAssemblyLockdown.ReleaseAfterPlayerDeath();
         if (modules) modules.CloseForDeath();
         DropLoot();
         Died?.Invoke();

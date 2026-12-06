@@ -19,11 +19,10 @@ public sealed class ScrapRobotModules : MonoBehaviour
     private ScrapBattery battery;
     private ScrapRobotIntegrity integrity;
     private ScrapItemHelpView helpView;
+    private ScrapMissionView missionView;
     private AudioSource switchAudio;
     private bool lightWasOn;
     private float lampResponse = 1;
-    private CursorLockMode previousLock;
-    private bool previousCursor;
     private int panelChangedFrame = -1;
     private float noticeUntil;
     private string notice;
@@ -37,6 +36,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     public bool PanelOpen { get; private set; }
     public bool InventoryOpen { get; private set; }
     public bool MapOpen { get; private set; }
+    public bool MissionsOpen { get; private set; }
     public bool HelpOpen => helpView && helpView.IsOpen;
     public bool BlocksGameplayInput => ScrapWorkshopStory.BlocksInput || ScrapPauseView.BlocksInput || PanelOpen || HelpOpen || panelChangedFrame == Time.frameCount || (integrity && integrity.IsDead);
     public void NotifyHelpChanged()=>panelChangedFrame=Time.frameCount;
@@ -75,7 +75,8 @@ public sealed class ScrapRobotModules : MonoBehaviour
         var keyboard = Keyboard.current;
         if (Application.isFocused && keyboard != null)
         {
-            if (keyboard.mKey.wasPressedThisFrame) SetMapOpen(!MapOpen);
+            if (keyboard.lKey.wasPressedThisFrame) SetMissionsOpen(!MissionsOpen);
+            else if (keyboard.mKey.wasPressedThisFrame) SetMapOpen(!MapOpen);
             else if (keyboard.iKey.wasPressedThisFrame) SetInventoryOpen(!InventoryOpen);
             else if (keyboard.tabKey.wasPressedThisFrame) SetPanelOpen(!PanelOpen || InventoryOpen);
             else if (PanelOpen && keyboard.escapeKey.wasPressedThisFrame) SetPanelOpen(false);
@@ -158,6 +159,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     public void SetPanelOpen(bool open)
     {
         if (open && integrity && integrity.IsDead) return;
+        if (MissionsOpen) { SetMissionsOpen(false); if (!open) return; }
         if (MapOpen) { SetMapOpen(false); if (!open) return; }
         if (InventoryOpen)
         {
@@ -167,12 +169,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
         if (PanelOpen == open || (!upgradeView && !equipmentView)) return;
         panelChangedFrame = Time.frameCount;
         PanelOpen = open;
-        if (open)
-        {
-            previousLock = Cursor.lockState; previousCursor = Cursor.visible;
-            Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
-        }
-        else { Cursor.lockState = previousLock; Cursor.visible = previousCursor; }
+        UpdatePanelCursor(open);
         if(upgradeView)upgradeView.Show(open,false);else equipmentView.Show(open);
         ScrapInterfaceAudio.Play(open?ScrapInterfaceAudio.Cue.Open:ScrapInterfaceAudio.Cue.Back);
     }
@@ -184,12 +181,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
         panelChangedFrame = Time.frameCount;
         InventoryOpen = open;
         PanelOpen = open;
-        if (open)
-        {
-            previousLock = Cursor.lockState; previousCursor = Cursor.visible;
-            Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
-        }
-        else { Cursor.lockState = previousLock; Cursor.visible = previousCursor; }
+        UpdatePanelCursor(open);
         if(upgradeView)upgradeView.Show(open,true);else inventoryView.Show(open);
         ScrapInterfaceAudio.Play(open?ScrapInterfaceAudio.Cue.Open:ScrapInterfaceAudio.Cue.Back);
     }
@@ -201,15 +193,41 @@ public sealed class ScrapRobotModules : MonoBehaviour
         panelChangedFrame = Time.frameCount;
         MapOpen = open;
         PanelOpen = open;
-        if (open)
-        {
-            previousLock = Cursor.lockState; previousCursor = Cursor.visible;
-            Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
-        }
-        else { Cursor.lockState = previousLock; Cursor.visible = previousCursor; }
+        UpdatePanelCursor(open);
         mapView.Show(open);
         ScrapInterfaceAudio.Play(open?ScrapInterfaceAudio.Cue.Open:ScrapInterfaceAudio.Cue.Back);
     }
+    public void SetMissionsOpen(bool open)
+    {
+        if (MissionsOpen == open) return;
+        var world = ScrapHybridWorld.Active;
+        if (open)
+        {
+            if (!world || world.Missions == null || (integrity && integrity.IsDead) ||
+                ScrapWorkshopStory.BlocksInput || ScrapPauseView.BlocksInput || HelpOpen) return;
+            if (PanelOpen) SetPanelOpen(false);
+            if (!missionView) missionView = gameObject.AddComponent<ScrapMissionView>();
+        }
+        panelChangedFrame = Time.frameCount;
+        MissionsOpen = PanelOpen = open;
+        UpdatePanelCursor(open);
+        if (missionView) missionView.Show(open, world ? world.Missions : null);
+        ScrapInterfaceAudio.Play(open ? ScrapInterfaceAudio.Cue.Open : ScrapInterfaceAudio.Cue.Back);
+    }
+
+    private void UpdatePanelCursor(bool open)
+    {
+        if (open)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        else if (TryGetComponent<ScrapFirstPersonPlayer>(out var player))
+        {
+            player.RequestMouseLook();
+        }
+    }
+
     private void Notify(string value) { notice = value; noticeUntil = Time.unscaledTime + 4f; }
     public void ShowWorldNotice(string value)=>Notify(value);
     public void CloseForDeath()

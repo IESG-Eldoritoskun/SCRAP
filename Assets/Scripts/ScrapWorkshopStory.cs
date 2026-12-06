@@ -86,10 +86,26 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
         var save = player.GetComponent<ScrapSaveSystem>();
         if (!save || !save.IsReady || !player.enabled || FindAnyObjectByType<ScrapMainMenu>()) return false;
         if (!subscribed) { robot.InstallAttempted += Installed; ScrapLostLoot.Recovered += Recovered; subscribed = true; }
+        RestoreResolvedGates();
+        return true;
+    }
+
+    internal void RestoreResolvedGates()
+    {
         if (state.assemblyPowerConfirmed) { var lockdown = AssemblyLockdown; if (lockdown && !lockdown.Resolved) lockdown.ResolvePuzzle(); }
         if (state.recyclingPumped) { var lockdown = RecyclingLockdown; if (lockdown && !lockdown.Resolved) lockdown.ResolvePuzzle(); }
         if (state.coreRestored) { var lockdown = CoreLockdown; if (lockdown && !lockdown.Resolved) lockdown.ResolvePuzzle(); }
-        return true;
+    }
+
+    internal bool HasLocalPuzzleObjective(string scene)
+    {
+        return scene switch
+        {
+            "Zone02_Ensamblaje" => CurrentStep is Step.AssemblyArrival or Step.AssemblyPower,
+            "Zone03_Reciclaje" => HasRecord("assembly_02") && CurrentStep is Step.AssemblyComplete or Step.RecyclingRelays or Step.RecyclingPump,
+            "Zone04_NucleoEnergetico" => HasRecord("recycling_02") && CurrentStep is >= Step.RecyclingComplete and <= Step.CoreRestart,
+            _ => false
+        };
     }
     private void Update()
     {
@@ -101,6 +117,7 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
             {
                 state.introSeen = true; Save(); view.ShowConversation(ScrapStoryContent.Dialogue("awakening")); return;
             }
+            if (state.introSeen && PlayPendingChapter()) return;
         }
         if (battery.IsCharging || (battery.NearbyStation == charger && battery.Fraction >= .95f)) state.recharged = true;
         if (ScrapWorkshopTutorial.Active && ScrapWorkshopTutorial.Active.IsOpen) state.gateOpened = true;
@@ -211,12 +228,12 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
         if (point.kind == ScrapStoryInteractable.Kind.CoreExit)
         {
             var gate = CoreLockdown;
-            if (gate && !gate.ReleaseForMaintenance())
+            if (gate && gate.IsSealed)
             {
-                modules.ShowWorldNotice("COMBATE EN CURSO · Neutraliza al custodio para liberar la salida");
+                modules.ShowWorldNotice("SALIDA BLOQUEADA · Derrota al custodio o completa el reinicio seguro.");
                 ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Denied); return true;
             }
-            modules.ShowWorldNotice("SALIDA DE MANTENIMIENTO ABIERTA · Puedes regresar sin perder el progreso");
+            modules.ShowWorldNotice("SALIDA DE MANTENIMIENTO DISPONIBLE");
             ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Back); return true;
         }
         if (!HasRecord("core_01")) { view.ShowConversation(ScrapStoryContent.Dialogue("core_instructions")); return true; }
@@ -261,12 +278,6 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
         }
         else if (point.kind == ScrapStoryInteractable.Kind.CoreRestart)
         {
-            var encounter = CoreLockdown ? CoreLockdown.combatEncounter : null;
-            if (encounter && !encounter.Cleared)
-            {
-                modules.ShowWorldNotice("CUSTODIO ACTIVO · Neutraliza al artillero del Núcleo antes del reinicio seguro");
-                ScrapInterfaceAudio.Play(ScrapInterfaceAudio.Cue.Denied); return true;
-            }
             if (!CoreCoolingLatched || CoreSequenceProgress != 3)
             {
                 modules.ShowWorldNotice("REINICIO BLOQUEADO · " + CoreStatus.Replace('\n', ' '));
@@ -283,10 +294,42 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
     {
         var record = ScrapStoryContent.Terminal(id);
         if (record == null) return false;
-        if (!state.records.Contains(id)) { state.records.Add(id); Advance(); Save(); }
+        if (!state.records.Contains(id))
+        {
+            state.records.Add(id);
+            if (id == "workshop_02") state.pendingChapter = "workshop_departure";
+            else if (id == "core_02") state.pendingChapter = "core_epilogue";
+            Advance();
+            Save();
+        }
         view.ShowArchive(record);
         return true;
     }
+    private bool PlayPendingChapter()
+    {
+        if (string.IsNullOrEmpty(state.pendingChapter)) return false;
+        var chapter = ScrapStoryContent.Dialogue(state.pendingChapter);
+        state.pendingChapter = null;
+        view.ShowConversation(chapter);
+        Save();
+        return chapter != null;
+    }
+
+    internal string ChapterForRecord(string record)
+    {
+        if (!HasRecord(record)) return null;
+        string chapter = record switch
+        {
+            "workshop_02" => "workshop_departure",
+            "assembly_01" when AssemblyPowerConfirmed => "assembly_power",
+            "recycling_01" when RecyclingPumped => "recycling_power",
+            "core_01" when CoreRestored => "core_restarted",
+            "core_02" when CoreRestored => "core_epilogue",
+            _ => null
+        };
+        return chapter == state.pendingChapter ? null : chapter;
+    }
+
     private void Recovered(ScrapLostLoot cache)
     {
         if (!cache.IsReward || !missionEnemy) return;

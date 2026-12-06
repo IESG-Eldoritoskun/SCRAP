@@ -1,10 +1,9 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Day, sunset, night and dawn. Press N to advance one phase while playing.
+/// Automatic day, sunset, night and dawn cycle.
 /// </summary>
 public sealed class ExteriorDayNightCycle : MonoBehaviour
 {
@@ -25,16 +24,33 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
     private DayPhase phase;
     private float phasePosition;
     private float phaseElapsed;
-    private bool manualTransition;
-    private float manualStart, manualTarget, manualElapsed;
     private float[] lampIntensities;
     private bool[] lampEnabled;
     private Material originalSky;
     private Material skyInstance;
-    private Bloom bloom;
+    private int lightingPhase;
+    private float lightingBlend;
     private ColorAdjustments colorAdjustments;
     private Vignette vignette;
     private readonly System.Collections.Generic.List<LampGlass> glassStates = new();
+
+    private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+    private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
+    private readonly System.Collections.Generic.List<GlassMaterial> glassMaterials = new();
+    private readonly System.Collections.Generic.List<GlassBinding> glassBindings = new();
+
+    private sealed class GlassMaterial
+    {
+        public Material material;
+        public Color color, emission;
+        public bool hasEmission;
+    }
+
+    private sealed class GlassBinding
+    {
+        public Renderer renderer;
+        public Material[] originals, replacements;
+    }
 
     public DayPhase Phase => phase;
     public float LampBrightness { get; private set; }
@@ -76,7 +92,12 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
 
         if (atmosphereVolume != null && atmosphereVolume.profile != null)
         {
-            atmosphereVolume.profile.TryGet(out bloom);
+            if (atmosphereVolume.profile.TryGet(out Bloom bloom))
+            {
+                bloom.intensity.Override(0f);
+                bloom.threshold.Override(3f);
+                bloom.scatter.Override(.2f);
+            }
             atmosphereVolume.profile.TryGet(out colorAdjustments);
             atmosphereVolume.profile.TryGet(out vignette);
         }
@@ -87,78 +108,51 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
 
     private void Update()
     {
-        // Menus pause the clock as well as the manual transition.
-        if (Time.deltaTime <= 0f) return;
-        bool skip = Application.isFocused && Cursor.lockState == CursorLockMode.Locked &&
-            Keyboard.current != null && Keyboard.current.nKey.wasPressedThisFrame;
-        if (skip) AdvancePhase();
-        Tick(Time.deltaTime);
-    }
-
-    public void AdvancePhase()
-    {
-        manualStart = phasePosition;
-        phase = (DayPhase)(((int)phase + 1) % 4);
-        manualTarget = (float)phase;
-        while (manualTarget <= manualStart) manualTarget += 4f;
-        manualElapsed = phaseElapsed = 0f;
-        manualTransition = true;
+        if (Time.deltaTime > 0f) Tick(Time.deltaTime);
     }
 
     private void Tick(float elapsed)
     {
         float previousPosition = phasePosition;
-        if (manualTransition)
+        phaseElapsed += elapsed;
+        float duration = PhaseDuration();
+        while (phaseElapsed >= duration)
         {
-            manualElapsed += elapsed;
-            phasePosition = Mathf.Lerp(manualStart, manualTarget,
-                Mathf.Clamp01(manualElapsed / Mathf.Max(1f, transitionSeconds)));
-            if (manualElapsed >= transitionSeconds)
-            {
-                phasePosition = (float)phase;
-                manualTransition = false;
-            }
+            phaseElapsed -= duration;
+            phase = (DayPhase)(((int)phase + 1) % 4);
+            duration = PhaseDuration();
         }
-        else
-        {
-            phaseElapsed += elapsed;
-            float duration = PhaseDuration();
-            while (phaseElapsed >= duration)
-            {
-                phaseElapsed -= duration;
-                phase = (DayPhase)(((int)phase + 1) % 4);
-                duration = PhaseDuration();
-            }
-            bool twilightPhase = phase == DayPhase.Sunset || phase == DayPhase.Dawn;
-            float blendSeconds = twilightPhase ? duration : Mathf.Min(duration, transitionSeconds);
-            phasePosition = (float)phase + Mathf.Clamp01(
-                (phaseElapsed - (duration - blendSeconds)) / blendSeconds);
-        }
+        bool twilightPhase = phase == DayPhase.Sunset || phase == DayPhase.Dawn;
+        float blendSeconds = twilightPhase ? duration : Mathf.Min(duration, transitionSeconds);
+        phasePosition = (float)phase + Mathf.Clamp01(
+            (phaseElapsed - (duration - blendSeconds)) / blendSeconds);
         if (!Mathf.Approximately(previousPosition, phasePosition)) ApplyLighting();
     }
 
     private float PhaseDuration() => Mathf.Max(1f,
         (phase == DayPhase.Day || phase == DayPhase.Night ? minutesPerPhase : twilightMinutes) * 60f);
 
-    private Color PhaseColor(Color day, Color sunset, Color night, Color dawn)
+    private Color PhaseColor(Color day, Color sunset, Color night, Color dawn) => lightingPhase switch
     {
-        float position = Mathf.Repeat(phasePosition, 4f);
-        float blend = Mathf.SmoothStep(0f, 1f, position % 1f);
-        return (int)position switch
-        {
-            0 => Color.Lerp(day, sunset, blend),
-            1 => Color.Lerp(sunset, night, blend),
-            2 => Color.Lerp(night, dawn, blend),
-            _ => Color.Lerp(dawn, day, blend)
-        };
-    }
+        0 => Color.Lerp(day, sunset, lightingBlend),
+        1 => Color.Lerp(sunset, night, lightingBlend),
+        2 => Color.Lerp(night, dawn, lightingBlend),
+        _ => Color.Lerp(dawn, day, lightingBlend)
+    };
 
-    private float PhaseValue(float day, float sunset, float night, float dawn) =>
-        PhaseColor(new Color(day, 0, 0), new Color(sunset, 0, 0),
-            new Color(night, 0, 0), new Color(dawn, 0, 0)).r;
+    private float PhaseValue(float day, float sunset, float night, float dawn) => lightingPhase switch
+    {
+        0 => Mathf.Lerp(day, sunset, lightingBlend),
+        1 => Mathf.Lerp(sunset, night, lightingBlend),
+        2 => Mathf.Lerp(night, dawn, lightingBlend),
+        _ => Mathf.Lerp(dawn, day, lightingBlend)
+    };
 
     private void ApplyLighting()
     {
+        float position = Mathf.Repeat(phasePosition, 4f);
+        lightingPhase = (int)position;
+        lightingBlend = Mathf.SmoothStep(0f, 1f, position - lightingPhase);
         float t = PhaseValue(0f, .55f, 1f, .45f);
         // Keep the volume active so its discrete tonemapping mode never switches at nightfall.
         float twilight = PhaseValue(0f, 1f, 0f, 1f);
@@ -213,7 +207,8 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
         {
             if (lamps[i] == null) continue;
             lamps[i].intensity = lampIntensities[i] * lampFade;
-            lamps[i].enabled = lampEnabled[i] && lampFade > .001f;
+            bool enabled = lampEnabled[i] && lampFade > .001f;
+            if (lamps[i].enabled != enabled) lamps[i].enabled = enabled;
         }
         ApplyLampGlasses(lampFade);
 
@@ -230,13 +225,6 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
                 new Color(.46f, .525f, .62f), new Color(.12f, .20f, .19f), t));
         }
 
-        if (bloom != null)
-        {
-            // Exterior lights use physical pools of light, not camera bloom.
-            bloom.intensity.Override(0f);
-            bloom.threshold.Override(3f);
-            bloom.scatter.Override(.2f);
-        }
         if (colorAdjustments != null)
         {
             colorAdjustments.postExposure.Override(Mathf.Lerp(.24f, .30f, t) + .10f * twilight);
@@ -258,35 +246,64 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
 
     private void CacheLampGlasses()
     {
-        glassStates.Clear();
         if (lampGlasses == null) return;
+        var shared = new System.Collections.Generic.Dictionary<Material, GlassMaterial>();
+        var registered = new System.Collections.Generic.HashSet<Renderer>();
         foreach (var glass in lampGlasses)
         {
-            if (!glass) continue;
-            var materials = glass.sharedMaterials;
-            for (int i = 0; i < materials.Length; i++)
+            if (!glass || !registered.Add(glass)) continue;
+            var slots = glass.sharedMaterials;
+            var originalSlots = (Material[])slots.Clone();
+            bool replaced = false;
+            for (int i = 0; i < slots.Length; i++)
             {
-                var material = materials[i];
-                if (!material || !material.HasProperty("_BaseColor")) continue;
-                var state = new LampGlass { renderer = glass, materialIndex = i,
-                    color = material.GetColor("_BaseColor"), hasEmission = material.HasProperty("_EmissionColor"),
-                    original = new MaterialPropertyBlock(), working = new MaterialPropertyBlock() };
-                if (state.hasEmission) state.emission = material.GetColor("_EmissionColor");
-                glass.GetPropertyBlock(state.original, i);
-                glass.GetPropertyBlock(state.working, i);
-                glassStates.Add(state);
+                var material = slots[i];
+                if (!material || !material.HasProperty(BaseColor)) continue;
+                var properties = new MaterialPropertyBlock();
+                glass.GetPropertyBlock(properties, i);
+                if (glass.HasPropertyBlock())
+                {
+                    // Keep pre-existing per-renderer overrides on custom glass.
+                    glassStates.Add(new LampGlass { renderer = glass, materialIndex = i,
+                        color = material.GetColor(BaseColor), hasEmission = material.HasProperty(EmissionColor),
+                        emission = material.HasProperty(EmissionColor) ? material.GetColor(EmissionColor) : Color.black,
+                        original = properties, working = new MaterialPropertyBlock() });
+                    glass.GetPropertyBlock(glassStates[^1].working, i);
+                    continue;
+                }
+
+                if (!shared.TryGetValue(material, out var state))
+                {
+                    state = new GlassMaterial { material = new Material(material), color = material.GetColor(BaseColor),
+                        hasEmission = material.HasProperty(EmissionColor),
+                        emission = material.HasProperty(EmissionColor) ? material.GetColor(EmissionColor) : Color.black };
+                    shared.Add(material, state);
+                    glassMaterials.Add(state);
+                }
+                slots[i] = state.material;
+                replaced = true;
             }
+            if (!replaced) continue;
+            glass.sharedMaterials = slots;
+            glassBindings.Add(new GlassBinding { renderer = glass, originals = originalSlots, replacements = slots });
         }
     }
 
+    private static Color GlassColor(Color color, float brightness) =>
+        Color.Lerp(new Color(.18f, .21f, .23f, color.a), color, brightness);
+
     private void ApplyLampGlasses(float brightness)
     {
+        foreach (var glass in glassMaterials)
+        {
+            glass.material.SetColor(BaseColor, GlassColor(glass.color, brightness));
+            if (glass.hasEmission) glass.material.SetColor(EmissionColor, glass.emission * brightness);
+        }
         foreach (var glass in glassStates)
         {
             if (!glass.renderer) continue;
-            glass.working.SetColor("_BaseColor", Color.Lerp(
-                new Color(.18f, .21f, .23f, glass.color.a), glass.color, brightness));
-            if (glass.hasEmission) glass.working.SetColor("_EmissionColor", glass.emission * brightness);
+            glass.working.SetColor(BaseColor, GlassColor(glass.color, brightness));
+            if (glass.hasEmission) glass.working.SetColor(EmissionColor, glass.emission * brightness);
             glass.renderer.SetPropertyBlock(glass.working, glass.materialIndex);
         }
     }
@@ -297,6 +314,16 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
         if (skyInstance) Destroy(skyInstance);
         foreach (var glass in glassStates)
             if (glass.renderer) glass.renderer.SetPropertyBlock(glass.original, glass.materialIndex);
+        foreach (var binding in glassBindings)
+        {
+            if (!binding.renderer) continue;
+            var slots = binding.renderer.sharedMaterials;
+            for (int i = 0; i < slots.Length && i < binding.replacements.Length; i++)
+                if (slots[i] == binding.replacements[i]) slots[i] = binding.originals[i];
+            binding.renderer.sharedMaterials = slots;
+        }
+        foreach (var glass in glassMaterials)
+            if (glass.material) Destroy(glass.material);
     }
 
 }

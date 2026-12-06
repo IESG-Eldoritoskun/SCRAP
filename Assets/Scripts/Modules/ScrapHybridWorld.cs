@@ -19,11 +19,18 @@ public sealed class ScrapHybridWorld : MonoBehaviour
         public float radius = 60;
     }
     public static ScrapHybridWorld Active { get; private set; }
+    internal ScrapRecoveryJob RecoveryJob { get; private set; }
+    internal ScrapWetlandEscape WetlandEscape { get; private set; }
+    internal ScrapMissionJournal Missions { get; private set; }
+    internal ScrapFieldJobs FieldJobs { get; private set; }
+    internal ScrapRescueConvoy RescueConvoy { get; private set; }
     public static readonly Vector3 MapCenter = new Vector3(210, 0, -35);
     public const float MapSpan = 1000;
     public Site[] sites = Array.Empty<Site>();
     public VegetationCell[] vegetation = Array.Empty<VegetationCell>();
     public Vector3[][] RoutePoints => routePoints;
+    internal ScrapRoadGuide RoadGuide => roadGuide ??= new ScrapRoadGuide(routePoints, gameObject.scene);
+    private ScrapRoadGuide roadGuide;
     // Unity serializes one-dimensional wrappers rather than jagged arrays.
     [Serializable] public sealed class Route { public Vector3[] points; }
     public Route[] routes = Array.Empty<Route>();
@@ -38,7 +45,14 @@ public sealed class ScrapHybridWorld : MonoBehaviour
         Active = this;
         routePoints = Array.ConvertAll(routes, r => r.points);
         Initialize(68317, null);
+        RecoveryJob = gameObject.AddComponent<ScrapRecoveryJob>();
+        WetlandEscape = gameObject.AddComponent<ScrapWetlandEscape>();
+        FieldJobs = gameObject.AddComponent<ScrapFieldJobs>();
+        RescueConvoy = gameObject.AddComponent<ScrapRescueConvoy>();
+        Missions = new ScrapMissionJournal(this);
     }
+    private void Start() => ScrapServiceDeployment.SpreadWorkshopFleet(this);
+
     public void Initialize(int seed, List<string> visited)
     {
         Seed = seed > 0 ? seed : 68317;

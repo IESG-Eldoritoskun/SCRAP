@@ -1,4 +1,3 @@
-using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
@@ -17,23 +16,54 @@ public sealed class ScrapZoneBossEncounter : MonoBehaviour
     public float labelHeight = 3.6f;
     public bool Engaged { get; private set; }
     public bool Cleared => boss && boss.IsDefeated;
-    public bool BlocksExit => Engaged && !Cleared;
+    public bool BlocksExit => gate && gate.IsSealed && !Cleared;
     private ScrapFirstPersonPlayer player;
     private ScrapRobotIntegrity integrity;
     private NavMeshAgent agent;
-    private bool completed, phaseTwo, warnedUnarmed;
-    private float originalWindup, originalRecovery;
-    private int originalBurst;
+    private bool completed, phaseTwo;
+    private float openingWindup, openingRecovery;
+    private int openingBurst;
 
     private void Awake()
     {
         if (!brain || !boss || !gate) { enabled = false; return; }
         agent = brain.GetComponent<NavMeshAgent>();
-        originalWindup = brain.windup; originalRecovery = brain.recovery; originalBurst = brain.burstShots;
+        ConfigureOpeningPressure();
         brain.enabled = false;
         if (nameplate) nameplate.transform.parent.gameObject.SetActive(false);
         gate.combatEncounter = this;
+        boss.Encounter = this;
     }
+    private void ConfigureOpeningPressure()
+    {
+        bool guardian = brain.role == ScrapHeavyRobotEnemy.Role.Guardian;
+        openingWindup = guardian ? 1.25f : brain.lightVariant ? 1.15f : 1.35f;
+        openingRecovery = guardian ? 1.65f : brain.lightVariant ? 1.25f : 1.55f;
+        openingBurst = guardian ? brain.burstShots : brain.lightVariant ? 6 : 8;
+        brain.windup = openingWindup;
+        brain.recovery = openingRecovery;
+        brain.burstShots = openingBurst;
+        brain.chaseSpeed = guardian ? 3.25f : brain.lightVariant ? 3.45f : 2.4f;
+        if (guardian) brain.attackRange = Mathf.Max(3.65f, brain.attackRange);
+        else
+        {
+            brain.SplitBurst = true;
+            brain.shotInterval = brain.lightVariant ? .14f : .12f;
+            brain.recoveryStrafeSpeed = brain.lightVariant ? 3.1f : 2f;
+        }
+    }
+
+    private void EnterEmergencyPhase()
+    {
+        phaseTwo = true;
+        bool guardian = brain.role == ScrapHeavyRobotEnemy.Role.Guardian;
+        brain.windup = Mathf.Max(.9f, openingWindup - .2f);
+        brain.recovery = guardian ? 1.25f : Mathf.Max(.95f, openingRecovery - .3f);
+        brain.burstShots = openingBurst + (guardian ? 0 : 2);
+        brain.chaseSpeed += .4f;
+        brain.DoublePulse = guardian;
+    }
+
     public Vector3 Constrain(Vector3 point)
     {
         // The entry volume is inset from the walls; navigation is baked two metres beyond it.
@@ -65,41 +95,34 @@ public sealed class ScrapZoneBossEncounter : MonoBehaviour
             return;
         }
         bool inside = arenaBounds.Contains(player.transform.position);
-        // The trigger is inset from the physical walls. Do not unlock when the player merely approaches a doorway.
-        var outer = arenaBounds; outer.Expand(new Vector3(12, 10, 12));
-        if (Engaged && (integrity.IsDead || !outer.Contains(player.transform.position)))
-        {
-            brain.SuspendCombat(); brain.enabled = false; Engaged = false;
-        }
+        var outer = arenaBounds;
+        outer.Expand(new Vector3(14f, 16f, 14f));
+        if (Engaged && (integrity.IsDead || !gate.IsSealed && !outer.Contains(player.transform.position))) StopCombat();
         var modules = player.GetComponent<ScrapRobotModules>();
-        bool armed = player.GetComponent<ScrapRobotProgression>().Equipped.Any(a => (int)a >= 5 && (int)a <= 8);
-        if (!Engaged && inside && !integrity.IsDead && player.enabled && armed && !(modules && modules.BlocksGameplayInput))
+        if (!Engaged && (gate.IsSealed || inside) && !integrity.IsDead && player.enabled && !(modules && modules.BlocksGameplayInput))
         {
-            Engaged = true; brain.enabled = true; brain.Alert(player.transform.position);
-            modules?.ShowWorldNotice(title.ToUpperInvariant() + " · Neutraliza al custodio para liberar los portones");
+            Engaged = true;
+            brain.enabled = true;
+            brain.Alert(player.transform.position);
+            if (gate.IsSealed)
+                modules?.ShowWorldNotice("PORTONES CERRADOS · Derrota al custodio o resuelve el puzzle de la zona.");
         }
-        else if (!Engaged && inside && !armed && !warnedUnarmed)
-        {
-            warnedUnarmed = true;
-            modules?.ShowWorldNotice("EQUIPA UN ARMA ANTES DEL COMBATE · Los portones permanecen abiertos");
-        }
-        if (!inside) warnedUnarmed = false;
         if (Engaged)
         {
             if (!phaseTwo && boss.Current <= boss.maximum * .5f)
             {
-                phaseTwo = true;
-                brain.windup = Mathf.Max(.8f, originalWindup * .8f);
-                brain.recovery = originalRecovery * 1.1f;
-                brain.burstShots = originalBurst + (brain.role == ScrapHeavyRobotEnemy.Role.Gunner ? 2 : 0);
+                EnterEmergencyPhase();
                 modules?.ShowWorldNotice(title.ToUpperInvariant() + " · Modo de emergencia: busca cobertura y aprovecha la recuperación");
                 ScrapCombatFeedback.Sound("impact", boss.transform.position, false, .18f);
             }
         }
         // The shared robot readout owns proximity visibility, including during arena combat.
     }
-    private void OnDisable()
+    internal void StopCombat()
     {
+        Engaged = false;
         if (brain) { brain.SuspendCombat(); brain.enabled = false; }
     }
+
+    private void OnDisable() => StopCombat();
 }

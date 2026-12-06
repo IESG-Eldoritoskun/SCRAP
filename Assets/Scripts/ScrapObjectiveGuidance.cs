@@ -26,11 +26,9 @@ public readonly struct ScrapObjectiveGuidance
         var modules=player?player.GetComponent<ScrapRobotModules>():null;
         var step=story.CurrentStep;
         string area=AreaFor(step);bool track=true;
-        // A locked arena takes precedence without moving or overwriting the saved story step.
-        var encounter=Object.FindObjectsByType<ScrapZoneBossEncounter>().FirstOrDefault(e=>e.BlocksExit);
-        if(!encounter && step==ScrapWorkshopStory.Step.CoreRestart)
-            encounter=Object.FindObjectsByType<ScrapZoneBossEncounter>().FirstOrDefault(e=>e.gameObject.scene.name=="Zone04_NucleoEnergetico"&&!e.Cleared);
-        if(encounter&&encounter.boss)
+        var lockdown=ScrapAssemblyLockdown.ActiveSeal;
+        var encounter=lockdown?lockdown.combatEncounter:null;
+        if(encounter && encounter.BlocksExit && encounter.boss && !story.HasLocalPuzzleObjective(lockdown.gameObject.scene.name))
         {
             if(robot&&!robot.Equipped.Any(a=>(int)a>=5&&(int)a<=8))
                 return new ScrapObjectiveGuidance("EQUIPA UN ARMA","I / TAB · Usa un espacio de habilidad.\nNecesitas un arma para vencer al custodio.","EQUIPAMIENTO DEL ROBOT",origin,false,origin);

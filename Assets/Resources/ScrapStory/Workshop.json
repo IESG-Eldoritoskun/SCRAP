@@ -130,15 +130,21 @@
       "lines": [
         {
           "speaker": "CONTROL DE DISTRIBUCIÓN",
-          "text": "Transporte B: dos unidades. Seguridad C: una unidad. Prensa A: desconectada. Enlace local estable. Los portones vuelven a responder. El Núcleo continúa aislado."
+          "text": "Transporte B: dos unidades. Seguridad C: una unidad. Prensa A: desconectada. Enlace local estable. Los portones vuelven a responder. El Núcleo continúa aislado.",
+          "illustration": "Chapters/ensamblaje-tablero",
+          "voicePitch": 1.05
         },
         {
           "speaker": "LUMA · Enlace de mantenimiento",
-          "text": "Te recibo otra vez. Por un momento pensé que la fábrica te había borrado también. El diagnóstico está junto a la línea de montaje, en T-04. Abre solo la copia local."
+          "text": "Te recibo otra vez. Por un momento pensé que la fábrica te había borrado también. El diagnóstico está junto a la línea de montaje, en T-04. Abre solo la copia local.",
+          "illustration": "Chapters/ensamblaje-linea",
+          "voicePitch": 1.31
         },
         {
           "speaker": "SEÑAL RESIDUAL · Identificación dañada",
-          "text": "«Si has vuelto a llegar hasta aquí… no dejes que te cambien la orden».\n[La señal se interrumpe antes de identificar al emisor.]"
+          "text": "«Si has vuelto a llegar hasta aquí… no dejes que te cambien la orden».\n[La señal se interrumpe antes de identificar al emisor.]",
+          "illustration": "Chapters/ensamblaje-tablero",
+          "voicePitch": 0.79
         }
       ]
     },
@@ -182,15 +188,21 @@
       "lines": [
         {
           "speaker": "CONTROL DE RECICLAJE",
-          "text": "Protección del archivo: conectada. Reserva de bombeo: conectada. Descenso de nivel iniciado. Salida autorizada. Copia de contingencia disponible en esta terminal; vuelve a consultarla con E."
+          "text": "Protección del archivo: conectada. Reserva de bombeo: conectada. Descenso de nivel iniciado. Salida autorizada. Copia de contingencia disponible en esta terminal; vuelve a consultarla con E.",
+          "illustration": "Chapters/reciclaje-bombeo",
+          "voicePitch": 1.06
         },
         {
           "speaker": "LUMA · Enlace de mantenimiento",
-          "text": "Esa señal... era tu confirmación. La escuché mientras esperaba en el Taller. Pensé que era un fallo de mi memoria."
+          "text": "Esa señal... era tu confirmación. La escuché mientras esperaba en el Taller. Pensé que era un fallo de mi memoria.",
+          "illustration": "Chapters/reciclaje-copia",
+          "voicePitch": 1.29
         },
         {
           "speaker": "SEÑAL RESIDUAL · SCRAP",
-          "text": "«No restablezcas la conexión... hasta comprobar quién sigue respondiendo. No son piezas de repuesto. Todavía recuerdan sus nombres»."
+          "text": "«No restablezcas la conexión... hasta comprobar quién sigue respondiendo. No son piezas de repuesto. Todavía recuerdan sus nombres».",
+          "illustration": "Chapters/reciclaje-copia",
+          "voicePitch": 0.79
         }
       ]
     },
@@ -218,7 +230,7 @@
       "lines": [
         {
           "speaker": "LECTOR DE MANTENIMIENTO",
-          "text": "Falta la copia de contingencia de Reciclaje. Recupera T-06 antes de autorizar el procedimiento. Puedes salir por el control de mantenimiento, junto al acceso sur; tus conexiones previas se conservarán."
+          "text": "Falta la copia de contingencia de Reciclaje. Recupera T-06 antes de autorizar el procedimiento. El portón se libera cuando neutralizas al custodio o confirmas un reinicio seguro. Tus conexiones se conservan si reinicias en el Taller."
         }
       ]
     },
@@ -228,7 +240,7 @@
       "lines": [
         {
           "speaker": "CONTROL DEL NÚCLEO",
-          "text": "Consulta T-07 al norte del reactor. La distribución solo puede reiniciarse con las memorias aisladas, la refrigeración fijada y los relés sincronizados. La salida de mantenimiento sigue disponible."
+          "text": "Consulta T-07 al norte del reactor. La distribución solo puede reiniciarse con las memorias aisladas, la refrigeración fijada y los relés sincronizados. El portón se libera cuando restauras la distribución o neutralizas al custodio."
         }
       ]
     },
@@ -238,19 +250,27 @@
       "lines": [
         {
           "speaker": "CONTROL DEL NÚCLEO",
-          "text": "Memorias de mantenimiento: fuera del reinicio global. Refrigeración: estable. Relés: sincronizados. Restaurando distribución local. Las credenciales de las unidades conservadas vuelven a ser válidas."
+          "text": "Memorias de mantenimiento: fuera del reinicio global. Refrigeración: estable. Relés: sincronizados. Restaurando distribución local. Las credenciales de las unidades conservadas vuelven a ser válidas.",
+          "illustration": "Chapters/nucleo-reactor",
+          "voicePitch": 1.06
         },
         {
           "speaker": "LUMA · Red de mantenimiento",
-          "text": "SCRAP... te recibo. Y no solo a ti. Hay unidades respondiendo desde los pasillos. Algunas llevaban mucho tiempo esperando una orden que no las borrara."
+          "text": "SCRAP... te recibo. Y no solo a ti. Hay unidades respondiendo desde los pasillos. Algunas llevaban mucho tiempo esperando una orden que no las borrara.",
+          "illustration": "Chapters/nucleo-reactor",
+          "voicePitch": 1.31
         },
         {
           "speaker": "SEÑAL RESIDUAL · SCRAP",
-          "text": "«Si has llegado hasta aquí sin recordarme, no importa. Comprueba quién sigue respondiendo. Después... vuelve al Taller».\n[La transmisión termina completa por primera vez.]"
+          "text": "«Si has llegado hasta aquí sin recordarme, no importa. Comprueba quién sigue respondiendo. Después... vuelve al Taller».\n[La transmisión termina completa por primera vez.]",
+          "illustration": "Chapters/nucleo-consola",
+          "voicePitch": 0.79
         },
         {
           "speaker": "LUMA · Red de mantenimiento",
-          "text": "Ya puedes volver. Conservé tu estación, pero esta vez sé por qué. En T-08 queda el último mensaje de Mara. Después podemos decidir qué reparar primero."
+          "text": "Ya puedes volver. Conservé tu estación, pero esta vez sé por qué. En T-08 queda el último mensaje de Mara. Después podemos decidir qué reparar primero.",
+          "illustration": "Chapters/nucleo-consola",
+          "voicePitch": 1.3
         }
       ]
     },
@@ -269,6 +289,42 @@
         {
           "speaker": "LUMA · Mantenimiento",
           "text": "Si quieres seguir buscando piezas, aquí te espero. Y si encuentras otra señal de Mara... esta vez la escucharemos juntos."
+        }
+      ]
+    },
+    {
+      "id": "workshop_departure",
+      "title": "TALLER / LA NOTA DE MARA",
+      "lines": [
+        {
+          "speaker": "ARCHIVO LOCAL · MARA",
+          "text": "La última vez que reparé a SCRAP, encontré la misma orden repetida en su memoria. Antes de tocar el Núcleo, consulta mi diagnóstico de Ensamblaje.",
+          "illustration": "Chapters/taller-archivo",
+          "voicePitch": 0.91
+        },
+        {
+          "speaker": "LUMA · Mantenimiento",
+          "text": "Ya tienes las coordenadas. Lleva la copia contigo. Si la señal vuelve a cortarse, busca el tablero de entrada de Ensamblaje.",
+          "illustration": "Chapters/taller-luma",
+          "voicePitch": 1.31
+        }
+      ]
+    },
+    {
+      "id": "core_epilogue",
+      "title": "EPÍLOGO / UN LUGAR AL QUE VOLVER",
+      "lines": [
+        {
+          "speaker": "ARCHIVO LOCAL · MARA",
+          "text": "He alcanzado el límite del complejo. Si la señal regresa, buscaré un canal abierto…",
+          "illustration": "Chapters/nucleo-consola",
+          "voicePitch": 0.9
+        },
+        {
+          "speaker": "LUMA · Enlace de mantenimiento",
+          "text": "Aún no sé dónde está Mara. Dejé libre tu estación en el Taller. Cuando regreses, podemos escuchar su señal juntos.",
+          "illustration": "Chapters/taller-luma",
+          "voicePitch": 1.31
         }
       ]
     }

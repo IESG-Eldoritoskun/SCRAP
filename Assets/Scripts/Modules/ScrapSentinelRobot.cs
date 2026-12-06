@@ -10,7 +10,12 @@ public sealed class ScrapSentinelRobot : MonoBehaviour
     private ScrapFirstPersonPlayer player;
     private ScrapEnemyVitality vitality;
     private float awareness, nextAlarm;
-    private void Awake() => vitality = GetComponent<ScrapEnemyVitality>();
+    private void Awake()
+    {
+        vitality = GetComponent<ScrapEnemyVitality>();
+        detectionDistance += 3f;
+        alarmRadius += 5f;
+    }
     private void Update()
     {
         if (Time.deltaTime <= 0) return;
@@ -25,9 +30,9 @@ public sealed class ScrapSentinelRobot : MonoBehaviour
         visible &= !ScrapFoliageStealth.HiddenFrom(start,player);
         if(visible)foreach(var hit in Physics.RaycastAll(start,direction.normalized,direction.magnitude,~0,QueryTriggerInteraction.Ignore))
             if(!hit.transform.IsChildOf(transform)&&!hit.transform.IsChildOf(player.transform)){visible=false;break;}
-        Tracking=visible;awareness=Mathf.Clamp(awareness+Time.deltaTime*(visible?1:-2),0,1);
+        Tracking=visible;awareness=Mathf.Clamp(awareness+Time.deltaTime*(visible?1.55f:-2f),0,1);
         if(awareness<1||Time.time<nextAlarm)return;
-        nextAlarm=Time.time+4f;
+        nextAlarm=Time.time+2.8f;
         foreach(var enemy in FindObjectsByType<ScrapDroneEnemy>())if(Vector3.Distance(enemy.transform.position,transform.position)<alarmRadius)enemy.Alert(player.transform.position);
         foreach(var enemy in FindObjectsByType<ScrapHeavyRobotEnemy>())if(Vector3.Distance(enemy.transform.position,transform.position)<alarmRadius)enemy.Alert(player.transform.position);
         ScrapCombatFeedback.Sound("moduleon",start,false,.22f);

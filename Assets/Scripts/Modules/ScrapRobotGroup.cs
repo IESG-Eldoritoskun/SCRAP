@@ -3,6 +3,7 @@ using UnityEngine.AI;
 
 public sealed class ScrapRobotGroup : MonoBehaviour
 {
+    internal const float ContactMemorySeconds = 4.25f;
     public NavMeshAgent[] members;
     public Vector3[] route;
     public bool hostile;
@@ -16,11 +17,16 @@ public sealed class ScrapRobotGroup : MonoBehaviour
     private int advancedFrame=-1;
     public Vector3 Origin=>origin;
     public int Waypoint=>waypoint;
-    public bool HasContact=>Time.time-lastContact<3f;
+    public bool HasContact=>Time.time-lastContact<(hostile ? ContactMemorySeconds : 3f);
     public float ContactTime=>lastContact;
     private void Awake()
     {
         origin=transform.position;
+        if (hostile)
+        {
+            territoryRadius *= 1.18f;
+            sharedAttackInterval = Mathf.Max(.75f, sharedAttackInterval * .66f);
+        }
         for(int i=0;i<members.Length;i++)if(members[i])
         {
             members[i].avoidancePriority=35+i*10;

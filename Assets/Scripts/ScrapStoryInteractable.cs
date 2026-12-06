@@ -37,7 +37,7 @@ public sealed class ScrapStoryInteractable : MonoBehaviour
                 case Kind.CoreCooling: verb = "Confirmar "; break;
                 case Kind.CoreRelay: verb = "Sincronizar "; break;
                 case Kind.CoreRestart: verb = story && story.CoreRestored ? "Consultar " : "Restaurar "; break;
-                case Kind.CoreExit: verb = "Abrir "; break;
+                case Kind.CoreExit: verb = "Consultar "; break;
                 default: verb = "Consultar "; break;
             }
             return "E · " + verb + displayName;

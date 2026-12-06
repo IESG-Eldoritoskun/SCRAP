@@ -19,6 +19,7 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
     public float walkBlendSpeed = 1.15f, runBlendSpeed = 3.1f;
     public float walkClipRate = 1f, runClipRate = 1f;
     public float quadrupedStride = .44f, quadrupedStepHeight = .12f;
+    internal Vector3? ManualVelocity { get; set; }
     private Transform owner, upperArm, forearm, hand, leftArm, leftForearm, leftHand;
     private NavMeshAgent agent;
     private ScrapHeavyRobotEnemy heavy;
@@ -100,7 +101,7 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
         clock += Time.deltaTime;
         float aiming = heavy && heavy.IsAttacking && !(vitality && vitality.IsStunned) ? 1f : 0f;
         aimWeight = Mathf.MoveTowards(aimWeight, aiming, Time.deltaTime * (aiming > 0 ? 4f : 3f));
-        Vector3 desired = agent && agent.enabled && agent.isOnNavMesh ? agent.velocity : Vector3.zero;
+        Vector3 desired = ManualVelocity ?? (agent && agent.enabled && agent.isOnNavMesh ? agent.velocity : Vector3.zero);
         desired.y = 0;
         velocity = Vector3.Lerp(velocity, desired, 1f - Mathf.Exp(-8f * Time.deltaTime));
         bool stationaryAction = (melee && melee.IsBusy) || (heavy && heavy.IsAttacking) || (vitality && vitality.IsStunned);

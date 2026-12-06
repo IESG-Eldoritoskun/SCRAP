@@ -21,25 +21,28 @@ public sealed class ScrapMenuItem : MonoBehaviour, ISelectHandler, IDeselectHand
     {
         selected = EventSystem.current && EventSystem.current.currentSelectedGameObject == gameObject;
         hovered = false;
+        if (indexLabel) indexLabel.gameObject.SetActive(false);
         Refresh();
     }
 
     private void Refresh()
     {
         bool active = selected || hovered;
-        if (label) label.color = active ? ScrapUiTheme.Leaf : ScrapUiTheme.Text;
+        if (label) label.color = active ? ScrapUiTheme.Amber : ScrapUiTheme.Text;
         if (accent)
         {
-            accent.enabled = active;
-            accent.color = ScrapUiTheme.Leaf;
+            accent.enabled = active && !frame;
+            accent.color = ScrapUiTheme.Amber;
         }
-        if (background) background.color = ScrapUiTheme.Alpha(ScrapUiTheme.Panel, active ? .94f : .78f);
+        if (background) background.color = ScrapUiTheme.Alpha(ScrapUiTheme.Panel, frame ? 0 : active ? .94f : .78f);
         if (frame)
         {
-            frame.color = ScrapUiTheme.Alpha(ScrapUiTheme.Panel, active ? .97f : .90f);
-            frame.outline = active ? ScrapUiTheme.Leaf : new Color(.68f, .69f, .58f, .60f);
-            frame.accent = active ? ScrapUiTheme.Leaf : new Color(.14f, .43f, .36f, .65f);
+            frame.color = ScrapUiTheme.Alpha(ScrapUiTheme.Surface, .96f);
+            frame.outline = ScrapUiTheme.Border;
+            frame.accent = ScrapUiTheme.Amber;
+            frame.details = false;
+            frame.interaction = active ? 1 : 0;
+            frame.SetVerticesDirty();
         }
-        if (indexLabel) indexLabel.color = active ? ScrapUiTheme.Leaf : ScrapUiTheme.Muted;
     }
 }

@@ -20,7 +20,7 @@ public sealed class ScrapSaveSystem : MonoBehaviour
     public float LastSavedAt { get; private set; } = float.NegativeInfinity;
     private ScrapRobotProgression progression;
     private ScrapRobotIntegrity health;
-    private void Awake(){Active=this;progression=GetComponent<ScrapRobotProgression>();health=GetComponent<ScrapRobotIntegrity>();progression.Changed+=MarkDirty;health.Died+=SaveNow;}
+    private void Awake(){Active=this;progression=GetComponent<ScrapRobotProgression>();health=GetComponent<ScrapRobotIntegrity>();progression.Changed+=MarkDirty;health.Died+=SaveAfterDeath;}
     public void BeginSession()
     {
         if(ready)return;
@@ -41,14 +41,31 @@ public sealed class ScrapSaveSystem : MonoBehaviour
         }
         return null;
     }
+    private void SaveAfterDeath()
+    {
+        if (ScrapHybridWorld.Active)
+        {
+            ScrapHybridWorld.Active.RecoveryJob?.ReturnCircuitOnDeath();
+            ScrapHybridWorld.Active.WetlandEscape?.DropCore(transform.position);
+        }
+        SaveNow();
+    }
+
     public void SaveNow()
     {
         if(!ready||restoring)return;
         var modules=GetComponent<ScrapRobotModules>();
         var data=new ScrapSaveData{savedAt=DateTime.UtcNow.ToString("o"),position=transform.position,rotation=transform.rotation,health=health.Current,battery=GetComponent<ScrapBattery>().Energy,dead=health.IsDead,flashlightOwned=modules.Owned,flashlightTested=modules.Tested,progress=progression.ExportProgress()};
         var tutorial=FindAnyObjectByType<ScrapWorkshopTutorial>();if(tutorial){data.tutorialUnlocked=tutorial.Unlocked;data.tutorialOpen=tutorial.IsOpen;}
-        if(ScrapHybridWorld.Active){data.worldSeed=ScrapHybridWorld.Active.Seed;data.discoveredSectors=ScrapHybridWorld.Active.ExportDiscovery();}
+        if(ScrapHybridWorld.Active){data.worldSeed=ScrapHybridWorld.Active.Seed;data.discoveredSectors=ScrapHybridWorld.Active.ExportDiscovery();
+            data.recovery=ScrapHybridWorld.Active.RecoveryJob?.Export();
+            data.wetlandEscape=ScrapHybridWorld.Active.WetlandEscape?.Export();
+            data.fieldJobs=ScrapHybridWorld.Active.FieldJobs?.Export();
+            data.rescueConvoy=ScrapHybridWorld.Active.RescueConvoy?.Export();
+            data.trackedMission=ScrapHybridWorld.Active.Missions?.Export();}
         var lockdown=ScrapWorkshopStory.AssemblyLockdown;if(lockdown)data.assemblyResolved=lockdown.Resolved;
+        var activeSeal = ScrapAssemblyLockdown.ActiveSeal;
+        if (activeSeal && activeSeal.IsSealed) data.lockdownScene = activeSeal.gameObject.scene.name;
         if(ScrapWorkshopStory.Active)data.story=ScrapWorkshopStory.Active.ExportState();
         foreach(var id in FindObjectsByType<ScrapPersistentId>(FindObjectsInactive.Include))
         {
@@ -76,7 +93,15 @@ public sealed class ScrapSaveSystem : MonoBehaviour
     }
     private void Restore(ScrapSaveData data)
     {
-        if(ScrapHybridWorld.Active)ScrapHybridWorld.Active.Initialize(data.worldSeed,data.discoveredSectors);
+        if (ScrapHybridWorld.Active)
+        {
+            ScrapHybridWorld.Active.Initialize(data.worldSeed, data.discoveredSectors);
+            ScrapHybridWorld.Active.RecoveryJob?.Restore(data.recovery);
+            ScrapHybridWorld.Active.WetlandEscape?.Restore(data.wetlandEscape);
+            ScrapHybridWorld.Active.FieldJobs?.Restore(data.fieldJobs);
+            ScrapHybridWorld.Active.RescueConvoy?.Restore(data.rescueConvoy);
+            ScrapHybridWorld.Active.Missions?.Restore(data);
+        }
         progression.ImportProgress(data.progress);
         GetComponent<ScrapRobotModules>().RestoreTutorial(data.flashlightOwned,data.flashlightTested);
         var tutorial=FindAnyObjectByType<ScrapWorkshopTutorial>();if(tutorial)tutorial.RestoreState(data.tutorialUnlocked,data.tutorialOpen);
@@ -98,7 +123,11 @@ public sealed class ScrapSaveSystem : MonoBehaviour
             var cache=Instantiate(health.LootPrefab,entry.position,Quaternion.identity);cache.IsReward=entry.reward;cache.SourceId=entry.sourceId;cache.Initialize(loot);
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cache.gameObject,gameObject.scene);
         }
-        if(ScrapWorkshopStory.Active)ScrapWorkshopStory.Active.RestoreState(data.story);
+        if(ScrapWorkshopStory.Active)
+        {
+            ScrapWorkshopStory.Active.RestoreState(data.story);
+            ScrapWorkshopStory.Active.RestoreResolvedGates();
+        }
         // Older saves can hide a collected module even though it is no longer
         // owned or recoverable in a loot cache. Make that unique module available again.
         foreach(var pickup in FindObjectsByType<ScrapUpgradePickup>(FindObjectsInactive.Include))
@@ -114,6 +143,7 @@ public sealed class ScrapSaveSystem : MonoBehaviour
         {
             GetComponent<ScrapFirstPersonPlayer>().ResetAfterReboot(data.position,data.rotation);
             health.RestoreIntegrity(data.health);GetComponent<ScrapBattery>().RestoreEnergy(data.battery);
+            ScrapAssemblyLockdown.RestoreAfterLoad(data.lockdownScene, data.position);
         }
         else
         {
@@ -123,5 +153,5 @@ public sealed class ScrapSaveSystem : MonoBehaviour
     }
     private void OnApplicationPause(bool paused){if(paused)SaveNow();}
     private void OnApplicationQuit()=>SaveNow();
-    private void OnDestroy(){progression.Changed-=MarkDirty;health.Died-=SaveNow;if(Active==this)Active=null;}
+    private void OnDestroy(){progression.Changed-=MarkDirty;health.Died-=SaveAfterDeath;if(Active==this)Active=null;}
 }

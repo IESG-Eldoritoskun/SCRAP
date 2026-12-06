@@ -17,6 +17,7 @@ public sealed class ScrapRobotCombatReadout : MonoBehaviour
     private ScrapZoneBossEncounter encounter;
     private ScrapRobotVisualMotion motion;
     private ScrapFirstPersonPlayer player;
+    private ScrapRobotModules playerModules;
     private Camera view;
     private Transform head, panel;
     private TextMeshPro title, detail, category, value;
@@ -28,8 +29,10 @@ public sealed class ScrapRobotCombatReadout : MonoBehaviour
     private readonly RaycastHit[] hits = new RaycastHit[24];
     private float nextCheck, displayedHealth = 1f, trailHealth = 1f, previousHealth = 1f, damageHoldUntil, nextGround;
     private bool nearby, wasPreparing, finalBeep;
+    private int lastWarningSequence;
     private Vector3 ringCenter;
-    private string robotName;
+    private string robotName, displayedState;
+    private int displayedDistance = -1, displayedValue = -1, displayedMaximum = -1;
     public bool IsVisible => panel && panel.gameObject.activeSelf;
     public bool WarningVisible => cue && cue.enabled;
 
@@ -75,13 +78,13 @@ public sealed class ScrapRobotCombatReadout : MonoBehaviour
         {
             player = FindAnyObjectByType<ScrapFirstPersonPlayer>();
             if (!player) return;
+            playerModules = player.GetComponent<ScrapRobotModules>();
         }
         if (!view || !view.isActiveAndEnabled) view = player.GetComponentInChildren<Camera>();
         if (!view) return;
         float distance = Vector3.Distance(transform.position, player.transform.position);
         bool alive = !vitality || !vitality.IsDefeated;
-        var modules = player.GetComponent<ScrapRobotModules>();
-        bool gameplay = player.enabled && !(modules && modules.BlocksGameplayInput);
+        bool gameplay = player.enabled && !(playerModules && playerModules.BlocksGameplayInput);
         if (Time.unscaledTime >= nextCheck)
         {
             nextCheck = Time.unscaledTime + .15f;
@@ -91,7 +94,7 @@ public sealed class ScrapRobotCombatReadout : MonoBehaviour
         if (visible && !panel) BuildPanel();
         if (panel)
         {
-            panel.gameObject.SetActive(visible);
+            if (panel.gameObject.activeSelf != visible) panel.gameObject.SetActive(visible);
             if (visible) UpdatePanel();
         }
         UpdateWarning(alive && gameplay && distance < 35f);
@@ -165,12 +168,25 @@ public sealed class ScrapRobotCombatReadout : MonoBehaviour
         if (Time.time >= damageHoldUntil) trailHealth = Mathf.Lerp(trailHealth, fraction, 1-Mathf.Exp(-4*Time.deltaTime));
         trailHealth = Mathf.Max(trailHealth, displayedHealth); previousHealth = fraction;
         healthGraphic.SetHealth(displayedHealth, trailHealth, vitality && fraction <= .25f);
-        value.text = vitality ? Mathf.CeilToInt(vitality.Current) + " / " + vitality.maximum.ToString("0") : "EN LÍNEA";
+        int current = vitality ? Mathf.CeilToInt(vitality.Current) : 0;
+        int maximum = vitality ? Mathf.RoundToInt(vitality.maximum) : 0;
+        if (current != displayedValue || maximum != displayedMaximum)
+        {
+            displayedValue = current;
+            displayedMaximum = maximum;
+            value.text = vitality ? current + " / " + maximum : "EN LÍNEA";
+        }
         string state = vitality && vitality.IsStunned ? "ATURDIDO" : heavy ? heavy.State : drone ? drone.State : sentinel ? "ALARMA DE PATRULLA" : "SERVICIO";
         if (service) state = motion && motion.kind == ScrapRobotVisualMotion.Kind.Charger ? "RECARGA DISPONIBLE" : "SISTEMAS OPERATIVOS";
         bool preparing = (heavy && heavy.IsPreparing) || (melee && melee.IsPreparing) || (drone && drone.IsPreparing);
         detail.color = preparing ? ScrapUiTheme.Amber : vitality && fraction <= .25f ? ScrapUiTheme.Danger : ScrapUiTheme.Muted;
-        detail.text = state + "  /  " + Vector3.Distance(player.transform.position, transform.position).ToString("0") + " m";
+        int meters = Mathf.RoundToInt(Vector3.Distance(player.transform.position, transform.position));
+        if (state != displayedState || meters != displayedDistance)
+        {
+            displayedState = state;
+            displayedDistance = meters;
+            detail.text = state + "  /  " + meters + " m";
+        }
     }
 
     private void UpdateWarning(bool allowed)
@@ -183,8 +199,10 @@ public sealed class ScrapRobotCombatReadout : MonoBehaviour
             wasPreparing = false; finalBeep = false; return;
         }
         float progress = heavy && heavy.enabled ? heavy.ChargeProgress : melee && melee.IsPreparing ? melee.ChargeProgress : drone.ChargeProgress;
-        if (!wasPreparing)
+        int warningSequence = heavy && heavy.enabled ? heavy.WarningSequence : 0;
+        if (!wasPreparing || warningSequence != lastWarningSequence)
         {
+            lastWarningSequence = warningSequence;
             wasPreparing = true; finalBeep = false; nextGround = 0;
             if (Time.timeScale > 0) ScrapCombatFeedback.ImportedSound(WarningSound(false), transform.position + Vector3.up, false, .22f);
         }
@@ -216,7 +234,7 @@ public sealed class ScrapRobotCombatReadout : MonoBehaviour
                 for (int i=0;i<count;i++) if (!hits[i].transform.IsChildOf(transform) && !hits[i].collider.GetComponentInParent<UnityEngine.AI.NavMeshAgent>() && hits[i].normal.y > .6f && hits[i].distance < closest)
                 { closest=hits[i].distance;ringCenter=hits[i].point; }
             }
-            float radius = heavy && heavy.enabled ? heavy.attackRange : melee ? melee.reach : drone.attackDistance;
+            float radius = heavy && heavy.enabled ? heavy.ImpactRadius : melee ? melee.reach : drone.attackDistance;
             bool cone = melee && melee.IsPreparing;
             cue.positionCount = cone ? 35 : 49;
             for (int i=0;i<cue.positionCount;i++)

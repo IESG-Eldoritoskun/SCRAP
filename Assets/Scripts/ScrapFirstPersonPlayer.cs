@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
 
 [RequireComponent(typeof(CharacterController))]
 public sealed class ScrapFirstPersonPlayer : MonoBehaviour
@@ -30,9 +29,9 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private bool crouched;
     private readonly Collider[] standingObstacles = new Collider[32];
     private const int IgnoreRaycastLayer = 2;
-    private readonly List<Renderer> playerRenderers = new List<Renderer>();
-    private readonly List<Renderer> hiddenRobotRenderers = new List<Renderer>();
-    private bool hideRobotFromCamera;
+    private const int FirstPersonEquipmentLayer = 9;
+    private int bodyLayerMask;
+    private int originalBodyMask;
     private bool thirdPerson;
     public bool IsThirdPerson => thirdPerson;
     public bool IsCrouched => crouched;
@@ -64,6 +63,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
     private readonly List<Behaviour> suspended = new List<Behaviour>();
     private CursorLockMode previousLock;
     private bool previousVisibility;
+    private bool resumeMouseLook;
 
     private void OnEnable()
     {
@@ -102,9 +102,19 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         if (!playerCamera) playerCamera = GetComponentInChildren<Camera>();
         firstPersonPosition = playerCamera.transform.localPosition;
         currentViewPosition = firstPersonPosition;
-        hideRobotFromCamera = !thirdPerson;
-        RenderPipelineManager.beginCameraRendering += HideRobotForPlayerCamera;
-        RenderPipelineManager.endCameraRendering += RestoreRobotAfterPlayerCamera;
+        int bodyLayer = LayerMask.NameToLayer("SCRAP Player Body");
+        bodyLayerMask = bodyLayer < 0 ? 0 : 1 << bodyLayer;
+        originalBodyMask = playerCamera.cullingMask & bodyLayerMask;
+        if (robotAnimator && bodyLayer >= 0)
+        {
+            foreach (var renderer in robotAnimator.GetComponentsInChildren<Renderer>(true))
+            {
+                // The armed first-person pose uses its own arms mesh under the same rig.
+                if (renderer.gameObject.layer != FirstPersonEquipmentLayer)
+                    renderer.gameObject.layer = bodyLayer;
+            }
+        }
+        SetBodyVisible(thirdPerson);
         previousLock = Cursor.lockState;
         previousVisibility = Cursor.visible;
         LockCursor();
@@ -140,9 +150,16 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         }
         if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
         { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
-        if (mouse != null && mouse.leftButton.wasPressedThisFrame && Application.isFocused)
+        bool focus = Application.isFocused;
+        bool resumed = TryResumeMouseLook(focus);
+        if (!resumed && focus && mouse != null && mouse.leftButton.wasPressedThisFrame &&
+            Cursor.lockState != CursorLockMode.Locked)
+        {
             LockCursor();
-        if (Cursor.lockState == CursorLockMode.Locked && mouse != null)
+            resumed = true;
+        }
+        // The recentering frame can contain motion from the cursor's last position in the menu.
+        if (!resumed && Cursor.lockState == CursorLockMode.Locked && mouse != null)
         {
             var delta = mouse.delta.ReadValue() * mouseSensitivity;
             transform.Rotate(0f, delta.x, 0f);
@@ -182,6 +199,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         var beforeMove = transform.position;
         controller.Move(velocity * Time.deltaTime);
         dashRemaining=Mathf.Max(0,dashRemaining-dashStep);
+        ScrapAssemblyLockdown.FollowPlayerMovement(this, beforeMove, controller.radius);
         if (battery)
         {
             var displacement = transform.position - beforeMove;
@@ -229,7 +247,7 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         if (!thirdPerson)
         {
             cameraTransform.localPosition = currentViewPosition + (combat ? combat.ViewDisplacement : Vector3.zero);
-            hideRobotFromCamera = true;
+            SetBodyVisible(false);
             return;
         }
 
@@ -245,38 +263,15 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         }
         cameraTransform.position = pivot + direction * distance;
         // Hide the mesh when a wall pushes the camera inside the robot.
-        hideRobotFromCamera = distance <= 0.6f;
+        SetBodyVisible(distance > 0.6f);
     }
 
-    private void HideRobotForPlayerCamera(ScriptableRenderContext context, Camera camera)
+    private void SetBodyVisible(bool visible)
     {
-        if (camera != playerCamera || !hideRobotFromCamera) return;
-
-        // World props share the Ignore Raycast layer with some player visuals.
-        // Collect the player's renderers here so equipment updates are included.
-        GetComponentsInChildren(true, playerRenderers);
-        foreach (var renderer in playerRenderers)
-        {
-            if (!renderer || renderer.forceRenderingOff) continue;
-            // First-person arms use the equipment layer and remain visible.
-            if (renderer.gameObject.layer == 9) continue;
-            if (renderer.gameObject.layer != IgnoreRaycastLayer &&
-                (!robotAnimator || !renderer.transform.IsChildOf(robotAnimator.transform))) continue;
-            renderer.forceRenderingOff = true;
-            hiddenRobotRenderers.Add(renderer);
-        }
-    }
-
-    private void RestoreRobotAfterPlayerCamera(ScriptableRenderContext context, Camera camera)
-    {
-        if (camera == playerCamera) RestoreRobotRenderers();
-    }
-
-    private void RestoreRobotRenderers()
-    {
-        foreach (var renderer in hiddenRobotRenderers)
-            if (renderer) renderer.forceRenderingOff = false;
-        hiddenRobotRenderers.Clear();
+        if (!playerCamera) return;
+        int currentMask = playerCamera.cullingMask;
+        int mask = (currentMask & ~bodyLayerMask) | (visible ? originalBodyMask : 0);
+        if (mask != currentMask) playerCamera.cullingMask = mask;
     }
 
     private void AlignVisualWithGround()
@@ -369,8 +364,27 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
         return next.IsName("Standing To Crouched") || next.IsName("Crouched To Standing");
     }
 
+    internal void RequestMouseLook() => resumeMouseLook = true;
+
+    private bool TryResumeMouseLook(bool focused)
+    {
+        if (!resumeMouseLook || !focused) return false;
+        LockCursor();
+        resumeMouseLook = Cursor.lockState != CursorLockMode.Locked;
+        return true;
+    }
+
     private static void LockCursor()
     { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
+
+    internal void StopAtLockdown(Vector3 position)
+    {
+        controller.enabled = false;
+        transform.position = position;
+        controller.enabled = true;
+        dashRemaining = 0f;
+        verticalSpeed = Mathf.Min(0f, verticalSpeed);
+    }
 
     public void ResetAfterReboot(Vector3 position, Quaternion rotation)
     {
@@ -398,9 +412,8 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
 
     private void OnDisable()
     {
-        RenderPipelineManager.beginCameraRendering -= HideRobotForPlayerCamera;
-        RenderPipelineManager.endCameraRendering -= RestoreRobotAfterPlayerCamera;
-        RestoreRobotRenderers();
+        resumeMouseLook = false;
+        SetBodyVisible(true);
         if (robotAnimator && standingHeight > 0f)
             robotAnimator.transform.localPosition = visualRestPosition;
         if (controller && standingHeight > 0f)
