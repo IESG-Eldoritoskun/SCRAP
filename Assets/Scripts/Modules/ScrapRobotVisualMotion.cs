@@ -5,7 +5,7 @@ using UnityEngine.AI;
 [DefaultExecutionOrder(80)]
 public sealed class ScrapRobotVisualMotion : MonoBehaviour
 {
-    public enum Kind { Scout, Attacker, Gunner, HeavyGuardian, HeavyGunner, Collector, Maintenance, Charger, Transporter, Sentinel, RepairDrone }
+    public enum Kind { Scout, Attacker, Gunner, HeavyGuardian, HeavyGunner, Collector, Maintenance, Charger, Transporter, Sentinel, RepairDrone, Tuerca }
     public Kind kind;
     public Animator animator;
     public Transform[] rotors = System.Array.Empty<Transform>();
@@ -78,7 +78,7 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
                 feet[i].position - hips[i].position).normalized;
             legPoles[i] = owner.InverseTransformDirection(plane.sqrMagnitude > .01f ? plane : owner.forward);
             var sole = feet[i].GetComponentInChildren<MeshRenderer>();
-            footSoles[i] = sole ? Mathf.Max(.025f, feet[i].position.y - sole.bounds.min.y) : .05f;
+            footSoles[i] = sole ? Mathf.Max(.025f, feet[i].position.y - sole.bounds.min.y) : kind == Kind.Tuerca ? .018f : .05f;
         }
         if (!animator || !animator.isHuman) return;
         headBone = animator.GetBoneTransform(HumanBodyBones.Head);
@@ -161,7 +161,7 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
             sensorHead.localRotation = Quaternion.Slerp(sensorHead.localRotation, headRest * Quaternion.Euler(0, targetYaw, 0), 1 - Mathf.Exp(-4f * Time.deltaTime));
         }
         if (tool) tool.localRotation = toolRest * Quaternion.Euler(Mathf.Sin(clock * .65f) * 7f, 0, 0);
-        if (kind == Kind.Transporter) AnimateTransporter(speed);
+        if (kind == Kind.Transporter || kind == Kind.Tuerca) AnimateTransporter(speed);
         if (heavy && upperArm && forearm && hand && !(vitality && vitality.IsStunned))
         {
             if (heavy.role == ScrapHeavyRobotEnemy.Role.Gunner && aimWeight > .001f)
@@ -187,7 +187,7 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
             }
         }
         if (animator && leftFoot && rightFoot) GroundHumanoid();
-        else if (!Flight && kind != Kind.Transporter) GroundFixed();
+        else if (!Flight && kind != Kind.Transporter && kind != Kind.Tuerca) GroundFixed();
     }
 
     private void PoseHammer(Transform arm, Transform elbow, Transform wrist, float side, float raise)
@@ -211,7 +211,7 @@ public sealed class ScrapRobotVisualMotion : MonoBehaviour
             if(angle>25)targetTilt=Quaternion.Slerp(Quaternion.identity,targetTilt,25/angle);
             terrainTilt=Quaternion.Slerp(terrainTilt,targetTilt,1-Mathf.Exp(-8*Time.deltaTime));
         }
-        transform.localPosition = rest + Vector3.up * (groundOffset-.04f + Mathf.Sin(gait*Mathf.PI*4)*.012f*Mathf.Clamp01(speed));
+        transform.localPosition = rest + Vector3.up * (groundOffset-(kind==Kind.Tuerca?.004f:.04f) + Mathf.Sin(gait*Mathf.PI*4)*(kind==Kind.Tuerca?.002f:.012f)*Mathf.Clamp01(speed));
         transform.localRotation = terrainTilt*Quaternion.Euler(Mathf.Min(speed,2)*.7f,0,Mathf.Clamp(-turn*.01f,-2,2))*rotation;
         if (Ground(owner.position + Vector3.up * .6f, out var bodyGround, 3)) AlignColliders(bodyGround.point.y);
         Vector3 direction=velocity.sqrMagnitude>.0025f?velocity.normalized:owner.forward;

@@ -11,6 +11,8 @@ public sealed class ScrapRobotGroup : MonoBehaviour
     public float regroupDistance=6f;
     public float territoryRadius=22f;
     public float sharedAttackInterval=1.5f;
+    [Tooltip("Follow the leader's reachable position if a formation offset falls outside the local NavMesh.")]
+    public bool reachableFormation;
     private Vector3 origin,contact;
     private float lastContact=-100,nextAttack;
     private int waypoint;
@@ -75,7 +77,15 @@ public sealed class ScrapRobotGroup : MonoBehaviour
         if(agent==Leader)return Regrouping(agent)?agent.transform.position:route[waypoint];
         Vector3 forward=route[waypoint]-Leader.transform.position;
         if(forward.sqrMagnitude<1)forward=Leader.transform.forward;
-        return Leader.transform.position+Offset(agent,forward,spacing);
+        Vector3 destination=Leader.transform.position+Offset(agent,forward,spacing);
+        if(reachableFormation&&agent.enabled&&agent.isOnNavMesh)
+        {
+            var filter=new NavMeshQueryFilter{agentTypeID=agent.agentTypeID,areaMask=agent.areaMask};
+            var path=new NavMeshPath();
+            if(NavMesh.SamplePosition(destination,out var hit,2,filter)&&agent.CalculatePath(hit.position,path)&&path.status==NavMeshPathStatus.PathComplete)return hit.position;
+            return Leader.transform.position;
+        }
+        return destination;
     }
     public Vector3 PursuitDestination(NavMeshAgent agent,Vector3 target)
     {

@@ -293,6 +293,8 @@ public sealed class ScrapMainMenu : MonoBehaviour
         var credits = creditsPanel.transform.Find("Dialog/CreditsBody");
         if (credits) ScrapUiTheme.UseBodyText(credits.GetComponent<TextMeshProUGUI>());
         if (studioSplash) yield return studioSplash.Present();
+        var credits = creditsPanel.transform.Find("Dialog/CreditsBody");
+        if (credits) ScrapUiTheme.UseBodyText(credits.GetComponent<TextMeshProUGUI>());
         float elapsed = 0f;
         introFade.blocksRaycasts = true;
         while (elapsed < .6f)

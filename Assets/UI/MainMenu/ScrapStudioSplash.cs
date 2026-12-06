@@ -55,6 +55,6 @@ public sealed class ScrapStudioSplash : MonoBehaviour
         return (k!=null&&(k.spaceKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame||k.escapeKey.wasPressedThisFrame))
             ||(g!=null&&(g.startButton.wasPressedThisFrame||g.buttonSouth.wasPressedThisFrame));
     }
-    private void ReleaseInput(){if(!locked)return;menuInput.interactable=priorInteraction;menuInput.blocksRaycasts=priorRaycasts;locked=false;}
+    private void ReleaseInput(){if(!locked)return;if(menuInput){menuInput.interactable=priorInteraction;menuInput.blocksRaycasts=priorRaycasts;}locked=false;}
     private void OnDisable(){ReleaseInput();IsPlaying=false;}
 }

@@ -34,11 +34,13 @@ public sealed class ScrapBattery : MonoBehaviour
         var modules = GetComponent<ScrapRobotModules>();
         if (modules && modules.BlocksGameplayInput) return;
         NearbyStation = null;
+        bool deniedService = false;
         float closest = float.PositiveInfinity;
         foreach (var station in ScrapChargingStation.ActiveStations)
         {
             if (!station) continue;
             float distance = (station.transform.position - transform.position).sqrMagnitude;
+            if(!station.Available){if(distance<=station.InteractionRadius*station.InteractionRadius)deniedService=true;continue;}
             if (distance <= station.InteractionRadius * station.InteractionRadius && distance < closest)
             { NearbyStation = station; closest = distance; }
         }
@@ -48,6 +50,7 @@ public sealed class ScrapBattery : MonoBehaviour
             if (NearbyStation) charging = !charging && energy < Capacity;
             else
             {
+                if(deniedService)modules?.ShowWorldNotice("SERVICIO RETIRADO · Esta unidad perdió la confianza tras ser atacada.");
                 var gate = ScrapEnergyGate.Nearby(transform.position);
                 if (gate) gate.TryOpen(this);
             }
@@ -77,7 +80,7 @@ public sealed class ScrapBattery : MonoBehaviour
 
     public bool StartCharging()
     {
-        if (!NearbyStation || energy >= Capacity) return false;
+        if (!NearbyStation || !NearbyStation.Available || energy >= Capacity) return false;
         charging = true;
         return true;
     }

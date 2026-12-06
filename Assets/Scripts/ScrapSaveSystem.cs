@@ -18,20 +18,36 @@ public sealed class ScrapSaveSystem : MonoBehaviour
     public string Status {get;private set;}="";
     public bool IsReady => ready;
     public float LastSavedAt { get; private set; } = float.NegativeInfinity;
+    private bool SessionMatchesTestDirectory => string.IsNullOrEmpty(TestDirectory) ||
+        !string.IsNullOrEmpty(sessionSavePath) && Path.GetFullPath(sessionSavePath).StartsWith(
+            Path.GetFullPath(TestDirectory).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar,
+            StringComparison.OrdinalIgnoreCase);
     private ScrapRobotProgression progression;
     private ScrapRobotIntegrity health;
-    private void Awake(){Active=this;progression=GetComponent<ScrapRobotProgression>();health=GetComponent<ScrapRobotIntegrity>();progression.Changed+=MarkDirty;health.Died+=SaveAfterDeath;}
+    private void Awake(){Active=this;progression=GetComponent<ScrapRobotProgression>();health=GetComponent<ScrapRobotIntegrity>();progression.Changed+=MarkDirty;health.Died+=SaveAfterDeath;if(!GetComponent<ScrapRobotWorld>())gameObject.AddComponent<ScrapRobotWorld>();}
     public void BeginSession()
     {
-        if(ready)return;
-        sessionSavePath=Path.Combine(string.IsNullOrEmpty(TestDirectory)?Application.persistentDataPath:TestDirectory,"SCRAP_Save_v1.json");
+        if (ready)
+        {
+            if (!SessionMatchesTestDirectory) throw new InvalidOperationException("No se puede redirigir una partida real a una sesión de pruebas ya iniciada.");
+            return;
+        }
+        if (string.IsNullOrEmpty(sessionSavePath))
+            sessionSavePath = Path.Combine(string.IsNullOrEmpty(TestDirectory) ? Application.persistentDataPath : TestDirectory, "SCRAP_Save_v1.json");
+        if (!SessionMatchesTestDirectory) throw new InvalidOperationException("La carpeta de pruebas no coincide con el destino de esta sesión.");
         var data=ResumeRequested?ReadFile():null;
         if(data==null && ScrapHybridWorld.Active)ScrapHybridWorld.Active.Initialize(UnityEngine.Random.Range(1,int.MaxValue),null);
-        if(data!=null){restoring=true;Restore(data);restoring=false;}
+        if (data == null) GetComponent<ScrapRobotWorld>().RegisterAll();
+        else
+        {
+            restoring = true;
+            try { Restore(data); }
+            finally { restoring = false; }
+        }
         ready=true;nextSave=Time.unscaledTime+20;SaveNow();
     }
     private void Update(){if(!ready)return;if(UnityEngine.InputSystem.Keyboard.current!=null&&Application.isFocused&&UnityEngine.InputSystem.Keyboard.current.f5Key.wasPressedThisFrame)SaveNow();else if(dirty||Time.unscaledTime>=nextSave)SaveNow();}
-    private void MarkDirty(){if(!restoring&&ready)dirty=true;}
+    public void MarkDirty(){if(!restoring&&ready)dirty=true;}
     public static ScrapSaveData ReadFile()
     {
         foreach(var path in new[]{SavePath,SavePath+".bak"})
@@ -53,7 +69,7 @@ public sealed class ScrapSaveSystem : MonoBehaviour
 
     public void SaveNow()
     {
-        if(!ready||restoring)return;
+        if (!ready || restoring || Active != this || string.IsNullOrEmpty(sessionSavePath) || !SessionMatchesTestDirectory) return;
         var modules=GetComponent<ScrapRobotModules>();
         var data=new ScrapSaveData{savedAt=DateTime.UtcNow.ToString("o"),position=transform.position,rotation=transform.rotation,health=health.Current,battery=GetComponent<ScrapBattery>().Energy,dead=health.IsDead,flashlightOwned=modules.Owned,flashlightTested=modules.Tested,progress=progression.ExportProgress()};
         var tutorial=FindAnyObjectByType<ScrapWorkshopTutorial>();if(tutorial){data.tutorialUnlocked=tutorial.Unlocked;data.tutorialOpen=tutorial.IsOpen;}
@@ -72,6 +88,7 @@ public sealed class ScrapSaveSystem : MonoBehaviour
             if(string.IsNullOrEmpty(id.id)||!id.gameObject.scene.IsValid())continue;
             var entry=new ScrapSaveData.Entity{id=id.id,active=id.gameObject.activeSelf,position=id.transform.position};
             var enemy=id.GetComponent<ScrapEnemyVitality>();if(enemy)entry.hp=enemy.Current;
+            id.GetComponent<ScrapRobotLifecycle>()?.Write(entry);
             var gate=id.GetComponent<ScrapEnergyGate>();if(gate)entry.opened=gate.Opened;
             data.world.Add(entry);
         }
@@ -84,9 +101,12 @@ public sealed class ScrapSaveSystem : MonoBehaviour
         }
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(SavePath));
-            var temp=SavePath+".tmp";File.WriteAllText(temp,JsonUtility.ToJson(data,true));
-            if(File.Exists(SavePath))File.Replace(temp,SavePath,SavePath+".bak");else File.Move(temp,SavePath);
+            string destination = sessionSavePath;
+            Directory.CreateDirectory(Path.GetDirectoryName(destination));
+            var temp = destination + ".tmp";
+            File.WriteAllText(temp, JsonUtility.ToJson(data, true));
+            if (File.Exists(destination)) File.Replace(temp, destination, destination + ".bak");
+            else File.Move(temp, destination);
             Status="PARTIDA GUARDADA";LastSavedAt=Time.unscaledTime;dirty=false;nextSave=Time.unscaledTime+20;
         }
         catch(Exception ex){Status="NO SE PUDO GUARDAR";Debug.LogWarning("SCRAP: fallo al guardar: "+ex.Message);dirty=false;nextSave=Time.unscaledTime+20;}
@@ -102,6 +122,7 @@ public sealed class ScrapSaveSystem : MonoBehaviour
             ScrapHybridWorld.Active.RescueConvoy?.Restore(data.rescueConvoy);
             ScrapHybridWorld.Active.Missions?.Restore(data);
         }
+        GetComponent<ScrapRobotWorld>().RegisterAll();
         progression.ImportProgress(data.progress);
         GetComponent<ScrapRobotModules>().RestoreTutorial(data.flashlightOwned,data.flashlightTested);
         var tutorial=FindAnyObjectByType<ScrapWorkshopTutorial>();if(tutorial)tutorial.RestoreState(data.tutorialUnlocked,data.tutorialOpen);
@@ -109,7 +130,13 @@ public sealed class ScrapSaveSystem : MonoBehaviour
         foreach(var id in FindObjectsByType<ScrapPersistentId>(FindObjectsInactive.Include))
         {
             var entry=data.world.FirstOrDefault(e=>e.id==id.id);if(entry==null)continue;
-            var enemy=id.GetComponent<ScrapEnemyVitality>();if(enemy)enemy.Restore(entry.hp,entry.active);
+            var life = id.GetComponent<ScrapRobotLifecycle>();
+            if (life) life.Read(entry);
+            else
+            {
+                var enemy = id.GetComponent<ScrapEnemyVitality>();
+                if (enemy) enemy.Restore(entry.hp, entry.active);
+            }
             var gate=id.GetComponent<ScrapEnergyGate>();if(gate)gate.RestoreOpened(entry.opened);
             if(id.GetComponent<ScrapUpgradePickup>())id.gameObject.SetActive(entry.active);
             var crate=id.GetComponent<ScrapPushCrate>();if(crate)crate.RestorePosition(entry.position);

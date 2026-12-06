@@ -75,6 +75,8 @@ public sealed class ScrapSaveData
         public bool active=true,opened;
         public Vector3 position;
         public float hp;
+        public bool robotStateKnown, respawnPending, civilianDistrust;
+        public float respawnRemaining;
     }
     [Serializable] public sealed class Cache
     {

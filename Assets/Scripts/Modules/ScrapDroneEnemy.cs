@@ -34,6 +34,7 @@ public sealed class ScrapDroneEnemy : MonoBehaviour
     private int directHits;
     public int Hits=>directHits+(melee?melee.Hits:0);
     public void Alert(Vector3 position){lastKnown=position;lastSeen=Time.time;if(group)group.ReportContact(position);}
+    public void ResetForRespawn(){preparing=false;lastSeen=-100;nextAttack=0;nextThink=0;State="PATRULLA";if(melee)melee.CancelStrike();}
     private void Start()
     {
         path = new NavMeshPath();
