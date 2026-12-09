@@ -40,7 +40,7 @@ public sealed class ScrapStoryInteractable : MonoBehaviour
                 case Kind.CoreExit: verb = "Consultar "; break;
                 default: verb = "Consultar "; break;
             }
-            return "E · " + verb + displayName;
+            return (ScrapInput.UsingGamepad ? "Y · " : "E · ") + verb + displayName;
         }
     }
     private void Update()

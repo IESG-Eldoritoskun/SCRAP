@@ -36,6 +36,8 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     private readonly Transform[] shoulders=new Transform[2];
     private readonly float[] armReach=new float[2];
     private float aimWeight;
+    [SerializeField, Range(0f, .3f)] private float aimZoomFraction = .12f;
+    [SerializeField, HideInInspector] private float normalFieldOfView;
     public bool HasEquippedWeapon { get { if(!robot)return false;foreach(var a in robot.Equipped)if(IsWeapon(a))return true;return false; } }
     public bool WeaponPresented=>weapon&&weapon.activeSelf&&!health.IsDead&&!modules.PanelOpen;
     public ScrapAbility? EquippedWeapon => robot && IsWeapon(activeWeapon) && robot.IsEquipped(activeWeapon) ? activeWeapon : null;
@@ -48,6 +50,7 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     private void Awake()
     {
         robot=GetComponent<ScrapRobotProgression>();modules=GetComponent<ScrapRobotModules>();battery=GetComponent<ScrapBattery>();health=GetComponent<ScrapRobotIntegrity>();player=GetComponent<ScrapFirstPersonPlayer>();aim=GetComponentInChildren<Camera>();
+        if(aim)normalFieldOfView=aim.fieldOfView;
         effects=GetComponent<ScrapImpactDirector>();cloak=GetComponent<ScrapCloakModule>();
         presentation=GetComponent<ScrapAbilityPresentation>();if(!presentation)presentation=gameObject.AddComponent<ScrapAbilityPresentation>();
         shieldSurface=GetComponent<ScrapPersonalShieldVisual>();if(!shieldSurface)shieldSurface=gameObject.AddComponent<ScrapPersonalShieldVisual>();
@@ -64,8 +67,8 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     public float Cooldown(ScrapAbility ability)=>Mathf.Max(0,readyAt[(int)ability]-Time.time);
     public string SlotText(int slot)
     {
-        if(slot>=robot.Equipped.Count)return (slot==0?"Q":"C")+" / VACÍO";
-        var a=robot.Equipped[slot];string key=a==ScrapAbility.Flashlight?"F":a==ScrapAbility.JumpAssist?"ESPACIO":slot==0?"Q":"C";
+        if(slot>=robot.Equipped.Count)return ScrapInput.Hint(slot==0?"Q":"C")+" / VACÍO";
+        var a=robot.Equipped[slot];string key=ScrapInput.Hint(a==ScrapAbility.Flashlight?"F":a==ScrapAbility.JumpAssist?"ESPACIO":slot==0?"Q":"C");
         if(a==ScrapAbility.Camouflage&&IsCloaked)return key+" / CAMUFLAJE · "+cloak.Remaining.ToString("0.0")+" s";
         if(a==ScrapAbility.DeployableBarrier&&barrier)return key+" / BARRERA · "+barrier.Remaining.ToString("0.0")+" s";
         return key+" / "+ScrapRobotProgression.AbilityName(a).ToUpperInvariant()+(a==ScrapAbility.Shield&&ShieldPoints>0?" · "+ShieldPoints.ToString("0"):Cooldown(a)>.1f?" · "+Cooldown(a).ToString("0.0")+" s":"");
@@ -134,8 +137,9 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     public bool Dash()
     {
         if(!Pay(ScrapAbility.Dash,5,3.5f))return false;
-        Vector3 direction=transform.forward;var key=Keyboard.current;
-        if(key!=null){float x=(key.dKey.isPressed?1:0)-(key.aKey.isPressed?1:0);float z=(key.wKey.isPressed?1:0)-(key.sKey.isPressed?1:0);if(x*x+z*z>0)direction=(transform.right*x+transform.forward*z).normalized;}
+        Vector3 direction=transform.forward;
+        var move=ScrapInput.Move;
+        if(move.sqrMagnitude>.001f)direction=(transform.right*move.x+transform.forward*move.y).normalized;
         player.BeginDash(direction,2.7f+(robot.Level(ScrapAbility.Dash)-1)*.15f,.18f);
         ScrapCombatFeedback.Sound("dash",transform.position,true,.28f);
         presentation.Activate(ScrapAbility.Dash);
@@ -269,18 +273,20 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
     private void Update()
     {
         UpdateWeapon();TargetInfo="";
+        if(!CanAct || !WeaponPresented || !Application.isFocused)aimWeight=0;
         if(Time.deltaTime>0)
         {
             recoil=Mathf.SmoothDamp(recoil,0,ref recoilVelocity,.09f,20,Time.deltaTime);
-            bool aiming=CanAct&&WeaponPresented&&Mouse.current!=null&&Mouse.current.rightButton.isPressed;
+            bool aiming=CanAct&&WeaponPresented&&Application.isFocused&&ScrapInput.Aim;
             aimWeight=Mathf.MoveTowards(aimWeight,aiming?1:0,Time.deltaTime*5);
         }
+        if(aim && normalFieldOfView>0)
+            aim.fieldOfView=Mathf.Lerp(normalFieldOfView,normalFieldOfView*(1f-aimZoomFraction),Mathf.SmoothStep(0,1,aimWeight));
         if(!CanAct)return;
-        var key=Keyboard.current;var mouse=Mouse.current;
         if(Application.isFocused)
         {
-            if(key!=null){if(key.qKey.wasPressedThisFrame)UseSlot(0);if(key.cKey.wasPressedThisFrame)UseSlot(1);if(key.leftAltKey.wasPressedThisFrame)Dash();}
-            if(mouse!=null&&mouse.leftButton.isPressed)Fire(activeWeapon);
+            if(ScrapInput.Available){if(ScrapInput.Pressed(UnityEngine.InputSystem.Key.Q))UseSlot(0);if(ScrapInput.Pressed(UnityEngine.InputSystem.Key.C))UseSlot(1);if(ScrapInput.Pressed(UnityEngine.InputSystem.Key.LeftAlt))Dash();}
+            if(ScrapInput.Fire)Fire(activeWeapon);
         }
         var targets=Physics.RaycastAll(aim.transform.position,aim.transform.forward,35,~0,QueryTriggerInteraction.Ignore);
         System.Array.Sort(targets,(a,b)=>a.distance.CompareTo(b.distance));
@@ -299,6 +305,11 @@ public sealed class ScrapCombatAbilities : MonoBehaviour
             }
             break;
         }
+    }
+    private void OnDisable()
+    {
+        aimWeight=0;
+        if(aim && normalFieldOfView>0)aim.fieldOfView=normalFieldOfView;
     }
     private void UpdateWeapon()
     {

@@ -10,6 +10,7 @@ public sealed class ScrapCompactHud : MonoBehaviour
     private TMP_Text controlsHint;
     private ScrapRobotModules modules;
     private bool expanded;
+    private string keyboardControls;
     private void Awake() { if (controls) controls.SetActive(false); }
     public RectTransform UseMaintenanceLayout(TMP_Text hint, float width, float gap)
     {
@@ -41,12 +42,29 @@ public sealed class ScrapCompactHud : MonoBehaviour
     {
         if (!modules) modules = FindAnyObjectByType<ScrapRobotModules>();
         bool blocked = !modules || modules.BlocksGameplayInput;
-        if (!blocked && Application.isFocused && Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
+        if (!blocked && Application.isFocused && ScrapInput.Available && ScrapInput.Pressed(UnityEngine.InputSystem.Key.H))
         {
             expanded = !expanded;
             ScrapInterfaceAudio.Play(expanded ? ScrapInterfaceAudio.Cue.Open : ScrapInterfaceAudio.Cue.Back);
         }
         if (controls) controls.SetActive(expanded && !blocked);
+        if (ScrapInput.UsingGamepad)
+        {
+            if (controlsHint) controlsHint.text = "Cruceta izq. Misiones · LT + View Controles";
+            if (shortcuts)
+            {
+                shortcuts.gameObject.SetActive(!blocked && !maintenanceLayout);
+                shortcuts.text = "View  Inventario    Cruceta der.  Mapa\nCruceta izq.  Misiones    LT + View  Controles";
+            }
+            if (controls && controls.transform.Find("Keys") is Transform keys && keys.TryGetComponent<TMP_Text>(out var text))
+            {
+                if (keyboardControls == null) keyboardControls = text.text;
+                text.text = "Sticks  Mover / mirar · LS  Correr\nA  Saltar · B  Agacharse · Y  Interactuar\nLT / RT  Apuntar / disparar · LB / RB  Habilidades\nRS  Impulso · X  Restablecer puzle\nCruceta arriba  Linterna · abajo  Cámara\nView  Inventario · Menu  Pausa\nLT + cruceta izq.  Archivo\nLT + X / Y  Elegir ruta 1 / 2";
+            }
+            return;
+        }
+        if (keyboardControls != null && controls && controls.transform.Find("Keys") is Transform original && original.TryGetComponent<TMP_Text>(out var originalText))
+            originalText.text = keyboardControls;
         if (controlsHint) controlsHint.text = expanded ? "[L] Misiones   ·   [H] Ocultar controles" : "[L] Misiones   ·   [H] Controles";
         if (shortcuts)
         {

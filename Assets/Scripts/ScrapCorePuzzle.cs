@@ -46,8 +46,8 @@ public sealed class ScrapCorePuzzle : MonoBehaviour
         if (!story || !ScrapSaveSystem.Active || !ScrapSaveSystem.Active.IsReady) return;
         if (!player) player = FindAnyObjectByType<ScrapFirstPersonPlayer>();
         var modules = player ? player.GetComponent<ScrapRobotModules>() : null;
-        bool reset = player && crate && Application.isFocused && Keyboard.current != null && !(modules && modules.BlocksGameplayInput)
-            && Vector3.Distance(player.transform.position, crate.transform.position) < 3 && Keyboard.current.rKey.isPressed;
+        bool reset = player && crate && Application.isFocused && ScrapInput.Available && !(modules && modules.BlocksGameplayInput)
+            && Vector3.Distance(player.transform.position, crate.transform.position) < 3 && ScrapInput.Held(UnityEngine.InputSystem.Key.R);
         if (!reset) { resetHold = 0; resetConsumed = false; }
         else if (!resetConsumed)
         {

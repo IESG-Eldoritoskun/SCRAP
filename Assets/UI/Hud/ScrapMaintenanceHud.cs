@@ -360,6 +360,7 @@ internal sealed class ScrapMaintenanceHud
 
     private void SetObjective(string title, string area, string description)
     {
+        description=ScrapInput.Hint(description);
         if (previousTitle == title && previousDestination == area && previousInstructions == description) return;
         if (previousTitle != title)
         {
@@ -368,7 +369,7 @@ internal sealed class ScrapMaintenanceHud
         }
         if (previousInstructions != description)
         {
-            instructions.text = description;
+            instructions.text = ScrapInput.Hint(description);
             instructionsHeight = MeasureObjectiveText(instructions);
         }
         previousTitle = title;
@@ -417,8 +418,8 @@ internal sealed class ScrapMaintenanceHud
 
         bool hasLight = modules && modules.Equipped;
         flashlightIcon.gameObject.SetActive(!ability.HasValue && hasLight);
-        equipmentName.text = ability.HasValue ? ScrapRobotProgression.AbilityName(ability.Value) :
-            hasLight ? "Linterna · F" : "Equipo · Tab";
+        equipmentName.text = ability.HasValue ? ScrapRobotProgression.AbilityName(ability.Value)+(ScrapInput.UsingGamepad?" · RT":" · Clic izq.") :
+            hasLight ? ScrapInput.Hint("Linterna · F") : (ScrapInput.UsingGamepad?"Equipo · View":"Equipo · Tab");
         string otherSlot = "";
         if (combat && progression)
         {
@@ -447,6 +448,7 @@ internal sealed class ScrapMaintenanceHud
 
     public void UpdatePrompt(string message)
     {
+        message=ScrapInput.Hint(message);
         prompt.gameObject.SetActive(!string.IsNullOrEmpty(message));
         if (string.IsNullOrEmpty(message)) return;
 
@@ -471,13 +473,13 @@ internal sealed class ScrapMaintenanceHud
         previousPrompt = message;
         previousPromptWidth = availableWidth;
 
-        bool interact = message.StartsWith("E ·") || message.StartsWith("E  ·");
-        bool push = message.StartsWith("WASD ·");
+        bool interact = message.StartsWith("E ·") || message.StartsWith("E  ·") || message.StartsWith("Y ·") || message.StartsWith("Y  ·");
+        bool push = message.StartsWith("WASD ·") || message.StartsWith("Stick izquierdo ·");
         float keyWidth = push ? 74 : 35;
         float textLeft = keyWidth + 31;
         promptKeycap.sizeDelta = promptKey.rectTransform.sizeDelta = new Vector2(keyWidth, 35);
-        promptKey.text = push ? "WASD" : interact ? "E" : "!";
-        promptText.text = push ? "Empuja la caja hasta la placa.\nMantén R para recolocarla." :
+        promptKey.text = push ? (ScrapInput.UsingGamepad?"LS":"WASD") : interact ? (ScrapInput.UsingGamepad?"Y":"E") : "!";
+        promptText.text = push ? ScrapInput.Hint("Empuja la caja hasta la placa.\nMantén R para recolocarla.") :
             interact ? message.Substring(1).TrimStart(' ', '·') : message;
         float textLimit = Mathf.Max(1, availableWidth - textLeft - 20);
         float width = Mathf.Clamp(Mathf.Ceil(promptText.GetPreferredValues(promptText.text).x) + 6, Mathf.Min(160, textLimit), textLimit);

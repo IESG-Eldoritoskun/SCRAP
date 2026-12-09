@@ -246,7 +246,7 @@ public sealed class ScrapMissionView : MonoBehaviour
         label.alignment = TextAlignmentOptions.MidlineLeft;
         label.lineSpacing = 6;
         label.raycastTarget = false;
-        return label;
+        label.gameObject.AddComponent<ScrapInputHintText>();return label;
     }
 
     private static UnityEngine.UI.Button Button(Transform parent, string value, float x, float y, float width, float height, UnityAction callback)

@@ -26,6 +26,7 @@ public sealed class ScrapWorkshopTutorial : MonoBehaviour
     private void OnDisable() { if (doorAudio) doorAudio.SetMotion(opening, opening); if (Active == this) Active = null; }
     private void Awake()
     {
+        if(statusText && !statusText.GetComponent<ScrapInputHintText>())statusText.gameObject.AddComponent<ScrapInputHintText>();
         doorAudio = door.GetComponent<ScrapDoorAudio>() ?? door.gameObject.AddComponent<ScrapDoorAudio>();
         doorClosed = door.localPosition;
         if (doorSeam) seamClosed = doorSeam.localPosition;
@@ -73,10 +74,10 @@ public sealed class ScrapWorkshopTutorial : MonoBehaviour
     {
         if (!player) player = FindAnyObjectByType<ScrapFirstPersonPlayer>();
         var modules = player ? player.GetComponent<ScrapRobotModules>() : null;
-        if (player && Application.isFocused && Keyboard.current != null && !(modules && (modules.BlocksGameplayInput || modules.PickupNearby)))
+        if (player && Application.isFocused && ScrapInput.Available && !(modules && (modules.BlocksGameplayInput || modules.PickupNearby)))
         {
-            if (Keyboard.current.eKey.wasPressedThisFrame) TryToggle(player.transform.position);
-            bool wantsReset = Keyboard.current.rKey.isPressed && Vector3.Distance(player.transform.position, crate.transform.position) < 3f;
+            if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.E)) TryToggle(player.transform.position);
+            bool wantsReset = ScrapInput.Held(UnityEngine.InputSystem.Key.R) && Vector3.Distance(player.transform.position, crate.transform.position) < 3f;
             if (!wantsReset) { resetHoldTime = 0; resetConsumed = false; }
             else if (!resetConsumed)
             {

@@ -11,6 +11,8 @@ public sealed class ScrapUpgradePickup : MonoBehaviour
     private void Start()
     {
         if (!item) return;
+        foreach(var text in GetComponentsInChildren<TMPro.TMP_Text>(true))
+            if((text.text.Contains("E ·")||text.text.Contains("E  ·"))&&!text.GetComponent<ScrapInputHintText>())text.gameObject.AddComponent<ScrapInputHintText>();
         var glow = GetComponent<ScrapLootGlow>();
         if (!glow) glow = gameObject.AddComponent<ScrapLootGlow>();
         glow.Configure(item.rarity);

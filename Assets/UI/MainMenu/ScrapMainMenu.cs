@@ -308,16 +308,19 @@ public sealed class ScrapMainMenu : MonoBehaviour
 
     private void Update()
     {
+        var hint = mainPanel.transform.Find("KeyboardHint");
+        if (hint && hint.TryGetComponent<TextMeshProUGUI>(out var help))
+            help.text = ScrapInput.UsingGamepad ? "Stick / cruceta  Navegar     ·     A  Seleccionar     ·     B  Volver" : "W / S  Navegar     ·     Enter  Seleccionar";
         if (IsPresentingStudio) return;
-        if (loading || Keyboard.current == null) return;
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (loading || !ScrapInput.Available) return;
+        if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.Escape))
         {
             if (currentPanel == mainPanel) ShowPanel(quitPanel, quitCancel.gameObject);
             else Back();
         }
         if (currentPanel != mainPanel || !EventSystem.current) return;
-        int direction = Keyboard.current.sKey.wasPressedThisFrame ? 1 :
-            Keyboard.current.wKey.wasPressedThisFrame ? -1 : 0;
+        int direction = ScrapInput.Pressed(UnityEngine.InputSystem.Key.S) ? 1 :
+            ScrapInput.Pressed(UnityEngine.InputSystem.Key.W) ? -1 : 0;
         if (direction == 0) return;
         var buttons = newGameButton?new[] { playButton, newGameButton, optionsButton, creditsButton, quitButton }:new[] { playButton, optionsButton, creditsButton, quitButton };
         int index = Array.FindIndex(buttons, b => b.gameObject == EventSystem.current.currentSelectedGameObject);

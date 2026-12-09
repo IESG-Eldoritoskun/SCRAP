@@ -134,9 +134,9 @@ public sealed class ScrapBatteryHud : MonoBehaviour
             if(secondaryAction) secondaryAction.SetActive(pushing);
             if(movementKeys) movementKeys.SetActive(pushing);
             keyText.transform.parent.gameObject.SetActive(!pushing);
-            bool interact=prompt.StartsWith("E ·")||prompt.StartsWith("E  ·");
-            keyText.text=interact?"E":"!";
-            actionText.text=pushing?"Empujar caja":interact?prompt.Substring(1).TrimStart(' ','·'):prompt;
+            bool interact=prompt.StartsWith("E ·")||prompt.StartsWith("E  ·")||prompt.StartsWith("Y ·")||prompt.StartsWith("Y  ·");
+            keyText.text=interact?(ScrapInput.UsingGamepad?"Y":"E"):"!";
+            actionText.text=ScrapInput.Hint(pushing?"Empujar caja":interact?prompt.Substring(1).TrimStart(' ','·'):prompt);
             var strip=(RectTransform)interactionPanel.transform;
             bool longMessage=!pushing&&actionText.text.Length>34;
             strip.sizeDelta=new Vector2(longMessage?930:630,62);

@@ -33,6 +33,7 @@ public sealed class ScrapUpgradeView : MonoBehaviour
     private readonly List<Cell> cells=new List<Cell>();
     private readonly List<UnityEngine.UI.Button> filters=new List<UnityEngine.UI.Button>();
     private UnityEngine.UI.Button usableTab, equipmentTab;
+    private TextMeshProUGUI inputHint;
     private static readonly string[] UsableFilters = { "Todos", "Mejoras", "Núcleos", "Fuerza", "Velocidad", "Batería", "Eficiencia" };
     private static readonly string[] EquipmentFilters = { "Todos", "Armas", "Módulos" };
     private bool equipmentItems;
@@ -54,6 +55,8 @@ public sealed class ScrapUpgradeView : MonoBehaviour
             heading.text=inventory?"Inventario":"Equipamiento del robot";
             if(!EventSystem.current){input=new GameObject("SCRAP · Entrada mejoras",typeof(EventSystem),typeof(InputSystemUIInputModule));input.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();}
             Refresh();
+            var first = inventory ? cells.FirstOrDefault(c=>c.button.interactable) : abilityCards.FirstOrDefault(c=>c.button.interactable);
+            if(first!=null)first.button.Select(); else (inventory?usableTab:equipmentTab).Select();
         }
         else if (input)
         {
@@ -68,7 +71,7 @@ public sealed class ScrapUpgradeView : MonoBehaviour
     }
     private TextMeshProUGUI Text(string name,Transform parent,string value,float x,float y,float w,float h,float size=20)
     {
-        var t=Rect(name,parent,x,y,w,h).gameObject.AddComponent<TextMeshProUGUI>();t.font=font;t.fontSize=size;t.text=value;t.color=ivory;t.raycastTarget=false;t.alignment=TextAlignmentOptions.MidlineLeft;return t;
+        var t=Rect(name,parent,x,y,w,h).gameObject.AddComponent<TextMeshProUGUI>();t.font=font;t.fontSize=size;t.text=value;t.color=ivory;t.raycastTarget=false;t.alignment=TextAlignmentOptions.MidlineLeft;t.gameObject.AddComponent<ScrapInputHintText>();return t;
     }
     private UnityEngine.UI.Button Button(string name,Transform parent,string value,float x,float y,float w,float h,UnityEngine.Events.UnityAction callback)
     {
@@ -134,7 +137,7 @@ public sealed class ScrapUpgradeView : MonoBehaviour
         Button("Elegir destino",targetRow.transform,"Cambiar módulo de destino",0,0,530,44,CycleTarget);
         action=Button("Aplicar",root,"Elige un objeto",540,-283,530,64,Act);actionText=action.GetComponentInChildren<TextMeshProUGUI>();
         feedback=Text("Resultado",root,"",540,-368,530,76,22);feedback.color=teal;
-        Text("Ayuda",root,"I  Inventario      ·      Tab  Equipamiento      ·      L  Misiones      ·      Esc  Cerrar",0,-447,1640,32,22).color=muted;
+        inputHint=Text("Ayuda",root,"",0,-447,1640,32,22);inputHint.color=muted;
         inventoryArea=Rect("Inventario",root,0,0,1740,940).gameObject;
         foreach(var child in root.Cast<Transform>().ToArray())
         {
@@ -308,7 +311,19 @@ public sealed class ScrapUpgradeView : MonoBehaviour
         else {armed=false;robot.TryInstall(selected,target);}
         Refresh();
     }
-    private void Update(){if(window&&window.activeSelf)UpdateStats();}
+    private void Update()
+    {
+        if(!window||!window.activeSelf)return;
+        UpdateStats();
+        if(ScrapInput.UsingGamepad && !modules.HelpOpen && Application.isFocused)
+        {
+            var pad=UnityEngine.InputSystem.Gamepad.current;
+            if(pad!=null && pad.leftShoulder.wasPressedThisFrame)ChangePage(-1);
+            if(pad!=null && pad.rightShoulder.wasPressedThisFrame)ChangePage(1);
+            // A keeps its normal select/submit behavior; Y activates the displayed item.
+            if(pad!=null && pad.buttonNorth.wasPressedThisFrame && action.IsActive() && action.IsInteractable())Act();
+        }
+    }
     private void LateUpdate()
     {
         if(!window||!window.activeSelf||panelGraphics==null)return;
@@ -318,6 +333,9 @@ public sealed class ScrapUpgradeView : MonoBehaviour
     }
     private void UpdateStats()
     {
+        inputHint.text=ScrapInput.UsingGamepad
+            ? "Stick / cruceta: seleccionar · A: confirmar · Y: usar / equipar · LB / RB: página · X: equipo · View: inventario · B: cerrar"
+            : "I  Inventario      ·      Tab  Equipamiento      ·      L  Misiones      ·      Esc  Cerrar";
         UpdateEquipment();
         slots.text=equipmentItems ? "Espacios usados: "+robot.Equipped.Count+" de 2"+
             (robot.Equipped.Count==0?"":"  ·  "+string.Join("  /  ",robot.Equipped.Select(ScrapRobotProgression.AbilityName)))

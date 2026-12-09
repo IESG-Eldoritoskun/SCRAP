@@ -46,7 +46,7 @@ public sealed class ScrapRobotModules : MonoBehaviour
     public float Energy => battery ? battery.Energy : 0;
     public Vector3 PickupPosition => pickupPoint ? pickupPoint.position : transform.position;
     public bool PickupNearby => !Owned && pickupPoint && Vector3.Distance(transform.position, pickupPoint.position) <= 2.5f;
-    public string Notice => Time.unscaledTime < noticeUntil ? notice : "";
+    public string Notice => Time.unscaledTime < noticeUntil ? ScrapInput.Hint(notice) : "";
     public string TutorialObjective
     {
         get
@@ -72,18 +72,17 @@ public sealed class ScrapRobotModules : MonoBehaviour
     private void Update()
     {
         if(ScrapWorkshopStory.BlocksInput || ScrapPauseView.BlocksInput || HelpOpen || (integrity && integrity.IsDead))return;
-        var keyboard = Keyboard.current;
-        if (Application.isFocused && keyboard != null)
+        if (Application.isFocused && ScrapInput.Available)
         {
-            if (keyboard.lKey.wasPressedThisFrame) SetMissionsOpen(!MissionsOpen);
-            else if (keyboard.mKey.wasPressedThisFrame) SetMapOpen(!MapOpen);
-            else if (keyboard.iKey.wasPressedThisFrame) SetInventoryOpen(!InventoryOpen);
-            else if (keyboard.tabKey.wasPressedThisFrame) SetPanelOpen(!PanelOpen || InventoryOpen);
-            else if (PanelOpen && keyboard.escapeKey.wasPressedThisFrame) SetPanelOpen(false);
-            else if (!PanelOpen && keyboard.eKey.wasPressedThisFrame && progression && ScrapLostLoot.Nearby(transform.position)) ScrapLostLoot.Nearby(transform.position).Recover(progression);
-            else if (!PanelOpen && keyboard.eKey.wasPressedThisFrame && progression && ScrapUpgradePickup.Nearby(transform.position)) ScrapUpgradePickup.Nearby(transform.position).Collect(progression);
-            else if (!PanelOpen && keyboard.eKey.wasPressedThisFrame && PickupNearby) TryCollect();
-            else if (!PanelOpen && keyboard.fKey.wasPressedThisFrame) ToggleLight();
+            if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.L)) SetMissionsOpen(!MissionsOpen);
+            else if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.M)) SetMapOpen(!MapOpen);
+            else if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.I)) SetInventoryOpen(!InventoryOpen);
+            else if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.Tab)) SetPanelOpen(!PanelOpen || InventoryOpen || MapOpen || MissionsOpen);
+            else if (PanelOpen && ScrapInput.Pressed(UnityEngine.InputSystem.Key.Escape)) SetPanelOpen(false);
+            else if (!PanelOpen && ScrapInput.Pressed(UnityEngine.InputSystem.Key.E) && progression && ScrapLostLoot.Nearby(transform.position)) ScrapLostLoot.Nearby(transform.position).Recover(progression);
+            else if (!PanelOpen && ScrapInput.Pressed(UnityEngine.InputSystem.Key.E) && progression && ScrapUpgradePickup.Nearby(transform.position)) ScrapUpgradePickup.Nearby(transform.position).Collect(progression);
+            else if (!PanelOpen && ScrapInput.Pressed(UnityEngine.InputSystem.Key.E) && PickupNearby) TryCollect();
+            else if (!PanelOpen && ScrapInput.Pressed(UnityEngine.InputSystem.Key.F)) ToggleLight();
         }
         if (IsOn && !PanelOpen)
         {

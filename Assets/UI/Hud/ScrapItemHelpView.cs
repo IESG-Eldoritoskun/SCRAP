@@ -52,7 +52,7 @@ public sealed class ScrapItemHelpView : MonoBehaviour
     }
     private void Update()
     {
-        if(IsOpen&&Time.frameCount>openedFrame&&Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)Dismiss();
+        if(IsOpen&&Time.frameCount>openedFrame&&ScrapInput.Available&&ScrapInput.Pressed(UnityEngine.InputSystem.Key.Escape))Dismiss();
     }
     public void ShowManual(ScrapUpgradeItem item)
     {
@@ -91,7 +91,7 @@ public sealed class ScrapItemHelpView : MonoBehaviour
     }
     private TextMeshProUGUI Text(string name,Transform parent,string value,float x,float y,float w,float h,float size)
     {
-        var t=Rect(name,parent,x,y,w,h).gameObject.AddComponent<TextMeshProUGUI>();t.font=font;t.text=value;t.fontSize=size;t.color=ivory;t.raycastTarget=false;t.alignment=TextAlignmentOptions.MidlineLeft;return t;
+        var t=Rect(name,parent,x,y,w,h).gameObject.AddComponent<TextMeshProUGUI>();t.font=font;t.text=value;t.fontSize=size;t.color=ivory;t.raycastTarget=false;t.alignment=TextAlignmentOptions.MidlineLeft;t.gameObject.AddComponent<ScrapInputHintText>();return t;
     }
     private UnityEngine.UI.Button Button(string name,Transform parent,float x,float y,float w,float h,UnityEngine.Events.UnityAction callback)
     {

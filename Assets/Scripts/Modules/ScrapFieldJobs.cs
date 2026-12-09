@@ -76,7 +76,7 @@ internal sealed class ScrapFieldJobs : MonoBehaviour
         if (!player || !battery || !inventory || player.BlocksGameplayInput) return;
 
         var position = player.transform.position;
-        if (Application.isFocused && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (Application.isFocused && ScrapInput.Available && ScrapInput.Pressed(UnityEngine.InputSystem.Key.E))
             Interact(position);
 
         UpdateRelayTimer(position, Time.deltaTime);

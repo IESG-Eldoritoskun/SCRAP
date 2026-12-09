@@ -109,10 +109,9 @@ public sealed class ScrapWetlandEscape : MonoBehaviour
         if (!player || !progression || !battery || player.MapOpen || player.BlocksGameplayInput) return;
 
         var position = player.transform.position;
-        var keyboard = Keyboard.current;
-        if (Application.isFocused && keyboard != null)
+        if (Application.isFocused && ScrapInput.Available)
         {
-            if (keyboard.eKey.wasPressedThisFrame) Interact(position);
+            if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.E)) Interact(position);
         }
 
         if (phase != Phase.Carrying) return;

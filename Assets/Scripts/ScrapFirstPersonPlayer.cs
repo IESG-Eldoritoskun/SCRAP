@@ -141,14 +141,13 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
             if (robotAnimator) robotAnimator.SetFloat(SpeedId, 0);
             return;
         }
-        var keyboard = Keyboard.current;
         var mouse = Mouse.current;
-        if (keyboard != null && Application.isFocused && keyboard.vKey.wasPressedThisFrame)
+        if (ScrapInput.Available && Application.isFocused && ScrapInput.Pressed(UnityEngine.InputSystem.Key.V))
         {
             thirdPerson = !thirdPerson;
             pitch = Mathf.Clamp(pitch, thirdPerson ? -35f : -85f, thirdPerson ? 70f : 85f);
         }
-        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+        if (ScrapInput.Available && ScrapInput.Pressed(UnityEngine.InputSystem.Key.Escape))
         { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
         bool focus = Application.isFocused;
         bool resumed = TryResumeMouseLook(focus);
@@ -166,18 +165,21 @@ public sealed class ScrapFirstPersonPlayer : MonoBehaviour
             pitch = Mathf.Clamp(pitch - delta.y, thirdPerson ? -35f : -85f, thirdPerson ? 70f : 85f);
             playerCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         }
+        if (focus && ScrapInput.Look.sqrMagnitude > .001f)
+        {
+            var delta = ScrapInput.Look * (150f * PlayerPrefs.GetFloat("SCRAP.MouseSensitivity", .12f) / .12f * Time.deltaTime);
+            transform.Rotate(0f, delta.x, 0f);
+            pitch = Mathf.Clamp(pitch - delta.y, thirdPerson ? -35f : -85f, thirdPerson ? 70f : 85f);
+        }
         Vector2 input = Vector2.zero;
         bool running = false;
-        if (keyboard != null && Application.isFocused)
+        if (ScrapInput.Available && Application.isFocused)
         {
-            input.x = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1 : 0)
-                - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1 : 0);
-            input.y = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1 : 0)
-                - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1 : 0);
-            running = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
-            if (keyboard.leftCtrlKey.wasPressedThisFrame || keyboard.rightCtrlKey.wasPressedThisFrame)
+            input = ScrapInput.Move;
+            running = ScrapInput.Held(UnityEngine.InputSystem.Key.LeftShift) || ScrapInput.Held(UnityEngine.InputSystem.Key.RightShift);
+            if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.LeftCtrl) || ScrapInput.Pressed(UnityEngine.InputSystem.Key.RightCtrl))
                 TrySetCrouched(!crouched);
-            if (!crouched && !IsChangingPosture() && controller.isGrounded && keyboard.spaceKey.wasPressedThisFrame)
+            if (!crouched && !IsChangingPosture() && controller.isGrounded && ScrapInput.Pressed(UnityEngine.InputSystem.Key.Space))
             {
                 float boost=1;if(progression)progression.TryJumpBoost(out boost);
                 verticalSpeed = Mathf.Sqrt(jumpHeight * boost * 2f * Gravity);

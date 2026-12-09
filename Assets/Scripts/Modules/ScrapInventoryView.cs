@@ -16,6 +16,8 @@ public sealed class ScrapInventoryView : MonoBehaviour
 
     private void Awake()
     {
+        foreach(var text in window.GetComponentsInChildren<TMPro.TMP_Text>(true))
+            if(!text.GetComponent<ScrapInputHintText>())text.gameObject.AddComponent<ScrapInputHintText>();
         equipButton.onClick.AddListener(() => { modules.ToggleEquipped(); Refresh(); });
         modulesButton.onClick.AddListener(() => modules.SetPanelOpen(true));
         closeButton.onClick.AddListener(() => modules.SetInventoryOpen(false));

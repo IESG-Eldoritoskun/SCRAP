@@ -15,6 +15,9 @@ Shader "SCRAP/Cloud Sky"
         _SunRadius ("Sun angular radius", Range(0.003,0.025)) = 0.011
         _MoonDirection ("Moon direction", Vector) = (0.736, 0.358, -0.575, 0)
         _MoonVisibility ("Moon visibility", Range(0,1)) = 0
+        _StarBrightness ("Night star brightness", Range(0,3)) = 1.2
+        _MilkyWayStrength ("Milky Way strength", Range(0,1)) = 0.4
+        _CloudSpeed ("Cloud motion multiplier", Range(0,4)) = 1.6
     }
     SubShader
     {
@@ -25,6 +28,7 @@ Shader "SCRAP/Cloud Sky"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma target 3.0
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
@@ -32,6 +36,7 @@ Shader "SCRAP/Cloud Sky"
                 float4 _CloudWind, _SunDirection, _SunColor;
                 float4 _MoonDirection;
                 float _CloudPhase, _SunVisibility, _SunRadius, _MoonVisibility;
+                float _StarBrightness, _MilkyWayStrength, _CloudSpeed;
             CBUFFER_END
 
             struct Varyings
@@ -53,6 +58,61 @@ Shader "SCRAP/Cloud Sky"
                 p = frac(p * float2(0.1031, 0.1099));
                 p += dot(p, p.yx + 33.33);
                 return frac((p.x + p.y) * p.x);
+            }
+
+            float Noise(float2 p)
+            {
+                float2 cell=floor(p), f=frac(p); f=f*f*(3.0-2.0*f);
+                return lerp(lerp(Hash(cell),Hash(cell+float2(1,0)),f.x),
+                    lerp(Hash(cell+float2(0,1)),Hash(cell+1),f.x),f.y);
+            }
+
+            float Hash3(float3 p)
+            {
+                p=frac(p*0.1031);p+=dot(p,p.yzx+33.33);
+                return frac((p.x+p.y)*p.z);
+            }
+
+            float SpaceNoise(float3 p)
+            {
+                float3 cell=floor(p),f=frac(p);f=f*f*(3.0-2.0*f);
+                return lerp(lerp(lerp(Hash3(cell),Hash3(cell+float3(1,0,0)),f.x),
+                    lerp(Hash3(cell+float3(0,1,0)),Hash3(cell+float3(1,1,0)),f.x),f.y),
+                    lerp(lerp(Hash3(cell+float3(0,0,1)),Hash3(cell+float3(1,0,1)),f.x),
+                    lerp(Hash3(cell+float3(0,1,1)),Hash3(cell+1),f.x),f.y),f.z);
+            }
+
+            half3 StarLayer(float2 uv,float face,float scale,float density)
+            {
+                float2 p=uv*scale, cell=floor(p);
+                float seed=Hash(cell+face*47.3);
+                float2 starPosition=.2+.6*float2(Hash(cell+face*13.1+19.7),Hash(cell+face*31.7+7.2));
+                float sizeSeed=Hash(cell+face*29.1+117.3);
+                float radius=lerp(.014,.09,pow(sizeSeed,4.0));
+                float pixel=clamp(max(fwidth(p).x,fwidth(p).y),.015,.18);
+                float star=(1.0-smoothstep(radius,radius+pixel,length(frac(p)-starPosition)))*step(1.0-density,seed);
+                float twinkle=.93+.07*sin(_Time.y*1.4+seed*127.0);
+                half3 tint=lerp(half3(.68,.80,1),half3(1,.88,.73),Hash(cell+face+73.1));
+                return tint*star*lerp(.15,1.7,pow(sizeSeed,3.0))*twinkle;
+            }
+
+            half3 NightSky(float3 direction)
+            {
+                // Cube projection keeps stars fixed in the sky, with no pole stretching.
+                float3 a=abs(direction);float2 uv;float face;
+                if(a.x>=a.y && a.x>=a.z){uv=direction.zy/a.x;face=direction.x>0?0:1;}
+                else if(a.y>=a.z){uv=direction.xz/a.y;face=direction.y>0?2:3;}
+                else{uv=direction.xy/a.z;face=direction.z>0?4:5;}
+                uv=uv*.5+.5;
+                half3 stars=StarLayer(uv,face,150,.032)+StarLayer(uv+17.3,face,290,.004)*.48;
+                float latitude=dot(direction,normalize(float3(.35,.65,.67)));
+                float band=exp(-latitude*latitude/0.019);
+                float dust=SpaceNoise(direction*19.0+7.4);
+                float detail=SpaceNoise(direction*53.0+31.2);
+                float glow=band*(.18+.62*dust)*(.55+.45*detail);
+                float darkRift=smoothstep(.32,.68,dust);
+                half3 galaxy=lerp(half3(.10,.15,.24),half3(.19,.13,.23),detail)*glow*lerp(.32,1.0,darkRift);
+                return stars*_StarBrightness+galaxy*_MilkyWayStrength;
             }
 
             // A lobe is a polygon seen from below. Its triangular sectors have flat lighting.
@@ -78,6 +138,9 @@ Shader "SCRAP/Cloud Sky"
                 float2 shape = float2(lerp(0.68, 1.0, seed), lerp(0.48, 1.0, Hash(cell + 52.6)));
                 float2 center = float2(0.5, 0.5) + (float2(Hash(cell + 19.4), Hash(cell + 23.1)) - 0.5) * 0.14;
                 float2 q = (frac(p) - center) / shape;
+                float family=Hash(cell+94.1);
+                // Compact puffs, broad banks and tall crowns share the low-poly shading.
+                q*=family<.33?float2(.98,1.5):family>.72?float2(1.3,.75):float2(1,1);
                 float tilt = (Hash(cell + 57.2) - 0.5) * 0.38;
                 q.y += q.x * tilt;
                 // Derivatives of the continuous projection avoid seams at cell boundaries.
@@ -100,10 +163,13 @@ Shader "SCRAP/Cloud Sky"
                 sky = lerp(sky, _Ground.rgb, smoothstep(0.0, 0.28, -direction.y));
                 float2 p = direction.xz / max(0.18, direction.y + 0.14) * float2(1.24, 1.68);
                 float clock = _Time.y + _CloudPhase;
-                float2 drift = clock * _CloudWind.xy * 0.19;
+                float2 drift = clock * _CloudWind.xy * 0.19 * _CloudSpeed;
                 float2 nearDeck = CloudDeck(p + float2(8.4, 2.7) + drift);
                 float2 farDeck = CloudDeck(p * 1.42 + float2(41.2, 15.1) + drift * 0.65) * 0.43;
                 float2 clouds = farDeck + nearDeck - farDeck * nearDeck.y;
+                float2 wispyUV=p*float2(.72,3.8)+float2(17.3,51.2)+drift*.32;
+                float wisps=smoothstep(.57,.80,Noise(wispyUV)+Noise(wispyUV*2.7)*.18)*.26;
+                clouds=float2(wisps*.78,wisps)+clouds*(1.0-wisps);
                 float cover = clouds.y * smoothstep(0.035, 0.24, direction.y);
                 half3 cloudColor = lerp(_CloudShade.rgb, _CloudLight.rgb, saturate(clouds.x / max(clouds.y, 0.001)));
                 float alignment = dot(direction, normalize(_SunDirection.xyz));
@@ -111,6 +177,10 @@ Shader "SCRAP/Cloud Sky"
                 float halo = pow(saturate(alignment), 320.0) * 0.20;
                 float transmission = 1.0 - cover * 0.94;
                 half3 color = lerp(sky, cloudColor, cover);
+                float night=1.0-smoothstep(-.15,.25,normalize(_SunDirection.xyz).y);
+                float aboveHorizon=smoothstep(.015,.20,direction.y);
+                if(night>.001 && aboveHorizon>.001)
+                    color+=NightSky(direction)*night*aboveHorizon*(1.0-cover);
                 color += _SunColor.rgb * (disc + halo) * transmission * _SunVisibility;
                 float moonAlignment = dot(direction, normalize(_MoonDirection.xyz));
                 float moonDisc = smoothstep(cos(0.016), cos(0.013), moonAlignment);

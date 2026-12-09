@@ -120,22 +120,21 @@ public sealed class ScrapRecoveryJob : MonoBehaviour
         if (!player || !progression || !battery || player.MapOpen || player.BlocksGameplayInput) return;
 
         var position = player.transform.position;
-        var keyboard = Keyboard.current;
-        if (Application.isFocused && keyboard != null)
+        if (Application.isFocused && ScrapInput.Available)
         {
             if (Near(position, board.position, 4f))
             {
                 if (carrying)
                 {
-                    if (keyboard.eKey.wasPressedThisFrame) Deliver();
+                    if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.E)) Deliver();
                 }
-                else if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame)
+                else if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.Digit1) || ScrapInput.Pressed(UnityEngine.InputSystem.Key.Numpad1))
                     Choose(Route.Patrol);
-                else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame)
+                else if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.Digit2) || ScrapInput.Pressed(UnityEngine.InputSystem.Key.Numpad2))
                     Choose(Route.Charging);
             }
 
-            if (!carrying && !completed && AtCargo && Near(position, cargo.position, 2.8f) && keyboard.eKey.wasPressedThisFrame)
+            if (!carrying && !completed && AtCargo && Near(position, cargo.position, 2.8f) && ScrapInput.Pressed(UnityEngine.InputSystem.Key.E))
                 TakeCircuit();
         }
 

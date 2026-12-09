@@ -472,9 +472,10 @@ public sealed class ScrapStoryView : MonoBehaviour
             if (widthChanged || visible != before) FitDialogueHeight();
             SpeakCharacters(dialogue, before, visible);
         }
-        if (Time.frameCount == openedFrame || !Application.isFocused || Keyboard.current == null) return;
-        if (Keyboard.current.escapeKey.wasPressedThisFrame || (conversation == null && Keyboard.current.jKey.wasPressedThisFrame)) Close();
-        else if (conversation != null && Keyboard.current.spaceKey.wasPressedThisFrame) Advance();
+        if (Time.frameCount == openedFrame || !Application.isFocused || !ScrapInput.Available) return;
+        if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.Escape) || (conversation == null && ScrapInput.Pressed(UnityEngine.InputSystem.Key.J))) Close();
+        // Gamepad A submits the selected dialogue button through the UI module.
+        else if (conversation != null && (Keyboard.current?.spaceKey.wasPressedThisFrame ?? false)) Advance();
     }
     public void Close()
     {

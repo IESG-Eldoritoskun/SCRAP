@@ -45,7 +45,7 @@ public sealed class ScrapBattery : MonoBehaviour
             { NearbyStation = station; closest = distance; }
         }
         if (!NearbyStation) charging = false;
-        if (Application.isFocused && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && !(modules && modules.PickupNearby) && !ScrapUpgradePickup.Nearby(transform.position) && !ScrapLostLoot.Nearby(transform.position))
+        if (Application.isFocused && ScrapInput.Available && ScrapInput.Pressed(UnityEngine.InputSystem.Key.E) && !(modules && modules.PickupNearby) && !ScrapUpgradePickup.Nearby(transform.position) && !ScrapLostLoot.Nearby(transform.position))
         {
             if (NearbyStation) charging = !charging && energy < Capacity;
             else

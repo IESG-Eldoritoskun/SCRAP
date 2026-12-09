@@ -130,10 +130,10 @@ public sealed class ScrapWorkshopStory : MonoBehaviour
             legacy = false;
         }
         Advance();
-        if (ModalOpen || modules.BlocksGameplayInput || !Application.isFocused || Keyboard.current == null) return;
-        if (Keyboard.current.jKey.wasPressedThisFrame) { view.ShowArchive(); return; }
+        if (ModalOpen || modules.BlocksGameplayInput || !Application.isFocused || !ScrapInput.Available) return;
+        if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.J)) { view.ShowArchive(); return; }
         var nearby = ScrapStoryInteractable.Nearby(player.transform.position);
-        if (nearby && Keyboard.current.eKey.wasPressedThisFrame) Interact(nearby);
+        if (nearby && ScrapInput.Pressed(UnityEngine.InputSystem.Key.E)) Interact(nearby);
     }
     public bool Interact(ScrapStoryInteractable point)
     {

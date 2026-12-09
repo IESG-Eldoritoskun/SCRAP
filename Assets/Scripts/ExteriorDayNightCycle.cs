@@ -20,6 +20,8 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
     [SerializeField, Min(1f)] private float minutesPerPhase = 5f;
     [SerializeField, Min(.1f)] private float twilightMinutes = 1.25f;
     [SerializeField] private bool startAtNight;
+    [SerializeField, Range(10f, 80f)] private float maximumSunElevation = 60f;
+    [SerializeField] private float sunPathHeading = -30f;
 
     private DayPhase phase;
     private float phasePosition;
@@ -53,6 +55,8 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
     }
 
     public DayPhase Phase => phase;
+    public Vector3 SunDirection { get; private set; }
+    public Vector3 MoonDirection => -SunDirection;
     public float LampBrightness { get; private set; }
 
     private sealed class LampGlass
@@ -127,6 +131,7 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
         phasePosition = (float)phase + Mathf.Clamp01(
             (phaseElapsed - (duration - blendSeconds)) / blendSeconds);
         if (!Mathf.Approximately(previousPosition, phasePosition)) ApplyLighting();
+        else UpdateCelestialMotion();
     }
 
     private float PhaseDuration() => Mathf.Max(1f,
@@ -177,28 +182,19 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
             keyLight.intensity = PhaseValue(2.35f, 1.35f, .95f, 1.55f);
             keyLight.shadows = LightShadows.Soft;
             keyLight.shadowStrength = Mathf.Lerp(.62f, .72f, t);
-            // Interpolate elevation directly so the key light stays above the horizon.
-            keyLight.transform.rotation = Quaternion.Euler(
-                PhaseValue(40f, 12f, 21f, 14f), PhaseValue(-30f, 25f, -52f, -110f), 0f);
             RenderSettings.sun = keyLight;
         }
 
         if (skyInstance != null)
         {
             SetSkyColor("_Horizon", PhaseColor(dayFog, new Color(.78f, .39f, .24f),
-                new Color(.030f, .050f, .095f), new Color(.76f, .56f, .48f)));
+                new Color(.045f, .065f, .11f), new Color(.76f, .56f, .48f)));
             SetSkyColor("_Zenith", PhaseColor(new Color(.21f, .42f, .66f), new Color(.23f, .22f, .39f),
-                new Color(.012f, .025f, .065f), new Color(.28f, .37f, .55f)));
+                new Color(.022f, .040f, .09f), new Color(.28f, .37f, .55f)));
             SetSkyColor("_Ground", Color.Lerp(new Color(.31f, .35f, .39f), new Color(.012f, .022f, .045f), t));
             SetSkyColor("_CloudLight", PhaseColor(new Color(.92f, .90f, .84f), new Color(.98f, .64f, .40f),
                 new Color(.15f, .19f, .30f), new Color(.98f, .81f, .67f)));
             SetSkyColor("_CloudShade", Color.Lerp(new Color(.35f, .41f, .49f), new Color(.022f, .035f, .075f), t));
-            float sun = PhaseValue(1f, .65f, 0f, .55f);
-            float moon = PhaseValue(0f, .20f, 1f, .15f);
-            if (skyInstance.HasProperty("_SunVisibility")) skyInstance.SetFloat("_SunVisibility", sun);
-            if (skyInstance.HasProperty("_MoonVisibility")) skyInstance.SetFloat("_MoonVisibility", moon);
-            if (keyLight && skyInstance.HasProperty("_SunDirection"))
-                skyInstance.SetVector("_SunDirection", -keyLight.transform.forward);
         }
 
         float lampFade = PhaseValue(0f, .65f, 1f, .45f);
@@ -237,6 +233,41 @@ public sealed class ExteriorDayNightCycle : MonoBehaviour
             vignette.intensity.Override(Mathf.Lerp(.065f, .16f, t));
             vignette.smoothness.Override(Mathf.Lerp(.48f, .55f, t));
         }
+        UpdateCelestialMotion();
+    }
+
+    private void UpdateCelestialMotion()
+    {
+        // Each phase continues the same orbit. Dawn ends at 400 degrees,
+        // exactly the next day's 40-degree start, including unequal phase lengths.
+        float progress = Mathf.Clamp01(phaseElapsed / PhaseDuration());
+        float angle = phase switch
+        {
+            DayPhase.Day => Mathf.Lerp(40f, 160f, progress),
+            DayPhase.Sunset => Mathf.Lerp(160f, 190f, progress),
+            DayPhase.Night => Mathf.Lerp(190f, 350f, progress),
+            _ => Mathf.Lerp(350f, 400f, progress)
+        };
+        float radians=angle*Mathf.Deg2Rad;
+        float tilt=maximumSunElevation*Mathf.Deg2Rad;
+        SunDirection=Quaternion.Euler(0,sunPathHeading,0)*new Vector3(
+            Mathf.Cos(radians),Mathf.Sin(radians)*Mathf.Sin(tilt),-Mathf.Sin(radians)*Mathf.Cos(tilt));
+        if(keyLight)
+        {
+            // One shadow-casting light serves sun and moon. At the horizon its
+            // contribution fades to zero before changing to the opposite body.
+            var source=SunDirection.y>=0?SunDirection:MoonDirection;
+            keyLight.transform.rotation=Quaternion.LookRotation(-source);
+            float horizonFade=Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Abs(SunDirection.y)/.18f));
+            keyLight.intensity=PhaseValue(2.35f,1.35f,.95f,1.55f)*horizonFade;
+        }
+        if(!skyInstance)return;
+        if(skyInstance.HasProperty("_SunDirection"))skyInstance.SetVector("_SunDirection",SunDirection);
+        if(skyInstance.HasProperty("_MoonDirection"))skyInstance.SetVector("_MoonDirection",MoonDirection);
+        if(skyInstance.HasProperty("_SunVisibility"))skyInstance.SetFloat("_SunVisibility",
+            Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.015f,.05f,SunDirection.y)));
+        if(skyInstance.HasProperty("_MoonVisibility"))skyInstance.SetFloat("_MoonVisibility",
+            Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.015f,.05f,MoonDirection.y)));
     }
 
     private void SetSkyColor(string property, Color value)

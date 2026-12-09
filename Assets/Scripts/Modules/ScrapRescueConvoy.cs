@@ -165,15 +165,14 @@ internal sealed class ScrapRescueConvoy : MonoBehaviour
         }
         if (!player || !player.enabled || modules.BlocksGameplayInput || integrity.IsDead) { PauseEscort(); return; }
 
-        var keyboard = Keyboard.current;
-        if (Application.isFocused && keyboard != null)
+        if (Application.isFocused && ScrapInput.Available)
         {
             if (route == Route.None && Near(player.transform.position, pickup.position, 4f))
             {
-                if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame) Depart(Route.Avenue);
-                else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame) Depart(Route.Service);
+                if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.Digit1) || ScrapInput.Pressed(UnityEngine.InputSystem.Key.Numpad1)) Depart(Route.Avenue);
+                else if (ScrapInput.Pressed(UnityEngine.InputSystem.Key.Digit2) || ScrapInput.Pressed(UnityEngine.InputSystem.Key.Numpad2)) Depart(Route.Service);
             }
-            else if (AtRefuge && Near(player.transform.position, arrival.position, 3.2f) && keyboard.eKey.wasPressedThisFrame)
+            else if (AtRefuge && Near(player.transform.position, arrival.position, 3.2f) && ScrapInput.Pressed(UnityEngine.InputSystem.Key.E))
                 Deliver();
         }
 

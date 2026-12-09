@@ -1829,3 +1829,7 @@ Thumbs.db
 !/Assets/Resources/ScrapStory.meta
 !/Assets/Resources/ScrapStory/
 !/Assets/Resources/ScrapStory/**
+
+# Shared Xbox and keyboard controls
+!/Assets/Scripts/ScrapInput.cs
+!/Assets/Scripts/ScrapInput.cs.meta

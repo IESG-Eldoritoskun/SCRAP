@@ -25,6 +25,8 @@ public sealed class ScrapEquipmentView : MonoBehaviour
     private GameObject createdEventSystem;
     private void Awake()
     {
+        foreach(var text in window.GetComponentsInChildren<TMPro.TMP_Text>(true))
+            if(!text.GetComponent<ScrapInputHintText>())text.gameObject.AddComponent<ScrapInputHintText>();
         equipButton.onClick.AddListener(() => modules.ToggleEquipped());
         upgradeButton.onClick.AddListener(() => modules.TryUpgrade());
         closeButton.onClick.AddListener(() => modules.SetPanelOpen(false));

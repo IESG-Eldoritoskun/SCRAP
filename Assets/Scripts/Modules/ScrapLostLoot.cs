@@ -29,6 +29,7 @@ public sealed class ScrapLostLoot : MonoBehaviour
             if (entry.item && entry.count > 0) { contents.Add(entry); Quantity += entry.count; }
         }
         if (label) label.text = IsReward ? "PIEZAS RECUPERABLES\nE · RECOGER" : "BOTÍN PERDIDO\nE · RECUPERAR";
+        if(label && !label.GetComponent<ScrapInputHintText>())label.gameObject.AddComponent<ScrapInputHintText>();
         if (IsReward) PrepareReward();
     }
 
